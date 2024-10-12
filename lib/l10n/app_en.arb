@@ -1,0 +1,190 @@
+{
+    "language": "English",
+    "languageapp": "Language App",
+    "helloWorld": "Hello World!",
+    "forgot": "  Forgot password? ",
+
+    "hello": "Hello",
+
+
+
+    "wewillsendyou": "We will send you an ",
+    "onetimepassword": " One Time Password ",
+    "onthismobilenumber": " on this mobile number ",
+    "pleaseenteraphonenumber": " Please enter a phone number ",
+    "pleaseenteravaildemail": " Please enter a email ",
+    "pleaseenteravaildpassword": " Please enter a password ",
+    "next": " Next ",
+    "previous": "Previous",
+
+    "signout": "Sign Out",
+    "idonthaveaccount": "I don't Have account",
+    "ihaveaccount": "I Have Account already",
+    "siginup": "sign up",
+    "login": "Login",
+    "messageenteropt": "Enter 6 digits verification code sent to your number",
+    "confirm": "Confirm",
+
+
+    "titlew1": "bolmr",
+    "titlewap1": "bolmr",
+    "bodyw1": "Welcome to bolmr app ...",
+    "titlew2":"safety and ease",
+    "bodyw2": "You will have an encrypted electronic key that you can use in all official ....",
+    "titlew3":"Enjoy",
+    "bodyw3":"An application on your mobile to pay through it, ...",
+
+    "overview":"Overview",
+    "reportmaker":"Report Maker",
+    "admin":"Admin",
+    "profile":"Profile",
+    "help":"Help",
+    "search":"Search ",
+
+
+    "isocomplanceindex":"ISO complance index ",
+
+    "competencyassurancemanagementsystem":"Competency Assurance Management System (CAMS) ",
+    "humanresources":"Human Resources",
+    "strategicbusinessplanningframework":"Strategic Business Planning Framework",
+    "informationtechnologyinfrastructurelibrary":"Information Technology Infrastructure Library (ITIL)",
+    "securitymanagementandaccesscontrol":"Security Management and Access Control ",
+    "knowledgemanagementsystem":"Knowledge Management System (YouShare®) ",
+
+    "financeandaccounting":"Finance and Accounting",
+    "customerrelationsmanagement":"Customer Relations Management",
+    "assetsmanagement":"Assets Management",
+    "laboratoryinformationmanagementsystem":"Laboratory Information Management System (LIMS) ",
+    "purchasingandsupplychain":"Purchasing and Supply Chain ",
+    "productionandoperations":"Production And Operations ",
+
+    "bluewave":"Blue Wave",
+
+    "indoormaps":"Indoor Maps",
+
+
+    "microcode":"MicroCode",
+
+    "processmanagementframework":"Process Management Framework",
+
+    "nonconformancereport":"NonConformance Report",
+    "@nonconformancereport": {
+        "description": "NonConformance Report"
+    },
+
+    "complaintssuggestionsandimprovementsLog":"ComplaintsSuggestionsandImprovementsLog",
+    "@complaintssuggestionsandimprovementsLog": {
+        "description": "ComplaintsSuggestionsandImprovementsLog"
+    },
+
+    "riskmanagementindex":"Risk Management Index",
+    "@riskmanagementindex": {
+        "description": "Risk Management Index"
+    },
+
+    "auditreports":"Audit Reports",
+    "@auditreports": {
+        "description": "Audit Reports"
+    },
+
+    "organizationchart":"Organization Chart(s)",
+    "@organizationchart": {
+        "description": "Organization Chart(s)"
+    },
+
+    "recruitmentandhiring":"Recruitment And Hiring",
+    "@recruitmentandhiring": {
+        "description": "Recruitment And Hiring"
+    },
+
+    "newsletter":"Newsletter",
+    "@newsletter": {
+        "description": "Newsletter"
+    },
+
+    "masterlistindex":"Master list Index",
+    "@masterlistindex": {
+        "description": "Master list Index"
+    },
+
+    "documentanddataControl":"Document and Data Control",
+    "@documentanddataControl": {
+        "description": "Document and Data Control"
+    },
+
+    "workinstructionsindex":"Work instructions index",
+    "@workinstructionsindex": {
+        "description": "Work instructions index"
+    },
+
+    "systemauthorizationandchange":"System Authorization and Change",
+    "@systemauthorizationandchange": {
+        "description": "System Authorization and Change"
+    },
+
+    "managementreviewrecords":"Management Review Records",
+    "@managementreviewrecords": {
+        "description": "Management Review Records"
+    },
+
+    "managementreviewschedule":"Management Review Schedule",
+    "@managementreviewschedule": {
+        "description": "Management Review Schedule"
+    },
+    "minutesofmeeting":"Minutes of Meeting",
+    "@minutesofmeeting": {
+        "description": "Minutes of Meeting"
+    },
+
+    "qualitypolicy":"Quality Policy",
+    "@qualitypolicy": {
+        "description": "Quality Policy"
+    },
+
+    "qualitymanual":"Quality Manual",
+    "@qualitymanual": {
+        "description": "Quality Manual"
+    },
+
+    "riskassessmentindex":"Risk Assessment Index",
+    "@riskassessmentindex": {
+        "description": "Risk Assessment Index"
+    },
+
+    "surveysandcustomersatisfactionindex":"Surveys and Customer Satisfaction Index",
+    "@surveysandcustomersatisfactionindex": {
+        "description": "Surveys and Customer Satisfaction Index"
+    },
+
+    "inductionrecords":"Induction Records",
+    "@inductionrecords": {
+        "description": "Induction Records"
+    },
+
+    "abbreviationsterminologyandTechnicaldefinitions":"Abbreviations, Terminology and Technical Definitions",
+    "@abbreviationsterminologyandTechnicaldefinitions": {
+        "description": "Abbreviations, Terminology and Technical Definitions"
+    },
+
+    "correctiveactions":"Corrective Actions",
+    "@correctiveactions": {
+        "description": "Corrective Actions"
+    },
+
+    "qualitychecklists":"Quality Checklists",
+    "@qualitychecklists": {
+        "description": "Quality Checklists"
+    },
+
+    "equipmentcommissioncalibrationcontrol":"Equipment Commission, Calibration and Control (3Cs)",
+    "@equipmentcommissioncalibrationcontrol": {
+        "description": "Equipment Commission, Calibration and Control (3Cs)"
+    },
+
+    "traininganddevelopmentindex":"Training and Development Index",
+    "@traininganddevelopmentindex": {
+        "description": "Training and Development Index"
+    }
+
+
+}

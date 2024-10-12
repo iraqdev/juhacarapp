@@ -1,0 +1,157 @@
+
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:juhacar/SocketServices/socket.dart';
+import 'package:juhacar/hayderWid/AskJuhaMainContainer.dart';
+import 'package:juhacar/pages/aaaMapPage/HomeScreen/home_widget/LogPage.dart';
+import 'package:juhacar/pages/aaaMapPage/search/search_screen.dart';
+import 'package:juhacar/provider/GSpecialLocalData_Provider.dart';
+import 'package:juhacar/ramiwork/app_constants/image_links_constant.dart';
+import 'package:provider/provider.dart';
+
+
+
+class MyAppBar extends StatelessWidget {
+  const MyAppBar({Key? key}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      margin: const EdgeInsets.only(left: 18, right: 23, top: 40),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+
+          //logo
+          SizedBox(
+            height: 60,
+            width: 100,
+            child:
+            Consumer<SocketService>(
+                builder: (context, cart, child) {
+                  return
+                    cart.serverStatus == ServerStatus.Online?
+                    SvgPicture.asset(ImageLinksConstant.logo, fit: BoxFit.fitWidth)
+                    :
+                    Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 4.0,vertical: 4),
+                    child: Icon(Icons.circle,color:  Colors.red,),
+                  );
+                })
+            // ,
+          ),
+          Row(
+            children: [
+
+              // InkWell(
+              //     onTap: (){
+              //
+              //       // CoreMainModel coreMainModel = new CoreMainModel.fromMap(CoreMainModel.staticToJsonID());
+              //       // coreMainModel.JustReel=true;
+              //       // AddRLSFunServicesG(context,1,coreMainModel,false);
+              //       // Listuserreels
+              //       Navigator.of(context).pushNamed('/Listuserreels');
+              //     },
+              //     child: Container(child: (),)
+              // //SvgPicture.asset(ImageLinksConstant.askJuha2Icon, fit: BoxFit.cover,width: 28,)
+              // ),
+              // const SizedBox(
+              //   width: 16,
+              // ),
+              // InkWell(
+              //     onTap: (){
+              //       // Navigate to the Log Page when the button is pressed
+              //       Navigator.push(
+              //         context,
+              //         MaterialPageRoute(builder: (context) => LogPage()),
+              //       );
+              //     },
+              //     child: SvgPicture.asset(ImageLinksConstant.infoGeneral, fit: BoxFit.cover,width: 28,)),
+              const SizedBox(
+                width: 16,
+              ),
+              InkWell(
+                  onTap: (){
+
+                    // CoreMainModel coreMainModel = new CoreMainModel.fromMap(CoreMainModel.staticToJsonID());
+                    // coreMainModel.JustReel=true;
+                    // AddRLSFunServicesG(context,1,coreMainModel,false);
+                    // Listuserreels
+                    Navigator.of(context).pushNamed('/Listuserreels');
+                  },
+                  child: SvgPicture.asset(ImageLinksConstant.reelsadd, fit: BoxFit.cover,width: 28,)),
+              const SizedBox(
+                width: 16,
+              ),
+              InkWell(
+                  onTap: (){
+                    // Navigator.of(context).pushNamed('/MassageHomeScreen');
+                    Navigator.of(context).push(MaterialPageRoute(builder: (context)=>const SearchScreen()));
+                  },
+                  child: SvgPicture.asset(ImageLinksConstant.searchIcon, fit: BoxFit.cover,width: 28,)),
+              const SizedBox(
+                width: 16,
+              ),
+              InkWell(
+                onTap: (){
+                  Navigator.of(context).pushNamed('/notification-page');
+                },
+                child:
+                Consumer<GSpecialLocalDataProvider>(
+                    builder: (context, gSpecialLocalDataProvider, child)
+                    {
+                    return Container(
+                      alignment: Alignment.center,
+                      height: 30,
+                      width: 30,
+                      child: Stack(
+                        children: [
+                          SvgPicture.asset(ImageLinksConstant.bell,
+                              fit: BoxFit.cover),
+                          Positioned(
+                            top: 0,
+                            left: 7,
+                            child: Container(
+                              alignment: Alignment.center,
+                              padding: const EdgeInsets.all(2),
+                              decoration: const BoxDecoration(
+                                color: Colors.red,
+                                shape: BoxShape.circle,
+                              ),
+                              constraints: const BoxConstraints(
+                                minWidth: 16,
+                                minHeight: 16,
+                              ),
+                              child:   Text(
+                                gSpecialLocalDataProvider.listLocalNotificationModel.where((test) => test.status.toString() == 'new')
+                                    .toList().length.toString(),
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: 12,
+                                ),
+                                textAlign: TextAlign.center,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    );
+                  }
+                ),
+              ),
+              // const SizedBox(
+              //   width: 16,
+              // ),
+              // InkWell(
+              //     onTap: (){
+              //       Navigator.of(context).pushNamed('/MassageHomeScreen');
+              //     },
+              //     child: SvgPicture.asset(ImageLinksConstant.msg, fit: BoxFit.cover)),
+            ],
+          )
+        ],
+      ),
+    );
+  }
+}

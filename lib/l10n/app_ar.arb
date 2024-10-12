@@ -1,0 +1,387 @@
+{
+    "language": "العربية",
+    "@language":{
+        "description": "The current Language"
+    },
+    "languageapp": "لغة التطبيق",
+    "@languageapp":{
+        "description": "The current Language app"
+    },
+    "helloWorld": "!مرحبا بالعالم",
+    "@helloWorld": {
+        "description": "A programmer greeting"
+    },
+    "hello": "  مرحبا",
+    "@hello": {
+        "description": "A welcome message"
+    },
+    "forgot": " نسيت كلمة السر ",
+    "@forgot": {
+        "description": "Forgot password?"
+    },
+
+    "wewillsendyou": "سنقوم بارسال لك ",
+    "@wewillsendyou": {
+        "description": "A We will send you an message"
+    },
+    "onetimepassword": " كلمة السر لمرة واحدة ",
+    "@onetimepassword": {
+        "description": "A One Time Password  message"
+    },
+    "onthismobilenumber": " على هذا الرقم الجوال ",
+    "@onThisMobileNumber": {
+        "description": "A on this mobile number message"
+    },
+    "pleaseenteraphonenumber": "رجاءً ادخل رقم الجوال",
+    "@pleaseenteraphonenumber": {
+        "description": "A Please enter a phone number message"
+    },
+    "pleaseenteravaildemail": "رجاءً ادخل البريد الالكتروني بشكل صحيح ",
+    "@pleaseenteravaildemail": {
+        "description": "A please enter a email message"
+    },
+    "pleaseenteravaildpassword": "رجاءً ادخل كلمة السر ",
+    "@pleaseenteravaildpassword": {
+        "description": "A please enter a vaild password message"
+    },
+    "next": "التالي",
+    "@next": {
+        "description": "A Next message"
+    },
+    "previous": "السابق",
+    "@previous": {
+        "description": "A previous message"
+    },
+
+
+    "idonthaveaccount": "لا تملك حساب، قم بانشاء حساب",
+    "@idonthaveaccount": {
+        "description": "A I dont Have Account message"
+    },
+
+    "signout": "تسجيل خروج",
+    "@signout": {
+        "description": "A sign out message"
+    },
+
+
+    "ihaveaccount": "املك حساب اساساً",
+    "@ihaveaccount": {
+        "description": "A I  Have Account message"
+    },
+    "siginup": "انشاء الحساب",
+    "@siginup": {
+        "description": "A siginup message"
+    },
+    "login": "تسجيل دخول",
+    "@login": {
+        "description": "A login message"
+    },
+
+    "messageenteropt": "أدخل رمز التحقق المكون من 6 أرقام المرسل إلى رقمك",
+    "@messageenteropt": {
+        "description": "A messageenteropt message"
+    },
+
+    "confirm": "تأكيد",
+    "@confirm": {
+        "description": "A confirm message"
+    },
+
+
+    "titlew1": "بولمر",
+    "@titlew1": {
+        "description": "A titlew1 message"
+    },
+    "titlewap1": "بولمر",
+    "@titlewap1": {
+        "description": "A titlew2 message"
+    },
+    "bodyw1": "اهلاً وسهلاً بك بتطبيق  ",
+    "@bodyw1": {
+        "description": "A bodyw1 message"
+    },
+
+
+    "titlew2":"امان وسهولة",
+    "@titlew2": {
+        "description": "A titlew2 message"
+    },
+
+    "bodyw2": "سيكون لديك مفتاح إلكتروني مشفر يمكنك استخدامه  ....",
+    "@bodyw2": {
+        "description": "A bodyw2 message"
+    },
+
+
+
+    "titlew3":"استمتع",
+    "@titlew3": {
+        "description": "A titlew3 message"
+    },
+
+    "bodyw3":"تطبيق على جوالك  ",
+    "@bodyw3": {
+        "description": "A bodyw3 message"
+    },
+
+    "overview":"نظرة عامة ",
+    "@overview": {
+        "description": "overview"
+    },
+    "reportmaker":"انشاء تقارير ",
+    "@reportmaker": {
+        "description": "overview"
+    },
+    "admin":"المشرف ",
+    "@admin": {
+        "description": "overview"
+    },
+    "profile":"الملف الشخصي ",
+    "@profile": {
+        "description": "overview"
+    },
+    "help":"مساعدة ",
+    "@help": {
+        "description": "overview"
+    },
+
+    "search":"بحث",
+    "@search": {
+        "description": "search"
+    },
+
+    "isocomplanceindex":"انظمة الايزو العالمية",
+    "@isocomplanceindex": {
+        "description": "انظمة الايزو العالمية"
+    },
+
+
+    "competencyassurancemanagementsystem":"نظام إدارة ضمان الكفاءة (CAMS)",
+    "@competencyassurancemanagementsystem": {
+        "description": "نظام إدارة ضمان الكفاءة (CAMS)"
+    },
+    "humanresources":"الموارد البشرية",
+    "@humanresources": {
+        "description": "الموارد البشرية"
+    },
+    "strategicbusinessplanningframework":"الاطار العام للتخطيط الاستراتيجي",
+    "@strategicbusinessplanningframework": {
+        "description": "الاطار العام للتخطيط الاستراتيجي"
+    },
+    "informationtechnologyinfrastructurelibrary":"البنية التحتية لتكنولوجيا المعلومات (ITIL)",
+    "@informationtechnologyinfrastructurelibrary": {
+        "description": "البنية التحتية لتكنولوجيا المعلومات (ITIL)"
+    },
+    "securitymanagementandaccesscontrol":"إدارة المنافذ والسيطرة الامنية",
+    "@securitymanagementandaccesscontrol": {
+        "description":"إدارة المنافذ والسيطرة الامنية"
+    },
+
+
+    "knowledgemanagementsystem":"نظام إدارة المعرفة (YouShare®) ",
+    "@knowledgemanagementsystem": {
+        "description": "نظام إدارة المعرفة (KnowledgeNow)"
+    },
+
+
+    "financeandaccounting":"المالية والمحاسبة",
+    "@financeandaccounting": {
+        "description": "المالية والمحاسبة"
+    },
+    "customerrelationsmanagement":"إدارة علاقات العملاء",
+    "@customerrelationsmanagement": {
+        "description": "إدارة علاقات العملاء"
+    },
+    "assetsmanagement":"ادارة الممتلكات والاصول",
+    "@assetsmanagement": {
+        "description": "ادارة الممتلكات والاصول"
+    },
+
+
+
+
+
+    "laboratoryinformationmanagementsystem":"نظام إدارة معلومات المختبرات (LIMS)",
+    "@laboratoryinformationmanagementsystem": {
+        "description": "نظام إدارة معلومات المختبرات (LIMS)"
+    },
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    "purchasingandsupplychain":"سلسلة الشراء والتوريد",
+    "@purchasingandsupplychain": {
+        "description": "سلسلة الشراء والتوريد"
+    },
+
+    "productionandoperations":"الإنتاج والعمليات",
+    "@productionandoperations": {
+        "description": "الإنتاج والعمليات"
+    },
+
+
+    "bluewave":"نظام تحديد المركبات (بلو ويف)",
+    "@bluewave": {
+        "description": "برنامج بلو ويف"
+    },
+
+    "indoormaps":"توجيه الخرائط الداخلية",
+    "@indoormaps": {
+        "description": "توجيه الخرائط الداخلية"
+    },
+
+
+    "microcode":"نظام تشفير الرسائل والوثائق (مايكرو كود)",
+    "@microcode": {
+        "description": "نظام تشفير الرسائل والوثائق (مايكرو كود)"
+    },
+
+    "processmanagementframework":"اتمتة وادارة اليات العمل",
+    "@processmanagementframework": {
+        "description": "اتمتة وادارة اليات العمل"
+    },
+
+    "nonconformancereport":"تقرير عدم المطابقة",
+    "@nonconformancereport": {
+        "description": "تقرير عدم المطابقة"
+    },
+
+    "complaintssuggestionsandimprovementsLog":"الشكاوى - الاقتراحات والتحسينات - السجل",
+    "@complaintssuggestionsandimprovementsLog": {
+        "description": "الشكاوى - الاقتراحات والتحسينات - السجل"
+    },
+
+    "riskmanagementindex":"مؤشر إدارة المخاطر",
+    "@riskmanagementindex": {
+        "description": "مؤشر إدارة المخاطر"
+    },
+
+    "auditreports":"تقارير التدقيق",
+    "@auditreports": {
+        "description": "تقارير التدقيق"
+    },
+
+    "organizationchart":"الهياكل التنظيمية",
+    "@organizationchart": {
+        "description": "الهياكل التنظيمية"
+    },
+
+    "recruitmentandhiring":"التوظيف والتوظيف",
+    "@recruitmentandhiring": {
+        "description": "التوظيف والتوظيف"
+    },
+
+    "newsletter":"النشرة الإخبارية",
+    "@newsletter": {
+        "description": "النشرة الإخبارية"
+    },
+
+    "masterlistindex":"فهرس القائمة الرئيسية",
+    "@masterlistindex": {
+        "description": "فهرس القائمة الرئيسية"
+    },
+
+    "documentanddataControl":"التحكم في المستندات والبيانات",
+    "@documentanddataControl": {
+        "description": "التحكم في المستندات والبيانات"
+    },
+
+    "workinstructionsindex":"فهرس تعليمات العمل",
+    "@workinstructionsindex": {
+        "description": "فهرس تعليمات العمل"
+    },
+
+    "systemauthorizationandchange":"ترخيص النظام والتغيير",
+    "@systemauthorizationandchange": {
+        "description": "ترخيص النظام والتغيير"
+    },
+
+    "managementreviewrecords":"سجلات مراجعة الإدارة",
+    "@managementreviewrecords": {
+        "description": "سجلات مراجعة الإدارة"
+    },
+
+    "managementreviewschedule":"جدول مراجعة الإدارة",
+    "@managementreviewschedule": {
+        "description": "جدول مراجعة الإدارة"
+    },
+    "minutesofmeeting":"دقائق الاجتماع",
+    "@minutesofmeeting": {
+        "description": "دقائق الاجتماع"
+    },
+
+    "qualitypolicy":"سياسة الجودة",
+    "@qualitypolicy": {
+        "description": "سياسة الجودة"
+    },
+
+    "qualitymanual":"كتيب الجودة",
+    "@qualitymanual": {
+        "description": "كتيب الجودة"
+    },
+
+    "riskassessmentindex":"مؤشر تقييم المخاطر",
+    "@riskassessmentindex": {
+        "description": "مؤشر تقييم المخاطر"
+    },
+
+    "surveysandcustomersatisfactionindex":"استطلاعات الرأي ومؤشر رضا العملاء",
+    "@surveysandcustomersatisfactionindex": {
+        "description": "استطلاعات الرأي ومؤشر رضا العملاء"
+    },
+
+    "inductionrecords":"سجلات التعريفي",
+    "@inductionrecords": {
+        "description": "سجلات التعريفي"
+    },
+
+    "abbreviationsterminologyandTechnicaldefinitions":"الاختصارات والمصطلحات والتعاريف الفنية",
+    "@abbreviationsterminologyandTechnicaldefinitions": {
+        "description": "الاختصارات والمصطلحات والتعاريف الفنية"
+    },
+
+    "correctiveactions":"الإجراءات التصحيحية",
+    "@correctiveactions": {
+        "description": "الإجراءات التصحيحية"
+    },
+
+    "qualitychecklists":"قوائم الجودة",
+    "@qualitychecklists": {
+        "description": "قوائم الجودة"
+    },
+
+    "equipmentcommissioncalibrationcontrol":"لجنة المعدات والمعايرة والتحكم (3 سي)",
+    "@equipmentcommissioncalibrationcontrol": {
+        "description": "لجنة المعدات والمعايرة والتحكم (3 سي)"
+    },
+
+    "traininganddevelopmentindex":"مؤشر التدريب والتطوير",
+    "@traininganddevelopmentindex": {
+        "description": "مؤشر التدريب والتطوير"
+    }
+
+
+
+
+
+
+
+
+}

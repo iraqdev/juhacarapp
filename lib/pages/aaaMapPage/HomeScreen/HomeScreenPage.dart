@@ -1,0 +1,310 @@
+import 'package:flutter/material.dart';
+import 'package:juhacar/FunServices/AddADSFunServicesG.dart';
+import 'package:juhacar/SocketServices/socket.dart';
+import 'package:juhacar/hayderWid/AddCoreMainContainer.dart';
+import 'package:juhacar/hayderWid/AskJuhaMainContainer.dart';
+import 'package:juhacar/model/juhacarModels/CoreMainModel.dart';
+import 'package:juhacar/model/juhacarModels/StoresModel.dart';
+import 'package:juhacar/pages/aaaMapPage/ANavBarMain/MyNavBar.dart';
+import 'package:juhacar/pages/aaaMapPage/AddStore/WidgetStore/UpgradeToStoreMainContainer.dart';
+import 'package:juhacar/pages/aaaMapPage/authPages/CompleteRegistration.dart';
+import 'package:juhacar/provider/GSpecialLocalData_Provider.dart';
+import 'package:juhacar/provider/GeneralProvider_provider.dart';
+import 'package:juhacar/provider/MyUsersApp_Provider.dart';
+import 'package:juhacar/ramiwork/app_constants/colorsConstant.dart';
+import 'package:provider/provider.dart';
+import 'home_widget/Department_widget.dart';
+import 'home_widget/my_appbar_widget.dart';
+import 'home_widget/sell_container_widget.dart';
+import 'home_widget/shortvide_container_widget.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:juhacar/ramiwork/app_constants/image_links_constant.dart';
+
+import 'home_widget/slider_ads_widget.dart';
+
+
+
+
+class MainHomeScreen extends StatefulWidget {
+  const MainHomeScreen({Key? key}) : super(key: key);
+
+  @override
+  State<MainHomeScreen> createState() => _MainHomeScreenState();
+}
+
+class _MainHomeScreenState extends State<MainHomeScreen> with WidgetsBindingObserver{
+
+
+  late  MyUsersApp_Provider myUsersApp_Provider ;
+  late  GSpecialLocalDataProvider  gSpecialLocalDataProvider;
+  late  StoresModel storeModel;
+  late GeneralProvider_provider   generalProvider;// = Provider.of<GeneralProvider_provider>(context, listen: false);
+  AppLifecycleState? _appLifecycleState;
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+
+
+    myUsersApp_Provider       = Provider.of<MyUsersApp_Provider>(context, listen: false);
+    Map<String, dynamic>?  urlImageAvatar = myUsersApp_Provider.userApp.urlImageAvatar;
+    String?  NameUser = myUsersApp_Provider.userApp.NameUser;
+    String?   RegionCode = myUsersApp_Provider.userApp.RegionCode;
+    bool itsMostEditInfo=false;
+    if(urlImageAvatar==null || urlImageAvatar['filename'].toString().isEmpty){
+      print('not have urlImageAvatar');
+      itsMostEditInfo=true;
+    }
+    if(NameUser==null  || NameUser.isEmpty){
+      print('not have NameUser');
+      itsMostEditInfo=true;
+    }
+    if(RegionCode==null  || RegionCode.isEmpty){
+      print('not have RegionCode');
+      itsMostEditInfo=true;
+    }
+    if(   itsMostEditInfo==true){
+      // Navigator.of(context).pushNamedAndRemoveUntil('/', (route) => false);
+      Navigator.of(context).push(MaterialPageRoute(builder: (context)=>  CompleteRegistrationPage()));
+
+    }
+
+    gSpecialLocalDataProvider = Provider.of<GSpecialLocalDataProvider>(context, listen: false);
+    storeModel                = StoresModel.fromMap(gSpecialLocalDataProvider.storesModel.toJsonID());
+    generalProvider           = Provider.of<GeneralProvider_provider>(context, listen: false);
+    final   socketService     = Provider.of<SocketService>(context, listen: false);
+    //not right use uid with room name;
+    print('token auth to socket${myUsersApp_Provider.userApp.token.toString()}');
+    print('FCM to socket ${myUsersApp_Provider.userApp.tokenFMC.toString()}');
+    socketService.connect('GroupJuhaUsers${myUsersApp_Provider.userApp.id}',
+        myUsersApp_Provider.userApp.token.toString(),
+        myUsersApp_Provider.userApp.tokenFMC.toString()
+    );
+    WidgetsBinding.instance.addObserver(this);
+
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    super.didChangeAppLifecycleState(state);
+    // switch (state) {
+    //   case AppLifecycleState.resumed: break;
+    //   case AppLifecycleState.inactive:
+    //   // Do something when the app is visible...
+    //     break;
+    //   case AppLifecycleState.hidden:   break;// <-- This is the new state.
+    //   case AppLifecycleState.paused: break;
+    //   case AppLifecycleState.detached:
+    //   // Do something when the app is not visible...
+    //     break;
+    // }
+    if(state ==AppLifecycleState.resumed){
+      print('GroupJuhaUsers resumed');
+      final myUsersApp_Provider = Provider.of<MyUsersApp_Provider>(context, listen: false);
+      final   socketService = Provider.of<SocketService>(context, listen: false);
+      socketService.connect('GroupJuhaUsers_${myUsersApp_Provider.userApp.id}',
+          // "noroom",
+          myUsersApp_Provider.userApp.token.toString(),
+          myUsersApp_Provider.userApp.tokenFMC.toString()
+      );
+    }else{
+      print('GroupJuhaUsers resumed else');
+      final   socketService = Provider.of<SocketService>(context, listen: false);
+      socketService.disconnect();
+    }
+    setState(()  {
+      _appLifecycleState = state;
+      print(_appLifecycleState);
+    });
+    //checkStatus(state);
+  }
+  @override
+  Widget build(BuildContext context) {
+    MyUsersApp_Provider userProvider = Provider.of<MyUsersApp_Provider>(context, listen: false);
+    GoToASK() async {
+
+      Navigator.of(context).pushNamed('/ASKStage');
+    }
+    return Scaffold(
+      backgroundColor: ColorsConstant.background,
+      floatingActionButton:
+      // userProvider.userApp.role=='store'?
+      // MakeAdsFloatButton(myUsersApp_Provider: myUsersApp_Provider, gSpecialLocalDataProvider: gSpecialLocalDataProvider, storeModel: storeModel, generalProvider: generalProvider,)
+      //     :
+      AskJuhaFloatButton(onTap: (){
+        GoToASK();
+      },),
+
+      floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
+      body:
+      Stack(
+        children: [
+          Column(
+            children: [
+              const MyAppBar(),
+              Row(
+                children: [
+                  // AskJuhaMainContainer(),
+                  UpgradeToStoreMainContainer(),
+                  AddCoreMainContainer(),
+                ],
+              ),
+              Expanded(
+                  child: ListView(
+                    physics: const BouncingScrollPhysics(),
+                    padding: EdgeInsets.zero,
+                    children:   [
+                      // SearchBarJuha(),
+
+                      ShortVideos(),
+                      SliderWithAds(),
+                      // AskJuhaButton(),
+
+                      // Padding(
+                      //   padding: const EdgeInsets.symmetric(horizontal: 16.0,vertical: 8),
+                      //   child:
+                      //   SizedBox(
+                      //     child: AskJuhaHalfButton(
+                      //       onTap: GoToASK,
+                      //     ),
+                      //   )
+                      //
+                      // ),
+                      Department(),
+                      SellContainer(),
+                      SizedBox(
+                        height: 120,
+                      ),
+                    ],
+                  ))
+            ],
+          ),
+          Positioned(
+              bottom:0,
+              left: 0,
+              right: 0,
+              child: MyNavBar())
+        ]
+        ,
+      ),
+    );
+  }
+}
+
+class AskJuhaFloatButton extends StatelessWidget {
+  final VoidCallback onTap;
+  const AskJuhaFloatButton({Key? key, required this.onTap}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    double screenHeight = MediaQuery.of(context).size.height;
+    double screenWidth = MediaQuery.of(context).size.width;
+    double navBarHeight = screenHeight * 0.1; // 12% of the screen height
+    double iconSize = screenWidth * 0.08; // Icon size as a percentage of screen width
+    double fontSize = screenWidth * 0.045; // Font size as a percentage of screen width
+    double sidePadding = screenWidth * 0.04; // 5% of the screen width
+    double bottomPadding = screenHeight * 0.02; // 2.5% of the screen height
+    return  GestureDetector(
+      onTap:onTap,
+      child:
+      Column(
+        mainAxisAlignment: MainAxisAlignment.end,
+        children: [
+          FloatingActionButton(
+            backgroundColor: Colors.transparent,
+            onPressed:onTap,
+            child: Container(
+              padding: const EdgeInsets.all(8),
+
+              decoration: BoxDecoration(
+
+                boxShadow: const [
+                  BoxShadow(
+                      color: Color(0xFFFF817F),
+                      blurRadius: 15,
+                      offset: Offset(0,4)
+                  )
+                ],
+                color: Colors.blue, // Change the background color as needed
+                borderRadius: BorderRadius.circular(18),
+              ),
+              child:  SvgPicture.asset(ImageLinksConstant.carIcon),
+
+            ),
+          ),
+          Padding(
+              padding: const EdgeInsets.only(top: 8.0,bottom: 8),
+              child:
+              Text(
+                'أسال جحا',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  color: Color(0xFFFF4343),
+                  fontSize: fontSize,
+                  fontFamily: 'Cairo',
+                  fontWeight: FontWeight.w700,
+                  height: 1.12,
+                ),
+              )
+          ),
+
+        ],
+      ),
+    );
+  }
+}
+class MakeAdsFloatButton extends StatelessWidget {
+  final  MyUsersApp_Provider myUsersApp_Provider ;
+  final  GSpecialLocalDataProvider  gSpecialLocalDataProvider;
+  final  StoresModel storeModel;
+  final GeneralProvider_provider   generalProvider;//
+  const MakeAdsFloatButton({Key? key, required this.myUsersApp_Provider, required this.gSpecialLocalDataProvider, required this.storeModel, required this.generalProvider}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    double screenHeight = MediaQuery.of(context).size.height;
+    double screenWidth = MediaQuery.of(context).size.width;
+    double navBarHeight = screenHeight * 0.1; // 12% of the screen height
+    double iconSize = screenWidth * 0.08; // Icon size as a percentage of screen width
+    double fontSize = screenWidth * 0.035; // Font size as a percentage of screen width
+    double sidePadding = screenWidth * 0.04; // 5% of the screen width
+    double bottomPadding = screenHeight * 0.02; // 2.5% of the screen height
+    return  Column(
+      mainAxisAlignment: MainAxisAlignment.end,
+      children: [
+        FloatingActionButton(
+          backgroundColor: Colors.transparent,
+          onPressed: () {
+            CoreMainModel coreMainModel = new CoreMainModel.fromMap(CoreMainModel.staticToJsonID());
+            AddADSFunServicesG(context,1,coreMainModel,false);
+          },
+          child: Container(
+            padding: const EdgeInsets.all(8),
+
+            decoration: BoxDecoration(
+
+              boxShadow: const [
+                BoxShadow(
+                    color: Color(0xFFFF817F),
+                    blurRadius: 15,
+                    offset: Offset(0,4)
+                )
+              ],
+              color: Colors.red, // Change the background color as needed
+              borderRadius: BorderRadius.circular(18),
+            ),
+            child:  SvgPicture.asset(ImageLinksConstant.megaphoneIcon),
+
+          ),
+        ),
+        Text("أعلن",style: TextStyle(fontSize: fontSize,fontWeight: FontWeight.bold,color: ColorsConstant.appRed),),
+
+      ],
+    );
+  }
+}

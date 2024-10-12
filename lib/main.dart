@@ -1,0 +1,462 @@
+
+import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
+import 'dart:ui';
+
+import 'package:audioplayers/audioplayers.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_app_badger/flutter_app_badger.dart';
+import 'package:juhacar/MyConfigFCM/NotificationApi.dart';
+import 'package:juhacar/buildSqlLiteBuilder/JuhaDataBase.dart';
+import 'package:juhacar/constants/global_variables.dart';
+import 'package:juhacar/pages/aaaMapPage/Add_Ask_juha/AddEditAsk/ask_juha_add_question_screen.dart';
+import 'package:juhacar/pages/aaaMapPage/HomeScreen/HomeScreenPage.dart';
+import 'package:juhacar/pages/aaaMapPage/addReelsCore/ADdJustReels.dart';
+import 'package:juhacar/pages/aaaMapPage/addReelsCore/ListUserReels/ListUserReels.dart';
+import 'package:juhacar/pages/aaaMapPage/addpost/MainSteperADSAddEdit.dart';
+import 'package:juhacar/pages/aaaMapPage/Add_Ask_juha/mainASKStage.dart';
+import 'package:juhacar/pages/aaaMapPage/authPages/whatsapploginsignup.dart';
+import 'package:juhacar/pages/aaaMapPage/message/toWhere.dart';
+import 'package:juhacar/pages/aaaMapPage/notifcation/notifcation_mainscreen.dart';
+import 'package:juhacar/pages/aaaMapPage/plan/MainWalletStage.dart';
+import 'package:juhacar/pages/aaaMapPage/plan/plans_screen.dart';
+import 'package:juhacar/pages/aaaMapPage/profile/MyCarDir/MyCarMainPage.dart';
+import 'package:juhacar/pages/aaaMapPage/profile/profile_screen.dart';
+import 'package:juhacar/pages/aaaMapPage/tearmsandcondition/PP.dart';
+import 'package:juhacar/pages/aaaMapPage/tearmsandcondition/TC.dart';
+import 'package:juhacar/hayderWid/AdvanceKeybord.dart';
+import 'package:juhacar/pages/developer/MainDeveloperAdminGroupPage.dart';
+import 'package:juhacar/provider/ActionBar_provider.dart';
+import 'package:juhacar/provider/AdminOrganization_Provider.dart';
+import 'package:juhacar/provider/AskCoreBtnBar_provider.dart';
+import 'package:juhacar/provider/DepartmentAndCategory_Provider.dart';
+import 'package:juhacar/provider/EIMSDefine_Provider.dart';
+import 'package:juhacar/provider/GSpecialLocalData_Provider.dart';
+import 'package:juhacar/provider/GStoreListManagement.dart';
+import 'package:juhacar/provider/GeneralProvider_provider.dart';
+import 'package:juhacar/provider/IndexMainISO_provider.dart';
+import 'package:juhacar/provider/IndexSideMenuWeb_provider.dart';
+import 'package:juhacar/provider/IndexTabMobilePage_provider.dart';
+import 'package:juhacar/provider/JuhaDataProvider.dart';
+import 'package:juhacar/provider/ManageGenerateMod_Provider.dart';
+import 'package:juhacar/provider/ManageUsersApp_Provider.dart';
+import 'package:juhacar/provider/MediaManager_Provider.dart';
+import 'package:juhacar/provider/MenuProController.dart';
+import 'package:juhacar/provider/Mida_provider.dart';
+import 'package:juhacar/provider/MyUsersApp_Provider.dart';
+import 'package:juhacar/provider/Organization_Provider.dart';
+import 'package:juhacar/provider/SelectedIndexCoreToReviweProvider.dart';
+import 'package:juhacar/provider/ViewEditAvatar.dart';
+import 'package:juhacar/provider/ViewEditBasicInfopersonal.dart';
+import 'package:juhacar/provider/dataBaseProvider.dart';
+import 'package:juhacar/provider/GRefreshWidget_provider.dart';
+import 'package:juhacar/ramiwork/provider/markets/markets_provider.dart';
+import 'package:juhacar/ramiwork/provider/plan/plan_provider.dart';
+import 'package:juhacar/provider/fillter_provider.dart';
+import 'package:juhacar/provider/search_provider.dart';
+import 'package:provider/provider.dart';
+import 'package:toastification/toastification.dart';
+import 'package:uuid/uuid.dart';
+import 'MyConfigFCM/secondScreen.dart';
+import 'SocketServices/socket.dart';
+import 'model/juhacarModels/NotificationModel.dart';
+import 'pages/aaaMapPage/ManageStore/store_Sliver_profile_screen.dart';
+import 'pages/aaaMapPage/addpost/MediaOfCore/AddAds_video_reels_player_screen.dart';
+import 'pages/aaaMapPage/Add_Ask_juha/ask_user/ask_user_chat_screen.dart';
+import 'pages/aaaMapPage/Add_Ask_juha/ask_user/ask_user_details_screen.dart';
+import 'pages/aaaMapPage/authPages/LandingPage.dart';
+import 'pages/aaaMapPage/authPages/OptWithBlackCard.dart';
+import 'pages/aaaMapPage/markets/markets_screen.dart';
+import 'pages/splashPages/splashintro.dart';
+import 'firebase_options.dart';
+import 'pages/aaaMapPage/view_mode/AllViewResultFromSearch.dart';
+import 'provider/GCoreMainProvider.dart';
+import 'provider/GlobalKeyStatusForm_Provider.dart';
+import 'package:intl/date_symbol_data_local.dart';
+
+var uuid = Uuid();
+int id=100;
+
+Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
+
+  // await logToFile("Background notification: ${message.messageId}");
+  try {
+    id++;
+    await NotificationApi.pushNotification(id, message,2);
+    // await logToFile("Notification stored successfully");
+  } catch (e) {
+    // await logToFile("Error: $e");
+  }
+
+}
+
+void main() async {
+
+
+  Provider.debugCheckInvalidValueType = null;
+  WidgetsFlutterBinding.ensureInitialized();
+  await initializeDateFormatting('ar', null);
+
+  // NotificationApi.init();
+  if(kIsWeb==false) {
+    if (Firebase.apps.isEmpty) {
+      await Firebase.initializeApp(
+          name: "juhacar",
+          options: DefaultFirebaseOptions.currentPlatform
+      );
+
+
+    }
+    NotificationApi.init();
+    FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
+  }
+  runApp(MyApp());
+}
+
+
+class MyApp extends StatefulWidget {
+
+  static final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
+
+
+
+  @override
+  _MyAppState createState() => _MyAppState();
+}
+
+class _MyAppState extends State<MyApp>   with WidgetsBindingObserver{
+ // final AudioPlayer _audioPlayer = AudioPlayer();
+ //  final MyNavigatorObserver navigatorObserver = MyNavigatorObserver(); // Initialize the custom NavigatorObserver
+ //  final RouteObserver<PageRoute> routeObserver = RouteObserver<PageRoute>();
+
+  AppLifecycleState? _appLifecycleState;
+//create a method that handles notification
+
+  void notificationHandler() {
+    NotificationApi.setupInteractedMessage();
+    FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
+    FirebaseMessaging.onMessage.listen((event) async {
+      print('forground NotificationApi' );
+
+      id++;
+      await NotificationApi.pushNotification(id,event,1);
+
+
+          WidgetsBinding.instance.addPostFrameCallback((_) async {
+            // Future.delayed(Duration(milliseconds: 500), () {
+            final currentContext = MyApp.navigatorKey.currentContext;
+
+            // final currentContext = navigatorObserver.currentContext;
+
+            if(currentContext !=null){
+              GSpecialLocalDataProvider gSpecialLocalDataProvider = Provider.of<GSpecialLocalDataProvider>(currentContext, listen: false);
+              Map<String, dynamic> notiForReceiver =event.data['NotiForReceiver']!=null? jsonDecode(event.data['NotiForReceiver']):NotificationModel.staticToJsonID();
+
+              if (Platform.isIOS || Platform.isAndroid) {
+             // NotificationModel? notificationModel =await     gSpecialLocalDataProvider.getNotificationById(event.data['NotiID']??'');
+
+             // if(notificationModel !=null)
+                toastification.show(
+                  context: currentContext,
+                  title: Text( event.notification!.title.toString(),style: TextStyle(color: Colors.white,fontWeight: FontWeight.bold),),
+                  description: Text( event.notification!.body.toString(),style: TextStyle(color: Colors.white),),
+                  icon:
+                  CircleAvatar(
+                    backgroundColor: Colors.black,
+                    backgroundImage: NetworkImage(
+                      '$imageload${notiForReceiver['sender_image'].toString()}', // Ensure 'url' or relevant property is used correctly here.
+                      headers: {
+                        'Content-Type': 'application/json; charset=UTF-8',
+                        'x-auth-token': 'token'.toString(),
+                      },
+                    ),
+                    radius: 28,
+                  ),
+
+                  backgroundColor: Colors.blueAccent.shade200,
+                  autoCloseDuration: Duration(seconds: 5),
+                  callbacks: ToastificationCallbacks(
+                    onTap: (toastItem) async {
+                      switch (notiForReceiver['ActionType']) {
+                        case 'like':
+                          {
+                            break;
+                          }
+                        case 'view':
+                          {
+                            break;
+                          }
+                        case 'message':
+                          {
+
+                            String  CoreId =notiForReceiver['idObject']??'';
+                            ToWhereListOrRoomFromIneerOurOuter(CoreId,notiForReceiver['titleObject']);
+                            break;
+                          }
+                        case 'ask':
+                          {
+                            String  CoreId =notiForReceiver['idObject']??'';
+                            ToWhereListOrRoomFromIneerOurOuter(CoreId);
+                            break;
+                          }
+                        default:
+                          {
+                            Navigator.of(currentContext).pushNamed('/notification-page');
+                          }
+                      }
+                      await gSpecialLocalDataProvider.updateLocalNotificationModelSetSeen(notiForReceiver['id']);
+                      toastification.dismiss(toastItem);
+                    },
+
+                    onDismissed: (toastItem) async {
+                      // Stop the sound when the toast is dismissed
+                      // await _audioPlayer.stop();
+                    },
+                  ),
+                );
+              }
+
+
+
+                gSpecialLocalDataProvider.getLocalNotificationModel();
+
+//hwer
+            }
+            // });
+          });//WidgetsBinding
+
+
+
+
+    });
+
+  }
+
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    print('b 3');
+    notificationHandler();
+    FlutterAppBadger.removeBadge();
+
+  }
+
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    FlutterAppBadger.removeBadge();
+    print('b 2');
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    super.didChangeAppLifecycleState(state);
+    if(state ==AppLifecycleState.resumed){
+      Future.delayed(Duration(milliseconds: 500), () {
+
+
+
+        WidgetsBinding.instance.addPostFrameCallback((_) async {
+          final currentContext = MyApp.navigatorKey.currentContext;
+          if(currentContext !=null){
+
+            GSpecialLocalDataProvider gSpecialLocalDataProvider = Provider.of<GSpecialLocalDataProvider>(currentContext, listen: false);
+            gSpecialLocalDataProvider.getLocalNotificationModel();
+          }
+        });
+        print('try clear');
+        FlutterAppBadger.removeBadge();
+        NotificationApi.clearAlNotiBadge();
+
+
+      });
+
+    }else if(state ==AppLifecycleState.inactive){
+
+    }
+  }
+
+
+  @override
+  Widget build(BuildContext context) {
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider<SearchProvider>(create: (context) => SearchProvider()),
+        ChangeNotifierProvider<FilterProvider>(create: (context) => FilterProvider()),
+        ChangeNotifierProvider<MarketsProvider>(create: (context) => MarketsProvider()),
+        ChangeNotifierProvider<PlanProvider>(create: (context) => PlanProvider()),
+        ChangeNotifierProvider<GlobalKeyStatusForm_Provider>(create: (context) => GlobalKeyStatusForm_Provider()),
+
+        ChangeNotifierProvider<MyUsersApp_Provider>(create: (_) => MyUsersApp_Provider()),
+        ChangeNotifierProvider<IndexTabMobilePageprovider>(create: (_) => IndexTabMobilePageprovider()),
+        ChangeNotifierProvider<MenuProController>(create: (_) => MenuProController()),
+        ChangeNotifierProvider<ViewEditAvatarProvider>(create: (_) => ViewEditAvatarProvider()),
+        ChangeNotifierProvider<ViewEditBasicInfopersonal>(create: (_) => ViewEditBasicInfopersonal()),
+        ChangeNotifierProvider<IndexSideMenuWebProvider>(create: (_) => IndexSideMenuWebProvider()),
+        ChangeNotifierProvider<IndexMainISO_provider>(create: (_) => IndexMainISO_provider()),
+        ChangeNotifierProvider<OrganizationModelAddEditBuffer_Provider>(create: (_) => OrganizationModelAddEditBuffer_Provider()),
+        ChangeNotifierProvider<dataBaseProvider>(create: (_) => dataBaseProvider()),
+        ChangeNotifierProvider<Media_Provider>(create: (_) => Media_Provider()),
+        ChangeNotifierProvider<GSpecialLocalDataProvider>(create: (_) => GSpecialLocalDataProvider()),
+        ChangeNotifierProvider<SocketService>(create: (_) => SocketService()),
+        ChangeNotifierProvider<ManageGenerateMod_Provider>(create: (_) => ManageGenerateMod_Provider()),
+        ChangeNotifierProvider<ManageUsersAppAddEditBuffer_Provider>(create: (_) => ManageUsersAppAddEditBuffer_Provider()),
+        ChangeNotifierProvider<MediaManagerAddEditBuffer_Provider>(create: (_) => MediaManagerAddEditBuffer_Provider()),
+        ChangeNotifierProvider<ActionBar_provider>(create: (_) => ActionBar_provider()),
+        ChangeNotifierProvider<GRefreshWidget_provider>(create: (_) => GRefreshWidget_provider()),
+        ChangeNotifierProvider<JuhaDataProvider>(create: (_) => JuhaDataProvider()),
+        ChangeNotifierProvider<SelectedIndexCoreToReviweProvider>(create: (_) => SelectedIndexCoreToReviweProvider()),
+        ChangeNotifierProvider<AskCoreBtnBar_provider>(create: (_) => AskCoreBtnBar_provider()),
+        ChangeNotifierProvider<EIMSDefine_Provider>(create: (_) => EIMSDefine_Provider()),
+        ChangeNotifierProvider<AdminOrganization_Provider3>(create: (_) => AdminOrganization_Provider3()),
+        ChangeNotifierProxyProvider<SocketService, GeneralProvider_provider>(
+          create: (_) => GeneralProvider_provider(null),
+          update: (_, socketService, generalProvider) => generalProvider!..updateSocketService(socketService),
+        ),
+        ChangeNotifierProxyProvider<SocketService, GCoreMainProvider>(
+          create: (_) => GCoreMainProvider(),
+          update: (_, socketService, gCoreMainProvider) {
+            gCoreMainProvider!.initialize(socketService);
+            return gCoreMainProvider;
+          },
+        ),
+        ChangeNotifierProvider<DepartmentAndCategory_Provider>(create: (_) => DepartmentAndCategory_Provider()),
+        ChangeNotifierProvider<GStoreListManagement_provider>(create: (_) => GStoreListManagement_provider()),
+      ],
+      child: ToastificationWrapper(
+        child: MaterialApp(
+          navigatorObservers: [routeObserver],//navigatorObserver,
+          // navigatorObservers: [navigatorObserver],
+          debugShowCheckedModeBanner: false,
+          scrollBehavior: MyCustomScrollBehavior(),
+          title: 'JuhaCar',
+          theme: ThemeData(
+            fontFamily: 'Cairo', // اسم العائلة كما في pubspec.yaml
+            primaryColor: Colors.white,
+            primarySwatch: Colors.blue,
+            textTheme: TextTheme(
+              displayLarge: TextStyle(fontSize: 72.0, fontWeight: FontWeight.bold),
+              displayMedium: TextStyle(fontSize: 36.0, fontWeight: FontWeight.bold),
+              titleLarge: TextStyle(fontSize: 24.0, fontWeight: FontWeight.bold),
+              bodyLarge: TextStyle(fontSize: 16.0, fontFamily: 'Cairo'),
+              bodyMedium: TextStyle(fontSize: 14.0, fontFamily: 'Cairo'),
+            ),
+          ),
+          navigatorKey: MyApp.navigatorKey,
+          builder: (context, child) {
+            return ToastificationConfigProvider(
+              config: const ToastificationConfig(
+                alignment: Alignment.center, // This aligns the toast to the center
+                itemWidth: 440, // Width of each toast notification
+                animationDuration: Duration(milliseconds: 500),
+
+              ),
+              child: child!,
+            );
+          },
+          initialRoute: '/',
+          onGenerateRoute: (settings) {
+            switch (settings.name) {
+              case '/':
+                return MaterialPageRoute(builder: (context) => kIsWeb == true ? LandingPage() : SplashIntro());
+              case '/pp':
+                return MaterialPageRoute(builder: (context) => PrivacyPolicyScreen());
+              case '/tc':
+                return MaterialPageRoute(builder: (context) => TermCondition());
+              case '/content':
+                return MaterialPageRoute(builder: (context) {
+                  return Scaffold(backgroundColor: Colors.white, body: AdvanceKeybord());
+                });
+              case '/login':
+                return MaterialPageRoute(builder: (context) => WhatsAppLoginSignup());
+              case '/LoginOtpScreen/:MobNum/:id':
+                final args = settings.arguments as LoginOtpScreen;
+                return MaterialPageRoute(builder: (context) => LoginOtpScreen(MobNum: args.MobNum, id: args.id));
+              case '/home':
+                return MaterialPageRoute(builder: (context) => MainHomeScreen());
+              case '/homedeveloper':
+                return MaterialPageRoute(builder: (context) => MainDeveloperAdminGroupPage());
+              case '/profile':
+                return MaterialPageRoute(builder: (context) => ProfileScreen());
+              case '/mycar':
+                return MaterialPageRoute(builder: (context) => MyCarMainPAge());
+              case '/ASKStage':
+                return MaterialPageRoute(builder: (context) => MainAskStageCreateAndListView());
+              case '/AskJJuhaAddQuestionScreen':
+                return MaterialPageRoute(builder: (context) => AsjJuhaAddQuestionScreen());
+              case '/AskUserDetailsScreen':
+                return MaterialPageRoute(builder: (context) => AskUserDetailsScreen());
+              case '/AskJuhaUserChatScreen':
+                return MaterialPageRoute(builder: (context) => AskJuhaUserChatScreen());
+              case '/AddReels':
+                return MaterialPageRoute(builder: (context) => ADdJustReels());
+              case '/Listuserreels':
+                return MaterialPageRoute(builder: (context) => Listuserreels());
+              case '/notification-page':
+                return MaterialPageRoute(builder: (context) => NotificationMainScreen());
+              case '/MarketsScreen':
+                return MaterialPageRoute(builder: (context) => MarketsScreen());
+              case '/yourMarket':
+                return MaterialPageRoute(builder: (context) => StoreProfileScreen());
+              case '/AddAdsScreen':
+                return MaterialPageRoute(builder: (context) => MainSteperADSAddEdit());
+              case '/viewmode':
+                return MaterialPageRoute(builder: (context) => AllViewResultFromSearch());
+              case '/planscreen':
+                return MaterialPageRoute(builder: (context) => PlansScreen());
+              case '/MainWalletStage':
+                return MaterialPageRoute(builder: (context) => MainWalletStage());
+              default:
+                assert(false, 'Page ${settings.name} not found');
+                return MaterialPageRoute(builder: (context) => kIsWeb == true ? LandingPage() : SplashIntro());
+            }
+          },
+        ),
+      ),
+    );
+  }
+
+
+
+}
+
+// class MyNavigatorObserver extends NavigatorObserver {
+//   BuildContext? currentContext; // This will store the context of the current page
+//
+//   @override
+//   void didPush(Route<dynamic> route, Route<dynamic>? previousRoute) {
+//     // Update the context when a new route is pushed
+//     if (route is MaterialPageRoute) {
+//       currentContext = route.subtreeContext;
+//     }
+//   }
+//
+//   @override
+//   void didPop(Route<dynamic> route, Route<dynamic>? previousRoute) {
+//     // Update the context when a route is popped and you go back to the previous route
+//     if (previousRoute is MaterialPageRoute) {
+//       currentContext = previousRoute.subtreeContext;
+//     }
+//   }
+// }
+
+
+class MyCustomScrollBehavior extends MaterialScrollBehavior {
+  // Override behavior methods and getters like dragDevices
+  @override
+  Set<PointerDeviceKind> get dragDevices => {
+    PointerDeviceKind.touch,
+    PointerDeviceKind.mouse,
+    // etc.
+  };
+}
+

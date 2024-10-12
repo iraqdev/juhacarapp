@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CLIENT_ID</key>
+	<string>941819315206-aqinlj8guec88ctn889tlkc7jvgdr9pj.apps.googleusercontent.com</string>
+	<key>REVERSED_CLIENT_ID</key>
+	<string>com.googleusercontent.apps.941819315206-aqinlj8guec88ctn889tlkc7jvgdr9pj</string>
+	<key>API_KEY</key>
+	<string>AIzaSyDinoHvwyKhPkSiG05aRnpEhHJPDeaDT6c</string>
+	<key>GCM_SENDER_ID</key>
+	<string>941819315206</string>
+	<key>PLIST_VERSION</key>
+	<string>1</string>
+	<key>BUNDLE_ID</key>
+	<string>com.ALLBOOKLLC.juhacars</string>
+	<key>PROJECT_ID</key>
+	<string>juhacarfcm</string>
+	<key>STORAGE_BUCKET</key>
+	<string>juhacarfcm.appspot.com</string>
+	<key>IS_ADS_ENABLED</key>
+	<false></false>
+	<key>IS_ANALYTICS_ENABLED</key>
+	<false></false>
+	<key>IS_APPINVITE_ENABLED</key>
+	<true></true>
+	<key>IS_GCM_ENABLED</key>
+	<true></true>
+	<key>IS_SIGNIN_ENABLED</key>
+	<true></true>
+	<key>GOOGLE_APP_ID</key>
+	<string>1:941819315206:ios:3dc7016431470a716c6f87</string>
+	<key>DATABASE_URL</key>
+	<string>https://juhacarfcm-default-rtdb.firebaseio.com</string>
+</dict>
+</plist>

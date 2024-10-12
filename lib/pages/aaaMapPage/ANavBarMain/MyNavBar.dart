@@ -1,0 +1,216 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:juhacar/MyToFromServer/addQuery.dart';
+import 'package:juhacar/model/generateMOd/searchDynModel.dart';
+import 'package:juhacar/model/juhacarModels/CoreMainModel.dart';
+import 'package:juhacar/pages/aaaMapPage/ProfileStoreOrUserDir/MainProfileStoreOrUser.dart';
+import 'package:juhacar/provider/GRefreshWidget_provider.dart';
+import 'package:juhacar/provider/GSpecialLocalData_Provider.dart';
+import 'package:juhacar/provider/MyUsersApp_Provider.dart';
+import 'package:juhacar/ramiwork/app_constants/image_links_constant.dart';
+import 'package:provider/provider.dart';
+
+class MyNavBar extends StatefulWidget {
+  const MyNavBar({Key? key}) : super(key: key);
+
+  @override
+  State<MyNavBar> createState() => _MyNavBarState();
+}
+
+class _MyNavBarState extends State<MyNavBar> {
+  late MyUsersApp_Provider userProvider;
+
+  @override
+  void initState() {
+    super.initState();
+    userProvider = Provider.of<MyUsersApp_Provider>(context, listen: false);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    double screenHeight = MediaQuery.of(context).size.height;
+    double screenWidth = MediaQuery.of(context).size.width;
+    double navBarHeight = screenHeight * 0.1; // 12% of the screen height
+    double iconSize = screenWidth * 0.08; // Icon size as a percentage of screen width
+    double fontSize = screenWidth * 0.030; // Font size as a percentage of screen width
+    double sidePadding = screenWidth * 0.04; // 5% of the screen width
+    double bottomPadding = screenHeight * 0.02; // 2.5% of the screen height
+
+    return Container(
+      width: screenWidth,
+      height: navBarHeight,
+      padding: EdgeInsets.only(left: sidePadding, right: sidePadding, bottom: bottomPadding),
+      decoration: ShapeDecoration(
+        color: Colors.white,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        crossAxisAlignment: CrossAxisAlignment.end,
+        children: [
+          //profile
+          InkWell(
+            onTap: () {
+              Navigator.of(context).pushNamed('/profile');
+            },
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              mainAxisAlignment: MainAxisAlignment.end,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                SvgPicture.asset(
+                  ImageLinksConstant.userProfileIcon,
+                  fit: BoxFit.contain,
+                  height: iconSize,
+                  width: iconSize,
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  'الاعدادات',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    color: Colors.grey,
+                    fontSize: fontSize,
+                    fontFamily: 'Cairo',
+                    fontWeight: FontWeight.w700,
+                    height: 1.12,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 20),
+
+          InkWell(
+            onTap: () {
+               if (userProvider.userApp.role == 'store') {
+                // Navigator.of(context).pushNamed('/yourMarket');
+                 Navigator.push(
+                   context,
+                   MaterialPageRoute(builder: (context) => JuhaProfilePage(StoreIdOut: userProvider.userApp.StoreID.toString(), UserIdOut:userProvider.userApp.id.toString(), typeObjectComT:userProvider.userApp.role.toString(),)), // Replace YourNextPage with the page you want to navigate to
+                 );
+              } else {
+                 Navigator.push(
+                   context,
+                   MaterialPageRoute(builder: (context) => JuhaProfilePage(StoreIdOut: '', UserIdOut:userProvider.userApp.id.toString(), typeObjectComT:userProvider.userApp.role.toString(),)), // Replace YourNextPage with the page you want to navigate to
+                 );
+              }
+            },
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              mainAxisAlignment: MainAxisAlignment.end,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                SvgPicture.asset(
+                  ImageLinksConstant.adsMangIcon,
+                  fit: BoxFit.contain,
+                  height: iconSize,
+                  width: iconSize,
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  userProvider.userApp.role == 'store'? 'متجرك':'معرضك',//userProvider.userApp.role == 'store' ? 'متجرك' : 'المتاجر',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    color: Colors.grey,
+                    fontSize: fontSize,
+                    fontFamily: 'Cairo',
+                    fontWeight: FontWeight.w700,
+                    height: 1.12,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 20),
+          Column(
+            mainAxisSize: MainAxisSize.min,
+            mainAxisAlignment: MainAxisAlignment.end,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Container(
+                width: 60,
+                height: 60,
+              ),
+            ],
+          ),
+          const SizedBox(width: 20),
+          InkWell(
+            onTap: () {
+              // Navigator.of(context).pushNamed('/MarketsScreen');
+              Navigator.of(context).pushNamed('/MarketsScreen');
+            },
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              mainAxisAlignment: MainAxisAlignment.end,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                SvgPicture.asset(
+                  ImageLinksConstant.storeIcon ,//userProvider.userApp.role == 'store' ? ImageLinksConstant.askJuha2Icon : ImageLinksConstant.offersIcon,
+                  fit: BoxFit.contain,
+                  height: iconSize,
+                  width: iconSize,
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  'المتاجر',// userProvider.userApp.role == 'store' ? 'المتاجر' : 'العروض',//'اجوبة جحا'
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    color: Colors.grey,
+                    fontSize: fontSize,
+                    fontFamily: 'Cairo',
+                    fontWeight: FontWeight.w700,
+                    height: 1.12,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 20),
+          //home
+          InkWell(
+            onTap: () {
+              //RefreshWidget_provider
+              MyUsersApp_Provider userProvider = Provider.of<MyUsersApp_Provider>(context, listen: false);
+
+              GRefreshWidget_provider gRefreshWidget_providerProv = Provider.of<GRefreshWidget_provider>(context, listen: false);
+
+
+
+
+              gRefreshWidget_providerProv.get_lReelsInCoreMainModel(userProvider.userApp.token.toString(), 0, 10);
+              GSpecialLocalDataProvider gSpecialLocalDataProvider = Provider.of<GSpecialLocalDataProvider>(context, listen: false);
+              gRefreshWidget_providerProv.get_CartCatagurySellConainer(context,gSpecialLocalDataProvider.ListSettingCategoriesModel.toList());
+            },
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              mainAxisAlignment: MainAxisAlignment.end,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                SvgPicture.asset(
+                  ImageLinksConstant.homeIcon,
+                  fit: BoxFit.contain,
+                  height: iconSize,
+                  width: iconSize,
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  'الرئيسية',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    color: Colors.black,
+                    fontSize: fontSize,
+                    fontFamily: 'Cairo',
+                    fontWeight: FontWeight.w700,
+                    height: 1.12,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

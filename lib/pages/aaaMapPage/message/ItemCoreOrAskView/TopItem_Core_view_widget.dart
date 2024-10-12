@@ -1,0 +1,298 @@
+import 'dart:ui';
+
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:juhacar/FunServices/CentralGetCOREWithTypeFilter.dart';
+import 'package:juhacar/constants/global_variables.dart';
+import 'package:juhacar/model/juhacarModels/CoreMediaTable.dart';
+import 'package:juhacar/model/juhacarModels/CoreReactUserModel.dart';
+import 'package:juhacar/pages/aaaMapPage/addpost/MediaOfCore/Vertical_Viewer_Media.dart';
+import 'package:juhacar/provider/GCoreMainProvider.dart';
+import 'package:juhacar/provider/GSpecialLocalData_Provider.dart';
+import 'package:juhacar/ramiwork/app_constants/colorsConstant.dart';
+import 'package:juhacar/ramiwork/app_constants/image_links_constant.dart';
+import 'package:provider/provider.dart';
+import 'package:shimmer/shimmer.dart';
+class TopItemCoreViewWidget extends StatelessWidget {
+
+  final GSpecialLocalDataProvider gSpecialLocalDataProvider;
+  final String token;
+  final String userID;
+  const TopItemCoreViewWidget({
+    Key? key,
+    required this.gSpecialLocalDataProvider,
+    required this.token,
+    required this.userID
+  }) : super(key: key);
+
+
+
+  @override
+  Widget build(BuildContext context) {
+    return
+      Consumer<GCoreMainProvider>(
+        builder: (context, gCoreMainProvider, child)
+    {
+      print('listCoreReactUserModel');
+      print(gCoreMainProvider.listCoreReactUserModel.length);
+      CoreReactUserModel coreReactUserModel = gCoreMainProvider.listCoreReactUserModel.firstWhere((element) => element.User_id.toString()==userID.toString() && element.Core_id==gCoreMainProvider.coreMainModel.id.toString(),orElse: () => CoreReactUserModel.fromMap(CoreReactUserModel.staticToJsonID()));
+
+      if(gCoreMainProvider.isLoading==true){
+        return
+          Center(
+            child: Shimmer.fromColors(
+              baseColor: Colors.grey.withOpacity(0.5),
+              highlightColor: Colors.white.withOpacity(0.7),
+              child: Container(
+                height: MediaQuery.of(context).size.height * 0.21,
+                margin: const EdgeInsets.symmetric(vertical: 20, horizontal: 10),
+                decoration: BoxDecoration(
+                  color: Colors.white.withOpacity(0.2),
+                  borderRadius: BorderRadius.circular(20),
+                  border: Border.all(
+                    color: Colors.white.withOpacity(0.3),
+                  ),
+                ),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(20),
+                  child: BackdropFilter(
+                    filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
+                    child: Container(
+                      decoration: BoxDecoration(
+                        color: Colors.white.withOpacity(0.1),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          );
+      }
+      return
+        Container(
+
+          height:MediaQuery.of(context).size.height*0.25,
+          margin: const EdgeInsets.symmetric(vertical: 10, horizontal: 10),
+          decoration: BoxDecoration(
+              color: ColorsConstant.whiteWithGray,
+              borderRadius: BorderRadius.circular(20)),
+          child:
+          Column(
+            mainAxisAlignment: MainAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(child:
+                  Column(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    children: [
+                      Container(
+                        margin: const EdgeInsets.symmetric(horizontal: 10,vertical: 2),
+                        alignment: Alignment.centerRight,
+                        child:   Text(
+                          gCoreMainProvider.coreMainModel.Title.toString(),
+                          style: TextStyle(
+                              color: Colors.black,
+                              fontSize: 16,
+                              fontWeight: FontWeight.bold),
+                        ),
+                      ),
+                     if( gCoreMainProvider.coreMainModel.JustReel==false)
+                      Container(
+                        margin: const EdgeInsets.symmetric(horizontal: 10),
+                        alignment: Alignment.centerRight,
+                        child: Text(
+                          CentralGetCOREWithTypeFilter().getValueInfoForTitle(context,'core',   gCoreMainProvider.coreMainModel, gSpecialLocalDataProvider),
+                          textDirection: TextDirection.rtl,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          softWrap: false,
+                          style: TextStyle(
+                              color: ColorsConstant.graniteGray,
+                              fontSize: 16,
+                              fontWeight: FontWeight.normal),
+                        ),
+                      ),
+                      Container(
+                        margin: const EdgeInsets.symmetric(horizontal: 10),
+                        alignment: Alignment.centerRight,
+                        child: Text(
+                           CentralGetCOREWithTypeFilter().getDepartmentForTitle(context, gCoreMainProvider.coreMainModel, gSpecialLocalDataProvider) + ' | ' +
+                           CentralGetCOREWithTypeFilter().getCategoriesForTitle(context, gCoreMainProvider.coreMainModel, gSpecialLocalDataProvider),
+                          textDirection: TextDirection.rtl,
+                          style: TextStyle(
+                              color: ColorsConstant.graniteGray,
+                              fontSize: 16,
+                              fontWeight: FontWeight.normal),
+                        ),
+                      ),
+                      if( gCoreMainProvider.coreMainModel.JustReel==false)
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.end,
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          Container(
+                            margin: const EdgeInsets.symmetric(horizontal: 5),
+                            alignment: Alignment.centerRight,
+                            child: Text(
+                              gCoreMainProvider.coreMainModel.ShowPrice.toString() == 'private' ? 'السعر خاص' : gCoreMainProvider.coreMainModel.PriceVal.toString(),
+                              textDirection: TextDirection.rtl,
+                              style: TextStyle(
+                                  color: ColorsConstant.appRed,
+                                  fontSize: 24,
+                                  fontWeight: FontWeight.normal),
+                            ),
+                          ),
+
+                        ],
+                      ),
+                    ],
+                  ),),
+                  Stack(
+                    children: [
+                      Card(
+                          color: Colors.transparent,
+                          elevation: 2,
+
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(10),
+                            //set border radius more than 50% of height and width to make circle
+                          ),
+                          child: ClipRRect(
+                            borderRadius:BorderRadius.circular(10),
+                            child:
+
+                            Image.network(
+                              '$imageload${gCoreMainProvider.coreMainModel.ListMedia!.firstWhere((element) => element.ViewerType=='Image',orElse: ()=>CoreMediaTable.fromMap(CoreMediaTable.staticToJsonID())).MediaPath!.filename.toString()}',
+                              loadingBuilder: (BuildContext context, Widget child, ImageChunkEvent? loadingProgress) {
+                                if (loadingProgress == null) {
+                                  return child;
+                                }
+                                return Center(
+                                  child: CircularProgressIndicator(
+                                    value: loadingProgress.expectedTotalBytes != null
+                                        ? loadingProgress.cumulativeBytesLoaded /
+                                        loadingProgress.expectedTotalBytes!
+                                        : null,
+                                  ),
+                                );
+                              },
+                              fit: BoxFit.cover,
+                              errorBuilder: (context, exception, stackTrack) => Icon(
+                                Icons.error,
+                                size: 32,
+                              ),
+                                width: MediaQuery.of(context).size.width*0.35,
+                                height: MediaQuery.of(context).size.height*0.14,
+                              headers: {
+                                'Content-Type': 'application/json; charset=UTF-8',
+                                'x-auth-token': token.toString(),
+                              },
+                            ),
+                          )),
+                      Positioned(
+                        top: 10,
+                        right: 10,
+                        child: GestureDetector(
+                          onTap: () {
+                            Navigator.of(context).push(MaterialPageRoute(
+                              builder: (context) => Vertical_Viewer_Media(itsComeFromDetails:false,coreMainModel: gCoreMainProvider.coreMainModel, startIndex: 0),
+                            ));
+                          },
+                          child: Container(
+                            margin: const EdgeInsets.all(10),
+                            decoration: BoxDecoration(
+                              color: Colors.black.withOpacity(0.4),
+                              shape: BoxShape.circle,
+                            ),
+                            child: const Icon(Icons.zoom_out_map_sharp, color: Colors.white),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.end,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  InkWell(
+                    onTap: (){
+                      //dot it
+                      if(coreReactUserModel.id.toString().isEmpty){
+                        gCoreMainProvider.ActionLikeUnLikeReact( context,gCoreMainProvider.coreMainModel.id.toString(),1,coreReactUserModel.id.toString(),userID);
+                      }else{
+                        gCoreMainProvider.ActionLikeUnLikeReact( context,gCoreMainProvider.coreMainModel.id.toString(),2,coreReactUserModel.id.toString(),userID);
+                      }
+
+
+                    },
+                    child:
+                        gCoreMainProvider.isLoadingReact
+                        ?
+                        Shimmer.fromColors(
+                      baseColor: Colors.grey[300]!,
+                      highlightColor: Colors.grey[100]!,
+                      child: Container(
+                        width: MediaQuery.of(context).size.width * 0.12,
+                        height: 40,
+                        margin: const EdgeInsets.all(5),
+                        decoration: BoxDecoration(
+                          border: Border.all(color: Colors.grey),
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                        child: Icon(
+                          CupertinoIcons.heart,
+                          color: Colors.grey,
+                          size: 30,
+                        ),
+                      ),
+                    )
+                        :
+                    Container(
+                      width: MediaQuery.of(context).size.width * 0.12,
+                      height: 40,
+                      margin: const EdgeInsets.all(5),
+                      decoration: BoxDecoration(
+                        border: Border.all(color:coreReactUserModel.id.toString().isEmpty? Colors.grey:Colors.redAccent),
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child:   Icon(
+                        coreReactUserModel.id.toString().isEmpty? CupertinoIcons.heart: CupertinoIcons.heart_fill,
+                        color:coreReactUserModel.id.toString().isEmpty? Colors.grey:Colors.redAccent,
+                        size: 30,
+                      ),
+                    ),
+                  ),
+
+                  Container(
+                      width: MediaQuery.of(context).size.width * 0.35,
+                      height: 40,
+                      margin: const EdgeInsets.all(5),
+                      decoration: BoxDecoration(
+                        color: ColorsConstant.appGreen,
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child: Padding(
+                        padding: const EdgeInsets.all(4),
+                        child: SvgPicture.asset(
+                          ImageLinksConstant.phoneIcon,
+                          fit: BoxFit.fitHeight,
+                          height: 16,
+                          width: 16,
+                        ),
+                      )),
+                ],
+              )
+            ],
+          ),
+        );
+    });
+
+  }
+}

@@ -1,0 +1,270 @@
+name: juhacar
+description: A new juhacar project.
+#https://www.codewithhussain.com/flutter-packages-have-newer-versions-incompatible-solved
+# The following line prevents the package from being accidentally published to
+# pub.dev using `flutter pub publish`. This is preferred for private packages.
+publish_to: 'none' # Remove this line if you wish to publish to pub.dev
+
+# The following defines the version and build number for your application.
+# A version number is three numbers separated by dots, like 1.2.43
+# followed by an optional build number separated by a +.
+# Both the version and the builder number may be overridden in flutter
+# build by specifying --build-name and --build-number, respectively.
+# In Android, build-name is used as versionName while build-number used as versionCode.
+# Read more about Android versioning at https://developer.android.com/studio/publish/versioning
+# In iOS, build-name is used as CFBundleShortVersionString while build-number is used as CFBundleVersion.
+# Read more about iOS versioning at
+# https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
+# In Windows, build-name is used as the major, minor, and patch parts
+# of the product and file versions while build-number is used as the build suffix.
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.4.3 <4.0.0'
+
+# Dependencies specify other packages that your package needs in order to work.
+# To automatically upgrade your package dependencies to the latest versions
+# consider running `flutter pub upgrade --major-versions`. Alternatively,
+# dependencies can be manually updated by changing the version numbers below to
+# the latest version available on pub.dev. To see which dependencies have newer
+# versions available, run `flutter pub outdated`.
+dependencies:
+  firebase_core: ^3.1.0
+  firebase_messaging: ^15.0.1
+  flutter:
+    sdk: flutter
+  flutter_localizations: # Add this line
+    sdk: flutter         # Add this line
+  file_picker: ^8.0.5
+  cupertino_icons: ^1.0.8
+  path_provider: ^2.1.3
+  intl: ^0.19.0 # Add this line
+  flutter_launcher_icons: ^0.13.1
+  change_app_package_name: ^1.2.0
+
+  vibration: ^1.9.0
+  shared_preferences: ^2.2.3
+  flutter_native_splash: ^2.4.0
+  flutter_app_badger: ^1.5.0
+  email_validator: ^3.0.0
+  keyboard_actions: ^4.2.0
+  otp_pin_field: ^1.2.4
+  provider: ^6.0.5
+
+  flutter_svg: ^2.0.10+1
+  carousel_slider: ^4.2.1
+  share_plus: ^9.0.0
+  video_player: ^2.8.7
+  http: ^1.2.1
+  smooth_video_progress: ^0.0.4
+  camera: ^0.11.0+1
+#  adv_camera: any
+  flutter_keyboard_visibility: ^6.0.0
+  flutter_carousel_slider: ^1.1.0
+  smooth_page_indicator: ^1.1.0
+  readmore: ^3.0.0
+  flutter_rating_bar: ^4.0.1
+  syncfusion_flutter_sliders: ^26.1.39
+  persistent_bottom_nav_bar_v2: ^5.2.3
+  flutter_markdown: ^0.7.2+1
+  syncfusion_flutter_gauges: ^26.1.39
+#  g_recaptcha_v3: ^0.0.5
+  socket_io_client: ^2.0.3+1
+  nanoid: ^1.0.0
+  image_picker: ^1.0.4
+  another_flushbar: ^1.12.30
+  gradient_borders: ^1.0.1
+  mime: ^1.0.5
+  flutter_email_sender: ^6.0.2
+  url_launcher: ^6.2.1
+  contained_tab_bar_view: ^0.8.0
+  popover: ^0.3.0+1
+  pluto_grid: ^8.0.0
+  toastification: ^2.3.0
+  sqflite: ^2.3.3+1
+  path: ^1.9.0
+  expandable_tree_menu: ^0.1.0-dev.5
+  emojis: ^0.9.9
+  geolocator: ^12.0.0
+  google_maps_flutter: ^2.5.3
+  geocoding: ^3.0.0
+  json_serializable: ^6.7.1
+  animated_text_kit: ^4.2.2
+  dropdown_button2: ^2.3.9
+  numeric_keyboard: ^1.1.0
+  panorama_viewer: ^1.0.4
+  widget_zoom: ^0.0.4
+#  collection: ^1.19.0
+  shimmer: ^3.0.0
+  flutter_slidable: ^3.1.0
+#  cloud_firestore: ^5.0.1
+#  firebase_analytics: ^11.0.1
+#  connectivity_plus: ^5.0.1
+#  firebase_core_platform_interface: ^4.8.0
+
+  image: any
+  collection: any
+  uuid: any
+  flutter_local_notifications: ^17.2.0
+  timeago: ^3.7.0
+#  selectable: ^0.3.1
+  csv: ^6.0.0
+  flutter_timezone: ^3.0.0
+  permission_handler: ^11.3.1
+  audioplayers: ^6.1.0
+#  background_fetch: ^1.3.7
+#  flutter_riverpod: ^2.5.1
+dev_dependencies:
+  
+  flutter_test:
+    sdk: flutter
+  flutter_launcher_icons: "^0.13.1"
+
+
+dependency_overrides:
+#  firebase_core_platform_interface: ^5.0.0
+  intl: ^0.19.0
+#  vm_service: ^14.2.1  # Force version compatibility with flutter_test and devtools
+#  devtools_shared: ^2.14.1  # Ensure compatibility with devtools
+#  devtools : ^0.0.11
+#  http: ^0.13.0
+
+
+
+flutter_launcher_icons:
+  android: "launcher_icon"
+  ios: true
+  remove_alpha_ios: true
+  adaptive_icon_background: "assets/juhacarimg/icon128.png"
+  adaptive_icon_foreground: "assets/juhacarimg/icon128.png"
+  image_path: "assets/juhacarimg/icon128.png"
+  min_sdk_android: 21 # android min sdk min:16, default 21
+
+  web:
+    generate: true
+    image_path: "assets/juhacarimg/icon128.png"
+    background_color: "#hexcode"
+    theme_color: "#hexcode"
+#  windows:
+#    generate: true
+#    image_path: "assets/juhacarimg/icon128.png"
+#    icon_size: 48 # min:48, max:256, default: 48
+#  macos:
+#    generate: true
+#    image_path: "assets/juhacarimg/icon128.png"
+#flutter_icons:
+#  android: "launcher_icon"
+#  ios: true
+#  remove_alpha_ios: true
+#  image_path: "assets/juhacarimg/icon128.png"
+#  adaptive_icon_background: "assets/juhacarimg/car.png"
+#  adaptive_icon_foreground: "assets/juhacarimg/icon128.png"
+
+
+
+flutter_native_splash:
+  color: "#FFFFFF"
+  image: assets/juhacarimg/splashblackjuha.png
+  color_dark: "#FFFFFF"
+  image_dark: assets/juhacarimg/splashblackjuha.png
+  android: true
+  ios: true
+  web: true
+
+
+flutter:
+
+  # The following line ensures that the Material Icons font is
+  # included with your application, so that you can use the icons in
+  # the material Icons class.
+  generate: true
+  uses-material-design: true
+
+  # To add assets to your application, add an assets section, like this:
+  assets:
+    - assets/
+    - assets/images/
+    - assets/juhacarimg/juhacarimg.png
+    - assets/juhacarimg/
+    - assets/toolsbi/
+    - assets/loader.gif
+    - assets/images/
+    - assets/icons/
+    - assets/soundnoti/
+    - assets/soundnoti/chime-sound-7143.mp3
+    - assets/icons/brakeDiscs.svg
+    - assets/icons/bell.svg
+    - assets/icons/logo.svg
+    - assets/icons/msg.svg
+    - assets/icons/iraqFlag.svg
+    - assets/icons/engin.svg
+    - assets/icons/settingsliders.svg
+    - assets/icons/star.svg
+    - assets/icons/videoadd2.svg
+    - assets/webview/
+    - assets/juhacarlocdb.db
+    - assets/fonts/
+  fonts:
+     - family: Cairo
+       fonts:
+         - asset: assets/fonts/Cairo/Cairo-Regular.ttf
+         - asset: assets/fonts/Cairo/Cairo-Bold.ttf
+           weight: 700
+         - asset: assets/fonts/Cairo/Cairo-SemiBold.ttf
+           weight: 600
+         - asset: assets/fonts/Cairo/Cairo-Light.ttf
+           weight: 300
+         - asset: assets/fonts/Cairo/Cairo-ExtraLight.ttf
+           weight: 200
+         - asset: assets/fonts/Cairo/Cairo-Medium.ttf
+           weight: 500
+         - asset: assets/fonts/Cairo/Cairo-Black.ttf
+           weight: 900
+         - asset: assets/fonts/Cairo/Cairo-ExtraBold.ttf
+           weight: 800
+#    - family: Poppins
+#      fonts:
+#        - asset: fonts/Poppins-Regular.ttf
+#
+#    - family: FntAbbasRegular
+#      fonts:
+#        - asset: fonts/poppins_regular.ttf
+#
+#    - family: FntAbbasLight
+#      fonts:
+#        - asset: fonts/ReadexPro-Light.ttf
+#
+#    - family: FntAbbasMedium
+#      fonts:
+#        - asset: fonts/ReadexPro-Medium.ttf
+#
+#    - family: FntAbbasBold
+#      fonts:
+#        - asset: fonts/ReadexPro-Bold.ttf
+#
+#    - family: ReemKufi
+#      fonts:
+#        - asset: fonts/reemKufi-regular.ttf
+#    - family: Cairo
+#      fonts:
+#        - asset: fonts/Cairo-Regular.ttf
+#
+#    - family: Bebas
+#      fonts:
+#        - asset: fonts/bebas_regular.otf
+#        - asset: fonts/bebas_bold.otf
+#          weight: 700
+#    - family: Poppins
+#      fonts:
+#        - asset: fonts/poppins_regular.ttf
+#        - asset: fonts/poppins_bold.ttf
+#          weight: 700
+#    - family: Cairo-regular
+#      fonts:
+#        - asset: assets/fonts/Cairo/Cairo-Regular.ttf
+#    - family: Cairo-bold
+#      fonts:
+#        - asset: assets/fonts/Cairo/Cairo-Bold.ttf
+#    - family: Cairo-Medium
+#      fonts:
+#        - asset: assets/fonts/Cairo/Cairo-Medium.ttf

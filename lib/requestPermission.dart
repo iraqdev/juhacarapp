@@ -1,0 +1,88 @@
+import 'package:permission_handler/permission_handler.dart';
+import 'package:flutter/material.dart';
+import 'dart:io' show Platform;  // To detect the platform
+
+Future<void> checkPermissions(BuildContext context) async {
+  // Check for camera and photo/gallery permission status
+  PermissionStatus cameraPermission = await Permission.camera.status;
+  PermissionStatus storagePermission = await Permission.photos.status;
+
+  // Handle scenario for iOS or Android if necessary
+  if (Platform.isIOS) {
+    print('Running on iOS');
+  } else if (Platform.isAndroid) {
+    print('Running on Android');
+  }
+
+  // Request permission if denied or limited
+  if (cameraPermission.isDenied || storagePermission.isDenied || storagePermission.isLimited) {
+    // Request both camera and photo permissions
+    Map<Permission, PermissionStatus> statuses = await [
+      Permission.camera,
+      Permission.photos,
+    ].request();
+
+    if (statuses[Permission.camera]!.isDenied || statuses[Permission.photos]!.isDenied) {
+      print('Permissions not granted');
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Permissions not granted')),
+      );
+      // Prompt the user to go to settings to grant full access
+      if (await showPermissionDialog(context)) {
+        openAppSettings();
+      }
+    } else if (statuses[Permission.photos]!.isLimited) {
+      print('Limited access to photos');
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Limited photo access. Go to settings to allow full access.')),
+      );
+      // Prompt the user to go to settings to grant full access
+      if (await showPermissionDialog(context)) {
+        openAppSettings();
+      }
+    } else {
+      print('Permissions granted');
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Permissions granted')),
+      );
+
+    }
+  }
+
+  // Handle permanently denied permissions
+  if (await Permission.camera.isPermanentlyDenied || await Permission.photos.isPermanentlyDenied) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text('Please enable permissions in settings')),
+    );
+
+    // Open the app settings page
+    if (await showPermissionDialog(context)) {
+      openAppSettings();
+    }
+  }
+}
+
+// Function to show a permission dialog when user needs to enable from settings
+Future<bool> showPermissionDialog(BuildContext context) async {
+  return await showDialog<bool>(
+    context: context,
+    builder: (context) => AlertDialog(
+      title: Text('Permissions Required'),
+      content: Text('The app requires full access to photos and the camera. Please go to settings to enable the required permissions.'),
+      actions: [
+        TextButton(
+          onPressed: () {
+            Navigator.of(context).pop(false);  // Do not open settings
+          },
+          child: Text('Cancel'),
+        ),
+        TextButton(
+          onPressed: () {
+            Navigator.of(context).pop(true);   // Open settings
+          },
+          child: Text('Open Settings'),
+        ),
+      ],
+    ),
+  ) ?? false;
+}
