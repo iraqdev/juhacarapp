@@ -275,10 +275,10 @@ class _ProfileScreenState extends State<ProfileScreen> with WidgetsBindingObserv
                   },
                 ),
                 GPSButton( title: "إعدادات الموقع",
-                  cameraStatusMsg:_cameraStatus,
+                  GPSStatusMsg:_cameraStatus,
                   color: Colors.green,
                   icon: ImageLinksConstant.bell,
-                  cameraStatusEnable: _cameraStatusEnable, // Pass the state here
+                  GPSStatusEnable: _cameraStatusEnable, // Pass the state here
                   onPress: () async {
                     if (_cameraStatusEnable) {
                       showNotificationStatus(context, 'الوصول مفعل');
@@ -288,12 +288,12 @@ class _ProfileScreenState extends State<ProfileScreen> with WidgetsBindingObserv
                   },
                 ),
                 DarkLightButton( title: "اعدادات المظهر",
-                  cameraStatusMsg:_cameraStatus,
+                  DarkLighttatusMsg:_cameraStatus,
                   color: Colors.green,
                   icon: ImageLinksConstant.bell,
-                  cameraStatusEnable: _cameraStatusEnable, // Pass the state here
+                  DarkLightEnable: 1, // Pass the state here
                   onPress: () async {
-                    if (_cameraStatusEnable) {
+                    if (_cameraStatusEnable==2) {
                       showNotificationStatus(context, 'الوصول مفعل');
                     } else {
                       showNotificationStatus(context, 'الوصول غير مفعل', openSettings: true);
@@ -862,7 +862,7 @@ class DarkLightButton extends StatelessWidget {
     this.color = Colors.black,
     required this.onPress,
     this.icon,
-    required this.DarkLightEnable, required this.cameraStatusMsg, // Add this parameter
+    required this.DarkLightEnable, required this.DarkLighttatusMsg, // Add this parameter
   }) : super(key: key);
 
   @override
@@ -883,12 +883,16 @@ class DarkLightButton extends StatelessWidget {
             Expanded(
               child: Row(
                 children: [
-                  cameraStatusEnable
-                      ? Icon(Icons.check_circle, color: Colors.green) // Show green check if enabled
-                      : Icon(Icons.warning, color: Colors.red),
+                  DarkLightEnable==2
+                      ? Icon(Icons.check_circle, color: Colors.green)
+                  :
+                  DarkLightEnable==1? // Show green check if enabled
+                  Icon(Icons.warning, color: Colors.orange)
+                  :Icon(Icons.warning, color: Colors.red)
+                  ,
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 8.0),
-                    child: Text(cameraStatusMsg,style: TextStyle(fontSize: 12),),
+                    child: Text(DarkLighttatusMsg,style: TextStyle(fontSize: 12),),
                   )
                 ],
               ),
@@ -901,9 +905,12 @@ class DarkLightButton extends StatelessWidget {
             const SizedBox(width: 10,),
             CircleAvatar(
               radius: 15,
-              backgroundColor: cameraStatusEnable ? Colors.green : color,
-              child: cameraStatusEnable
-                  ? Icon(Icons.camera_alt, color: Colors.white) // Show active notification icon
+              backgroundColor: DarkLightEnable ==2?Colors.green:DarkLightEnable ==1 ?Colors.orange : Colors.redAccent,
+              child: DarkLightEnable==2?
+               Icon(Icons.camera_alt, color: Colors.white) // Show active notification icon
+              :
+              DarkLightEnable==2?
+              Icon(Icons.camera_alt, color: Colors.white)
                   : Icon(Icons.camera_alt_outlined, color: Colors.white), // Show disabled notification icon
             ),
           ],
