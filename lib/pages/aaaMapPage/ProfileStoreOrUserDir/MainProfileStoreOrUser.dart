@@ -316,6 +316,32 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
   // }
   Future<int> _AllCountCoreSubmit(BuildContext context) async {
 
+    if(!YourOwnerOnThisData){//if your ugest
+      SearchDynModel sdm3 = addToTextExpr(
+        nameF: CoreMainModel.Status_ShowFN(),
+        typeF: 'string',
+        haveRange: false,
+        opr1: '=',
+        valueF1: 'online',
+        opr2: '',
+        valueF2: '',
+      );
+      otherTextExpr.removeWhere((element) => element.nameF ==  CoreMainModel.Status_ShowFN());
+      otherTextExpr.add(sdm3);
+      SearchDynModel sdm4 = addToTextExpr(
+        nameF: CoreMainModel.ActionBackOfficeFN(),
+        typeF: 'string',
+        haveRange: false,
+        opr1: '!=',
+        valueF1: 'reject',
+        opr2: '',
+        valueF2: '',
+      );
+
+      otherTextExpr.removeWhere((element) => element.nameF ==  CoreMainModel.ActionBackOfficeFN());
+      otherTextExpr.add(sdm4);
+    }
+
    return  await gCoreMainProvider.getCount(context,'core',false, '', otherTextExpr,[],[],'DESC');
   }
 
@@ -325,7 +351,31 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
     return  await gCoreMainProvider.getCount(context,'ask',false, '', otherTextExpr,[],[],'DESC');
   }
   Future<int> _AllCountReelsSubmit(BuildContext context) async {
+    if(!YourOwnerOnThisData){//if your ugest
+      SearchDynModel sdm3 = addToTextExpr(
+        nameF: CoreMainModel.Status_ShowFN(),
+        typeF: 'string',
+        haveRange: false,
+        opr1: '=',
+        valueF1: 'online',
+        opr2: '',
+        valueF2: '',
+      );
+      otherTextExpr.removeWhere((element) => element.nameF ==  CoreMainModel.Status_ShowFN());
+      otherTextExpr.add(sdm3);
+      SearchDynModel sdm4 = addToTextExpr(
+        nameF: CoreMainModel.ActionBackOfficeFN(),
+        typeF: 'string',
+        haveRange: false,
+        opr1: '!=',
+        valueF1: 'reject',
+        opr2: '',
+        valueF2: '',
+      );
 
+      otherTextExpr.removeWhere((element) => element.nameF ==  CoreMainModel.ActionBackOfficeFN());
+      otherTextExpr.add(sdm4);
+    }
     return  await gCoreMainProvider.getCount(context,'core',true, '', otherTextExpr,[],[],'DESC');
   }
 

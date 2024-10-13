@@ -247,59 +247,59 @@ class _ProfileScreenState extends State<ProfileScreen> with WidgetsBindingObserv
                   bool _mediaStatusEnable =false;
   String _mediaStatus = 'غير محدد';
                  */
-                ImageButton( title: "إعدادات الصور",
-                  mediaStatus:_mediaStatus,
-                  color: Colors.green,
-                  icon: ImageLinksConstant.bell,
-                  mediaStatusEnable: _mediaStatusEnable, // Pass the state here
-                  onPress: () async {
-                    if (_mediaStatusEnable) {
-                      showNotificationStatus(context, 'الوصول مفعل');
-                    } else {
-                      showNotificationStatus(context, 'الوصول غير مفعل', openSettings: true);
-                    }
-                  },
-                ),
-                //CameraButton
-                CameraButton( title: "إعدادات الكامرة",
-                  cameraStatusMsg:_cameraStatus,
-                  color: Colors.green,
-                  icon: ImageLinksConstant.bell,
-                  cameraStatusEnable: _cameraStatusEnable, // Pass the state here
-                  onPress: () async {
-                    if (_cameraStatusEnable) {
-                      showNotificationStatus(context, 'الوصول مفعل');
-                    } else {
-                      showNotificationStatus(context, 'الوصول غير مفعل', openSettings: true);
-                    }
-                  },
-                ),
-                GPSButton( title: "إعدادات الموقع",
-                  GPSStatusMsg:_cameraStatus,
-                  color: Colors.green,
-                  icon: ImageLinksConstant.bell,
-                  GPSStatusEnable: _cameraStatusEnable, // Pass the state here
-                  onPress: () async {
-                    if (_cameraStatusEnable) {
-                      showNotificationStatus(context, 'الوصول مفعل');
-                    } else {
-                      showNotificationStatus(context, 'الوصول غير مفعل', openSettings: true);
-                    }
-                  },
-                ),
-                DarkLightButton( title: "اعدادات المظهر",
-                  DarkLighttatusMsg:_cameraStatus,
-                  color: Colors.green,
-                  icon: ImageLinksConstant.bell,
-                  DarkLightEnable: 1, // Pass the state here
-                  onPress: () async {
-                    if (_cameraStatusEnable==2) {
-                      showNotificationStatus(context, 'الوصول مفعل');
-                    } else {
-                      showNotificationStatus(context, 'الوصول غير مفعل', openSettings: true);
-                    }
-                  },
-                ),
+                // ImageButton( title: "إعدادات الصور",
+                //   mediaStatus:_mediaStatus,
+                //   color: Colors.green,
+                //   icon: ImageLinksConstant.bell,
+                //   mediaStatusEnable: _mediaStatusEnable, // Pass the state here
+                //   onPress: () async {
+                //     if (_mediaStatusEnable) {
+                //       showNotificationStatus(context, 'الوصول مفعل');
+                //     } else {
+                //       showNotificationStatus(context, 'الوصول غير مفعل', openSettings: true);
+                //     }
+                //   },
+                // ),
+                // //CameraButton
+                // CameraButton( title: "إعدادات الكامرة",
+                //   cameraStatusMsg:_cameraStatus,
+                //   color: Colors.green,
+                //   icon: ImageLinksConstant.bell,
+                //   cameraStatusEnable: _cameraStatusEnable, // Pass the state here
+                //   onPress: () async {
+                //     if (_cameraStatusEnable) {
+                //       showNotificationStatus(context, 'الوصول مفعل');
+                //     } else {
+                //       showNotificationStatus(context, 'الوصول غير مفعل', openSettings: true);
+                //     }
+                //   },
+                // ),
+                // GPSButton( title: "إعدادات الموقع",
+                //   GPSStatusMsg:_cameraStatus,
+                //   color: Colors.green,
+                //   icon: ImageLinksConstant.bell,
+                //   GPSStatusEnable: _cameraStatusEnable, // Pass the state here
+                //   onPress: () async {
+                //     if (_cameraStatusEnable) {
+                //       showNotificationStatus(context, 'الوصول مفعل');
+                //     } else {
+                //       showNotificationStatus(context, 'الوصول غير مفعل', openSettings: true);
+                //     }
+                //   },
+                // ),
+                // DarkLightButton( title: "اعدادات المظهر",
+                //   DarkLighttatusMsg:_cameraStatus,
+                //   color: Colors.green,
+                //   icon: ImageLinksConstant.bell,
+                //   DarkLightEnable: 1, // Pass the state here
+                //   onPress: () async {
+                //     if (_cameraStatusEnable==2) {
+                //       showNotificationStatus(context, 'الوصول مفعل');
+                //     } else {
+                //       showNotificationStatus(context, 'الوصول غير مفعل', openSettings: true);
+                //     }
+                //   },
+                // ),
 
                 ProfileButton(title: "سياسة الخصوصية",color: Colors.purple,icon:  ImageLinksConstant.fileIcon,
                   onPress: (){
