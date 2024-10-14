@@ -1204,7 +1204,8 @@ class StoresModel {
     try{
       StroeLogoImgtmp = instance.StroeLogoImg!.toJsonID();
     }catch(exp){
-
+      print('mohito');
+print(exp.toString());
     }
 
     Map<String,dynamic>? StoreslatitudesImgtmp= null;

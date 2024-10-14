@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:juhacar/MyToFromServer/MDbBasicInfo.dart';
+import 'package:juhacar/model/juhacarModels/MetaDataModel.dart';
 import 'package:juhacar/model/juhacarModels/StoresModel.dart';
 import 'package:juhacar/model/userapp.dart';
 import 'package:juhacar/provider/GSpecialLocalData_Provider.dart';
@@ -377,10 +378,10 @@ class _PageViewExampleState extends State<PageViewExample>
 
       storesModelFromData.setDynVal(
           StoresModel.StroeLogoImgFN(),
-              { "filename": Filename,
+              MetaDataModel.fromMap({ "filename": Filename,
                 "mime": FileMIME,
                 "filesize": FileSize,
-              });
+              }));
           final listImage = [{ "blop": headerB64,
             "blopthumbnail": thumbnailDataU8HeaderB64,
             "filename": Filename,
@@ -447,8 +448,10 @@ class _PageViewExampleState extends State<PageViewExample>
 
 
     }catch(exp){
-      Navigator.pop(context);
+      print('mohito 2');
       print(exp.toString());
+      Navigator.pop(context);
+
     }
 
   }

@@ -85,5 +85,15 @@
 	</array>
 	<key>UIViewControllerBasedStatusBarAppearance</key>
 	<false/>
+	<key>UIBackgroundModes</key>
+    <array>
+      <string>processing</string>
+    </array>
+	<key>BGTaskSchedulerPermittedIdentifiers</key>
+    <array>
+      <string>com.ALLBOOKLLC.juhacars</string>
+    </array>
+    <key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+    <string>We use your location to provide location-based services in the app.</string>
 </dict>
 </plist>

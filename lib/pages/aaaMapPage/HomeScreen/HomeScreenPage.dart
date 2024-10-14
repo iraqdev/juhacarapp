@@ -147,20 +147,20 @@ class _MainHomeScreenState extends State<MainHomeScreen> with WidgetsBindingObse
           Column(
             children: [
               const MyAppBar(),
-              Row(
-                children: [
-                  // AskJuhaMainContainer(),
-                  UpgradeToStoreMainContainer(),
-                  AddCoreMainContainer(),
-                ],
-              ),
+              // Row(
+              //   children: [
+              //     // AskJuhaMainContainer(),
+              //     UpgradeToStoreMainContainer(),
+              //     AddCoreMainContainer(),
+              //   ],
+              // ),
               Expanded(
                   child: ListView(
                     physics: const BouncingScrollPhysics(),
                     padding: EdgeInsets.zero,
                     children:   [
                       // SearchBarJuha(),
-
+                      Department(),
                       ShortVideos(),
                       SliderWithAds(),
                       // AskJuhaButton(),
@@ -175,7 +175,7 @@ class _MainHomeScreenState extends State<MainHomeScreen> with WidgetsBindingObse
                       //   )
                       //
                       // ),
-                      Department(),
+
                       SellContainer(),
                       SizedBox(
                         height: 120,
@@ -230,7 +230,7 @@ class AskJuhaFloatButton extends StatelessWidget {
                       offset: Offset(0,4)
                   )
                 ],
-                color: Colors.blue, // Change the background color as needed
+                color: Colors.redAccent, // Change the background color as needed
                 borderRadius: BorderRadius.circular(18),
               ),
               child:  SvgPicture.asset(ImageLinksConstant.carIcon),
@@ -241,7 +241,7 @@ class AskJuhaFloatButton extends StatelessWidget {
               padding: const EdgeInsets.only(top: 8.0,bottom: 8),
               child:
               Text(
-                'أسال جحا',
+                'أسال',
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   color: Color(0xFFFF4343),

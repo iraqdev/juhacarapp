@@ -313,12 +313,11 @@ class _CreateMarketImageCoverScreenState
     final pickedFile= await picker.pickImage(source: ImageSource.gallery);
     // final pickedFile = await picker.getImage(source: ImageSource.camera);
 
-    setState(() {
+
       if (pickedFile != null) {
         _photo = File(pickedFile.path);
 
 
-        globalKeyStatusForm_Provider.setKeyFormStateGK(true);
 
         if(AddEditMode==1){
 
@@ -328,11 +327,13 @@ class _CreateMarketImageCoverScreenState
         }else{
           uploadFile(context);
         }
+        globalKeyStatusForm_Provider.setKeyFormStateGK(true);
 
       } else {
         print('No image selected.');
       }
-    });
+      Future.delayed(Duration.zero);
+    setState(() { });
     //.buffer.asUint8List()
     //   uploadImageToFirebase(context);
     //

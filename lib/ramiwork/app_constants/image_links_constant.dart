@@ -4,6 +4,7 @@ class ImageLinksConstant {
   static String logo = 'assets/icons/logo.svg';
   static String bell = 'assets/icons/bell.svg';
   static String carIcon = 'assets/icons/car.svg';
+  static String juhacarwhite = 'assets/icons/juhacarwhite.svg';
   static String msg = 'assets/icons/msg.svg';
   static String microphone = 'assets/icons/microphone.svg';
   static String search = 'assets/icons/search.svg';
