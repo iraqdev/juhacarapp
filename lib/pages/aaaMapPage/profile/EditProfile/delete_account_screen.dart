@@ -54,7 +54,7 @@ class _DeleteAccountScreenState extends State<DeleteAccountScreen> {
               child: Text(
                 "To permanently remove your account, please enter your password",
                 textAlign: TextAlign.center,
-                style: TextStyle(color: Colors.black54, fontSize: 14),
+                style: TextStyle(color: Colors.black54, fontSize: 12),
               ),
             ),
 
@@ -81,7 +81,7 @@ class _DeleteAccountScreenState extends State<DeleteAccountScreen> {
                   "Delete account",
                   style: TextStyle(
                       color: Colors.white,
-                      fontSize: 27,
+                      fontSize: 14,
                       fontWeight: FontWeight.w700),
                 ),
               ),
@@ -93,7 +93,7 @@ class _DeleteAccountScreenState extends State<DeleteAccountScreen> {
               child: Text(
                 "When you click on the delete account button, your account will be permanently deleted",
                 textAlign: TextAlign.center,
-                style: TextStyle(color:Colors.black54, fontSize: 14),
+                style: TextStyle(color:Colors.black54, fontSize: 12),
               ),
             ),
           ],
@@ -158,7 +158,7 @@ class _DeleteAccountScreenState extends State<DeleteAccountScreen> {
                      margin: const EdgeInsets.symmetric(horizontal: 24,vertical: 32),
                      child:  const Text(
                        textAlign: TextAlign.center, "Are you sure that your account will be permanently deleted?",
-                       style: TextStyle(fontSize: 18,color: Colors.white,fontWeight:FontWeight.w400),
+                       style: TextStyle(fontSize: 12,color: Colors.white,fontWeight:FontWeight.w400),
                      ),
                    ),
                     Container(
@@ -167,65 +167,69 @@ class _DeleteAccountScreenState extends State<DeleteAccountScreen> {
                         crossAxisAlignment: CrossAxisAlignment.center,
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Container(
-                            width: 160,
-                            margin: const EdgeInsets.symmetric(horizontal:10),
-                            child: TextButton(
-                              style: ButtonStyle(
-                                  shape: WidgetStateProperty.all<RoundedRectangleBorder>(
-                                      RoundedRectangleBorder(
-                                          borderRadius: BorderRadius.circular(10.0),
-                                          side: const BorderSide(color: Color(0xFF4D5154)))),
-                                  backgroundColor:
-                                  WidgetStateProperty.all<Color>(const Color(0xFF4D5154)),
-                                  padding: WidgetStateProperty.all<EdgeInsets>(
-                                      const EdgeInsets.symmetric(
-
-                                          vertical: 10))),
-                              onPressed: () => Navigator.pop(context),
-                              child: const Text(
-                                "Cancel",
-                                style: TextStyle(
-                                    color: Colors.white,
-                                    fontSize: 24,
-                              ),
+                          Expanded(
+                            child: Container(
+                              // width: 160,
+                              margin: const EdgeInsets.symmetric(horizontal:10),
+                              child: TextButton(
+                                style: ButtonStyle(
+                                    shape: WidgetStateProperty.all<RoundedRectangleBorder>(
+                                        RoundedRectangleBorder(
+                                            borderRadius: BorderRadius.circular(10.0),
+                                            side: const BorderSide(color: Color(0xFF4D5154)))),
+                                    backgroundColor:
+                                    WidgetStateProperty.all<Color>(const Color(0xFF4D5154)),
+                                    padding: WidgetStateProperty.all<EdgeInsets>(
+                                        const EdgeInsets.symmetric(
+                            
+                                            vertical: 10))),
+                                onPressed: () => Navigator.pop(context),
+                                child: const Text(
+                                  "Cancel",
+                                  style: TextStyle(
+                                      color: Colors.white,
+                                      fontSize: 14,
+                                ),
+                                ),
                               ),
                             ),
                           ),
-                          Container(
-                            width: 160,
-                            margin: const EdgeInsets.symmetric(horizontal: 10),
-                            child: TextButton(
-                              style: ButtonStyle(
-                                  shape: WidgetStateProperty.all<RoundedRectangleBorder>(
-                                      RoundedRectangleBorder(
-                                          borderRadius: BorderRadius.circular(10.0),
-                                          side: const BorderSide(color: Color(0xFFBA181B)))),
-                                  backgroundColor:
-                                  WidgetStateProperty.all<Color>(const Color(0xFFBA181B)),
-                                  padding: WidgetStateProperty.all<EdgeInsets>(
-                                      const EdgeInsets.symmetric(
-
-                                          vertical: 10))),
-                              onPressed: () async {
-
-                              String id = userBufferProvider.userApp.id.toString();//
-                              String token = userBufferProvider.userApp.token.toString();//
-
-                               bool resB = await  authService.DeleteUser(id, token,context);
-                               if(resB==true){
-                                 authService.logOut(context,true);
-                               }
-
-
-                              Navigator.pop(context);
-                              },
-                              child: const Text(
-                                "Yes, Delete",
-                                style: TextStyle(
-                                    color: Colors.white,
-                                    fontSize: 24,
-                                     ),
+                          Expanded(
+                            child: Container(
+                              // width: 160,
+                              margin: const EdgeInsets.symmetric(horizontal: 10),
+                              child: TextButton(
+                                style: ButtonStyle(
+                                    shape: WidgetStateProperty.all<RoundedRectangleBorder>(
+                                        RoundedRectangleBorder(
+                                            borderRadius: BorderRadius.circular(10.0),
+                                            side: const BorderSide(color: Color(0xFFBA181B)))),
+                                    backgroundColor:
+                                    WidgetStateProperty.all<Color>(const Color(0xFFBA181B)),
+                                    padding: WidgetStateProperty.all<EdgeInsets>(
+                                        const EdgeInsets.symmetric(
+                            
+                                            vertical: 10))),
+                                onPressed: () async {
+                            
+                                String id = userBufferProvider.userApp.id.toString();//
+                                String token = userBufferProvider.userApp.token.toString();//
+                            
+                                 bool resB = await  authService.DeleteUser(id, token,context);
+                                 if(resB==true){
+                                   authService.logOut(context,true);
+                                 }
+                            
+                            
+                                Navigator.pop(context);
+                                },
+                                child: const Text(
+                                  "Yes, Delete",
+                                  style: TextStyle(
+                                      color: Colors.white,
+                                      fontSize: 14,
+                                       ),
+                                ),
                               ),
                             ),
                           ),

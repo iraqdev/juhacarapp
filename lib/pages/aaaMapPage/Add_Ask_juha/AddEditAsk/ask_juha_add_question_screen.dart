@@ -972,11 +972,6 @@ bool checkStatusElement(){
                     );
                   }),
 
-
-              //coreMainModelFromData.ShowPrice != 'private'?
-
-              ...ListFieldWidget,
-
               ListViewMedia(coreMainModelFormData: coreMainModelFromData,onClear: (CoreMediaTable coreMediaTable)async {
 
                 await   RemoveMediaFrom(coreMediaTable);
@@ -990,9 +985,8 @@ bool checkStatusElement(){
                     await MypickImage(context, 'Video', 'Video', source);
                   }
                 }
-                  // MypickImage(context,'Video','Video');
+                // MypickImage(context,'Video','Video');
               },child: AddVideoButtons(lengthType: coreMainModelFromData.ListMedia!.where((element) => element.ViewerType=='Video').toList().length,)),
-
               InkWell(onTap:() async {
                 if(coreMainModelFromData.ListMedia!.where((element) => element.ViewerType=='Image').toList().length<5){
                   String? source = await showImageSourceDialog(context);
@@ -1001,8 +995,15 @@ bool checkStatusElement(){
                     await MypickImage(context, 'Image', 'Image', source);
                   }
                 }
-                  // MypickImage(context,'Image','Image');
+                // MypickImage(context,'Image','Image');
               },child: AddImageButtons(lengthType: coreMainModelFromData.ListMedia!.where((element) => element.ViewerType=='Image').toList().length,)),
+
+
+              //coreMainModelFromData.ShowPrice != 'private'?
+
+              ...ListFieldWidget,
+
+
 
               SizedBox(height: 150,),
 

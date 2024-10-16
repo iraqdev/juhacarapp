@@ -15,6 +15,7 @@ import 'package:juhacar/model/juhacarModels/CoreMediaTable.dart';
 import 'package:juhacar/model/juhacarModels/MetaDataModel.dart';
 import 'package:juhacar/model/juhacarModels/StoresModel.dart';
 import 'package:juhacar/model/userapp.dart';
+import 'package:juhacar/pages/aaaMapPage/HomeScreen/home_widget/shortvide_container_widget.dart';
 import 'package:juhacar/provider/GCoreMainProvider.dart';
 import 'package:juhacar/provider/GSpecialLocalData_Provider.dart';
 import 'package:juhacar/provider/MyUsersApp_Provider.dart';
@@ -195,6 +196,10 @@ import GoogleMaps
 
           ),
 
+          SliverToBoxAdapter(
+            child:  ShortVideos(),
+
+          ),
 
 
 

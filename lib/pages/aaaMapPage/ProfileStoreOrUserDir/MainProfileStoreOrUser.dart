@@ -78,7 +78,7 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
   double offset =150;
 
 
-  double sizeSilver = 320;
+  double sizeSilver = 360;
   bool get _isSliverAppBarExpanded {
     return _mainScrollController.hasClients && _mainScrollController.offset > (sizeSilver - kToolbarHeight);
   }
@@ -164,6 +164,7 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
   @override
   void initState() {
     super.initState();
+
     otherTextExpr=[];
     _mainScrollController = ScrollController();
     _mainScrollController.addListener(_onScroll);
@@ -407,6 +408,7 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
     } else {
       responsiveHeight = responsiveWidth / aspectRatio;
     }
+    sizeSilver = MediaQuery.of(context).size.height*0.40;
     return Scaffold(
       backgroundColor: Colors.white,
       body: CustomScrollView(
@@ -479,7 +481,7 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
                             buttonText,
                             style: TextStyle(
                               color: ColorsConstant.eerieBlack,
-                              fontSize: 16,
+                              fontSize: 14,
                             ),
                           ),
                         ),
@@ -1080,11 +1082,47 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text('Professional dashboard', style: TextStyle(fontWeight: FontWeight.bold)),
-                          Icon(Icons.arrow_forward_ios, size: 16),
+                          Icon(Icons.arrow_forward_ios, size: 12),
                         ],
                       ),
                     ),
                   ),
+                  if(YourOwnerOnThisData==true && RoleOfYou=='user')
+                    GestureDetector(
+                      onTap: () {
+                        if(YourOwnerOnThisData==true && RoleOfYou=='user')
+                          {
+                            MyUsersApp_Provider  myUsersApp_Provider = Provider.of<MyUsersApp_Provider>(context, listen: false);
+                            GeneralProvider_provider generalProvider = Provider.of<GeneralProvider_provider>(context, listen: false);
+                            GSpecialLocalDataProvider  gSpecialLocalDataProvider = Provider.of<GSpecialLocalDataProvider>(context, listen: false);
+                            if(myUsersApp_Provider.userApp.role=='user'){
+                              StoresModel storeModel = StoresModel.fromMap(StoresModel.staticToJsonID());
+                              storeModel.UserId = myUsersApp_Provider.userApp.id;
+                              generalProvider.setViewStoresModelAddEdit(1, storeModel);
+                              Navigator.of(context).push(MaterialPageRoute(builder: (context)=>  MainCreateMarket()));
+                            }else if(myUsersApp_Provider.userApp.role=='store'){
+                              StoresModel storeModel = StoresModel.fromMap(gSpecialLocalDataProvider.storesModel.toJsonID());
+
+                              generalProvider.setViewStoresModelAddEdit(2, storeModel);
+                              Navigator.of(context).push(MaterialPageRoute(builder: (context)=>  MainCreateMarket()));
+                            }
+                          }
+                      },
+                      child: Container(
+                        padding: const EdgeInsets.all(12),
+                        decoration: BoxDecoration(
+                          color: Colors.grey[200],
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text('ترقية الى متجر', style: TextStyle(fontWeight: FontWeight.bold)),
+                            Icon(Icons.arrow_forward_ios, size: 12),
+                          ],
+                        ),
+                      ),
+                    ),
                 ],
               ),
             ),

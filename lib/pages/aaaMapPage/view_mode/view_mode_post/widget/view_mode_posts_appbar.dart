@@ -156,6 +156,7 @@ class _ViewModePostsAppBarState extends State<ViewModePostsAppBar> {
 
 
                   //بحث تاريخي
+                  if((myUsersApp_Provider.userApp.role.toString()=='developer' || myUsersApp_Provider.userApp.role.toString()=='FullAdmin'))
                   GestureDetector(
                     onTap: (){
                       _showDatesBottomSheet(context);
@@ -182,6 +183,7 @@ class _ViewModePostsAppBarState extends State<ViewModePostsAppBar> {
                     ),
                   ),
                   //بحث سعر
+                  if((myUsersApp_Provider.userApp.role.toString()=='developer' || myUsersApp_Provider.userApp.role.toString()=='FullAdmin'))
                   GestureDetector(
                     onTap: (){
 

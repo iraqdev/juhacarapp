@@ -5,6 +5,7 @@ import 'package:juhacar/constants/error_handling.dart';
 import 'package:juhacar/constants/global_variables.dart';
 import 'package:juhacar/constants/utils.dart';
 import 'package:juhacar/model/userapp.dart';
+import 'package:juhacar/pages/aaaMapPage/authAIpages/EditUserInfoPage.dart';
 import 'package:juhacar/pages/aaaMapPage/authPages/CompleteRegistration.dart';
 import 'package:juhacar/provider/GSpecialLocalData_Provider.dart';
 import 'package:juhacar/provider/MyUsersApp_Provider.dart';
@@ -108,8 +109,9 @@ class AuthService {
 
 
           // Navigator.of(context).pushNamedAndRemoveUntil('/', (route) => false);
-          Navigator.of(context).push(MaterialPageRoute(builder: (context)=>  CompleteRegistrationPage()));
-
+          // Navigator.of(context).push(MaterialPageRoute(builder: (context)=>  CompleteRegistrationPage()));
+          Navigator.of(context).push(MaterialPageRoute(builder: (context)=>  EditUserInfoPage()));
+//EditUserInfoPage
 
         },
       );

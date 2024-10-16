@@ -69,6 +69,8 @@ import 'pages/aaaMapPage/ManageStore/store_Sliver_profile_screen.dart';
 import 'pages/aaaMapPage/addpost/MediaOfCore/AddAds_video_reels_player_screen.dart';
 import 'pages/aaaMapPage/Add_Ask_juha/ask_user/ask_user_chat_screen.dart';
 import 'pages/aaaMapPage/Add_Ask_juha/ask_user/ask_user_details_screen.dart';
+import 'pages/aaaMapPage/authAIpages/EditUserInfoPage.dart';
+import 'pages/aaaMapPage/authAIpages/LoginAIpage.dart';
 import 'pages/aaaMapPage/authPages/LandingPage.dart';
 import 'pages/aaaMapPage/authPages/OptWithBlackCard.dart';
 import 'pages/aaaMapPage/markets/markets_screen.dart';
@@ -377,7 +379,10 @@ class _MyAppState extends State<MyApp>   with WidgetsBindingObserver{
                   return Scaffold(backgroundColor: Colors.white, body: AdvanceKeybord());
                 });
               case '/login':
-                return MaterialPageRoute(builder: (context) => WhatsAppLoginSignup());
+                // return MaterialPageRoute(builder: (context) => WhatsAppLoginSignup());
+                // return MaterialPageRoute(builder: (context) => LoginAIPage());
+              return MaterialPageRoute(builder: (context) => EditUserInfoPage());
+                //EditUserInfoPage
               case '/LoginOtpScreen/:MobNum/:id':
                 final args = settings.arguments as LoginOtpScreen;
                 return MaterialPageRoute(builder: (context) => LoginOtpScreen(MobNum: args.MobNum, id: args.id));

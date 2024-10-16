@@ -147,6 +147,7 @@ class _MainHomeScreenState extends State<MainHomeScreen> with WidgetsBindingObse
           Column(
             children: [
               const MyAppBar(),
+              Department(),
               // Row(
               //   children: [
               //     // AskJuhaMainContainer(),
@@ -160,7 +161,7 @@ class _MainHomeScreenState extends State<MainHomeScreen> with WidgetsBindingObse
                     padding: EdgeInsets.zero,
                     children:   [
                       // SearchBarJuha(),
-                      Department(),
+
                       ShortVideos(),
                       SliderWithAds(),
                       // AskJuhaButton(),
@@ -212,48 +213,49 @@ class AskJuhaFloatButton extends StatelessWidget {
     return  GestureDetector(
       onTap:onTap,
       child:
-      Column(
-        mainAxisAlignment: MainAxisAlignment.end,
-        children: [
-          FloatingActionButton(
-            backgroundColor: Colors.transparent,
-            onPressed:onTap,
-            child: Container(
-              padding: const EdgeInsets.all(8),
+      Container(
+        height: 90,
+        width: 90,
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.start,
+          children: [
+            FloatingActionButton(
+              backgroundColor: Colors.transparent,
+              onPressed:onTap,
+              child: Container(
+                padding: const EdgeInsets.all(8),
 
-              decoration: BoxDecoration(
+                decoration: BoxDecoration(
 
-                boxShadow: const [
-                  BoxShadow(
-                      color: Color(0xFFFF817F),
-                      blurRadius: 15,
-                      offset: Offset(0,4)
-                  )
-                ],
-                color: Colors.redAccent, // Change the background color as needed
-                borderRadius: BorderRadius.circular(18),
-              ),
-              child:  SvgPicture.asset(ImageLinksConstant.carIcon),
-
-            ),
-          ),
-          Padding(
-              padding: const EdgeInsets.only(top: 8.0,bottom: 8),
-              child:
-              Text(
-                'أسال',
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  color: Color(0xFFFF4343),
-                  fontSize: fontSize,
-                  fontFamily: 'Cairo',
-                  fontWeight: FontWeight.w700,
-                  height: 1.12,
+                  boxShadow: const [
+                    BoxShadow(
+                        color: Color(0xFFFF817F),
+                        blurRadius: 15,
+                        offset: Offset(0,4)
+                    )
+                  ],
+                  color: Colors.redAccent, // Change the background color as needed
+                  borderRadius: BorderRadius.circular(18),
                 ),
-              )
-          ),
+                child:  SvgPicture.asset(ImageLinksConstant.juhacarwhite),
 
-        ],
+              ),
+            ),
+            SizedBox(height: 8,),
+            Text(
+              'أسال',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                color: Color(0xFFFF4343),
+                fontSize: fontSize,
+                fontFamily: 'Cairo',
+                fontWeight: FontWeight.w700,
+                height: 1.12,
+              ),
+            ),
+
+          ],
+        ),
       ),
     );
   }

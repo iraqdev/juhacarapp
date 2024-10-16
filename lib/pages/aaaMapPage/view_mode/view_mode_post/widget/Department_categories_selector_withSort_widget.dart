@@ -101,7 +101,7 @@ class CategoriesSelectorWithSort extends StatelessWidget {
                                   Text(
                                     listDepartment[index].DepartmentAr.toString(),
                                     style: TextStyle(
-                                        color: ColorsConstant.myBlack2, fontSize: 14),
+                                        color: ColorsConstant.myBlack2, fontSize: 12),
                                   ),
                                 ],
                               ),
@@ -157,7 +157,7 @@ class CategoriesSelectorWithSort extends StatelessWidget {
                                   Text(
                                     filterProvider.listCategoriesAvailable[index].CategoriesAr.toString(),
                                     style: TextStyle(
-                                        color: ColorsConstant.myBlack2, fontSize: 14),
+                                        color: ColorsConstant.myBlack2, fontSize: 12),
                                   ),
                                 ],
                               ),
@@ -200,7 +200,7 @@ class CategoriesSelectorWithSort extends StatelessWidget {
                                 Text(
                                   "الترتيب",
                                   style: TextStyle(
-                                      color: ColorsConstant.blue, fontSize: 14),
+                                      color: ColorsConstant.blue, fontSize: 12),
                                 ),
                                 const SizedBox(
                                   width: 4,

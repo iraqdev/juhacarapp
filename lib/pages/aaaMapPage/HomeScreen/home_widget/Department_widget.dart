@@ -20,7 +20,7 @@ class Department extends StatelessWidget {
   Widget build(BuildContext context) {
 
     return Container(
-      margin: const EdgeInsets.all(10),
+      // margin: const EdgeInsets.all(10),
       decoration:
       BoxDecoration(borderRadius: BorderRadius.circular(20), boxShadow: [
         BoxShadow(
@@ -42,7 +42,7 @@ class Department extends StatelessWidget {
     double containerHeight = screenHeight * 0.12; // Adjust as needed
     double navBarHeight = screenHeight * 0.1; // 12% of the screen height
     double iconSize = screenWidth * 0.08; // Icon size as a percentage of screen width
-    double fontSize = screenWidth * 0.030; // Font size as a percentage of screen width
+    double fontSize = screenWidth * 0.022; // Font size as a percentage of screen width
     double sidePadding = screenWidth * 0.04; // 5% of the screen width
     double bottomPadding = screenHeight * 0.02; // 2.5% of the screen height
 
@@ -212,7 +212,7 @@ class Department extends StatelessWidget {
                     height: containerHeight,
                     decoration: BoxDecoration(
                         borderRadius: const BorderRadius.only(
-                            topLeft: Radius.circular(20),
+                            // topLeft: Radius.circular(20),
                             bottomLeft: Radius.circular(20)),
                         border: Border.all(color: Colors.white, width: 2),
                         color: const Color(0xFFF7F7F7)),
@@ -243,7 +243,8 @@ class Department extends StatelessWidget {
                                   color: const Color(0xFFFF6B6B).withOpacity(0.6))
                             ],
                           ),
-                          child: Padding(
+                          child:
+                          Padding(
                             padding: const EdgeInsets.all(8),
                             child: Image.asset(
                               // ImageLinksConstant.lease,
@@ -265,7 +266,8 @@ class Department extends StatelessWidget {
                   ),
                 ))
         );
-      }else if(indexD==gSpecialLocalDataProvider.ListSettingDepartmentModel.length-1){
+      }
+      else if(indexD==gSpecialLocalDataProvider.ListSettingDepartmentModel.length-1){
 
         listWD.add(
             Expanded(
@@ -278,7 +280,7 @@ class Department extends StatelessWidget {
                 height: containerHeight,
                 decoration: BoxDecoration(
                     borderRadius: const BorderRadius.only(
-                        topRight: Radius.circular(20),
+                        // topRight: Radius.circular(20),
                         bottomRight: Radius.circular(20)),
                     border: Border.all(color: Colors.white, width: 2),
                     color: const Color(0xFFF7F7F7)),
@@ -329,7 +331,8 @@ class Department extends StatelessWidget {
             ))
 
       );
-      }else{
+      }
+      else{
 
         listWD.add(
             Expanded(

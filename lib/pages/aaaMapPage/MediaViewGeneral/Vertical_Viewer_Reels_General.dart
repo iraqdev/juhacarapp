@@ -91,7 +91,7 @@ class _Vertical_Viewer_Reels_GeneraState extends State<Vertical_Viewer_Reels_Gen
 
   TextStyle textStyle1 = const TextStyle(
     color: Colors.white,
-    fontSize: 15,
+    fontSize: 12,
   );
 
 
@@ -103,7 +103,7 @@ class _Vertical_Viewer_Reels_GeneraState extends State<Vertical_Viewer_Reels_Gen
       child: const Text(
         'Cancel',
         style: TextStyle(
-          fontSize: 18,
+          fontSize: 14,
           color: Colors.black,
         ),
       ),
@@ -115,7 +115,7 @@ class _Vertical_Viewer_Reels_GeneraState extends State<Vertical_Viewer_Reels_Gen
       child: const Text(
         'Unsubscribe',
         style: TextStyle(
-          fontSize: 18,
+          fontSize: 14,
           color: Colors.black,
         ),
       ),
@@ -132,7 +132,7 @@ class _Vertical_Viewer_Reels_GeneraState extends State<Vertical_Viewer_Reels_Gen
     AlertDialog alert = AlertDialog(
       content: Text(
         'Unsubscribe from',//\n@${listCoreMainToReels[index].StoreId.toString()}?
-        style: const TextStyle(fontSize: 19),
+        style: const TextStyle(fontSize: 12),
       ),
       actions: [
         cancelButton,
@@ -584,7 +584,7 @@ class _Vertical_Viewer_Reels_GeneraState extends State<Vertical_Viewer_Reels_Gen
                         textAlign: TextAlign.right,
                         style: TextStyle(
                           color: Colors.white,
-                          fontSize: 18,
+                          fontSize: 12,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
@@ -608,7 +608,7 @@ class _Vertical_Viewer_Reels_GeneraState extends State<Vertical_Viewer_Reels_Gen
                         textAlign: TextAlign.right,
                         style: TextStyle(
                           color: Colors.white,
-                          fontSize: 18,
+                          fontSize: 12,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
@@ -632,7 +632,7 @@ class _Vertical_Viewer_Reels_GeneraState extends State<Vertical_Viewer_Reels_Gen
                         textAlign: TextAlign.right,
                         style: TextStyle(
                           color: Colors.white,
-                          fontSize: 18,
+                          fontSize: 12,
                           fontWeight: FontWeight.bold,
                         ),
                       ),

@@ -127,13 +127,13 @@ class SellCar extends StatelessWidget {
                     style: TextStyle(
                         decoration: TextDecoration.underline,
                         color: ColorsConstant.appBlue,
-                        fontSize: 15,
+                        fontSize: 12,
                         fontWeight: FontWeight.bold),
                   ),
                 ),
                   Text(
                     CategoriesTitle,
-                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20),
+                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12),
                 ),
               ],
             ),
