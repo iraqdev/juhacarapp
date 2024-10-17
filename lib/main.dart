@@ -380,8 +380,8 @@ class _MyAppState extends State<MyApp>   with WidgetsBindingObserver{
                 });
               case '/login':
                 // return MaterialPageRoute(builder: (context) => WhatsAppLoginSignup());
-                // return MaterialPageRoute(builder: (context) => LoginAIPage());
-              return MaterialPageRoute(builder: (context) => EditUserInfoPage());
+                return MaterialPageRoute(builder: (context) => LoginAIPage());
+              // return MaterialPageRoute(builder: (context) => EditUserInfoPage());
                 //EditUserInfoPage
               case '/LoginOtpScreen/:MobNum/:id':
                 final args = settings.arguments as LoginOtpScreen;

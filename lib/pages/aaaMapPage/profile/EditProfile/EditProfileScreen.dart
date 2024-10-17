@@ -1,50 +1,77 @@
 
-import 'package:juhacar/pages/aaaMapPage/profile/EditProfile/EditInfoMid/EditMyInfo.dart';
+
+
+
+
+
+import 'package:juhacar/MyToFromServer/MDbBasicInfo.dart';
+import 'package:juhacar/model/userapp.dart';
 import 'package:juhacar/provider/MyUsersApp_Provider.dart';
 import 'package:flutter/material.dart';
-import 'package:juhacar/styles.dart';
 import 'package:provider/provider.dart';
 
+
 import 'EditInfoMid/EditimageProfileScreen.dart';
-class EditProfileScreen extends StatelessWidget {
-    EditProfileScreen({Key? key}) : super(key: key);
+class EditProfileScreen extends StatefulWidget {
+  const EditProfileScreen({Key? key}) : super(key: key);
 
-//   @override
-//   Widget build(BuildContext context) {
-//     return Container(
-//
-//     );
-//   }
-// }
-//
-// class EditProfileScreen extends StatefulWidget {
-//   const EditProfileScreen({Key? key}) : super(key: key);
-//
-//   @override
-//   State<EditProfileScreen> createState() => _EditProfileScreenState();
-// }
-//
-// class _EditProfileScreenState extends State<EditProfileScreen> {
+  @override
+  State<EditProfileScreen> createState() =>
+      _EditProfileScreenState();
+}
 
-  // late MyUsersApp_Provider userBufferProviderX;
-  // late UserApp userApp;
+class _EditProfileScreenState extends State<EditProfileScreen> {
+  bool itsMostEditInfo = false; // Track if user needs to edit info
 
-  // XFile? _imageFile;
-  // @override
-  // void initState() {
-  //   super.initState();
-  //   // userBufferProviderX= Provider.of<MyUsersApp_Provider>(context, listen: false);
-  //   // userApp = userBufferProviderX.userApp;
-  // } // =
-  // Provider.of<MyUsersApp_Provider>(context, listen: false);
+  TextEditingController nameControl = TextEditingController();
+  FocusNode governorateFocusNode = FocusNode();
+  final GlobalKey _dropdownKey = GlobalKey();
 
+  void _openDropdown() {
+
+    // Simulate the dropdown opening by triggering the GestureDetector's onTap
+    GestureDetector? gestureDetector;
+    _dropdownKey.currentContext?.visitChildElements((element) {
+      if (element.widget is GestureDetector) {
+        gestureDetector = element.widget as GestureDetector?;
+      }
+    });
+
+    // Simulate the tap event to open the dropdown
+    gestureDetector?.onTap?.call();
+  }
+
+  @override
+  void initState() {
+    super.initState();
+
+    MyUsersApp_Provider myUsersApp_Provider =
+    Provider.of<MyUsersApp_Provider>(context, listen: false);
+
+    nameControl.text = myUsersApp_Provider.userApp.NameUser.toString();
+
+    // Listen for focus events on the governorate dropdown
+    governorateFocusNode.addListener(() {
+      if (governorateFocusNode.hasFocus) {
+        // Open the dropdown programmatically
+        _openDropdown();
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    governorateFocusNode.dispose();
+    nameControl.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
-        backgroundColor:Colors.white,
+                backgroundColor:Colors.white,
         appBar: AppBar(
           backgroundColor: Colors.white,
           automaticallyImplyLeading: false,
@@ -59,255 +86,91 @@ class EditProfileScreen extends StatelessWidget {
           ,
         ),
         body: SingleChildScrollView(
-          // يتيح للمحتوى التحرك عندما تظهر لوحة المفاتيح
           child: Padding(
-            padding: EdgeInsets.only(
-              bottom: MediaQuery.of(context).viewInsets.bottom, // Padding ديناميكي بناءً على لوحة المفاتيح
-            ),
+            padding: const EdgeInsets.symmetric(horizontal: 24.0),
             child: Column(
-              mainAxisAlignment: MainAxisAlignment.start,
-              crossAxisAlignment: CrossAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.center,
               children: [
+                SizedBox(height: 24),
                 EditimageProfileScreen(),
-                const SizedBox(
-                  height: 45,
-                ),
+                SizedBox(height: 32),
                 Consumer<MyUsersApp_Provider>(
                   builder: (context, cart, child) {
-                    return
-                      textAndTitle(title: "الاسم الكامل", subTitle:(cart.userApp.NameUser != null && cart.userApp.NameUser !=  cart.userApp.MobileUser) ? cart.userApp.NameUser : ""
-                        ,onPress: (){
-                          // editInfo==true?
-                          // showSnackBar(context, 'توجد عملية تحديث غير منتهية')
-                          //     :
-                        showModalBottomSheet<void>(
-                          context: context,
-                          isScrollControlled: true, // يتيح التحكم في التمرير بناءً على لوحة المفاتيح
-                          builder: (BuildContext context) {
-                            return Directionality(
-                              textDirection: TextDirection.rtl,
-                              child: Padding(
-                                padding: EdgeInsets.only(
-                                  bottom: MediaQuery.of(context)
-                                      .viewInsets
-                                      .bottom, // لتجنب التغطية من قبل لوحة المفاتيح
-                                ),
-                                child: Column(
-                                  mainAxisSize: MainAxisSize.min,
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: <Widget>[
-                                    // إضافة العنوان هنا
-                                    Container(
-                                      width: double.infinity,
-                                      padding: const EdgeInsets.all(16.0),
-                                      decoration: BoxDecoration(
-                                        color: Colors.blue, // لون خلفية العنوان
-                                        borderRadius: const BorderRadius.only(
-                                          topLeft: Radius.circular(15.0),
-                                          topRight: Radius.circular(15.0),
-                                        ),
-                                      ),
-                                      child: const Text(
-                                        "تعديل المعلومات",
-                                        style: TextStyle(
-                                          fontSize: 20,
-                                          color: Colors.white,
-                                          fontWeight: FontWeight.bold,
-                                        ),
-                                        textAlign: TextAlign.center,
-                                      ),
-                                    ),
-                                    // محتوى BottomSheet
-                                    Padding(
-                                      padding: const EdgeInsets.all(16.0),
-                                      child: Center(
-                                        child: EditMyInfo(fieldForEdit: 'NameUser'),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            );
+                    return Column(
+                      children: [
+                        TextField(
+                          controller: nameControl,
+                          decoration: InputDecoration(
+                            labelText: 'الاسم الكامل',
+                            hintText: 'مثال: محمد احمد',
+                            border: UnderlineInputBorder(),
+                          ),
+                          onEditingComplete: () {
+                            print(nameControl.text);
+                            cart.userApp.NameUser =nameControl.text;
+                            updateValue(context,cart.userApp);
+                            FocusScope.of(context).requestFocus(governorateFocusNode);
                           },
-                        );
-                    }
+                        ),
+                        SizedBox(height: 24),
+                        DropdownButtonFormField<String>(
+                          key: _dropdownKey,
+                          focusNode: governorateFocusNode,
+                          decoration: InputDecoration(
+                            labelText: 'المحافظة',
+                          ),
+                          items: [
+                            DropdownMenuItem(child: Text('اختيار محافظة', textDirection: TextDirection.rtl,style: TextStyle(fontWeight: FontWeight.w100),), value: 'اختيار محافظة', enabled: false, alignment: Alignment.centerRight),
+                            DropdownMenuItem(child: Text('بغداد', textDirection: TextDirection.rtl,style: TextStyle(fontWeight: FontWeight.bold),), value: 'بغداد', alignment: Alignment.centerRight),
+                            DropdownMenuItem(child: Text('البصرة', textDirection: TextDirection.rtl,style: TextStyle(fontWeight: FontWeight.bold),), value: 'البصرة', alignment: Alignment.centerRight),
+                            DropdownMenuItem(child: Text('نينوى', textDirection: TextDirection.rtl,style: TextStyle(fontWeight: FontWeight.bold),), value: 'نينوى', alignment: Alignment.centerRight),
+                            DropdownMenuItem(child: Text('أربيل', textDirection: TextDirection.rtl,style: TextStyle(fontWeight: FontWeight.bold),), value: 'أربيل', alignment: Alignment.centerRight),
+                            DropdownMenuItem(child: Text('السليمانية', textDirection: TextDirection.rtl,style: TextStyle(fontWeight: FontWeight.bold),), value: 'السليمانية', alignment: Alignment.centerRight),
+                            DropdownMenuItem(child: Text('دهوك', textDirection: TextDirection.rtl,style: TextStyle(fontWeight: FontWeight.bold),), value: 'دهوك', alignment: Alignment.centerRight),
+                            DropdownMenuItem(child: Text('كركوك', textDirection: TextDirection.rtl,style: TextStyle(fontWeight: FontWeight.bold),), value: 'كركوك', alignment: Alignment.centerRight),
+                            DropdownMenuItem(child: Text('صلاح الدين', textDirection: TextDirection.rtl,style: TextStyle(fontWeight: FontWeight.bold),), value: 'صلاح الدين', alignment: Alignment.centerRight),
+                            DropdownMenuItem(child: Text('ديالى', textDirection: TextDirection.rtl,style: TextStyle(fontWeight: FontWeight.bold),), value: 'ديالى', alignment: Alignment.centerRight),
+                            DropdownMenuItem(child: Text('الأنبار', textDirection: TextDirection.rtl,style: TextStyle(fontWeight: FontWeight.bold),), value: 'الأنبار', alignment: Alignment.centerRight),
+                            DropdownMenuItem(child: Text('بابل', textDirection: TextDirection.rtl,style: TextStyle(fontWeight: FontWeight.bold),), value: 'بابل', alignment: Alignment.centerRight),
+                            DropdownMenuItem(child: Text('كربلاء', textDirection: TextDirection.rtl,style: TextStyle(fontWeight: FontWeight.bold),), value: 'كربلاء', alignment: Alignment.centerRight),
+                            DropdownMenuItem(child: Text('النجف', textDirection: TextDirection.rtl,style: TextStyle(fontWeight: FontWeight.bold),), value: 'النجف', alignment: Alignment.centerRight),
+                            DropdownMenuItem(child: Text('القادسية', textDirection: TextDirection.rtl,style: TextStyle(fontWeight: FontWeight.bold),), value: 'القادسية', alignment: Alignment.centerRight),
+                            DropdownMenuItem(child: Text('المثنى', textDirection: TextDirection.rtl,style: TextStyle(fontWeight: FontWeight.bold),), value: 'المثنى', alignment: Alignment.centerRight),
+                            DropdownMenuItem(child: Text('ذي قار', textDirection: TextDirection.rtl,style: TextStyle(fontWeight: FontWeight.bold),), value: 'ذي قار', alignment: Alignment.centerRight),
+                            DropdownMenuItem(child: Text('ميسان', textDirection: TextDirection.rtl,style: TextStyle(fontWeight: FontWeight.bold),), value: 'ميسان', alignment: Alignment.centerRight),
+                            DropdownMenuItem(child: Text('واسط', textDirection: TextDirection.rtl,style: TextStyle(fontWeight: FontWeight.bold),), value: 'واسط', alignment: Alignment.centerRight),
+                          ],
+                          value: cart.userApp.RegionCode,
+                          onChanged: (value) {
+                            // setState(() {
+                              cart.userApp.RegionCode = value;
+                            // });
+                            updateValue(context,cart.userApp);
+                          },
+                        ),
+                      ],
                     );
                   },
                 ),
-                Consumer<MyUsersApp_Provider>(
-                  builder: (context, cart, child) {
-                    return  textAndTitle(title: "المحافظة", subTitle:cart.userApp.RegionCode != null ? cart.userApp.RegionCode : ""
-                        ,onPress: (){
-                          // editInfo==true?
-                          // showSnackBar(context, 'توجد عملية تحديث غير منتهية')
-                          //     :
-                          showModalBottomSheet<void>(
-                            context: context,
-                            builder: (BuildContext context) {
-                              return Directionality(
-                                textDirection: TextDirection.rtl,
-                                child:  Column(
-                                  mainAxisSize: MainAxisSize.min,
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: <Widget>[
-                                    // Header
-                                    Container(
-                                      width: double.infinity,
-                                      padding: const EdgeInsets.all(16.0),
-                                      decoration: BoxDecoration(
-                                        color: Colors.blue, // لون خلفية العنوان
-                                        borderRadius: const BorderRadius.only(
-                                          topLeft: Radius.circular(15.0),
-                                          topRight: Radius.circular(15.0),
-                                        ),
-                                      ),
-                                      child: const Text(
-                                        "تعديل المعلومات",
-                                        style: TextStyle(
-                                          fontSize: 20,
-                                          color: Colors.white,
-                                          fontWeight: FontWeight.bold,
-                                        ),
-                                        textAlign: TextAlign.center,
-                                      ),
-                                    ),
-                                    // Edit Info Content
-                                    Padding(
-                                      padding: const EdgeInsets.all(16.0),
-                                      child: Center(
-                                        child: EditMyInfo(fieldForEdit: 'RegionCode'),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              );
-                            },
-                          );
-                        }
-                        );
-                  },
-                ),
-                // Consumer<MyUsersApp_Provider>(
-                //   builder: (context, cart, child) {
-                //     return  textAndTitle(title: "FullAddress", subTitle:cart.userApp.FullAddress != null ? cart.userApp.FullAddress : ""
-                //         ,onPress: (){
-                //           // editInfo==true?
-                //           // showSnackBar(context, 'توجد عملية تحديث غير منتهية')
-                //           //     :
-                //           showModalBottomSheet<void>(
-                //             context: context,
-                //             builder: (BuildContext context) {
-                //               return Container(
-                //                 // height: 200,
-                //                 color: Colors.amber,
-                //                 child: Center(
-                //                   child:   EditMyInfo(fieldForEdit: 'FullAddress',),
-                //                 ),
-                //               );
-                //             },
-                //           );
-                //         }
-                //         );
+                // Spacer(),
+                // ElevatedButton(
+                //   onPressed: () {
+                //
+                //
                 //   },
+                //   style: ElevatedButton.styleFrom(
+                //     minimumSize: Size(double.infinity, 48),
+                //     backgroundColor: Colors.blue,
+                //   ),
+                //   child: Text(
+                //     itsMostEditInfo ? 'الرجاء إكمال المعلومات الشخصية' : 'تم إكمال التسجيل',
+                //     style: const TextStyle(
+                //       fontSize: 18,
+                //       color: Colors.white,
+                //     ),
+                //   ),
                 // ),
-                // Consumer<MyUsersApp_Provider>(
-                //   builder: (context, cart, child) {
-                //     print(cart.userApp.GenderUser);
-                //     print(cart.userApp.GenderUser);
-                //     return  textAndTitle(title: "Gender", subTitle:cart.userApp.GenderUser != null ? cart.userApp.GenderUser : ""
-                //         ,onPress: (){
-                //           // editInfo==true?
-                //           // showSnackBar(context, 'توجد عملية تحديث غير منتهية')
-                //           //     :
-                //           showModalBottomSheet<void>(
-                //             context: context,
-                //             builder: (BuildContext context) {
-                //               return Container(
-                //                 // height: 200,
-                //                 color: Colors.amber,
-                //                 child: Center(
-                //                   child:
-                //                   EditMyInfo(fieldForEdit: 'GenderUser',)
-                //                   // Column(
-                //                   //   mainAxisAlignment: MainAxisAlignment.center,
-                //                   //   mainAxisSize: MainAxisSize.min,
-                //                   //   children: <Widget>[
-                //                   //     const Text('Modal BottomSheet'),
-                //                   //     ElevatedButton(
-                //                   //       child: const Text('Close BottomSheet'),
-                //                   //       onPressed: () => Navigator.pop(context),
-                //                   //     ),
-                //                   //   ],
-                //                   // ),
-                //                 ),
-                //               );
-                //             },
-                //           );
-                //         }
-                //         );
-                //   },
-                // ),
-                // Consumer<MyUsersApp_Provider>(
-                //   builder: (context, cart, child) {
-                //     return  textAndTitle(title: "Phone number", subTitle:cart.userApp.MobileUser != null ? cart.userApp.MobileUser : ""
-                //         ,onPress: (){
-                //           showModalBottomSheet<void>(
-                //             context: context,
-                //             builder: (BuildContext context) {
-                //               return Container(
-                //                 // height: 200,
-                //                 color: Colors.amber,
-                //                 child: Center(
-                //                   child:
-                //                   Column(
-                //                     mainAxisAlignment: MainAxisAlignment.center,
-                //                     mainAxisSize: MainAxisSize.min,
-                //                     children: <Widget>[
-                //                       const Text('لايمكن تغيير الرقم'),
-                //                       ElevatedButton(
-                //                         child: const Text('عودة'),
-                //                         onPressed: () => Navigator.pop(context),
-                //                       ),
-                //                     ],
-                //                   ),
-                //                 ),
-                //               );
-                //             },
-                //           );
-                //         }
-                //         );
-                //   },
-                // ),
-                // Consumer<MyUsersApp_Provider>(
-                //   builder: (context, cart, child) {
-                //     return  textAndTitle(title: "Language", subTitle:cart.userApp.LangApp != null ? cart.userApp.LangApp : ""
-                //         ,onPress: (){
-                //           // editInfo==true?
-                //           // showSnackBar(context, 'توجد عملية تحديث غير منتهية')
-                //           //     :
-                //           showModalBottomSheet<void>(
-                //             context: context,
-                //             builder: (BuildContext context) {
-                //               return Container(
-                //                 // height: 200,
-                //                 color: Colors.amber,
-                //                 child: Center(
-                //                   child:
-                //                   EditMyInfo(fieldForEdit: 'LangApp',),
-                //                 ),
-                //               );
-                //             },
-                //           );
-                //         }
-                //         );
-                //   },
-                // ),
-               //userBufferProvider.userApp.NameUser),
-               //  textAndTitle(title: "Region", subTitle: "UnKown"),
-              //  textAndTitle(title: "Gender", subTitle: "UnKown"),
-                // textAndTitle(title: "Email", subTitle: userBufferProvider.userApp.EmailUser),
-                // textAndTitle(title: "Phone number", subTitle: userApp.MobileUser),
-                // textAndTitle(title: "Language", subTitle: "English"),
+                SizedBox(height: 24),
               ],
             ),
           ),
@@ -316,7 +179,7 @@ class EditProfileScreen extends StatelessWidget {
     );
   }
 
-  Widget textAndTitle({title, subTitle,onPress}) {
+  Widget textAndTitle({title, subTitle, onPress}) {
     return Column(
       mainAxisAlignment: MainAxisAlignment.start,
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -325,32 +188,29 @@ class EditProfileScreen extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Container(
-          margin: const EdgeInsets.symmetric(horizontal: 25),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.start,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                title,
-                style: const TextStyle(color: Colors.black, fontSize: 18),
+              margin: const EdgeInsets.symmetric(horizontal: 25),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    title,
+                    style: const TextStyle(color: Colors.black, fontSize: 14),
+                  ),
+                  const SizedBox(height: 2,),
+                  Text(
+                    subTitle,
+                    style: const TextStyle(color: Colors.black, fontSize: 14),
+                  ),
+                ],
               ),
-              const SizedBox(height: 2,),
-              Text(
-                subTitle,
-                style: const TextStyle(color: Colors.black, fontSize: 16),
-              ),
-            ],
-          ),
-        ),
+            ),
 
             IconButton(
-
-
-                onPressed: onPress
-
-            , icon:Icon(Icons.edit) )
-          ],),
-
+                onPressed: onPress,
+                icon: Icon(Icons.edit))
+          ],
+        ),
         const Divider(
           thickness: 2,
           color: Color(0xFF333533),
@@ -358,11 +218,15 @@ class EditProfileScreen extends StatelessWidget {
       ],
     );
   }
+  MDbBasicInfoFun mDbBasicInfoFun = MDbBasicInfoFun();
+  Future<void> updateValue(BuildContext context, UserApp UserAppFormData) async {
+    MyUsersApp_Provider  myUsersApp_Provider = Provider.of<MyUsersApp_Provider>(context, listen: false);
 
+    myUsersApp_Provider.setViewMainAddEdit(2,UserAppFormData);
+    bool retDataEdit =   await mDbBasicInfoFun.updateDocFun(UserApp.staticNameCollection(),UserAppFormData.id.toString(),UserAppFormData.toJsonWithOutImage(),myUsersApp_Provider.userApp.token.toString(),context);
 
-
-
-
-
-
+    if(retDataEdit==true){
+      myUsersApp_Provider.setViewMainAddEdit(0,UserAppFormData);
+    }
+  }
 }

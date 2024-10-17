@@ -108,9 +108,9 @@ class AuthService {
           String role = userApp.role!;
 
 
-          // Navigator.of(context).pushNamedAndRemoveUntil('/', (route) => false);
+          Navigator.of(context).pushNamedAndRemoveUntil('/', (route) => false);
           // Navigator.of(context).push(MaterialPageRoute(builder: (context)=>  CompleteRegistrationPage()));
-          Navigator.of(context).push(MaterialPageRoute(builder: (context)=>  EditUserInfoPage()));
+          // Navigator.of(context).push(MaterialPageRoute(builder: (context)=>  EditUserInfoPage()));
 //EditUserInfoPage
 
         },

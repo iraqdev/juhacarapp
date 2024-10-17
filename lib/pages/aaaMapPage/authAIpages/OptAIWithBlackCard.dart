@@ -18,13 +18,14 @@ class OptAIWithBlackCard extends StatefulWidget {
   State<OptAIWithBlackCard> createState() => _OptAIWithBlackCardState();
 }
 
-class _OptAIWithBlackCardState extends State<OptAIWithBlackCard> {
+class _OptAIWithBlackCardState extends State<OptAIWithBlackCard> with WidgetsBindingObserver {
 
-  final _otpPinFieldController = GlobalKey<OtpPinFieldState>();
+  // final _otpPinFieldController = GlobalKey<OtpPinFieldState>();
 
 
   late Timer _timer;
   bool _isLoading = false; // Add loading state
+  Key _otpPinFieldController = UniqueKey();
 
 
 
@@ -36,6 +37,7 @@ class _OptAIWithBlackCardState extends State<OptAIWithBlackCard> {
     super.initState();
     // _timer = Timer.periodic(const Duration(seconds: 1), Provider.of<OTPProvider>(context,listen: false).onTimerTick);
     _isLoading = false;
+    WidgetsBinding.instance.addObserver(this);
   }
 
 
@@ -45,7 +47,17 @@ class _OptAIWithBlackCardState extends State<OptAIWithBlackCard> {
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     super.dispose();
+  }
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      // When app is resumed, force rebuild the OTP field
+      setState(() {
+        _otpPinFieldController = UniqueKey();
+      });
+    }
   }
 
   final _formKey = GlobalKey<FormState>();
