@@ -20,8 +20,41 @@ import 'package:juhacar/ramiwork/app_constants/colorsConstant.dart';
 import 'package:juhacar/ramiwork/app_constants/image_links_constant.dart';
 import 'package:provider/provider.dart';
 import 'package:http/http.dart' as http;
-
+import 'package:intl/intl.dart' as intelM;
 import 'dart:convert';
+String formatDate(DateTime timestamp) {
+  // Arabic months in a list for conversion
+  const arabicMonths = [
+    'يناير',
+    'فبراير',
+    'مارس',
+    'ابريل',
+    'مايو',
+    'يونيو',
+    'يوليو',
+    'أغسطس',
+    'سبتمبر',
+    'أكتوبر',
+    'نوفمبر',
+    'ديسمبر'
+  ];
+
+  // Get current year
+  final currentYear = DateTime.now().year;
+
+  // Get day, month, and time parts
+  String day = intelM.DateFormat('d').format(timestamp);
+  String month = arabicMonths[timestamp.month - 1]; // Convert month to Arabic
+  String time = intelM.DateFormat('h:mm a', 'ar').format(timestamp); // Format time to Arabic (am/pm)
+
+  // If the notification is from a previous year, include the year
+  if (timestamp.year < currentYear) {
+    return '$day $month ${timestamp.year} في $time'; // Add the year
+  }
+
+  // Return the formatted string without the year if it's from the current year
+  return '$day $month في $time';
+}
 
 class ItemForuserTile extends StatelessWidget {
   final  MyUsersApp_Provider myUsersApp_Provider;
@@ -77,7 +110,7 @@ class ItemForuserTile extends StatelessWidget {
 
       },
       child: Container(
-        height: MediaQuery.of(context).size.height * 0.47,
+        height: MediaQuery.of(context).size.height * 0.49,
         width: MediaQuery.of(context).size.width * 0.98,
         margin: const EdgeInsets.symmetric(vertical: 10),
         padding: const EdgeInsets.symmetric(horizontal: 8),
@@ -146,14 +179,14 @@ class ItemForuserTile extends StatelessWidget {
                 Text(
                   NameOwner,
                   textDirection: TextDirection.rtl,
-                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
+                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12),
                 ),
                 Text(
-                  Fintil.DateFormat.yMMMMEEEEd().format(coreMainModel.DateCreated!) +
-                      ' | ' +
-                      coreMainModel.Index.toString(),
+                  //Fintil.DateFormat.yMMMMEEEEd().format(coreMainModel.DateCreated!)
+                      formatDate(coreMainModel.DateCreated!.toLocal()) +
+                      ' | ' + coreMainModel.Index.toString(),
                   textDirection: TextDirection.rtl,
-                  style: TextStyle(color: ColorsConstant.graniteGray2, height: 1.2, fontSize: 13),
+                  style: TextStyle(color: ColorsConstant.graniteGray2, height: 1.2, fontSize: 11),
                 ),
               ],
             ),
@@ -368,7 +401,7 @@ class ItemForuserTile extends StatelessWidget {
       alignment: Alignment.centerRight,
       child: Text(
         coreMainModel.Title.toString(),
-        style: TextStyle(color: Colors.black, fontSize: 16, fontWeight: FontWeight.bold),
+        style: TextStyle(color: Colors.black, fontSize: 12, fontWeight: FontWeight.bold),
       ),
     );
   }
@@ -383,7 +416,7 @@ class ItemForuserTile extends StatelessWidget {
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
         softWrap: false,
-        style: TextStyle(color: ColorsConstant.graniteGray, fontSize: 16, fontWeight: FontWeight.normal),
+        style: TextStyle(color: ColorsConstant.graniteGray, fontSize: 12, fontWeight: FontWeight.normal),
       ),
     );
   }
@@ -406,7 +439,7 @@ class ItemForuserTile extends StatelessWidget {
       child: Text(
         text,
         textDirection: TextDirection.rtl,
-        style: TextStyle(color: ColorsConstant.graniteGray, fontSize: 16, fontWeight: FontWeight.normal),
+        style: TextStyle(color: ColorsConstant.graniteGray, fontSize: 12, fontWeight: FontWeight.normal),
       ),
     );
   }
@@ -424,7 +457,7 @@ class ItemForuserTile extends StatelessWidget {
             child: Text(
               coreMainModel.Governorate.toString() ,
               textDirection: TextDirection.rtl,
-              style: TextStyle(color: ColorsConstant.graniteGray, fontSize: 16, fontWeight: FontWeight.normal),
+              style: TextStyle(color: ColorsConstant.graniteGray, fontSize: 12, fontWeight: FontWeight.normal),
             ),
           ),
           Text('|'),
@@ -434,7 +467,7 @@ class ItemForuserTile extends StatelessWidget {
             child: Text(
               coreMainModel.ShowPrice.toString() == 'private' ? 'السعر خاص' : coreMainModel.PriceVal.toString(),
               textDirection: TextDirection.rtl,
-              style: TextStyle(color: ColorsConstant.appRed, fontSize: 16, fontWeight: FontWeight.normal),
+              style: TextStyle(color: ColorsConstant.appRed, fontSize: 13, fontWeight: FontWeight.normal),
             ),
           ),
 
@@ -694,7 +727,8 @@ class ItemForuserTile extends StatelessWidget {
         // width: MediaQuery.of(context).size.width * 0.20,
         width: 78,
         height: 40,
-        margin: const EdgeInsets.all(5),
+        margin: const EdgeInsets.all(2),
+        // padding:const EdgeInsets.all(2),
         decoration: BoxDecoration(color: ColorsConstant.graniteGray.withOpacity(0.5),
           border: Border.all(color: Colors.grey),
           borderRadius: BorderRadius.circular(10),),

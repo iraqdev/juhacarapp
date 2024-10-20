@@ -19,15 +19,18 @@ import 'package:provider/provider.dart';
 
 
 class ShortVideos extends StatefulWidget {
-  const ShortVideos({Key? key}) : super(key: key);
+  final String  DepartmentId;
+  final String CategoryId;
+  const ShortVideos({Key? key, required this.DepartmentId, required this.CategoryId}) : super(key: key);
 
   @override
   _ShortVideosState createState() => _ShortVideosState();
 }
 
-class _ShortVideosState extends State<ShortVideos>  with AutomaticKeepAliveClientMixin{
-  @override
-  bool get wantKeepAlive => true;
+class _ShortVideosState extends State<ShortVideos>  //with AutomaticKeepAliveClientMixin
+{
+  // @override
+  // bool get wantKeepAlive => true;
 
 
    int haveReels=0;
@@ -38,14 +41,24 @@ class _ShortVideosState extends State<ShortVideos>  with AutomaticKeepAliveClien
 
    getDataShort(userProvider.userApp.token.toString());
   }
+   @override
+   void didUpdateWidget(covariant ShortVideos oldWidget) {
+     super.didUpdateWidget(oldWidget);
+
+     // Check if DepartmentId or CategoryId has changed
+     if (widget.DepartmentId != oldWidget.DepartmentId || widget.CategoryId != oldWidget.CategoryId) {
+       MyUsersApp_Provider userProvider = Provider.of<MyUsersApp_Provider>(context, listen: false);
+       getDataShort(userProvider.userApp.token.toString()); // Fetch new data when props change
+     }
+   }
   Future<void> getDataShort(String token) async {
     GRefreshWidget_provider gRefreshWidget_providerProv = Provider.of<GRefreshWidget_provider>(context, listen: false);
-    gRefreshWidget_providerProv.get_lReelsInCoreMainModel(token, 0, 2);
+    gRefreshWidget_providerProv.get_lReelsInCoreMainModel(token, 0, 30,widget.DepartmentId,widget.CategoryId);
   }
 
   @override
   Widget build(BuildContext context) {
-    super.build(context);
+    // super.build(context);
     // الحصول على أبعاد الشاشة
     double screenWidth = MediaQuery.of(context).size.width;
     double screenHeight = MediaQuery.of(context).size.height;
@@ -70,52 +83,57 @@ class _ShortVideosState extends State<ShortVideos>  with AutomaticKeepAliveClien
      */
     return
       Consumer<GRefreshWidget_provider>(
-          builder: (context,data,child) {
+          builder: (context,dataP,child) {
 
             return
               Column(
       children: [
-        data.lReelsInCoreMainModel.length>0?
-        Container(
-          margin: const EdgeInsets.only(left: 14, right: 14, top: 10),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              data.lReelsInCoreMainModel.length>5?
-              GestureDetector(
-                onTap:(){
-
-                },
-                child: Text(
-                  "عرض الكل",
-                  style: TextStyle(
-                      decoration: TextDecoration.underline,
-                      color: ColorsConstant.appBlue,
-                      fontSize: 12,
-                      fontWeight: FontWeight.bold),
-                ),
-              ):SizedBox.shrink(),
-              // Row(
-              //   children: [
-              //     const Text(
-              //       'المقاطع القصيرة',
-              //       style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12),
-              //     ),
-              //     Container(
-              //       margin: const EdgeInsets.all(5),
-              //       height: 20,
-              //       width: 20,
-              //       child: SvgPicture.asset(ImageLinksConstant.videoPlay,
-              //           fit: BoxFit.fitWidth),
-              //     ),
-              //   ],
-              // )
-            ],
-          ),
-        )
-        :
-        SizedBox.shrink(),
+        Padding(
+          padding: const EdgeInsets.symmetric(vertical:2.0),
+          child: SizedBox(height: 1,),
+        ),
+        // data.lReelsInCoreMainModel.length>0?
+        // Container(
+        //   margin: const EdgeInsets.only(left: 14, right: 14, top: 10),
+        //   child:
+        //   Row(
+        //     mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        //     crossAxisAlignment: CrossAxisAlignment.center,
+        //     children: [
+        //       data.lReelsInCoreMainModel.length>5?
+        //       GestureDetector(
+        //         onTap:(){
+        //
+        //         },
+        //         child: Text(
+        //           "عرض الكل",
+        //           style: TextStyle(
+        //               decoration: TextDecoration.underline,
+        //               color: ColorsConstant.appBlue,
+        //               fontSize: 12,
+        //               fontWeight: FontWeight.bold),
+        //         ),
+        //       ):SizedBox.shrink(),
+        //       // Row(
+        //       //   children: [
+        //       //     const Text(
+        //       //       'المقاطع القصيرة',
+        //       //       style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12),
+        //       //     ),
+        //       //     Container(
+        //       //       margin: const EdgeInsets.all(5),
+        //       //       height: 20,
+        //       //       width: 20,
+        //       //       child: SvgPicture.asset(ImageLinksConstant.videoPlay,
+        //       //           fit: BoxFit.fitWidth),
+        //       //     ),
+        //       //   ],
+        //       // )
+        //     ],
+        //   ),
+        // )
+        // :
+        // SizedBox.shrink(),
        // data.lReelsInCoreMainModel.length>0?
 
                     Directionality(
@@ -126,7 +144,7 @@ class _ShortVideosState extends State<ShortVideos>  with AutomaticKeepAliveClien
                       child: ListView.builder(
                         physics: const BouncingScrollPhysics(),
                         scrollDirection: Axis.horizontal,
-                        itemCount:  data.lReelsInCoreMainModel.length+1,
+                        itemCount:  dataP.lReelsInCoreMainModel.length+1,
                         itemBuilder: (context, index) {
 
                           return
@@ -157,6 +175,8 @@ class _ShortVideosState extends State<ShortVideos>  with AutomaticKeepAliveClien
                               Navigator.of(context).push(MaterialPageRoute(
                                 builder: (context) => Vertical_Viewer_Reels_Genera(
                                   // lcoreMainModel: data.lReelsInCoreMainModel,
+                                  DepartmentId:  widget.DepartmentId,
+                                  CategoryId:widget.CategoryId  ,
                                   startIndex: index-1,
                                 ),
                               ));
@@ -170,7 +190,7 @@ class _ShortVideosState extends State<ShortVideos>  with AutomaticKeepAliveClien
                                 borderRadius: BorderRadius.circular(10),
                                 image: DecorationImage(
                                   image: NetworkImage(
-                                    '$imageload${data.lReelsInCoreMainModel![index-1].ListMedia!.firstWhere((Felement) => Felement.ViewerType.toString() == 'Image').MediaPath!.filename.toString()}', // Ensure 'url' or relevant property is used correctly here.
+                                    '$imageload${dataP.lReelsInCoreMainModel![index-1].ListMedia!.firstWhere((Felement) => Felement.ViewerType.toString() == 'Image').MediaPath!.filename.toString()}', // Ensure 'url' or relevant property is used correctly here.
                                     headers: {
                                       'Content-Type': 'application/json; charset=UTF-8',
                                       'x-auth-token': userProvider.userApp.token.toString(),

@@ -110,7 +110,7 @@ class _AsjJuhaAddQuestionScreenState extends State<AsjJuhaAddQuestionScreen> {
       ListDepartment = gSpecialLocalDataProvider.listSettingDepartmentModel.toList();
 
     }
-   
+
 
     SettingDepartmentModel settingDepartmentModel = ListDepartment.firstWhere((test)=>test.Department.toString().trim()==coreMainModelFromData.DepartmentId.toString(),orElse: ()=>new SettingDepartmentModel.fromMap(SettingDepartmentModel.staticToJsonID()));
     _DepartmentSelected.text = settingDepartmentModel.DepartmentAr.toString();
@@ -1590,7 +1590,7 @@ bool checkStatusElement(){
     //CREATE INDEX idx_list_attributes ON public."CoreMainModel" USING GIN ("ListAttributes");
     setState(() {
       beginSave=true;
-    }); 
+    });
     try{
       if (AddEditMode == 1) {
         print('t 1');
@@ -1651,6 +1651,8 @@ bool checkStatusElement(){
           beginSave=false;
         });
       }
+
+      //begin send noti
       List<Map<String,dynamic>> desiredPropertiesAndValues = [];
       coreMainModelFromData.ListAttributes!.forEach((actionProAE){
         if(actionProAE.AProperty.toString().trim()=='MakeBrand' ||  actionProAE.AProperty.toString().trim()=='VehicleModel'   ){
@@ -1699,6 +1701,8 @@ bool checkStatusElement(){
       };
       SocketService  socketService = Provider.of<SocketService>(context, listen: false);
       socketService.socket.emit('HowInterestedASKJuha',data );
+
+      //end send
 
     }catch(exp){
       print(exp.toString());

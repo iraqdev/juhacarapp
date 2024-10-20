@@ -207,12 +207,14 @@ class MyCategoryContainer extends StatelessWidget {
           borderRadius: BorderRadius.circular(10),
         ),
         height: 35,
+        width: MediaQuery.of(context).size.width,
         child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          mainAxisAlignment: MainAxisAlignment.end,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             Container(
               margin: const EdgeInsets.symmetric(horizontal: 10),
+              width:40,
               child:
               itsSelect==true?
               Icon(Icons.circle,color: Colors.green,size: 20,)
@@ -225,25 +227,29 @@ class MyCategoryContainer extends StatelessWidget {
                 color: ColorsConstant.graniteGray,
               ),
             ),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.start,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                Text(
-                  text,
-                  style: TextStyle(
-                      color: ColorsConstant.myBlack2,
-                      fontWeight: FontWeight.w500,
-                      fontSize: 16),
-                ),
-                Padding(
+            Expanded(
+              child: Text(
+                text,
+                style: TextStyle(
+                    color: ColorsConstant.myBlack2,
+                    fontWeight: FontWeight.w500,
+                    fontSize: 12),
+                overflow: TextOverflow.fade, // Fade the text when overflowing
+                softWrap: false, // Prevent wrapping
+                maxLines: 1, // Ensure single-line display
+               textAlign: TextAlign.end,
+              ),
+            ),
+            SizedBox(
+              width: 62,
+              child: Padding(
                   padding: const EdgeInsets.all(4),
                   child:
                   Image.network(
                     //userApp.urlImageAvatar!['filename'].toString()
                     // '$imageload${"thumbnail"+storeModel.StroeLogoImg!['filename'].toString()}',
                     '$imageload${icon}',//storeModel.StroeLogoImg!['filename'].toString()}',
-                     loadingBuilder: (BuildContext context, Widget child,
+                    loadingBuilder: (BuildContext context, Widget child,
                         ImageChunkEvent? loadingProgress) {
                       if (loadingProgress == null) {
                         return child;
@@ -273,9 +279,8 @@ class MyCategoryContainer extends StatelessWidget {
 
 
                   )
-                ),
-              ],
-            )
+              ),
+            ),
           ],
         ),
       ),

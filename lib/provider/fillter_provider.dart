@@ -1,4 +1,5 @@
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:juhacar/model/generateMOd/AnyFilterModel.dart';
 import 'package:juhacar/model/generateMOd/searchDynModel.dart';
 import 'package:juhacar/model/juhacarModels/ATitlePropertyForAllAppModel.dart';
@@ -20,6 +21,31 @@ class DeclareBasicField {
   }
 }
 class FilterProvider extends ChangeNotifier {
+
+  String _departmentId = '';
+  String _categoryId = '';
+
+  String get departmentId => _departmentId;
+  String get categoryId => _categoryId;
+
+  // Method to update DepartmentId and CategoryId
+  void updateDepartmentAndCategory(String newDepartmentId, String newCategoryId) {
+    _departmentId = newDepartmentId;
+    _categoryId = newCategoryId;
+    print('PHDepartmentIdInner $departmentId');
+    print('PHCategoryIdInner $categoryId');
+    // // Use SchedulerBinding to notify after the frame is built
+    // if (SchedulerBinding.instance.schedulerPhase == SchedulerPhase.idle) {
+    //   // Directly notify if the scheduler is idle (safe to call)
+    //   notifyListeners();
+    // } else {
+      // Add a callback to notify once the frame is done building
+      WidgetsFlutterBinding.ensureInitialized().addPostFrameCallback((_) {
+        notifyListeners();
+      });
+    // }
+  }
+
   // List of property titles for all app models
   List<ATitlePropertyForAllAppModel> listATitlePropertyForAllAppModel = [];
 

@@ -77,14 +77,14 @@ class ItemForAdminTile extends StatelessWidget {
               Text(
                 coreMainModel.StoreName.toString(),
                 textDirection: TextDirection.rtl,
-                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12),
               ),
               Text(
                 Fintil.DateFormat.yMMMMEEEEd().format(coreMainModel.DateCreated!) +
                     ' | ' +
                     coreMainModel.Index.toString(),
                 textDirection: TextDirection.rtl,
-                style: TextStyle(color: ColorsConstant.graniteGray2, height: 1.2, fontSize: 14),
+                style: TextStyle(color: ColorsConstant.graniteGray2, height: 1.2, fontSize: 12),
               ),
             ],
           )
@@ -238,7 +238,7 @@ class ItemForAdminTile extends StatelessWidget {
       alignment: Alignment.centerRight,
       child: Text(
         coreMainModel.Title.toString(),
-        style: TextStyle(color: Colors.black, fontSize: 16, fontWeight: FontWeight.bold),
+        style: TextStyle(color: Colors.black, fontSize: 12, fontWeight: FontWeight.bold),
       ),
     );
   }
@@ -253,7 +253,7 @@ class ItemForAdminTile extends StatelessWidget {
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
         softWrap: false,
-        style: TextStyle(color: ColorsConstant.graniteGray, fontSize: 16, fontWeight: FontWeight.normal),
+        style: TextStyle(color: ColorsConstant.graniteGray, fontSize: 12, fontWeight: FontWeight.normal),
       ),
     );
   }
@@ -276,7 +276,7 @@ class ItemForAdminTile extends StatelessWidget {
       child: Text(
         text,
         textDirection: TextDirection.rtl,
-        style: TextStyle(color: ColorsConstant.graniteGray, fontSize: 16, fontWeight: FontWeight.normal),
+        style: TextStyle(color: ColorsConstant.graniteGray, fontSize: 12, fontWeight: FontWeight.normal),
       ),
     );
   }
@@ -294,7 +294,7 @@ class ItemForAdminTile extends StatelessWidget {
             child: Text(
               coreMainModel.Governorate.toString() ,
               textDirection: TextDirection.rtl,
-              style: TextStyle(color: ColorsConstant.graniteGray, fontSize: 20, fontWeight: FontWeight.normal),
+              style: TextStyle(color: ColorsConstant.graniteGray, fontSize: 12, fontWeight: FontWeight.normal),
             ),
           ),
           Text('|'),
@@ -304,7 +304,7 @@ class ItemForAdminTile extends StatelessWidget {
             child: Text(
               coreMainModel.ShowPrice.toString() == 'private' ? 'السعر خاص' : coreMainModel.PriceVal.toString(),
               textDirection: TextDirection.rtl,
-              style: TextStyle(color: ColorsConstant.appRed, fontSize: 20, fontWeight: FontWeight.normal),
+              style: TextStyle(color: ColorsConstant.appRed, fontSize: 12, fontWeight: FontWeight.normal),
             ),
           ),
 

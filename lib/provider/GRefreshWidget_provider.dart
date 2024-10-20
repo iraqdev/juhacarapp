@@ -1,5 +1,6 @@
 //refreshWidget_provider
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:juhacar/FunServices/CentralGetCOREWithTypeFilter.dart';
 import 'package:juhacar/MyToFromServer/MDbBasicInfo.dart';
 import 'package:juhacar/MyToFromServer/addQuery.dart';
@@ -30,9 +31,9 @@ class GRefreshWidget_provider extends ChangeNotifier {
   //CentralGetCOREWithTypeFilter().getShortsData(userProvider.userApp.token.toString())
   List<CoreMainModel> _lReelsInCoreMainModel = [];
   List<CoreMainModel>  get lReelsInCoreMainModel =>  _lReelsInCoreMainModel;
-  get_lReelsInCoreMainModel(String token ,int page,int limit) async {
+  get_lReelsInCoreMainModel(String token ,int page,int limit,[String DepartmentId='',String CategoryId='' ]) async {
     List<SearchDynModel>? textExpr = [];
-    SearchDynModel sdm2 = addToTextExpr(
+    SearchDynModel sdm1 = addToTextExpr(
       nameF: CoreMainModel.Status_ShowFN(),
       typeF: 'string',
       haveRange: false,
@@ -41,7 +42,7 @@ class GRefreshWidget_provider extends ChangeNotifier {
       opr2: '',
       valueF2: '',
     );
-    SearchDynModel sdm3 = addToTextExpr(
+    SearchDynModel sdm2 = addToTextExpr(
       nameF: CoreMainModel.ActionBackOfficeFN(),
       typeF: 'string',
       haveRange: false,
@@ -50,14 +51,47 @@ class GRefreshWidget_provider extends ChangeNotifier {
       opr2: '',
       valueF2: '',
     );
+    textExpr.add(sdm1);
     textExpr.add(sdm2);
-    textExpr.add(sdm3);
+    if(DepartmentId.isNotEmpty){
+      SearchDynModel sdm3 = addToTextExpr(
+        nameF: CoreMainModel.DepartmentIdFN(),
+        typeF: 'string',
+        haveRange: false,
+        opr1: '=',
+        valueF1: DepartmentId,
+        opr2: '',
+        valueF2: '',
+      );
+      textExpr.add(sdm3);
+    }
+    if(CategoryId.isNotEmpty) {
+      SearchDynModel sdm4 = addToTextExpr(
+        nameF: CoreMainModel.CategoryIdFN(),
+        typeF: 'string',
+        haveRange: false,
+        opr1: '=',
+        valueF1: CategoryId,
+        opr2: '',
+        valueF2: '',
+      );
+      textExpr.add(sdm4);
+    }
     if (_isLoading==true) return;
     _isLoading =true;
-    // _MyLReelsInCoreMainModel = [];
-    WidgetsBinding.instance.addPostFrameCallback((_) {
+    if (page == 0) {
+      _MyLReelsInCoreMainModel = [];
+    }
+    // Use SchedulerBinding to notify after the frame is built
+    if (SchedulerBinding.instance.schedulerPhase == SchedulerPhase.idle) {
+      // Directly notify if the scheduler is idle (safe to call)
       notifyListeners();
-    });
+    } else {
+      // Add a callback to notify once the frame is done building
+      SchedulerBinding.instance.addPostFrameCallback((_) {
+        notifyListeners();
+      });
+    }
     List<CoreMainModel> lReelsInCoreMainModelTmp =  await CentralGetCOREWithTypeFilter().getShortsData(token ,  page,  limit,textExpr);
     if(page>0){
         lReelsInCoreMainModelTmp.length>0? _lReelsInCoreMainModel.addAll(lReelsInCoreMainModelTmp.toList()):[];
@@ -66,10 +100,16 @@ class GRefreshWidget_provider extends ChangeNotifier {
     }
 
     _isLoading=false;
-    // Notify after the build phase is complete
-    WidgetsBinding.instance.addPostFrameCallback((_) {
+    // Use SchedulerBinding to notify after the frame is built
+    if (SchedulerBinding.instance.schedulerPhase == SchedulerPhase.idle) {
+      // Directly notify if the scheduler is idle (safe to call)
       notifyListeners();
-    });
+    } else {
+      // Add a callback to notify once the frame is done building
+      SchedulerBinding.instance.addPostFrameCallback((_) {
+        notifyListeners();
+      });
+    }
   }
 
   List<CoreMainModel> _MyLReelsInCoreMainModel = [];
@@ -78,10 +118,20 @@ class GRefreshWidget_provider extends ChangeNotifier {
   bool get isLoading=> _isLoading;
   get_MylReelsInCoreMainModel(String token ,int page,int limit, List<SearchDynModel>? textExpr) async {
     _isLoading =true;
-    // _MyLReelsInCoreMainModel = [];
-    WidgetsBinding.instance.addPostFrameCallback((_) {
+    // Clear existing reels if loading a fresh page
+    if (page == 0) {
+      _MyLReelsInCoreMainModel = [];
+    }
+    // Use SchedulerBinding to notify after the frame is built
+    if (SchedulerBinding.instance.schedulerPhase == SchedulerPhase.idle) {
+      // Directly notify if the scheduler is idle (safe to call)
       notifyListeners();
-    });
+    } else {
+      // Add a callback to notify once the frame is done building
+      SchedulerBinding.instance.addPostFrameCallback((_) {
+        notifyListeners();
+      });
+    }
     List<CoreMainModel> lReelsInCoreMainModelTmp =  await CentralGetCOREWithTypeFilter().getMyShortsData(token ,  page,  limit,textExpr);
     if(lReelsInCoreMainModelTmp.length>0){
       _MyLReelsInCoreMainModel =   lReelsInCoreMainModelTmp.toList();
@@ -95,10 +145,20 @@ class GRefreshWidget_provider extends ChangeNotifier {
       _MyLReelsInCoreMainModel = [];
     }
     _isLoading=false;
-    // Notify after the build phase is complete
-    WidgetsBinding.instance.addPostFrameCallback((_) {
+    // Use SchedulerBinding to notify after the frame is built
+    if (SchedulerBinding.instance.schedulerPhase == SchedulerPhase.idle) {
+      // Directly notify if the scheduler is idle (safe to call)
       notifyListeners();
-    });
+    } else {
+      // Add a callback to notify once the frame is done building
+      SchedulerBinding.instance.addPostFrameCallback((_) {
+        notifyListeners();
+      });
+    }
+    // // Notify after the build phase is complete
+    // // WidgetsBinding.instance.addPostFrameCallback((_) {
+    //   notifyListeners();
+    // // });
   }
 
   Future<void> AcceptRejectPending(BuildContext context,   String id,String token,String ActionBackOffice,String ActionBOMessage) async {

@@ -231,7 +231,7 @@ import GoogleMaps
             flexibleSpace: FlexibleSpaceBar(
               title: Text(
                 storeModel.TitleStore.toString(),
-                style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 20),
+                style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 14),
               ),
               background: StoreImageCover(),
             ),
@@ -1060,7 +1060,7 @@ class StoreSVGButton extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 8.0),
           child: Text(
             title,
-            style: TextStyle(fontSize: 18, color: Colors.black87),
+            style: TextStyle(fontSize: 12, color: Colors.black87),
           ),
         )
       ],
@@ -1130,7 +1130,7 @@ class StoreStatisticsHeaderInfo extends StatelessWidget {
                         "4.5",
                         style: TextStyle(
                             color: Colors.black,
-                            fontSize: 20,
+                            fontSize: 12,
                             fontWeight: FontWeight.bold),
                       ),
                     ],
@@ -1159,7 +1159,7 @@ class StoreStatisticsHeaderInfo extends StatelessWidget {
                     "120 k",
                     style: TextStyle(
                         color: Colors.black,
-                        fontSize: 20,
+                        fontSize: 12,
                         fontWeight: FontWeight.bold),
                   ),
                   const SizedBox(
@@ -1186,7 +1186,7 @@ class StoreStatisticsHeaderInfo extends StatelessWidget {
                     "234 k",
                     style: TextStyle(
                         color: Colors.black,
-                        fontSize: 20,
+                        fontSize: 12,
                         fontWeight: FontWeight.bold),
                   ),
                   const SizedBox(

@@ -47,9 +47,9 @@ void  AddASKFunServicesG(BuildContext context, int AddEditMode,CoreMainModel cor
      coreMainModel.ListAttributes=[];
 
 
-     coreMainModel.Governorate = ASKGovernorate;
+     coreMainModel.Governorate = myUsersApp_Provider.userApp.role.toString()=='store'?storeModel.StoreGovernorate:myUsersApp_Provider.userApp.RegionCode;
      coreMainModel.Address_location='';
-     coreMainModel.Phone_Contact=ASKMob1WhatsApp;
+     coreMainModel.Phone_Contact=myUsersApp_Provider.userApp.role.toString()=='store'?storeModel.StoreMob1WhatsApp:myUsersApp_Provider.userApp.MobileUser;
    }
     generalProvider.setViewCoreMainModelAddEdit(AddEditMode, coreMainModel);
     Navigator.of(context).pushNamed('/AskJJuhaAddQuestionScreen');

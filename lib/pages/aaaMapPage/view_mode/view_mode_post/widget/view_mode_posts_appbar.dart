@@ -12,6 +12,7 @@ import 'package:juhacar/pages/aaaMapPage/FilterStageDir/otherFilter/PriceFiltter
 import 'package:juhacar/pages/aaaMapPage/FilterStageDir/otherFilter/StoreSelector.dart';
 import 'package:juhacar/pages/aaaMapPage/FilterStageDir/otherFilter/TwoDateWid.dart';
 import 'package:juhacar/provider/GCoreMainProvider.dart';
+import 'package:juhacar/provider/GRefreshWidget_provider.dart';
 import 'package:juhacar/provider/GSpecialLocalData_Provider.dart';
 import 'package:juhacar/provider/GeneralProvider_provider.dart';
 import 'package:juhacar/provider/MyUsersApp_Provider.dart';
@@ -70,9 +71,13 @@ class _ViewModePostsAppBarState extends State<ViewModePostsAppBar> {
               if(!(myUsersApp_Provider.userApp.role.toString()=='developer' || myUsersApp_Provider.userApp.role.toString()=='FullAdmin'))
               IconButton(
                   onPressed: () {
-                    if(!(myUsersApp_Provider.userApp.role.toString()=='developer' || myUsersApp_Provider.userApp.role.toString()=='FullAdmin'))
-                    Navigator.pop(context);
-                  },
+                    if(!(myUsersApp_Provider.userApp.role.toString()=='developer' || myUsersApp_Provider.userApp.role.toString()=='FullAdmin')) {
+                      GRefreshWidget_provider gRefreshWidget_providerProv =   Provider.of<GRefreshWidget_provider>(context, listen: false);
+
+                      gRefreshWidget_providerProv.get_lReelsInCoreMainModel(myUsersApp_Provider.userApp.token.toString(), 0, 30);
+                      Navigator.pop(context);
+                      }
+                    },
                   icon: Icon(
                     Icons.arrow_back,
                     color: ColorsConstant.graniteGray,

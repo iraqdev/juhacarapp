@@ -8,7 +8,9 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:juhacar/FunServices/sendWhatsAppMessage.dart';
+import 'package:juhacar/MyToFromServer/addQuery.dart';
 import 'package:juhacar/constants/global_variables.dart';
+import 'package:juhacar/model/generateMOd/searchDynModel.dart';
 import 'package:juhacar/model/juhacarModels/CoreMainModel.dart';
 import 'package:juhacar/model/juhacarModels/CoreMediaTable.dart';
 import 'package:juhacar/model/juhacarModels/CoreReactUserModel.dart';
@@ -24,6 +26,7 @@ import 'package:juhacar/provider/GCoreMainProvider.dart';
 import 'package:juhacar/provider/GRefreshWidget_provider.dart';
 import 'package:juhacar/provider/GSpecialLocalData_Provider.dart';
 import 'package:juhacar/provider/MyUsersApp_Provider.dart';
+import 'package:juhacar/provider/fillter_provider.dart';
 import 'package:juhacar/ramiwork/app_constants/image_links_constant.dart';
 import 'package:juhacar/ramiwork/app_constants/localData.dart';
 import 'package:juhacar/ramiwork/screen/reels/camera_reels_screen.dart';
@@ -37,9 +40,12 @@ class Vertical_Viewer_Reels_Genera extends StatefulWidget {
 
   final int startIndex;
 
+  final String  DepartmentId;
+  final String CategoryId;
+
   const Vertical_Viewer_Reels_Genera(
       {Key? key,
-        required this.startIndex})
+        required this.startIndex, required this.DepartmentId, required this.CategoryId})
       : super(key: key);
 
   @override
@@ -61,7 +67,7 @@ class _Vertical_Viewer_Reels_GeneraState extends State<Vertical_Viewer_Reels_Gen
     // استدعاء مزود البيانات لتحميل المزيد من الريلز
     GRefreshWidget_provider gRefreshWidget_providerProv = Provider.of<GRefreshWidget_provider>(context, listen: false);
     print(gRefreshWidget_providerProv.lReelsInCoreMainModel.length);
-    gRefreshWidget_providerProv.get_lReelsInCoreMainModel(token, gRefreshWidget_providerProv.lReelsInCoreMainModel.length, 2);
+    gRefreshWidget_providerProv.get_lReelsInCoreMainModel(token, gRefreshWidget_providerProv.lReelsInCoreMainModel.length, 2,widget.DepartmentId,widget.CategoryId);
 
   }
   @override
@@ -576,16 +582,22 @@ class _Vertical_Viewer_Reels_GeneraState extends State<Vertical_Viewer_Reels_Gen
                         color: Colors.black.withOpacity(0.4)),
                     child: Padding(
                       padding: EdgeInsets.symmetric(horizontal: 8),
-                      child: Text(
-                        gSpecialLocalDataProvider.ListSettingDepartmentModel.firstWhere((elementDepartment) => elementDepartment.Department.toString()== listCoreMainToReels[index].DepartmentId.toString(),orElse: ()=> new SettingDepartmentModel.fromMap(SettingDepartmentModel.staticToJsonID())).DepartmentAr.toString(),
-                        // widget.coreMainModel.CategoryId
-                        //     .toString(),
-                        textDirection: TextDirection.rtl,
-                        textAlign: TextAlign.right,
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 12,
-                          fontWeight: FontWeight.bold,
+                      child: GestureDetector(
+                        onTap: (){
+                          goToViewModeStageDepartment(context,listCoreMainToReels[index].DepartmentId.toString(),gSpecialLocalDataProvider.ListSettingDepartmentModel.firstWhere((elementDepartment) => elementDepartment.Department.toString()== listCoreMainToReels[index].DepartmentId.toString(),orElse: ()=> new SettingDepartmentModel.fromMap(SettingDepartmentModel.staticToJsonID())).DepartmentAr.toString());
+                          //goToViewModeStageCategory
+                        },
+                        child: Text(
+                          gSpecialLocalDataProvider.ListSettingDepartmentModel.firstWhere((elementDepartment) => elementDepartment.Department.toString()== listCoreMainToReels[index].DepartmentId.toString(),orElse: ()=> new SettingDepartmentModel.fromMap(SettingDepartmentModel.staticToJsonID())).DepartmentAr.toString(),
+                          // widget.coreMainModel.CategoryId
+                          //     .toString(),
+                          textDirection: TextDirection.rtl,
+                          textAlign: TextAlign.right,
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 12,
+                            fontWeight: FontWeight.bold,
+                          ),
                         ),
                       ),
                     ),
@@ -600,16 +612,27 @@ class _Vertical_Viewer_Reels_GeneraState extends State<Vertical_Viewer_Reels_Gen
                         color: Colors.black.withOpacity(0.4)),
                     child: Padding(
                       padding: EdgeInsets.symmetric(horizontal: 8),
-                      child: Text(
-                        gSpecialLocalDataProvider.ListSettingCategoriesModel.firstWhere((elementDepartment) => elementDepartment.Categories.toString()== listCoreMainToReels[index].CategoryId.toString(),orElse: ()=> new SettingCategoriesModel.fromMap(SettingCategoriesModel.staticToJsonID())).CategoriesAr.toString(),
-                        // widget.coreMainModel.CategoryId
-                        //     .toString(),
-                        textDirection: TextDirection.rtl,
-                        textAlign: TextAlign.right,
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 12,
-                          fontWeight: FontWeight.bold,
+                      child: GestureDetector(
+                        onTap: (){
+                          goToViewModeStageCategory(context,
+                              listCoreMainToReels[index].DepartmentId.toString(),
+                              listCoreMainToReels[index].CategoryId.toString(),
+                            gSpecialLocalDataProvider.ListSettingCategoriesModel.firstWhere((elementDepartment) => elementDepartment.Categories.toString()== listCoreMainToReels[index].CategoryId.toString(),orElse: ()=> new SettingCategoriesModel.fromMap(SettingCategoriesModel.staticToJsonID())).CategoriesAr.toString(),
+
+                          );
+                          //goToViewModeStageCategory
+                        },
+                        child: Text(
+                          gSpecialLocalDataProvider.ListSettingCategoriesModel.firstWhere((elementDepartment) => elementDepartment.Categories.toString()== listCoreMainToReels[index].CategoryId.toString(),orElse: ()=> new SettingCategoriesModel.fromMap(SettingCategoriesModel.staticToJsonID())).CategoriesAr.toString(),
+                          // widget.coreMainModel.CategoryId
+                          //     .toString(),
+                          textDirection: TextDirection.rtl,
+                          textAlign: TextAlign.right,
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 12,
+                            fontWeight: FontWeight.bold,
+                          ),
                         ),
                       ),
                     ),
@@ -845,6 +868,181 @@ class _Vertical_Viewer_Reels_GeneraState extends State<Vertical_Viewer_Reels_Gen
       ],
     );
   }
+
+  void goToViewModeStageAI(BuildContext context, String id, String name) {
+    // Get the necessary providers
+    final gSpecialLocalDataProvider = Provider.of<GSpecialLocalDataProvider>(context, listen: false);
+    final filterProvider = Provider.of<FilterProvider>(context, listen: false);
+
+    // Prepare the filter expression based on department or category
+    List<SearchDynModel>? textExpr = [];
+
+    if (id.isNotEmpty) {
+      // Add department or category filter
+      SearchDynModel sdm = addToTextExpr(
+        nameF: id.contains("Department") ? CoreMainModel.DepartmentIdFN() : CoreMainModel.CategoryIdFN(),
+        typeF: 'string',
+        haveRange: false,
+        opr1: '=',
+        valueF1: id,
+        opr2: '',
+        valueF2: '',
+      );
+      textExpr.add(sdm);
+    }
+
+    // Set additional filters (e.g., show only online and non-rejected posts)
+    SearchDynModel sdmShowOnline = addToTextExpr(
+      nameF: CoreMainModel.Status_ShowFN(),
+      typeF: 'string',
+      haveRange: false,
+      opr1: '=',
+      valueF1: 'online',
+      opr2: '',
+      valueF2: '',
+    );
+    textExpr.add(sdmShowOnline);
+
+    SearchDynModel sdmNotRejected = addToTextExpr(
+      nameF: CoreMainModel.ActionBackOfficeFN(),
+      typeF: 'string',
+      haveRange: false,
+      opr1: '!=',
+      valueF1: 'reject',
+      opr2: '',
+      valueF2: '',
+    );
+    textExpr.add(sdmNotRejected);
+
+    // Set the filter expression in the FilterProvider
+    filterProvider.setOtherExpr(1, textExpr, []);
+
+    // Navigate to the View Mode with the applied filters
+    Navigator.of(context).pushNamed('/viewmode');
+  }
+
+  goToViewModeStageDepartment(BuildContext context, String department,String departmentAr) {
+    final  gSpecialLocalDataProvider = Provider.of<GSpecialLocalDataProvider>(context, listen: false);
+
+
+    FilterProvider filterProvider = Provider.of<FilterProvider>(context, listen: false);
+    List<SearchDynModel>? textExpr =  [];
+    SearchDynModel sdm =   addToTextExpr(
+      nameF: CoreMainModel.DepartmentIdFN(),
+      typeF: 'string',
+      haveRange: false,
+      opr1: '=',
+      valueF1: department.toString(),
+      opr2: '',
+      valueF2: '',
+    );
+
+    textExpr.removeWhere((element) => element.nameF ==  CoreMainModel.DepartmentIdFN());
+    textExpr.add(sdm);
+    SearchDynModel sdm3 = addToTextExpr(
+      nameF: CoreMainModel.Status_ShowFN(),
+      typeF: 'string',
+      haveRange: false,
+      opr1: '=',
+      valueF1: 'online',
+      opr2: '',
+      valueF2: '',
+    );
+    textExpr.removeWhere((element) => element.nameF ==  CoreMainModel.Status_ShowFN());
+    textExpr.add(sdm3);
+
+    SearchDynModel sdm4 = addToTextExpr(
+      nameF: CoreMainModel.ActionBackOfficeFN(),
+      typeF: 'string',
+      haveRange: false,
+      opr1: '!=',
+      valueF1: 'reject',
+      opr2: '',
+      valueF2: '',
+    );
+    textExpr.removeWhere((element) => element.nameF ==  CoreMainModel.ActionBackOfficeFN());
+    textExpr.add(sdm4);
+    List<DeclareBasicField> listDeclareBasicField =[];
+    listDeclareBasicField.add(new DeclareBasicField(typeProperty:CoreMainModel.DepartmentIdFN(),idProperty: department,titleProperty: departmentAr,Lock:false,indexProperty:0));
+    List<SettingCategoriesModel> listCategoriesAvailable = gSpecialLocalDataProvider.ListSettingCategoriesModel.where((test)=>test.DepartmentId.toString()==department.toString()).toList();
+    filterProvider.setListCategoriesAvailable(listCategoriesAvailable);
+    filterProvider.setOtherExpr(1, textExpr,listDeclareBasicField);
+
+    Navigator.of(context).pushNamed('/viewmode');
+  }
+  goToViewModeStageCategory(BuildContext context,String DepartmentId,String Categories,String  CategoriesTitle) {
+    FilterProvider filterProvider = Provider.of<FilterProvider>(context, listen: false);
+    List<SearchDynModel>? textExpr =  [];
+
+
+    final gSpecialLocalDataProvider = Provider.of<GSpecialLocalDataProvider>(context, listen: false);
+    String departmentAr='';
+    String department='';
+    gSpecialLocalDataProvider.ListSettingDepartmentModel.forEach((elementDepartment){
+      if(elementDepartment.Department.toString()==DepartmentId.toString()){
+        // print('found it');
+        departmentAr = elementDepartment.DepartmentAr.toString();
+        department =elementDepartment.Department.toString();
+        SearchDynModel sdm =   addToTextExpr(
+          nameF: CoreMainModel.DepartmentIdFN(),
+          typeF: 'string',
+          haveRange: false,
+          opr1: '=',
+          valueF1: elementDepartment.Department.toString(),
+          opr2: '',
+          valueF2: '',
+        );
+
+        textExpr.removeWhere((element) => element.nameF ==  CoreMainModel.DepartmentIdFN());
+        textExpr.add(sdm);
+      }
+    });
+    SearchDynModel sdm2 =   addToTextExpr(
+      nameF: CoreMainModel.CategoryIdFN(),
+      typeF: 'string',
+      haveRange: false,
+      opr1: '=',
+      valueF1: Categories.toString(),
+      opr2: '',
+      valueF2: '',
+    );
+
+    textExpr.removeWhere((element) => element.nameF ==  CoreMainModel.CategoryIdFN());
+    textExpr.add(sdm2);
+
+    SearchDynModel sdm3 = addToTextExpr(
+      nameF: CoreMainModel.Status_ShowFN(),
+      typeF: 'string',
+      haveRange: false,
+      opr1: '=',
+      valueF1: 'online',
+      opr2: '',
+      valueF2: '',
+    );
+    textExpr.removeWhere((element) => element.nameF ==  CoreMainModel.Status_ShowFN());
+    textExpr.add(sdm3);
+    SearchDynModel sdm4 = addToTextExpr(
+      nameF: CoreMainModel.ActionBackOfficeFN(),
+      typeF: 'string',
+      haveRange: false,
+      opr1: '!=',
+      valueF1: 'reject',
+      opr2: '',
+      valueF2: '',
+    );
+    textExpr.removeWhere((element) => element.nameF ==  CoreMainModel.ActionBackOfficeFN());
+    textExpr.add(sdm4);
+    //String typeProperty,String IDp,String Titlep
+    List<DeclareBasicField> listDeclareBasicField =[];
+    listDeclareBasicField.add(new DeclareBasicField(typeProperty:CoreMainModel.DepartmentIdFN(),idProperty: department,titleProperty: departmentAr,Lock:false,indexProperty:0));
+    listDeclareBasicField.add(new DeclareBasicField(typeProperty:CoreMainModel.CategoryIdFN(),idProperty: Categories,titleProperty: CategoriesTitle));
+    List<SettingCategoriesModel> listCategoriesAvailable =[];// gSpecialLocalDataProvider.ListSettingCategoriesModel.where((test)=>test.DepartmentId.toString()==department.toString()).toList();
+    filterProvider.setListCategoriesAvailable(listCategoriesAvailable);
+    filterProvider.setOtherExpr(1, textExpr,listDeclareBasicField);
+
+    Navigator.of(context).pushNamed('/viewmode');
+  }
+
 }
 
 class SpinKitSpinningLines {}

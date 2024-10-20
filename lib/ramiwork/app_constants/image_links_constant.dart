@@ -8,7 +8,9 @@ class ImageLinksConstant {
   static String logoforlogin = 'assets/icons/logoforlogin.svg';
 
   //logoforlogin.svg
-  static String msg = 'assets/icons/msg.svg';
+
+  static String siquaradd = './assets/icons/siquaradd.svg';
+  static String msg = './assets/icons/msg.svg';
   static String microphone = 'assets/icons/microphone.svg';
   static String search = 'assets/icons/search.svg';
   static String iraqFlag = './assets/icons/iraqFlag.svg';
@@ -18,6 +20,13 @@ class ImageLinksConstant {
   static String engine3Image = './assets/icons/engine3.png';
   static String marketingImage = './assets/icons/Marketing.png';
   static String brakeDiscs = './assets/icons/brakeDiscs.png';
+
+
+  static String sparePart = './assets/icons/partapp/sparePart.svg';
+  static String centerService = './assets/icons/partapp/centerService.svg';
+  static String accessories = './assets/icons/partapp/accessories.svg';
+  static String sellCar = './assets/icons/partapp/sellCar.svg';
+
   static String carService = './assets/icons/carService.png';
   static String lease = './assets/icons/lease.png';
   static String carex = './assets/icons/carex.png';

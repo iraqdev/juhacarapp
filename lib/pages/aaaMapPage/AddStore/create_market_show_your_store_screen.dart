@@ -53,6 +53,7 @@ class _CreateMarketShowYourStoreScreenState
 
     AddEditMode = generalProvider.viewStoresModelAddEdit;
     print(storeModel.TitleStore);
+    print('$imageload${storeModel.StroeLogoImg!.filename.toString()}');
 //
   }
 

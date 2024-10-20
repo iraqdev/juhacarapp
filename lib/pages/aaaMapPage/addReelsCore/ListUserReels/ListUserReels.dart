@@ -40,9 +40,7 @@ class _ListuserreelsState extends State<Listuserreels>
     getDataMyShort(userProvider.userApp.token.toString());
   }
 
-  Future<void> getDataMyShort(
-    String token,
-  ) async {
+  Future<void> getDataMyShort(String token) async {
     List<SearchDynModel>? textExpr = [];
     SearchDynModel sdm1 = addToTextExpr(
       nameF: CoreMainModel.JustReelFN(),
@@ -81,7 +79,8 @@ class _ListuserreelsState extends State<Listuserreels>
     textExpr.add(sdm1);
     textExpr.add(sdm2);
     GRefreshWidget_provider gRefreshWidget_providerProv =   Provider.of<GRefreshWidget_provider>(context, listen: false);
-    gRefreshWidget_providerProv.get_MylReelsInCoreMainModel(token, 0, 15, textExpr);
+    gRefreshWidget_providerProv.get_MylReelsInCoreMainModel(token, 0, 30, textExpr);
+    // gRefreshWidget_providerProv.get_lReelsInCoreMainModel(myUsersApp_Provider.userApp.token.toString(), 0, 30);
     // futureShortVideosData = CentralGetCOREWithTypeFilter().getShortsData(userProvider.userApp.token.toString());
   }
 
@@ -126,6 +125,9 @@ class _ListuserreelsState extends State<Listuserreels>
           ),
           IconButton(
             onPressed: () {
+              GRefreshWidget_provider gRefreshWidget_providerProv =   Provider.of<GRefreshWidget_provider>(context, listen: false);
+
+              gRefreshWidget_providerProv.get_lReelsInCoreMainModel(userProvider.userApp.token.toString(), 0, 30);
               Navigator.of(context).pop();
             },
             icon: const Icon(

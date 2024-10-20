@@ -199,11 +199,43 @@ setState(() {
   }
 
   Future<void> getDataMyShort(String token,) async {
-
-    List<SearchDynModel>? textExpr =  [];
-    SearchDynModel sdm1 =   addToTextExpr(
+    //
+    // List<SearchDynModel>? textExpr =  [];
+    // SearchDynModel sdm1 =   addToTextExpr(
+    //   nameF: CoreMainModel.JustReelFN(),
+    //   typeF: 'bool',
+    //   haveRange: false,
+    //   opr1: '=',
+    //   valueF1: true,
+    //   opr2: '',
+    //   valueF2: '',
+    // );
+    // // bool showAction=false;
+    // String role = myUsersApp_Provider.userApp.role.toString();
+    // String idOwnerUser = role=='store'? myUsersApp_Provider.userApp.StoreID.toString():myUsersApp_Provider.userApp.id.toString();
+    // String nameF = role=='store'? CoreMainModel.StoreIdFN():CoreMainModel.UserIdFN();
+    // // String idOwnerCore = role=='store'?coreMainModel.StoreID.toString():coreMainModel.UserId.toString();
+    // // if(idOwnerCore==idOwnerUser){
+    // //   showAction=true;
+    // // }
+    // SearchDynModel sdm2 =   addToTextExpr(
+    //   nameF:nameF,
+    //   typeF: 'string',
+    //   haveRange: false,
+    //   opr1: '=',
+    //   valueF1: idOwnerUser,
+    //   opr2: '',
+    //   valueF2: '',
+    // );
+    //
+    // textExpr.removeWhere((element) => element.nameF ==  CoreMainModel.JustReelFN());
+    // textExpr.removeWhere((element) => element.nameF ==  nameF);
+    // textExpr.add(sdm1);
+    // textExpr.add(sdm2);
+    List<SearchDynModel>? textExpr = [];
+    SearchDynModel sdm1 = addToTextExpr(
       nameF: CoreMainModel.JustReelFN(),
-      typeF: 'bool',
+      typeF: 'boolean',
       haveRange: false,
       opr1: '=',
       valueF1: true,
@@ -212,14 +244,16 @@ setState(() {
     );
     // bool showAction=false;
     String role = myUsersApp_Provider.userApp.role.toString();
-    String idOwnerUser = role=='store'? myUsersApp_Provider.userApp.StoreID.toString():myUsersApp_Provider.userApp.id.toString();
-    String nameF = role=='store'? CoreMainModel.StoreIdFN():CoreMainModel.UserIdFN();
+    String idOwnerUser = role == 'store'
+        ? myUsersApp_Provider.userApp.StoreID.toString()
+        : myUsersApp_Provider.userApp.id.toString();
+    String nameF =  role == 'store' ? CoreMainModel.StoreIdFN() : CoreMainModel.UserIdFN();
     // String idOwnerCore = role=='store'?coreMainModel.StoreID.toString():coreMainModel.UserId.toString();
     // if(idOwnerCore==idOwnerUser){
     //   showAction=true;
     // }
-    SearchDynModel sdm2 =   addToTextExpr(
-      nameF:nameF,
+    SearchDynModel sdm2 = addToTextExpr(
+      nameF: nameF,
       typeF: 'string',
       haveRange: false,
       opr1: '=',
@@ -228,15 +262,16 @@ setState(() {
       valueF2: '',
     );
 
-    textExpr.removeWhere((element) => element.nameF ==  CoreMainModel.JustReelFN());
-    textExpr.removeWhere((element) => element.nameF ==  nameF);
+    textExpr.removeWhere((element) => element.nameF == CoreMainModel.JustReelFN());
+    textExpr.removeWhere((element) => element.nameF == nameF);
+    print(sdm1);
+    print(sdm2);
+
     textExpr.add(sdm1);
     textExpr.add(sdm2);
 
-
     gRefreshWidget_providerProv.get_MylReelsInCoreMainModel(token, 0, 30,textExpr);
-    gRefreshWidget_providerProv.get_lReelsInCoreMainModel(myUsersApp_Provider.userApp.token.toString(), 0, 30);
-    // futureShortVideosData = CentralGetCOREWithTypeFilter().getShortsData(myUsersApp_Provider.userApp.token.toString());
+
   }
 
   List<Widget> get BuildDepartmentWid {
@@ -1032,7 +1067,7 @@ print(ListCategories.length.toString());
         print('t 2');
 
 
-        coreMainModelFromData.FullText =  CentralGetCOREWithTypeFilter().getValueInfoForFullText(context,'ask',coreMainModelFromData, gSpecialLocalDataProvider);
+        coreMainModelFromData.FullText =  CentralGetCOREWithTypeFilter().getValueInfoForFullText(context,'core',coreMainModelFromData, gSpecialLocalDataProvider);
         print('FullText');
         print(coreMainModelFromData.FullText);
         Map<String,dynamic> objRet =   await basicInfo.addAnyDocWithRetObjFun(CoreMainModel.staticNameCollection(),coreMainModelFromData.toJson(),myUsersApp_Provider.userApp.token.toString(),listImage,context,2);
@@ -1048,7 +1083,7 @@ print(ListCategories.length.toString());
 
 
         print('end save');
-        getDataMyShort(token);
+        await getDataMyShort(token);
       }else{
 
         setState(() {

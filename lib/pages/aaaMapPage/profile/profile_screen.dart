@@ -7,6 +7,7 @@ import 'package:juhacar/MyToFromServer/auth_service.dart';
 import 'package:juhacar/constants/global_variables.dart';
 import 'package:juhacar/model/juhacarModels/StoresModel.dart';
 import 'package:juhacar/pages/aaaMapPage/AddStore/MainCreateMarket.dart';
+import 'package:juhacar/pages/aaaMapPage/AddStoreShort/AddStoreShortMain.dart';
 import 'package:juhacar/pages/aaaMapPage/profile/EditProfile/AboutTTTCPak/AboutApp.dart';
 import 'package:juhacar/pages/aaaMapPage/profile/EditProfile/delete_account_screen.dart';
 import 'package:juhacar/provider/GSpecialLocalData_Provider.dart';
@@ -188,7 +189,7 @@ class _ProfileScreenState extends State<ProfileScreen> with WidgetsBindingObserv
                       StoresModel storeModel = StoresModel.fromMap(StoresModel.staticToJsonID());
                       storeModel.UserId = myUsersApp_Provider.userApp.id;
                        generalProvider.setViewStoresModelAddEdit(1, storeModel);
-                      Navigator.of(context).push(MaterialPageRoute(builder: (context)=>  MainCreateMarket()));
+                      Navigator.of(context).push(MaterialPageRoute(builder: (context)=>  Add_Store_Short()));
                     }else if(myUsersApp_Provider.userApp.role=='store'){
                       StoresModel storeModel = StoresModel.fromMap(gSpecialLocalDataProvider.storesModel.toJsonID());
 
@@ -229,6 +230,9 @@ class _ProfileScreenState extends State<ProfileScreen> with WidgetsBindingObserv
                 // },),
 
                 ProfileButton(title: "حذف الحساب",color: Colors.red,icon:  ImageLinksConstant.deleteAccountIcon,onPress:  (){ Navigator.of(context).push(MaterialPageRoute(builder: (context)=>const DeleteAccountScreen())); },),
+                ProfileButton(title: "تسجيل خروج",color: Colors.red,icon:  ImageLinksConstant.lockIcon,onPress:  (){
+                  authService.logOut(context);
+                  },),
                 NotiButton(
                   title: "إعدادات الإشعارات",
                   notificationsEnabledMsg:notificationsEnabledMsg,

@@ -42,7 +42,7 @@ class _TextFieldContainerGPTState extends State<TextFieldContainerGPT> {
               widget.title,
               textDirection: TextDirection.rtl,
               style: const TextStyle(
-                fontSize: 20,
+                fontSize: 14,
                 color: Colors.black,
                 fontWeight: FontWeight.bold,
               ),
@@ -90,7 +90,7 @@ class _TextFieldContainerGPTState extends State<TextFieldContainerGPT> {
                 labelText: widget.label.isEmpty?null:widget.label,
                 hintStyle: const TextStyle(
                   color: Colors.grey,
-                  fontSize: 16,
+                  fontSize: 12,
                   fontWeight: FontWeight.w400,
                 ),
               ),
@@ -180,7 +180,7 @@ class _TextFieldContainerWithFoucsState extends State<TextFieldContainerWithFouc
               widget.title,
               textDirection: TextDirection.rtl,
               style: const TextStyle(
-                fontSize: 20,
+                fontSize: 14,
                 color: Colors.black,
                 fontWeight: FontWeight.bold,
               ),
@@ -228,7 +228,7 @@ class _TextFieldContainerWithFoucsState extends State<TextFieldContainerWithFouc
                 labelText: widget.label,
                 hintStyle: const TextStyle(
                   color: Colors.grey,
-                  fontSize: 16,
+                  fontSize: 12,
                   fontWeight: FontWeight.w400,
                 ),
               ),

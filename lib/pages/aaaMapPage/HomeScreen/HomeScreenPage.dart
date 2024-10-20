@@ -162,7 +162,7 @@ class _MainHomeScreenState extends State<MainHomeScreen> with WidgetsBindingObse
                     children:   [
                       // SearchBarJuha(),
 
-                      ShortVideos(),
+                      ShortVideos(DepartmentId: '',CategoryId: '',),
                       SliderWithAds(),
                       // AskJuhaButton(),
 

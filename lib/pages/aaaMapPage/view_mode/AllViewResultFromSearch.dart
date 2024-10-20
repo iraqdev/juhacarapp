@@ -1,12 +1,8 @@
 //AllViewResultFromSearch
 import 'dart:async';
 import 'dart:ui';
-
-import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
-// import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:juhacar/FunServices/AddADSFunServicesG.dart';
 import 'package:juhacar/FunServices/CentralGetCOREWithTypeFilter.dart';
 import 'package:juhacar/constants/global_variables.dart';
 import 'package:juhacar/constants/utils.dart';
@@ -62,6 +58,10 @@ class _AllViewResultFromSearchState extends State<AllViewResultFromSearch> {
   Color _textColor = Colors.black54;
   double offset =150;
   String pageKey='coreAllView';
+  String DepartmentId='';
+  String CategoryId='';
+
+
   @override
   void initState() {
     super.initState();
@@ -81,10 +81,91 @@ class _AllViewResultFromSearchState extends State<AllViewResultFromSearch> {
     filterProvider = Provider.of<FilterProvider>(context, listen: false);
     Future.microtask(() => gCoreMainProvider.getData(context,pageKey,'core',false,filterProvider.StoreID.toString(),filterProvider.otherExpr,filterProvider.words,filterProvider.listAnyListModelSelected,filterProvider.sortDir));
     // Future.microtask(() => getTokenFromFCM());
+    getTokenSearchForReels(context);
+
   }
-  // Future<void> getTokenFromFCM() async {
-  //   await FirebaseApi().initNotification();
+
+  void getTokenSearchForReels(BuildContext context) {
+    final filterProviderPH = Provider.of<FilterProvider>(context, listen: false);
+
+    bool allReels = true;
+    String departmentId = '';
+    String categoryId = '';
+
+    filterProviderPH.otherExpr.forEach((otherTelement) {
+      if (otherTelement.nameF == CoreMainModel.DepartmentIdFN()) {
+        departmentId = otherTelement.valueF1;
+        allReels = false;
+      }
+      if (otherTelement.nameF == CoreMainModel.CategoryIdFN()) {
+        categoryId = otherTelement.valueF1;
+        allReels = false;
+      }
+    });
+
+    if (allReels) {
+      departmentId = '';
+      categoryId = '';
+    }
+
+    // Use Future.microtask to defer the update
+
+    // Use SchedulerBinding to defer the update until after the build phase
+      print('PHDepartmentId $departmentId');
+      print('PHCategoryId $categoryId');
+      filterProviderPH.updateDepartmentAndCategory(departmentId, categoryId);
+
+    // SchedulerBinding.instance.addPostFrameCallback((_) {});
+  }
+
+  // void getTokenSearchForReels(BuildContext context) {
+  //   final filterProvider = Provider.of<FilterProvider>(context, listen: false);
+  //
+  //   bool allReels = true;
+  //   String departmentId = '';
+  //   String categoryId = '';
+  //
+  //   filterProvider.otherExpr.forEach((otherTelement) {
+  //     if (otherTelement.nameF == CoreMainModel.DepartmentIdFN()) {
+  //       departmentId = otherTelement.valueF1;
+  //       allReels = false;
+  //     }
+  //     if (otherTelement.nameF == CoreMainModel.CategoryIdFN()) {
+  //       categoryId = otherTelement.valueF1;
+  //       allReels = false;
+  //     }
+  //   });
+  //
+  //   if (allReels) {
+  //     departmentId = '';
+  //     categoryId = '';
+  //   }
+  //
+  //   // Update the provider instead of using setState()
+  //   filterProvider.updateDepartmentAndCategory(departmentId, categoryId);
   // }
+    // getTokenSearchForReels()   {
+    //   bool AllRels = true;
+    //   filterProvider.otherExpr.forEach((otherTelement){
+    //     if(otherTelement.nameF==CoreMainModel.DepartmentIdFN()){
+    //       DepartmentId=otherTelement.valueF1;
+    //       AllRels = false;
+    //     }
+    //     if(otherTelement.nameF==CoreMainModel.CategoryIdFN()){
+    //       CategoryId=otherTelement.valueF1;
+    //       AllRels = false;
+    //     }
+    //   });
+    //   if(AllRels==true){
+    //     DepartmentId='';
+    //     CategoryId='';
+    //
+    //   }
+    //
+    //   print('DepartmentId $DepartmentId');
+    //   print('CategoryId $CategoryId');
+    //
+    // }
   double sizeSilver = 250;
   bool get _isSliverAppBarExpanded {
     return _scrollController.hasClients && _scrollController.offset > (sizeSilver - kToolbarHeight);
@@ -113,49 +194,49 @@ class _AllViewResultFromSearchState extends State<AllViewResultFromSearch> {
     _scrollController.dispose();
     super.dispose();
   }
-  Future<void> getTokenFromFCM() async {
-    try {
-
-      String? token = await FirebaseMessaging.instance.getToken();
-      print(token);
-      final notificationSettings = await FirebaseMessaging.instance.requestPermission(provisional: true);
-
-// For apple platforms, ensure the APNS token is available before making any FCM plugin API calls
-//       final apnsToken = await FirebaseMessaging.instance.getAPNSToken();
-//       if (apnsToken != null) {
-      // APNS token is available, make FCM plugin API requests...
-      print(await FirebaseMessaging.instance.getToken());
-      // print(aPNS);
-      // }
-
-
-    } on Exception catch (e) {
-      // TODO
-      print('FirebaseMessaging' + e.toString());
-    }
-    /*
-   import UIKit
-import Flutter
-import FirebaseCore
-import GoogleMaps
-
-@UIApplicationMain
-@objc class AppDelegate: FlutterAppDelegate {
-  override func application(
-    _ application: UIApplication,
-    didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
-  ) -> Bool {
-//    GeneratedPluginRegistrant.register(with: self)
-      FirebaseApp.configure() //add this before the code below
-      GeneratedPluginRegistrant.register(with: self)
-      // TODO: Add your Google Maps API key
-      GMSServices.provideAPIKey("AIzaSyAg-9CGvyzupKzg1oIftmolTbf4dBiI43M")
-
-    return super.application(application, didFinishLaunchingWithOptions: launchOptions)
-  }
-}
-    */
-  }
+//   Future<void> getTokenFromFCM() async {
+//     try {
+//
+//       String? token = await FirebaseMessaging.instance.getToken();
+//       print(token);
+//      // final notificationSettings = await FirebaseMessaging.instance.requestPermission(provisional: true);
+//
+// // For apple platforms, ensure the APNS token is available before making any FCM plugin API calls
+// //       final apnsToken = await FirebaseMessaging.instance.getAPNSToken();
+// //       if (apnsToken != null) {
+//       // APNS token is available, make FCM plugin API requests...
+//       print(await FirebaseMessaging.instance.getToken());
+//       // print(aPNS);
+//       // }
+//
+//
+//     } on Exception catch (e) {
+//       // TODO
+//       print('FirebaseMessaging' + e.toString());
+//     }
+//     /*
+//    import UIKit
+// import Flutter
+// import FirebaseCore
+// import GoogleMaps
+//
+// @UIApplicationMain
+// @objc class AppDelegate: FlutterAppDelegate {
+//   override func application(
+//     _ application: UIApplication,
+//     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
+//   ) -> Bool {
+// //    GeneratedPluginRegistrant.register(with: self)
+//       FirebaseApp.configure() //add this before the code below
+//       GeneratedPluginRegistrant.register(with: self)
+//       // TODO: Add your Google Maps API key
+//       GMSServices.provideAPIKey("AIzaSyAg-9CGvyzupKzg1oIftmolTbf4dBiI43M")
+//
+//     return super.application(application, didFinishLaunchingWithOptions: launchOptions)
+//   }
+// }
+//     */
+//   }
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -197,8 +278,16 @@ import GoogleMaps
           ),
 
           SliverToBoxAdapter(
-            child:  ShortVideos(),
-
+            child: Consumer<FilterProvider>(
+              builder: (context, filterProviderP, child) {
+                print('PHDepartmentIdConsumer ${filterProviderP.departmentId}');
+                print('PHCategoryIdConsumer ${filterProviderP.categoryId}');
+                return ShortVideos(
+                  DepartmentId: filterProviderP.departmentId,
+                  CategoryId: filterProviderP.categoryId,
+                );
+              },
+            ),
           ),
 
 
@@ -209,7 +298,7 @@ import GoogleMaps
                 delegate: SliverChildBuilderDelegate(
                       (context, index) {
 
-
+                        getTokenSearchForReels(context);
                     if(gcProvider.getLocalDataCoreMainModel(pageKey).length==0){
                       return  gcProvider.isLoading ?
 

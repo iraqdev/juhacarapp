@@ -6,6 +6,7 @@ import 'package:juhacar/FunServices/AddASKFunServicesG.dart';
 import 'package:juhacar/model/juhacarModels/CoreMainModel.dart';
 import 'package:juhacar/model/juhacarModels/StoresModel.dart';
 import 'package:juhacar/pages/aaaMapPage/AddStore/MainCreateMarket.dart';
+import 'package:juhacar/pages/aaaMapPage/AddStoreShort/AddStoreShortMain.dart';
 import 'package:juhacar/pages/aaaMapPage/Add_Ask_juha/ask_user/ask_user_chat_screen.dart';
 import 'package:juhacar/provider/GSpecialLocalData_Provider.dart';
 import 'package:juhacar/provider/GeneralProvider_provider.dart';
@@ -28,7 +29,7 @@ class UpgradeToStoreMainContainer extends StatelessWidget {
           StoresModel storeModel = StoresModel.fromMap(StoresModel.staticToJsonID());
           storeModel.UserId = myUsersApp_Provider.userApp.id;
           generalProvider.setViewStoresModelAddEdit(1, storeModel);
-          Navigator.of(context).push(MaterialPageRoute(builder: (context)=>  MainCreateMarket()));
+          Navigator.of(context).push(MaterialPageRoute(builder: (context)=>  Add_Store_Short()));
         }else if(myUsersApp_Provider.userApp.role=='store'){
           StoresModel storeModel = StoresModel.fromMap(gSpecialLocalDataProvider.storesModel.toJsonID());
 

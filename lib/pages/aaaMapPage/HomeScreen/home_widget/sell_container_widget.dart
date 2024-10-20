@@ -138,46 +138,49 @@ class SellCar extends StatelessWidget {
               ],
             ),
           ),
-          GridView.builder(
-              padding: const EdgeInsets.only(top: 5),
-              physics: const NeverScrollableScrollPhysics(),
-              shrinkWrap: true,
-              gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
-                  maxCrossAxisExtent: 123,
-                  childAspectRatio: 1,
-                  crossAxisSpacing: 10,
-                  mainAxisSpacing: 10),
-              itemCount: lCoreMainModel.length,
-              itemBuilder: (BuildContext ctx, index) {
-                return GestureDetector(
-                  onTap: (){
-                    Navigator.of(context).push(MaterialPageRoute(
-                      builder: (context) => PostDetailsScreen(CoreId: lCoreMainModel[index].id.toString(),),
-                    ));
-                  },
-                  child: Container(
-                    height: 123,
-                    alignment: Alignment.bottomCenter,
-                    decoration: BoxDecoration(
-                        color: Colors.grey,
-                        image:   DecorationImage(
-                            image:  NetworkImage(
-                        '$imageload${lCoreMainModel[index].ListMedia!.firstWhere((Felement) => Felement.ViewerType.toString() == 'Image').MediaPath!.filename.toString()}', // Ensure 'url' or relevant property is used correctly here.
-                                headers: {
-                                'Content-Type': 'application/json; charset=UTF-8',
-                                'x-auth-token': token,
-                                },
-                                ),
-                            fit: BoxFit.cover),
-                        borderRadius: BorderRadius.circular(15)),
-                    child:   Text(
-                      lCoreMainModel[index].ShowPrice==true? lCoreMainModel[index].PriceVal.toString():'السعر خاص',
-                      textDirection: TextDirection.rtl,
-                      style: TextStyle(color: Colors.white),
+          Directionality(
+            textDirection: TextDirection.rtl, // Set RTL direction here
+            child: GridView.builder(
+                padding: const EdgeInsets.only(top: 5),
+                physics: const NeverScrollableScrollPhysics(),
+                shrinkWrap: true,
+                gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+                    maxCrossAxisExtent: 123,
+                    childAspectRatio: 1,
+                    crossAxisSpacing: 10,
+                    mainAxisSpacing: 10),
+                itemCount: lCoreMainModel.length,
+                itemBuilder: (BuildContext ctx, index) {
+                  return GestureDetector(
+                    onTap: (){
+                      Navigator.of(context).push(MaterialPageRoute(
+                        builder: (context) => PostDetailsScreen(CoreId: lCoreMainModel[index].id.toString(),),
+                      ));
+                    },
+                    child: Container(
+                      height: 123,
+                      alignment: Alignment.bottomCenter,
+                      decoration: BoxDecoration(
+                          color: Colors.grey,
+                          image:   DecorationImage(
+                              image:  NetworkImage(
+                          '$imageload${lCoreMainModel[index].ListMedia!.firstWhere((Felement) => Felement.ViewerType.toString() == 'Image').MediaPath!.filename.toString()}', // Ensure 'url' or relevant property is used correctly here.
+                                  headers: {
+                                  'Content-Type': 'application/json; charset=UTF-8',
+                                  'x-auth-token': token,
+                                  },
+                                  ),
+                              fit: BoxFit.cover),
+                          borderRadius: BorderRadius.circular(15)),
+                      child:   Text(
+                        lCoreMainModel[index].ShowPrice==true? lCoreMainModel[index].PriceVal.toString():'السعر خاص',
+                        textDirection: TextDirection.rtl,
+                        style: TextStyle(color: Colors.white),
+                      ),
                     ),
-                  ),
-                );
-              })
+                  );
+                }),
+          )
         ],
       ),
     );

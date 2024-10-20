@@ -83,7 +83,9 @@ class _MarketsScreenState extends State<MarketsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Colors.white,
       appBar: AppBar(
+        backgroundColor: Colors.white,
         title: Text('المتاجر'),
         automaticallyImplyLeading: false,
         actions: [
@@ -92,30 +94,32 @@ class _MarketsScreenState extends State<MarketsScreen> {
           }, icon: Icon(Icons.arrow_forward_rounded))
         ],
       ),
-      body: Column(
-        crossAxisAlignment: CrossAxisAlignment.end,
-        children: [
-          SearchMarketsWidget(onSearch: getLikeData),
-          // FeaturedStores(),
-          // MarketsTabBar(),
-          // Use Consumer to listen to GStoreListManagement_provider changes
-          Consumer<GStoreListManagement_provider>(
-            builder: (context, storeListManager, child) {
-              if (storeListManager.isLoading) {
-                return Center(child: Padding(
-                  padding: const EdgeInsets.all(8.0),
-                  child: const CircularProgressIndicator(),
-                ));
-              }
+      body: SingleChildScrollView(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.end,
+          children: [
+            SearchMarketsWidget(onSearch: getLikeData),
+            // FeaturedStores(),
+            // MarketsTabBar(),
+            // Use Consumer to listen to GStoreListManagement_provider changes
+            Consumer<GStoreListManagement_provider>(
+              builder: (context, storeListManager, child) {
+                if (storeListManager.isLoading) {
+                  return Center(child: Padding(
+                    padding: const EdgeInsets.all(8.0),
+                    child: const CircularProgressIndicator(),
+                  ));
+                }
 
-              return ItemGroupListView(
-                key: ValueKey(dateTimeKey),
-                token: token,
-                storesList: storeListManager.localDataStoresModel,
-              );
-            },
-          ),
-        ],
+                return ItemGroupListView(
+                  key: ValueKey(dateTimeKey),
+                  token: token,
+                  storesList: storeListManager.localDataStoresModel,
+                );
+              },
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -398,199 +402,194 @@ class ItemGroupListView extends StatelessWidget {
         itemCount: storesList.length,
         physics: const NeverScrollableScrollPhysics(),
         itemBuilder: (context, index) {
-          return Card(
-            elevation: 5,
-            shadowColor: Colors.black26,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(15),
-            ),
-            margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
-            child: Container(
-              decoration: BoxDecoration(
+          return GestureDetector(
+            onTap: (){
+              print('asd');
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => JuhaProfilePage(StoreIdOut: storesList[index].id.toString(), UserIdOut: '', typeObjectComT: 'store',)), // Replace YourNextPage with the page you want to navigate to
+              );
+            },
+            child: Card(
+              elevation: 5,
+              shadowColor: Colors.black26,
+              shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(15),
-                gradient: LinearGradient(
-                  colors: [
-                    Colors.white,
-                    Colors.grey[100]!,
-                  ],
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                ),
               ),
-              child: Column(
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.all(8.0),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        Column(
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            SizedBox(
-                                height:20,
-                                width: 20,
-                                child: Image.asset('assets/icons/crownslore.png')),
-                            SizedBox(height: MediaQuery.of(context).size.height * 0.02),
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              crossAxisAlignment: CrossAxisAlignment.center,
-                              children: [
-                                RatingBar.builder(
-                                  initialRating: 4.5,
-                                  minRating: 1,
-                                  direction: Axis.horizontal,
-                                  allowHalfRating: true,
-                                  itemCount: 5,
-                                  itemSize: 20,
-                                  itemPadding: const EdgeInsets.symmetric(horizontal: 1.0),
-                                  unratedColor: ColorsConstant.graniteGray3,
-                                  ignoreGestures: true,
-                                  itemBuilder: (context, _) => Icon(
-                                    Icons.star,
-                                    color: ColorsConstant.yellow,
-                                  ),
-                                  onRatingUpdate: (rating) {},
-                                ),
-                                const SizedBox(width: 5),
-                                Text(
-                                  "(234)",
-                                  textDirection: TextDirection.rtl,
-                                  style: TextStyle(
-                                    color: ColorsConstant.graniteGray2,
-                                    fontSize: 14,
-                                    fontWeight: FontWeight.w500,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ],
-                        ),
-                        Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          crossAxisAlignment: CrossAxisAlignment.end,
-                          children: [
-                            Text(
-                              storesList[index].TitleStore.toString(),
-                              style: TextStyle(
-                                fontWeight: FontWeight.bold,
-                                fontSize: 18,
-                                color: ColorsConstant.blue,
-                              ),
-                            ),
-                            const SizedBox(height: 5),
-                            Text(
-                              "${storesList[index].DepartmentActive.toString()} . ${storesList[index].StoreGovernorate.toString()}",
-                              style: TextStyle(
-                                fontSize: 14,
-                                color: Colors.grey[600],
-                              ),
-                            ),
-                            // const SizedBox(height: 5),
-                            // Text(
-                            //   "${storesList[index].StoreGovernorate.toString()} . الاعلانات (200)",
-                            //   style: TextStyle(
-                            //     fontSize: 14,
-                            //     color: Colors.grey[600],
-                            //   ),
-                            // ),
-                            // const SizedBox(height: 2),
-                            // Text(
-                            //   "الأعضاء (1.060)",
-                            //   style: TextStyle(
-                            //     fontSize: 14,
-                            //     color: Colors.grey[600],
-                            //   ),
-                            // ),
-                          ],
-                        ),
-                        Container(
-                          height: 80,
-                          width: 80,
-                          decoration: BoxDecoration(
-                            color: Colors.grey[300],
-                            borderRadius: BorderRadius.circular(10),
-                            boxShadow: [
-                              BoxShadow(
-                                color: Colors.black26,
-                                blurRadius: 8,
-                                offset: Offset(2, 2),
+              margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+              child: Container(
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(15),
+                  gradient: LinearGradient(
+                    colors: [
+                      Colors.white,
+                      Colors.grey[100]!,
+                    ],
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                  ),
+                ),
+                child:
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Column(
+
+                            children: [
+
+                              Padding(
+                                padding: const EdgeInsets.all(8.0),
+                                child: SizedBox(
+                                    height:20,
+                                    width: 20,
+                                    child: Image.asset('assets/icons/crownslore.png')),
                               ),
                             ],
                           ),
-                          child: ClipRRect(
-                            borderRadius: BorderRadius.circular(10),
-                            child:
-                            Image.network(
+                        ],
+                      ),
+                    ),
+                    Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      children: [
 
-                              '$imageload${storesList[index].StroeLogoImg!.filename.toString()}',
-                              loadingBuilder: (BuildContext context, Widget child,
-                                  ImageChunkEvent? loadingProgress) {
-                                if (loadingProgress == null) {
-                                  return child;
-                                }
-                                return Center(
-                                  child: CircularProgressIndicator(
-                                    value: loadingProgress.expectedTotalBytes != null
-                                        ? loadingProgress.cumulativeBytesLoaded /
-                                        loadingProgress.expectedTotalBytes!
-                                        : null,
-                                  ),
-                                );
-                              },
-                              fit: BoxFit.cover,
-                              errorBuilder: (context, exception, stackTrack) => Icon(
-                                Icons.error,
-                                size: 32,
-                              ),
-                              // height: 114,
-                              height:80,
-                              width: 80,
-                              // loadingBuilder: (context, exception, stackTrack) => CircularProgressIndicator(),
-                              headers: {
-                                'Content-Type': 'application/json; charset=UTF-8',
-                                'x-auth-token': token.toString(),
-                              },
+                        Padding(
+                          padding: const EdgeInsets.only(top: 8.0),
+                          child: Text(
+                            storesList[index].TitleStore.toString(),
+                            style: TextStyle(
+                              fontWeight: FontWeight.bold,
+                              fontSize: 18,
+                              color: ColorsConstant.blue,
                             ),
                           ),
                         ),
+                        const SizedBox(height: 5),
+                        Text(
+                          "${storesList[index].DepartmentActive.toString()} . ${storesList[index].StoreGovernorate.toString()}",
+                          style: TextStyle(
+                            fontSize: 14,
+                            color: Colors.grey[600],
+                          ),
+                        ),
+                        const SizedBox(height: 5),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            Text(
+                              "(234)",
+                              textDirection: TextDirection.rtl,
+                              style: TextStyle(
+                                color: ColorsConstant.graniteGray2,
+                                fontSize: 14,
+                                fontWeight: FontWeight.w500,
+                              ),
+                            ),
+                            const SizedBox(width: 5),
+                            RatingBar.builder(
+                              initialRating: 4.5,
+                              minRating: 1,
+                              direction: Axis.horizontal,
+                              allowHalfRating: true,
+                              itemCount: 5,
+                              itemSize: 20,
+                              itemPadding: const EdgeInsets.symmetric(horizontal: 1.0),
+                              unratedColor: ColorsConstant.graniteGray3,
+                              ignoreGestures: true,
+                              itemBuilder: (context, _) => Icon(
+                                Icons.star,
+                                color: ColorsConstant.yellow,
+                              ),
+                              onRatingUpdate: (rating) {},
+                            ),
+                            const SizedBox(width: 5),
+
+
+
+                          ],
+                        ),
+                        // const SizedBox(height: 5),
+                        // Text(
+                        //   "${storesList[index].StoreGovernorate.toString()} . الاعلانات (200)",
+                        //   style: TextStyle(
+                        //     fontSize: 14,
+                        //     color: Colors.grey[600],
+                        //   ),
+                        // ),
+                        // const SizedBox(height: 2),
+                        // Text(
+                        //   "الأعضاء (1.060)",
+                        //   style: TextStyle(
+                        //     fontSize: 14,
+                        //     color: Colors.grey[600],
+                        //   ),
+                        // ),
                       ],
                     ),
-                  ),
-                  GestureDetector(
-                    onTap: () {
-                      print('asd');
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(builder: (context) => JuhaProfilePage(StoreIdOut: storesList[index].id.toString(), UserIdOut: '', typeObjectComT: 'store',)), // Replace YourNextPage with the page you want to navigate to
-                      );
-                    },
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 20.0),
+
+                    Padding(
+                      padding: const EdgeInsets.all(8.0),
                       child: Container(
-                        height: 40,
-                        alignment: Alignment.center,
-                        width: double.infinity,
-                        margin: EdgeInsets.symmetric(vertical: 10),
+                        height: 80,
+                        width: 80,
                         decoration: BoxDecoration(
-                          color: ColorsConstant.blue,
+                          color: Colors.grey[300],
                           borderRadius: BorderRadius.circular(10),
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.black26,
+                              blurRadius: 8,
+                              offset: Offset(2, 2),
+                            ),
+                          ],
                         ),
-                        child: const Text(
-                          'معاينة',
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontWeight: FontWeight.bold,
-                            fontSize: 16,
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(10),
+                          child:
+                          Image.network(
+
+                            '$imageload${storesList[index].StroeLogoImg!.filename.toString()}',
+                            loadingBuilder: (BuildContext context, Widget child,
+                                ImageChunkEvent? loadingProgress) {
+                              if (loadingProgress == null) {
+                                return child;
+                              }
+                              return Center(
+                                child: CircularProgressIndicator(
+                                  value: loadingProgress.expectedTotalBytes != null
+                                      ? loadingProgress.cumulativeBytesLoaded /
+                                      loadingProgress.expectedTotalBytes!
+                                      : null,
+                                ),
+                              );
+                            },
+                            fit: BoxFit.cover,
+                            errorBuilder: (context, exception, stackTrack) => Icon(
+                              Icons.error,
+                              size: 32,
+                            ),
+                            // height: 114,
+                            height:80,
+                            width: 80,
+                            // loadingBuilder: (context, exception, stackTrack) => CircularProgressIndicator(),
+                            headers: {
+                              'Content-Type': 'application/json; charset=UTF-8',
+                              'x-auth-token': token.toString(),
+                            },
                           ),
                         ),
                       ),
                     ),
-                  ),
-                  // const Divider(thickness: 1),
-                ],
+                  ],
+                ),
               ),
             ),
           );

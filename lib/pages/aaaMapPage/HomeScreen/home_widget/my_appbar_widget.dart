@@ -88,7 +88,7 @@ class MyAppBar extends StatelessWidget {
                     // Navigator.of(context).pushNamed('/MassageHomeScreen');
                     Navigator.of(context).push(MaterialPageRoute(builder: (context)=>const SearchScreen()));
                   },
-                  child: SvgPicture.asset(ImageLinksConstant.searchIcon, fit: BoxFit.cover,width: 28,)),
+                  child: SvgPicture.asset(ImageLinksConstant.settingSlidersIcon, fit: BoxFit.cover,width: 28,)),
               const SizedBox(
                 width: 16,
               ),
@@ -140,14 +140,7 @@ class MyAppBar extends StatelessWidget {
                   }
                 ),
               ),
-              // const SizedBox(
-              //   width: 16,
-              // ),
-              // InkWell(
-              //     onTap: (){
-              //       Navigator.of(context).pushNamed('/MassageHomeScreen');
-              //     },
-              //     child: SvgPicture.asset(ImageLinksConstant.msg, fit: BoxFit.cover)),
+
             ],
           )
         ],

@@ -14,6 +14,7 @@ import 'package:flutter_app_badger/flutter_app_badger.dart';
 import 'package:juhacar/MyConfigFCM/NotificationApi.dart';
 import 'package:juhacar/buildSqlLiteBuilder/JuhaDataBase.dart';
 import 'package:juhacar/constants/global_variables.dart';
+import 'package:juhacar/pages/aaaMapPage/Add_Ask_juha/AddEditAsk/Add_Juha_ASK_AI.dart';
 import 'package:juhacar/pages/aaaMapPage/Add_Ask_juha/AddEditAsk/ask_juha_add_question_screen.dart';
 import 'package:juhacar/pages/aaaMapPage/HomeScreen/HomeScreenPage.dart';
 import 'package:juhacar/pages/aaaMapPage/addReelsCore/ADdJustReels.dart';
@@ -397,7 +398,7 @@ class _MyAppState extends State<MyApp>   with WidgetsBindingObserver{
               case '/ASKStage':
                 return MaterialPageRoute(builder: (context) => MainAskStageCreateAndListView());
               case '/AskJJuhaAddQuestionScreen':
-                return MaterialPageRoute(builder: (context) => AsjJuhaAddQuestionScreen());
+                return MaterialPageRoute(builder: (context) => Add_Juha_ASK_AI());
               case '/AskUserDetailsScreen':
                 return MaterialPageRoute(builder: (context) => AskUserDetailsScreen());
               case '/AskJuhaUserChatScreen':

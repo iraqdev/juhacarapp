@@ -179,7 +179,7 @@ class _MyNavBarState extends State<MyNavBar> {
 
 
 
-              gRefreshWidget_providerProv.get_lReelsInCoreMainModel(userProvider.userApp.token.toString(), 0, 10);
+              gRefreshWidget_providerProv.get_lReelsInCoreMainModel(userProvider.userApp.token.toString(), 0, 30);
               GSpecialLocalDataProvider gSpecialLocalDataProvider = Provider.of<GSpecialLocalDataProvider>(context, listen: false);
               gRefreshWidget_providerProv.get_CartCatagurySellConainer(context,gSpecialLocalDataProvider.ListSettingCategoriesModel.toList());
             },

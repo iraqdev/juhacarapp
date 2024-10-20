@@ -20,6 +20,7 @@ import 'package:juhacar/model/juhacarModels/CoreMediaTable.dart';
 import 'package:juhacar/model/juhacarModels/StoresModel.dart';
 import 'package:juhacar/model/userapp.dart';
 import 'package:juhacar/pages/aaaMapPage/AddStore/MainCreateMarket.dart';
+import 'package:juhacar/pages/aaaMapPage/AddStoreShort/AddStoreShortMain.dart';
 import 'package:juhacar/pages/aaaMapPage/Add_Ask_juha/AskWid/EmptyListASK.dart';
 import 'package:juhacar/pages/aaaMapPage/Add_Ask_juha/itemAskInSearchResultViwe/Item_Ask_View_widget.dart';
 import 'package:juhacar/pages/aaaMapPage/addpost/MediaOfCore/Vertical_Viewer_Reels.dart';
@@ -160,6 +161,97 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
       print('error');
     }
 
+  }
+
+  void _showBottomSheet(BuildContext context) {
+    showModalBottomSheet(
+      context: context,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      ),
+      builder: (BuildContext context) {
+        return Directionality(
+          textDirection: TextDirection.rtl,
+          child: Padding(
+            padding: const EdgeInsets.all(16.0),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                _buildOption(
+                  context: context,
+                  title: 'انشاء منشور',
+                  iconPath: ImageLinksConstant.adsIcon,//adsgreen,
+                  onTap: () {
+
+                              CoreMainModel coreMainModel = new CoreMainModel.fromMap(CoreMainModel.staticToJsonID());
+                              AddADSFunServicesG(context,1,coreMainModel,false);
+
+                    //       case 0:
+                    //         {
+
+                    //         }
+                    //         break;
+                    //       case 1:
+                    //         {
+
+                    //         }
+                    //         break;
+                    //       case 2:
+                    //         {
+
+                    //         }
+                  },
+                ),
+                _buildOption(
+                  context: context,
+                  title: 'انشاء سؤال',
+                  iconPath: ImageLinksConstant.askJuha2Icon,
+                  onTap: () {
+                              CoreMainModel coreMainModel = new CoreMainModel.fromMap(CoreMainModel.staticToJsonID());
+                              coreMainModel.CoreOrAsk='ask';
+                              // AddADSFunServicesG(context,1,coreMainModel,false);
+                              AddASKFunServicesG(context,1,coreMainModel,false,'select','select','');
+                  },
+                ),
+                _buildOption(
+                  context: context,
+                  title: 'انشاء رييلز',
+                  iconPath: ImageLinksConstant.reelsadd,
+                  onTap: () {
+                              CoreMainModel coreMainModel =  new CoreMainModel.fromMap( CoreMainModel.staticToJsonID());
+                              coreMainModel.JustReel = true;
+                              AddRLSFunServicesG(context, 1, coreMainModel, false);
+                  },
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _buildOption({
+    required BuildContext context,
+    required String title,
+    required String iconPath,
+    required VoidCallback onTap,
+  }) {
+    return ListTile(
+      leading: SvgPicture.asset(
+        iconPath,
+        width: 30,
+        height: 30,
+      ),
+      title: Text(
+        title,
+        style: TextStyle(
+          fontSize: 14,
+          fontWeight: FontWeight.bold,
+        ),
+      ),
+      onTap: onTap,
+    );
   }
   @override
   void initState() {
@@ -408,7 +500,7 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
     } else {
       responsiveHeight = responsiveWidth / aspectRatio;
     }
-    sizeSilver = MediaQuery.of(context).size.height*0.40;
+    sizeSilver = MediaQuery.of(context).size.height*0.48;
     return Scaffold(
       backgroundColor: Colors.white,
       body: CustomScrollView(
@@ -417,88 +509,180 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
           // SliverAppBar with flexible space
           SliverAppBar(
             backgroundColor: Colors.white,
-           leadingWidth:160,
+           leadingWidth:260,
             leading:
-                YourOwnerOnThisData==true?
-            GestureDetector(
-              onTap: () {
-                // Your action here, e.g., open a form to add a post/question/reel
-              final marketsProvider =   Provider.of<MarketsProvider>(context, listen: false);
-                switch (marketsProvider.tabbarSelect) {
-                  case 0:
-                    {
-                      CoreMainModel coreMainModel = new CoreMainModel.fromMap(CoreMainModel.staticToJsonID());
-                      AddADSFunServicesG(context,1,coreMainModel,false);
-                    }
-                    break;
-                  case 1:
-                    {
-                      CoreMainModel coreMainModel = new CoreMainModel.fromMap(CoreMainModel.staticToJsonID());
-                      coreMainModel.CoreOrAsk='ask';
-                      // AddADSFunServicesG(context,1,coreMainModel,false);
-                      AddASKFunServicesG(context,1,coreMainModel,false,'select','select','');
-                    }
-                    break;
-                  case 2:
-                    {
-                      CoreMainModel coreMainModel =  new CoreMainModel.fromMap( CoreMainModel.staticToJsonID());
-                      coreMainModel.JustReel = true;
-                      AddRLSFunServicesG(context, 1, coreMainModel, false);
-                    }
-                    break;
+            Container(
+              width: 260,
+              child: Row(
+                children: [
+                  YourOwnerOnThisData==true?
+                  Padding(
+                    padding: const EdgeInsets.all(8.0),
+                    child: GestureDetector(
+                      onTap: () {
+                        _showBottomSheet(context);
+                      },
+                      child:
+                      Container(  height: 36,
+                          width: 36, child: SvgPicture.asset(ImageLinksConstant.siquaradd,)),
 
-                }
-              },
-              child: Consumer<MarketsProvider>(
-                builder: (context, marketsProvider, child) {
-                  String buttonText = '';
-                  switch (marketsProvider.tabbarSelect) {
-                    case 0:
-                      buttonText = "اضافة منشور";
-                      break;
-                    case 1:
-                      buttonText = "اضافة سؤال";
-                      break;
-                    case 2:
-                      buttonText = "اضافة رييلز";
-                      break;
-                    default:
-                      buttonText = "اضافة";
-                  }
-
-                  return Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 8.0),
-                    child: Row(
-                      children: [
-                        Icon(
-                          Icons.add,
-                          color: ColorsConstant.eerieBlack,
-                          size: 30,
-                        ),
-                        SizedBox(width: 8), // Add some spacing between icon and text
-                        Expanded(
-                          child: Text(
-                            buttonText,
-                            style: TextStyle(
-                              color: ColorsConstant.eerieBlack,
-                              fontSize: 14,
-                            ),
-                          ),
-                        ),
-                      ],
                     ),
-                  );
-                },
+                  )
+                      :
+                  SizedBox.shrink(),
+
+                  YourOwnerOnThisData==true?
+                  Padding(
+                    padding: const EdgeInsets.all(8.0),
+                    child: GestureDetector(
+                      onTap: () {
+
+                      },
+                      child:
+                      Container(  height: 36,
+                          width: 36,child: SvgPicture.asset(ImageLinksConstant.msg, color: Colors.black,)),
+
+                    ),
+                  )
+                      :
+                  SizedBox.shrink(),
+                  YourOwnerOnThisData==true?
+                  InkWell(
+                    onTap: (){
+                      Navigator.of(context).pushNamed('/notification-page');
+                    },
+                    child:
+                    Consumer<GSpecialLocalDataProvider>(
+                        builder: (context, gSpecialLocalDataProvider, child)
+                        {
+                          return Container(
+                            alignment: Alignment.center,
+                            height: 36,
+                            width: 36,
+                            child: Stack(
+                              children: [
+                                SvgPicture.asset(ImageLinksConstant.bell,
+                                  height: 36,
+                                  width: 36,),
+                                Positioned(
+                                  top: 0,
+                                  right: 2,
+                                  child: Container(
+                                    alignment: Alignment.center,
+                                    padding: const EdgeInsets.all(2),
+                                    decoration: const BoxDecoration(
+                                      color: Colors.red,
+                                      shape: BoxShape.circle,
+                                    ),
+                                    constraints: const BoxConstraints(
+                                      minWidth: 16,
+                                      minHeight: 16,
+                                    ),
+                                    child:   Text(
+                                      gSpecialLocalDataProvider.listLocalNotificationModel.where((test) => test.status.toString() == 'new')
+                                          .toList().length.toString(),
+                                      style: TextStyle(
+                                        color: Colors.white,
+                                        fontWeight: FontWeight.bold,
+                                        fontSize: 12,
+                                      ),
+                                      textAlign: TextAlign.center,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          );
+                        }
+                    ),
+                  )
+                      :
+                  SizedBox.shrink(),
+                  // YourOwnerOnThisData==true?
+                  // GestureDetector(
+                  //   onTap: () {
+                  //     // Your action here, e.g., open a form to add a post/question/reel
+                  //     final marketsProvider =   Provider.of<MarketsProvider>(context, listen: false);
+                  //     switch (marketsProvider.tabbarSelect) {
+                  //       case 0:
+                  //         {
+                  //           CoreMainModel coreMainModel = new CoreMainModel.fromMap(CoreMainModel.staticToJsonID());
+                  //           AddADSFunServicesG(context,1,coreMainModel,false);
+                  //         }
+                  //         break;
+                  //       case 1:
+                  //         {
+                  //           CoreMainModel coreMainModel = new CoreMainModel.fromMap(CoreMainModel.staticToJsonID());
+                  //           coreMainModel.CoreOrAsk='ask';
+                  //           // AddADSFunServicesG(context,1,coreMainModel,false);
+                  //           AddASKFunServicesG(context,1,coreMainModel,false,'select','select','');
+                  //         }
+                  //         break;
+                  //       case 2:
+                  //         {
+                  //           CoreMainModel coreMainModel =  new CoreMainModel.fromMap( CoreMainModel.staticToJsonID());
+                  //           coreMainModel.JustReel = true;
+                  //           AddRLSFunServicesG(context, 1, coreMainModel, false);
+                  //         }
+                  //         break;
+                  //
+                  //     }
+                  //   },
+                  //   child: Consumer<MarketsProvider>(
+                  //     builder: (context, marketsProvider, child) {
+                  //       String buttonText = '';
+                  //       switch (marketsProvider.tabbarSelect) {
+                  //         case 0:
+                  //           buttonText = "اضافة منشور";
+                  //           break;
+                  //         case 1:
+                  //           buttonText = "اضافة سؤال";
+                  //           break;
+                  //         case 2:
+                  //           buttonText = "اضافة رييلز";
+                  //           break;
+                  //         default:
+                  //           buttonText = "اضافة";
+                  //       }
+                  //
+                  //       return Padding(
+                  //         padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                  //         child: Row(
+                  //           children: [
+                  //             Icon(
+                  //               Icons.add,
+                  //               color: ColorsConstant.eerieBlack,
+                  //               size: 30,
+                  //             ),
+                  //             SizedBox(width: 8), // Add some spacing between icon and text
+                  //             Expanded(
+                  //               child: Text(
+                  //                 buttonText,
+                  //                 style: TextStyle(
+                  //                   color: ColorsConstant.eerieBlack,
+                  //                   fontSize: 14,
+                  //                 ),
+                  //               ),
+                  //             ),
+                  //           ],
+                  //         ),
+                  //       );
+                  //     },
+                  //   ),
+                  // )
+                  //     :
+                  // SizedBox.shrink()
+                ],
               ),
-            )
-                    :
-                    SizedBox.shrink()
-    ,
+            ),
+
+
             pinned: true,
             floating: false,
             expandedHeight: sizeSilver, // Custom height
             automaticallyImplyLeading: false,
             actions: [
+
               if (!(myUsersApp_Provider.userApp.role == 'developer' || myUsersApp_Provider.userApp.role == 'FullAdmin'))
                 IconButton(
                   onPressed: () {
@@ -999,9 +1183,9 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
                             // _buildStatColumn('9', 'Core'),
                             // _buildStatColumn('54', 'Ask'),
                             // _buildStatColumn('200', 'Reels'),
-                            _buildStatColumnWithLoad(isCoreLoading, coreCount, 'Ads'),
-                            _buildStatColumnWithLoad(isAskLoading, askCount, 'Ask'),
-                            _buildStatColumnWithLoad(isReelsLoading, reelsCount, 'Reels'),
+                            _buildStatColumnWithLoad(isCoreLoading, coreCount, 'منشور'),
+                            _buildStatColumnWithLoad(isAskLoading, askCount, 'سؤال'),
+                            _buildStatColumnWithLoad(isReelsLoading, reelsCount, 'رييلز'),
                           ],
                         ),
                         SizedBox(height: 10),
@@ -1009,7 +1193,7 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
                           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                           children: [
                             YourOwnerOnThisData==true?
-                            _buildProfileButton('Edit profile',(){
+                            _buildProfileButton('تعديل المعلومات',(){
                                 if(RoleOfYou=='store'){
                                   StoresModel storeModel = StoresModel.fromMap(gSpecialLocalDataProvider.storesModel.toJsonID());
                                   generalProvider.setViewStoresModelAddEdit(2, storeModel);
@@ -1022,13 +1206,13 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
                                 }
                             })
                             :
-                            _buildProfileButton('Share profile',(){
+                            _buildProfileButton('مشاركة الصفحة',(){
 
                             })
                             ,
                             SizedBox(width: 4),
 
-                            _buildProfileButton('Contact',(){
+                            _buildProfileButton('جهات الاتصال',(){
                               showModalBottomSheet(
                                 context: context,
                                 builder: (BuildContext context) {
@@ -1099,7 +1283,7 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
                               StoresModel storeModel = StoresModel.fromMap(StoresModel.staticToJsonID());
                               storeModel.UserId = myUsersApp_Provider.userApp.id;
                               generalProvider.setViewStoresModelAddEdit(1, storeModel);
-                              Navigator.of(context).push(MaterialPageRoute(builder: (context)=>  MainCreateMarket()));
+                              Navigator.of(context).push(MaterialPageRoute(builder: (context)=>  Add_Store_Short()));
                             }else if(myUsersApp_Provider.userApp.role=='store'){
                               StoresModel storeModel = StoresModel.fromMap(gSpecialLocalDataProvider.storesModel.toJsonID());
 
@@ -1268,10 +1452,10 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
       padding: const EdgeInsets.all(16.0),
       height: 250,
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.end,
         children: [
           Text(
-            'Contact Information',
+            'بيانات جهات الاتصال',
             style: TextStyle(
               fontSize: 20,
               fontWeight: FontWeight.bold,
@@ -1745,3 +1929,7 @@ class CorePageWithSliverList extends StatelessWidget {
     );
   }
 }
+
+
+
+

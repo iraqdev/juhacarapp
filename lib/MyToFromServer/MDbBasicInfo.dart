@@ -278,6 +278,7 @@ deleteListImageInList
     try{
       print('DeleteDoc');
       print(id);
+      print(collection);
       http.Response res = await http.post(
         Uri.parse(deleteDoc),
         headers: {

@@ -21,11 +21,13 @@ import 'package:juhacar/provider/MyUsersApp_Provider.dart';
 import 'package:juhacar/provider/fillter_provider.dart';
 import 'package:juhacar/ramiwork/app_constants/colorsConstant.dart';
 import 'package:juhacar/ramiwork/app_constants/image_links_constant.dart';
+import 'package:lottie/lottie.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
 
 import 'AskWid/AboutAskJuha.dart';
 import 'AskWid/EmptyListASK.dart';
+import 'AskWid/PinkPlusButton.dart';
 // //SQLlite
 // import 'dart:async';
 //
@@ -165,6 +167,18 @@ class _MainAskStageCreateAndListViewState extends State<MainAskStageCreateAndLis
     _mainScrollController.dispose();
     super.dispose();
   }
+  List<String> ListJsnAna= [
+    'Animation - 1729284949517.json',
+    'Animation - 1729285088801.json',
+    'Animation - 1729285093007.json',
+    'Animation - 1729285095973.json',
+    'Animation - 1729285128904.json',
+    'Animation - 1729285209174.json',
+    'Animation - 1729285209174 (1).json',
+    'Animation - 1729285226989.json',
+    'Animation - 1729285230974.json',
+    'buscaronroad.json'
+  ];
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -180,13 +194,13 @@ class _MainAskStageCreateAndListViewState extends State<MainAskStageCreateAndLis
             floating: false,
             expandedHeight: sizeSilver,
 
-            leadingWidth: 145,
+            leadingWidth: 200,
             backgroundColor: Colors.white,
             centerTitle: false,
             title:
             // role!='user'?
             Text(
-              lastStatus==true?"اسأل جحا":"",
+              lastStatus==true?"":"",//   lastStatus==true?"اسأل جحا":"",
               style: TextStyle(
                   fontSize: 10,
                   color: Colors.black,
@@ -195,7 +209,68 @@ class _MainAskStageCreateAndListViewState extends State<MainAskStageCreateAndLis
               // :SizedBox.shrink(),
             leading:
             // role=='user'?
-        AskJuhaContainer(),
+            Row(
+              children: [
+
+                SizedBox(
+                  width: 40,
+                  child:
+                  PopupMenuButton<String>(
+                    icon: Icon(Icons.tune, color: Colors.black87,size: 32,), // Customize your icon here
+                    // onSelected: (int result) {
+                    //   // Handle your selection
+                    //   print(result);
+                    // },
+                    onSelected: (String result) {
+                      // Handle your selection
+                      switch (result) {
+                        case 'search':
+                          _showSearchDialog(context);
+                          break;
+                        case 'filter':
+                          print('Filter selected');
+                          _showFilterDialog(context);
+                          break;
+                        case 'statistics':
+                          print('statistics');
+                          break;
+                        default:
+                          break;
+                      }
+                    },
+                    itemBuilder: (BuildContext context) => <PopupMenuEntry<String>>[
+                      PopupMenuItem<String>(
+                        value: 'search',
+                        child: ListTile(
+                          leading: Icon(Icons.search),
+                          title: Text('Search'),
+                        ),
+                      ),
+                      PopupMenuItem<String>(
+                        value: 'filter',
+                        child: ListTile(
+                          leading: Icon(Icons.filter_list),
+                          title: Text('Filter'),
+                        ),
+                      ),
+                      PopupMenuItem<String>(
+                        value: 'statistics',
+                        child: ListTile(
+                          leading: Icon(Icons.bar_chart),
+                          title: Text('Statistics'),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.all(8.0),
+                    child: PinkPlusButton(),
+                  ),
+                ),
+              ],
+            ),
                 // :SizedBox.shrink(),
 
             actions: [
@@ -212,7 +287,31 @@ class _MainAskStageCreateAndListViewState extends State<MainAskStageCreateAndLis
             ],
             flexibleSpace: FlexibleSpaceBar(
 
-              background: AboutAskJuha(),
+              background:Container(
+                color: Colors.white,
+                child:
+                Center(
+                  child: Lottie.asset(
+                    /*
+                    Animation - 1729284949517.json
+                    Animation - 1729285088801.json
+                    Animation - 1729285093007.json
+                    Animation - 1729285095973.json
+                    Animation - 1729285128904.json
+                    Animation - 1729285209174.json
+                    Animation - 1729285209174 (1).json
+                    Animation - 1729285226989.json
+                    Animation - 1729285230974.json
+                    buscaronroad.json
+                     */
+                    'assets/jsonanam/${ListJsnAna[9]}',  // Path to your Lottie file
+                    // width: 200,  // Adjust the size as needed
+                    // height: 180,
+                    fit: BoxFit.fill,
+                  ),
+                ),
+              )
+              //AboutAskJuha(),
             ),
 
             bottom:
@@ -237,57 +336,7 @@ class _MainAskStageCreateAndListViewState extends State<MainAskStageCreateAndLis
                           ),
                         ),
                       ),
-                      SizedBox(
-                        width: 40,
-                        child:
-                        PopupMenuButton<String>(
-                          icon: Icon(Icons.more_vert, color: Colors.black87), // Customize your icon here
-                          // onSelected: (int result) {
-                          //   // Handle your selection
-                          //   print(result);
-                          // },
-                          onSelected: (String result) {
-                            // Handle your selection
-                            switch (result) {
-                              case 'search':
-                                _showSearchDialog(context);
-                                break;
-                              case 'filter':
-                                print('Filter selected');
-                                _showFilterDialog(context);
-                                break;
-                              case 'statistics':
-                                print('statistics');
-                                break;
-                              default:
-                                break;
-                            }
-                          },
-                          itemBuilder: (BuildContext context) => <PopupMenuEntry<String>>[
-                            PopupMenuItem<String>(
-                              value: 'search',
-                              child: ListTile(
-                                leading: Icon(Icons.search),
-                                title: Text('Search'),
-                              ),
-                            ),
-                            PopupMenuItem<String>(
-                              value: 'filter',
-                              child: ListTile(
-                                leading: Icon(Icons.filter_list),
-                                title: Text('Filter'),
-                              ),
-                            ),
-                            PopupMenuItem<String>(
-                              value: 'statistics',
-                              child: ListTile(
-                                leading: Icon(Icons.bar_chart),
-                                title: Text('Statistics'),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
+
                     ],
                   ),
                 ),
@@ -418,7 +467,7 @@ class _MainAskStageCreateAndListViewState extends State<MainAskStageCreateAndLis
 
 
                       if (gcProvider.getLocalDataCoreMainModel(pageKey).isEmpty) {
-                        return gcProvider.isLoading
+                        return gcProvider.getIsLoading(pageKey)
                             ?
                         Center(
                           child:
@@ -454,7 +503,7 @@ class _MainAskStageCreateAndListViewState extends State<MainAskStageCreateAndLis
                       }
 
                       if (index == gcProvider.getLocalDataCoreMainModel(pageKey).length) {
-                        return gcProvider.isLoading ? Center(child: CircularProgressIndicator(color: Colors.green,)) : SizedBox.shrink();//
+                        return gcProvider.getIsLoading(pageKey) ? Center(child: CircularProgressIndicator(color: Colors.green,)) : SizedBox.shrink();//
                       }
 
                       return Item_Ask_View(
@@ -505,7 +554,7 @@ class _MainAskStageCreateAndListViewState extends State<MainAskStageCreateAndLis
 
 
               StoreSVGButton(
-                isLoading: gcProvider.isLoading,
+                isLoading: gcProvider.getIsLoading(pageKey),
 
 
                 indBtn: 100,
@@ -558,7 +607,8 @@ class _MainAskStageCreateAndListViewState extends State<MainAskStageCreateAndLis
 
 
                 StoreSVGButton(
-                  isLoading: gcProvider.isLoading,
+
+                  isLoading: gcProvider.getIsLoading(pageKey),
 
 
                   indBtn: 101,
@@ -589,11 +639,11 @@ class _MainAskStageCreateAndListViewState extends State<MainAskStageCreateAndLis
                 );
             }
         ),
-        Container(
-          width: 1,
-          height: 40,
-          color: Colors.black,
-        ),
+        // Container(
+        //   width: 1,
+        //   height: 40,
+        //   color: Colors.black,
+        // ),
       ]);
 
 
@@ -606,7 +656,7 @@ class _MainAskStageCreateAndListViewState extends State<MainAskStageCreateAndLis
                builder: (context, gcProvider, child) {
 
                  return StoreSVGButton(
-                   isLoading: gcProvider.isLoading,
+                   isLoading: gcProvider.getIsLoading(pageKey),
 
                    indBtn: dep.Index??0,
                    color: Colors.grey[200],
