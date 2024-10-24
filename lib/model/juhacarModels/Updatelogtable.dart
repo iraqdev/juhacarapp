@@ -77,13 +77,13 @@ class Updatelogtable implements BaseModel {
   // }
 
   @override
-  Updatelogtable fromMap(Map<String, dynamic> map) {
-    return Updatelogtable.fromMap(map);
+  Updatelogtable fromMapLight(Map<String, dynamic> map) {
+    return Updatelogtable.fromMapLight(map);
   }
 
   @override
-  Updatelogtable fromMapID(String id, Map<String, dynamic> map) {
-    return Updatelogtable.fromMapID(id, map);
+  Updatelogtable fromMapIDLight(String id, Map<String, dynamic> map) {
+    return Updatelogtable.fromMapIDLight(id, map);
   }
 
 
@@ -437,6 +437,27 @@ class Updatelogtable implements BaseModel {
     this.datatoUpload  = mapData['datatoUpload'] ;
     this.thumbaleDatatoUpload  = mapData['thumbaleDatatoUpload'] ;
 
+
+  }
+
+
+  Updatelogtable.fromMapLight(Map<String, dynamic> mapData) {
+    this.id = mapData['id'] ?? '';
+    int ind1 = int.parse(mapData['Index']!=null? mapData['Index'].toString(): "0") ;
+    int ind2 = int.parse(mapData['logTabIndex']!=null? mapData['logTabIndex'].toString(): "0") ;
+    this.Index = ind1>ind2?ind1:ind2;
+    this.table_name = mapData['table_name'] ?? '';
+    this.last_updated = mapData['last_updated'] == null ? null : DateTime.parse(mapData['last_updated']);
+
+  }
+
+  Updatelogtable.fromMapIDLight(String? did, Map<String, dynamic> mapData) {
+    this.id = did;
+    int ind1 = int.parse(mapData['Index']!=null? mapData['Index'].toString(): "0") ;
+    int ind2 = int.parse(mapData['logTabIndex']!=null? mapData['logTabIndex'].toString(): "0") ;
+    this.Index = ind1>ind2?ind1:ind2;
+    this.table_name = mapData['table_name'] ?? '';
+    this.last_updated = mapData['last_updated'] == null ? null : DateTime.parse(mapData['last_updated']);
 
   }
 

@@ -1,15 +1,100 @@
+import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:juhacar/buildSqlLiteBuilder/JuhaDataBase.dart';
 import 'package:juhacar/model/userapp.dart';
 
 
-class ConversationsModel {
+class ConversationsModel implements BaseModel {
+  @override
+  String nameCollection() => 'ConversationsModel';
+
+  @override
+  List<String> headerToLight() => [
+    'id',
+    'messageIndex',
+    'pinned',
+    'FromCoreOrAsk',
+    'CoreId',
+    'OwnerCoreUserId',
+    'ConversationName',
+    'IntrestedInCoreUserId',
+    'TypeConversation',
+    'DateCreated',
+    'Last_msg_id',
+    'Last_msg_text',
+    'Last_type_msg',
+    'Last_timestampe',
+    'Status_Del',
+    'Last_Status_Msg',
+    'WhoInConverstion',
+    'MergedId',
+  ];
+
+  @override
+  Map<String, dynamic> toLightJson() {
+    return {
+      'messageIndex': Index ?? 0,
+      'pinned':    pinned == true ? 1 : 0, // Convert bool to int
+      'FromCoreOrAsk': FromCoreOrAsk ?? '',
+      'CoreId': CoreId ?? '',
+      'OwnerCoreUserId': OwnerCoreUserId ?? '',
+      'ConversationName': ConversationName ?? '',
+      'IntrestedInCoreUserId': IntrestedInCoreUserId ?? '',
+      'WhoInConverstion': jsonEncode(WhoInConverstion?.map((user) => user.toJson()).toList() ?? []), // Serialize List<UserApp> to JSON String
+      'TypeConversation': TypeConversation ?? '',
+      'DateCreated': DateCreated != null ? DateCreated!.toIso8601String() : '',
+      'Last_msg_id': Last_msg_id ?? '',
+      'Last_msg_text': Last_msg_text ?? '',
+      'Last_type_msg': Last_type_msg ?? '',
+      'Last_timestampe': Last_timestampe != null ? Last_timestampe!.toIso8601String() : '',
+      'Status_Del': Status_Del ?? 0,
+      'Last_Status_Msg': Last_Status_Msg ?? 0,
+      'MergedId': MergedId ?? '',
+    };
+  }
+
+  @override
+  Map<String, dynamic> toLightJsonID() {
+    return {
+      'id': id ?? '',
+      'messageIndex': Index ?? 0,
+      'pinned':    pinned == true ? 1 : 0,
+      'FromCoreOrAsk': FromCoreOrAsk ?? '',
+      'CoreId': CoreId ?? '',
+      'OwnerCoreUserId': OwnerCoreUserId ?? '',
+      'ConversationName': ConversationName ?? '',
+      'IntrestedInCoreUserId': IntrestedInCoreUserId ?? '',
+      'WhoInConverstion': jsonEncode(WhoInConverstion?.map((user) => user.toJson()).toList() ?? []), // Serialize List<UserApp> to JSON String
+      'TypeConversation': TypeConversation ?? '',
+      'DateCreated': DateCreated != null ? DateCreated!.toIso8601String() : '',
+      'Last_msg_id': Last_msg_id ?? '',
+      'Last_msg_text': Last_msg_text ?? '',
+      'Last_type_msg': Last_type_msg ?? '',
+      'Last_timestampe': Last_timestampe != null ? Last_timestampe!.toIso8601String() : '',
+      'Status_Del': Status_Del ?? 0,
+      'Last_Status_Msg': Last_Status_Msg ?? 0,
+      'MergedId': MergedId ?? '',
+    };
+  }
+
+  @override
+  ConversationsModel fromMapLight(Map<String, dynamic> map) {
+    return ConversationsModel.fromMapLight(map);
+  }
+
+  @override
+  ConversationsModel fromMapIDLight(String id, Map<String, dynamic> map) {
+    return ConversationsModel.fromMapIDLight(id, map);
+  }
+
 
   ConversationsModel(
       [
         this.id,
         this.Index,
+        this.pinned,
         this.FromCoreOrAsk,
         this.CoreId,
         this.OwnerCoreUserId,
@@ -30,8 +115,10 @@ class ConversationsModel {
 
   String? id;
   int? Index;
+  bool? pinned;
   String? FromCoreOrAsk;
   String? CoreId;
+
   String? OwnerCoreUserId;
   String? ConversationName;
   String? IntrestedInCoreUserId;
@@ -72,6 +159,9 @@ class ConversationsModel {
   }
   static String  FromCoreOrAskFN () {
     return  'FromCoreOrAsk' ;
+  }
+  static String  pinnedFN () {
+    return  'pinned' ;
   }
   static String  CoreIdFN () {
     return  'CoreId' ;
@@ -144,7 +234,11 @@ class ConversationsModel {
           this.FromCoreOrAsk = dynVal;
           break;
         }
-
+      case 'pinned':
+        {
+          this.pinned = dynVal;
+          break;
+        }
 
       case 'CoreId':
         {
@@ -266,7 +360,10 @@ class ConversationsModel {
         {
           return this.FromCoreOrAsk;
         }
-
+      case 'pinned':
+        {
+          return this.pinned;
+        }
 
       case 'CoreId':
         {
@@ -375,7 +472,10 @@ class ConversationsModel {
                 return '';
               }
 
-
+            case 'pinned':
+              {
+                return '';
+              }
             case 'FromCoreOrAsk':
               {
                 return '';
@@ -486,7 +586,10 @@ class ConversationsModel {
               {
                 return '';
               }
-
+            case 'pinned':
+              {
+                return '';
+              }
 
             case 'FromCoreOrAsk':
               {
@@ -598,7 +701,10 @@ class ConversationsModel {
               {
                 return '';
               }
-
+            case 'pinned':
+              {
+                return '';
+              }
 
             case 'FromCoreOrAsk':
               {
@@ -703,6 +809,7 @@ class ConversationsModel {
     return [
       'id',
       'Index',
+      'pinned',
       'FromCoreOrAsk',
       'CoreId',
       'OwnerCoreUserId',
@@ -732,6 +839,7 @@ class ConversationsModel {
     return <String, dynamic>{
       'id': '',
       'Index': 0,
+      'pinned':false,
       'FromCoreOrAsk': '',
       'CoreId': '',
       'OwnerCoreUserId': '',
@@ -757,7 +865,7 @@ class ConversationsModel {
     List<dynamic> ldWhoInConverstion=[];
     try{
       instance.WhoInConverstion!.forEach((elementWhoInConverstion) {
-        ldWhoInConverstion.add(elementWhoInConverstion.toJsonID());
+        ldWhoInConverstion.add(elementWhoInConverstion.toJsonIDAI());
       });
     }catch(exp){
       ldWhoInConverstion=[];
@@ -768,6 +876,7 @@ class ConversationsModel {
     return [
       instance.id ?? '',
       instance.Index ?? 0,
+      instance.pinned ?? false,
       instance.FromCoreOrAsk ?? '',
       instance.CoreId ?? '',
       instance.OwnerCoreUserId ?? '',
@@ -794,7 +903,7 @@ class ConversationsModel {
     List<dynamic> ldWhoInConverstion=[];
     try{
       instance.WhoInConverstion!.forEach((elementWhoInConverstion) {
-        ldWhoInConverstion.add(elementWhoInConverstion.toJsonID());
+        ldWhoInConverstion.add(elementWhoInConverstion.toJsonIDAI());
       });
     }catch(exp){
       ldWhoInConverstion=[];
@@ -805,6 +914,7 @@ class ConversationsModel {
     return  <String, dynamic>{
 
       'Index':  instance.Index ?? 0,
+      'pinned' : instance.pinned??false,
       'FromCoreOrAsk':  instance.FromCoreOrAsk ?? '',
       'CoreId':  instance.CoreId ?? '',
       'OwnerCoreUserId':  instance.OwnerCoreUserId ?? '',
@@ -830,7 +940,7 @@ class ConversationsModel {
     List<dynamic> ldWhoInConverstion=[];
     try{
       instance.WhoInConverstion!.forEach((elementWhoInConverstion) {
-        ldWhoInConverstion.add(elementWhoInConverstion.toJsonID());
+        ldWhoInConverstion.add(elementWhoInConverstion.toJsonIDAI());
       });
     }catch(exp){
       ldWhoInConverstion=[];
@@ -841,6 +951,7 @@ class ConversationsModel {
     return  <String, dynamic>{
       'id':  instance.id ?? '',
       'Index':  instance.Index ?? 0,
+      'pinned' : instance.pinned??false,
       'FromCoreOrAsk':  instance.FromCoreOrAsk ?? '',
       'CoreId':  instance.CoreId ?? '',
       'OwnerCoreUserId':  instance.OwnerCoreUserId ?? '',
@@ -866,7 +977,7 @@ class ConversationsModel {
     List<dynamic> ldWhoInConverstion=[];
     try{
       instance.WhoInConverstion!.forEach((elementWhoInConverstion) {
-        ldWhoInConverstion.add(elementWhoInConverstion.toJsonID());
+        ldWhoInConverstion.add(elementWhoInConverstion.toJsonIDAI());
       });
     }catch(exp){
       ldWhoInConverstion=[];
@@ -877,6 +988,7 @@ class ConversationsModel {
     return  <String, dynamic>{
 
       'Index':  instance.Index ?? 0,
+      'pinned' : instance.pinned??false,
       'FromCoreOrAsk':  instance.FromCoreOrAsk ?? '',
       'CoreId':  instance.CoreId ?? '',
       'OwnerCoreUserId':  instance.OwnerCoreUserId ?? '',
@@ -902,7 +1014,7 @@ class ConversationsModel {
     List<dynamic> ldWhoInConverstion=[];
     try{
       instance.WhoInConverstion!.forEach((elementWhoInConverstion) {
-        ldWhoInConverstion.add(elementWhoInConverstion.toJsonID());
+        ldWhoInConverstion.add(elementWhoInConverstion.toJsonIDAI());
       });
     }catch(exp){
       ldWhoInConverstion=[];
@@ -913,6 +1025,7 @@ class ConversationsModel {
     return  <String, dynamic>{
 
       'Index':  instance.Index ?? 0,
+      'pinned' : instance.pinned??false,
       'FromCoreOrAsk':  instance.FromCoreOrAsk ?? '',
       'CoreId':  instance.CoreId ?? '',
       'OwnerCoreUserId':  instance.OwnerCoreUserId ?? '',
@@ -936,7 +1049,14 @@ class ConversationsModel {
 
   ConversationsModel.fromMap(Map<String, dynamic> mapData) {
     this.id = mapData['id'] ?? '';
-    this.Index = int.parse(mapData['Index']!=null? mapData['Index'].toString(): "0") ;
+    int ind1 = int.parse(mapData['Index']!=null? mapData['Index'].toString(): "0") ;
+    int ind2 = int.parse(mapData['messageIndex']!=null? mapData['messageIndex'].toString(): "0") ;
+    this.Index = ind1>ind2?ind1:ind2;
+
+    // Update the pinned field parsing
+    this.pinned = mapData['pinned'] is bool ? mapData['pinned'] : (mapData['pinned'] == 1);
+
+
     this.FromCoreOrAsk = mapData['FromCoreOrAsk'] ?? '';
     this.CoreId = mapData['CoreId'] ?? '';
     this.OwnerCoreUserId = mapData['OwnerCoreUserId'] ?? '';
@@ -989,7 +1109,12 @@ class ConversationsModel {
 
   ConversationsModel.fromMapID(String? did, Map<String, dynamic> mapData) {
     this.id = did;
-    this.Index = int.parse(mapData['Index']!=null? mapData['Index'].toString(): "0") ;
+    int ind1 = int.parse(mapData['Index']!=null? mapData['Index'].toString(): "0") ;
+    int ind2 = int.parse(mapData['messageIndex']!=null? mapData['messageIndex'].toString(): "0") ;
+    this.Index = ind1>ind2?ind1:ind2;
+    // Update the pinned field parsing
+    this.pinned = mapData['pinned'] is bool ? mapData['pinned'] : (mapData['pinned'] == 1);
+
     this.FromCoreOrAsk = mapData['FromCoreOrAsk'] ?? '';
     this.CoreId = mapData['CoreId'] ?? '';
     this.OwnerCoreUserId = mapData['OwnerCoreUserId'] ?? '';
@@ -1043,7 +1168,10 @@ class ConversationsModel {
   ConversationsModel.fromMapFromUpload(String? did, Map<String, dynamic> mapData) {
 
     this.id = did;
-    this.Index = int.parse(mapData['Index']!=null? mapData['Index'].toString(): "0") ;
+    int ind1 = int.parse(mapData['Index']!=null? mapData['Index'].toString(): "0") ;
+    int ind2 = int.parse(mapData['messageIndex']!=null? mapData['messageIndex'].toString(): "0") ;
+    this.Index = ind1>ind2?ind1:ind2;
+    this.pinned=mapData['pinned'] ?? false;
     this.FromCoreOrAsk = mapData['FromCoreOrAsk'] ?? '';
     this.CoreId = mapData['CoreId'] ?? '';
     this.OwnerCoreUserId = mapData['OwnerCoreUserId'] ?? '';
@@ -1097,5 +1225,139 @@ class ConversationsModel {
 
 
   }
+
+
+  ConversationsModel.fromMapLight(Map<String, dynamic> mapData) {
+    this.id = mapData['id'] ?? '';
+    int ind1 = int.parse(mapData['Index']!=null? mapData['Index'].toString(): "0") ;
+    int ind2 = int.parse(mapData['messageIndex']!=null? mapData['messageIndex'].toString(): "0") ;
+    this.Index = ind1>ind2?ind1:ind2;
+
+    // Update the pinned field parsing
+    this.pinned = mapData['pinned'] is bool ? mapData['pinned'] : (mapData['pinned'] == 1);
+
+
+    this.FromCoreOrAsk = mapData['FromCoreOrAsk'] ?? '';
+    this.CoreId = mapData['CoreId'] ?? '';
+    this.OwnerCoreUserId = mapData['OwnerCoreUserId'] ?? '';
+    this.ConversationName = mapData['ConversationName'] ?? '';
+    this.IntrestedInCoreUserId = mapData['IntrestedInCoreUserId'] ?? '';
+    this.TypeConversation = mapData['TypeConversation'] ?? '';
+    this.DateCreated =(mapData['DateCreated'] == null || mapData['DateCreated'] == '' )   ? null : DateTime.parse(mapData['DateCreated']);
+    this.Last_msg_id = mapData['Last_msg_id'] ?? '';
+    this.Last_msg_text = mapData['Last_msg_text'] ?? '';
+    this.Last_type_msg = mapData['Last_type_msg'] ?? '';
+    this.Last_timestampe = (mapData['Last_timestampe'] == null || mapData['Last_timestampe'] == '' )? null : DateTime.parse(mapData['Last_timestampe']);
+    this.Status_Del = mapData['Status_Del'] ?? 0;
+    this.Last_Status_Msg = mapData['Last_Status_Msg'] ?? 0;
+    // Deserialize the WhoInConverstion JSON string back into a List<UserApp>
+    if (mapData['WhoInConverstion'] != null && mapData['WhoInConverstion'].isNotEmpty) {
+      List<dynamic> jsonList = jsonDecode(mapData['WhoInConverstion']);
+      this.WhoInConverstion = jsonList.map((jsonItem) => UserApp.fromMap(jsonItem)).toList();
+    } else {
+      this.WhoInConverstion = [];
+    }
+    // try{
+    //   this.WhoInConverstion =[];
+    //   if(mapData['WhoInConverstion']!=null){
+    //
+    //     if(mapData['WhoInConverstion'].runtimeType == List<dynamic>)
+    //     {
+    //       //print('not else WhoInConverstion');
+    //       List<dynamic> ld = mapData['WhoInConverstion'];
+    //
+    //       List<Map<String,dynamic>>? lmd=[];
+    //       ld.forEach((element) {
+    //         if(element !=null ){
+    //           lmd.add(element);
+    //         }
+    //       });
+    //       List<UserApp>? WhoInConverstiontmp=[];
+    //       lmd.forEach((element) {
+    //         UserApp userapptmp = new UserApp.fromMap(element);
+    //         WhoInConverstiontmp.add(userapptmp);
+    //       });
+    //       this.WhoInConverstion =WhoInConverstiontmp.toList();
+    //     }else{
+    //       print('else WhoInConverstion');
+    //       this.WhoInConverstion =mapData['WhoInConverstion'];
+    //     }
+    //
+    //   }else{
+    //     this.WhoInConverstion =[];
+    //   }
+    // }catch(exp){
+    //   this.WhoInConverstion =[];
+    // }
+
+    this.MergedId = mapData['MergedId'] ?? '';
+
+  }
+
+  ConversationsModel.fromMapIDLight(String? did, Map<String, dynamic> mapData) {
+    this.id = did;
+    int ind1 = int.parse(mapData['Index']!=null? mapData['Index'].toString(): "0") ;
+    int ind2 = int.parse(mapData['messageIndex']!=null? mapData['messageIndex'].toString(): "0") ;
+    this.Index = ind1>ind2?ind1:ind2;
+    // Update the pinned field parsing
+    this.pinned = mapData['pinned'] is bool ? mapData['pinned'] : (mapData['pinned'] == 1);
+
+    this.FromCoreOrAsk = mapData['FromCoreOrAsk'] ?? '';
+    this.CoreId = mapData['CoreId'] ?? '';
+    this.OwnerCoreUserId = mapData['OwnerCoreUserId'] ?? '';
+    this.ConversationName = mapData['ConversationName'] ?? '';
+    this.IntrestedInCoreUserId = mapData['IntrestedInCoreUserId'] ?? '';
+    this.TypeConversation = mapData['TypeConversation'] ?? '';
+    this.DateCreated =(mapData['DateCreated'] == null || mapData['DateCreated'] == '' )   ? null : DateTime.parse(mapData['DateCreated']);
+    this.Last_msg_id = mapData['Last_msg_id'] ?? '';
+    this.Last_msg_text = mapData['Last_msg_text'] ?? '';
+    this.Last_type_msg = mapData['Last_type_msg'] ?? '';
+    this.Last_timestampe = (mapData['Last_timestampe'] == null || mapData['Last_timestampe'] == '' )? null : DateTime.parse(mapData['Last_timestampe']);
+    this.Status_Del = mapData['Status_Del'] ?? 0;
+    this.Last_Status_Msg = mapData['Last_Status_Msg'] ?? 0;
+    // Deserialize the WhoInConverstion JSON string back into a List<UserApp>
+    if (mapData['WhoInConverstion'] != null && mapData['WhoInConverstion'].isNotEmpty) {
+      List<dynamic> jsonList = jsonDecode(mapData['WhoInConverstion']);
+      this.WhoInConverstion = jsonList.map((jsonItem) => UserApp.fromMap(jsonItem)).toList();
+    } else {
+      this.WhoInConverstion = [];
+    }
+    // try{
+    //   this.WhoInConverstion =[];
+    //   if(mapData['WhoInConverstion']!=null){
+    //
+    //     if(mapData['WhoInConverstion'].runtimeType == List<dynamic>)
+    //     {
+    //       //print('not else WhoInConverstion');
+    //       List<dynamic> ld = mapData['WhoInConverstion'];
+    //
+    //       List<Map<String,dynamic>>? lmd=[];
+    //       ld.forEach((element) {
+    //         if(element !=null ){
+    //           lmd.add(element);
+    //         }
+    //       });
+    //       List<UserApp>? WhoInConverstiontmp=[];
+    //       lmd.forEach((element) {
+    //         UserApp userapptmp = new UserApp.fromMap(element);
+    //         WhoInConverstiontmp.add(userapptmp);
+    //       });
+    //       this.WhoInConverstion =WhoInConverstiontmp.toList();
+    //     }else{
+    //       print('else WhoInConverstion');
+    //       this.WhoInConverstion =mapData['WhoInConverstion'];
+    //     }
+    //
+    //   }else{
+    //     this.WhoInConverstion =[];
+    //   }
+    // }catch(exp){
+    //   this.WhoInConverstion =[];
+    // }
+
+    this.MergedId = mapData['MergedId'] ?? '';
+
+  }
+
 }
  

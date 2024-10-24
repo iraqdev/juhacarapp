@@ -50,7 +50,10 @@ class MyUsersApp_Provider extends ChangeNotifier {
     this._UserApp.token=token;
     notifyListeners();
   }
-
+  setUserAppImageStore( Map<String,dynamic> storeImgUrl){
+    this._UserApp.StoreUrlLogo =storeImgUrl;
+    notifyListeners();
+  }
 
 
   beginEditUserApp(UserApp userAppMod,bool statusEdit) async{

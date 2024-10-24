@@ -270,6 +270,78 @@ class CentralGetCOREWithTypeFilter{
   }
 
 
+
+  Future<List<ConversationsModel>> getAllMyConversations(
+      BuildContext context,
+      String MyUserId,
+      int offset ,
+      [
+
+        int limit = 200,
+        String sortDir = 'DESC',
+        String andOrSearchDyn = 'Or'
+      ]) async {
+    List<ConversationsModel> AllMyConversations = [];
+    List<SearchDynModel> searchCriteria = [];
+    myUsersApp_Provider = Provider.of<MyUsersApp_Provider>(context, listen: false);
+    token = myUsersApp_Provider.userApp.token.toString();
+
+    try {
+      // Clear the list before starting a new query
+      AllMyConversations.clear();
+
+      // Add search criteria for OwnerCoreUserId
+      SearchDynModel ownerCriteria = addToTextExpr(
+        nameF: ConversationsModel.OwnerCoreUserIdFN(),
+        typeF: 'string',
+        haveRange: false,
+        opr1: '=',
+        valueF1: MyUserId,
+        opr2: '',
+        valueF2: '',
+      );
+      searchCriteria.add(ownerCriteria);
+print(ownerCriteria.toJsonID());
+      // Add search criteria for IntrestedInCoreUserId
+      SearchDynModel interestedCriteria = addToTextExpr(
+        nameF: ConversationsModel.IntrestedInCoreUserIdFN(),
+        typeF: 'string',
+        haveRange: false,
+        opr1: '=',
+        valueF1: MyUserId,
+        opr2: '',
+        valueF2: '',
+      );
+      searchCriteria.add(interestedCriteria);
+      print(interestedCriteria.toJsonID());
+      final mres = await dataBaseProvider().getConversationsModelServiceFutureListDynNextPrev('\"Index\" $sortDir ',offset, limit, '', searchCriteria, token,[],'Or');
+
+
+      List<ConversationsModel>? lConversationsModeltmp =   mres["lu"];
+
+      if (lConversationsModeltmp!.length>0) {
+
+        AllMyConversations = lConversationsModeltmp;
+        print(AllMyConversations.length);
+        for(int i=0;i<AllMyConversations.length;++i){
+          AllMyConversations[i].AddEditMode=2;
+        }
+
+      } else{
+        AllMyConversations=[];
+
+      }
+
+
+      beginLoad=false;
+    } catch (exp) {
+      print(exp.toString());
+      AllMyConversations = [];
+    } finally {
+      return AllMyConversations;
+    }
+  }
+
   Future<bool> deleteConversation(CoreMainModel coreMainModel,BuildContext context) async {
     myUsersApp_Provider =  Provider.of<MyUsersApp_Provider>(context, listen: false);
     token = myUsersApp_Provider.userApp.token.toString();

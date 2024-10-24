@@ -1,5 +1,6 @@
 
 import 'package:juhacar/model/juhacarModels/ConvMessageModel.dart';
+import 'package:juhacar/model/juhacarModels/ConversationsModel.dart';
 import 'package:juhacar/model/juhacarModels/NotificationModel.dart';
 import 'package:juhacar/model/juhacarModels/Updatelogtable.dart';
 import 'package:sqflite/sqflite.dart';
@@ -10,8 +11,8 @@ abstract class BaseModel {
   List<String> headerToLight();
   Map<String, dynamic> toLightJson();
   Map<String, dynamic> toLightJsonID();
-  BaseModel fromMap(Map<String, dynamic> map);
-  BaseModel fromMapID(String id, Map<String, dynamic> map);
+  BaseModel fromMapLight(Map<String, dynamic> map);
+  BaseModel fromMapIDLight(String id, Map<String, dynamic> map);
   static String staticNameCollection() {
     // TODO: implement staticNameCollection
     throw UnimplementedError();
@@ -40,67 +41,79 @@ class JuhaDataBase {
     return _database!;
   }
 
+
   Future<Database> _initDatabase() async {
     final databasePath = await getDatabasesPath();
     final path = join(databasePath, 'juhacarssqllite.db');
     return await openDatabase(
       path,
-      version: 5, // يجب أن تقوم بزيادة رقم النسخة
+      version: 6, // Incremented version for new changes
       onCreate: _createDatabase,
-      onUpgrade: _upgradeDatabase, // هنا نقوم بتحديد عملية الترقية
+      onUpgrade: _upgradeDatabase,
     );
   }
 
   // Handle database upgrades
   Future<void> _upgradeDatabase(Database db, int oldVersion, int newVersion) async {
-    if (oldVersion < 5) {
-      // Drop the old NotificationModel table if it exists
-      await db.execute('DROP TABLE IF EXISTS NotificationModel');
+    if (oldVersion < 6) {
+      // Drop the old ConversationsModel table if it exists
+      await db.execute('DROP TABLE IF EXISTS ConversationsModel');
 
+      // Recreate ConversationsModel table
       try {
-        await createTableForModel(db,NotificationModel());
-        print("ConvMessageModel created successfully");
+        await createTableForModel(db, ConversationsModel());
+        print("ConversationsModel table recreated successfully");
       } catch (e) {
-        print("Error creating ConvMessageModel: $e");
+        print("Error creating ConversationsModel: $e");
       }
-      print('NotificationModel table recreated with mediaObject as TEXT');
     }
   }
 
-  Future<void> _createDatabase(Database db, _) async {
-    print('begin create');
-    // You can create tables for specific models here
+  Future<void> _createDatabase(Database db, int version) async {
+    print('Begin creating tables');
 
+    // Create ConvMessageModel table
     try {
-      await createTableForModel(db,ConvMessageModel());
+      await createTableForModel(db, ConvMessageModel());
       print("ConvMessageModel created successfully");
     } catch (e) {
       print("Error creating ConvMessageModel: $e");
     }
+
+    // Create Updatelogtable
     try {
       await createTableForModel(db, Updatelogtable());
       print("Updatelogtable created successfully");
     } catch (e) {
       print("Error creating Updatelogtable: $e");
     }
+
+    // Create NotificationModel table
     try {
-      await createTableForModel(db,NotificationModel());
-      print("ConvMessageModel created successfully");
+      await createTableForModel(db, NotificationModel());
+      print("NotificationModel created successfully");
     } catch (e) {
-      print("Error creating ConvMessageModel: $e");
+      print("Error creating NotificationModel: $e");
     }
 
+    // Create ConversationsModel table
+    try {
+      await createTableForModel(db, ConversationsModel());
+      print("ConversationsModel created successfully");
+    } catch (e) {
+      print("Error creating ConversationsModel: $e");
+    }
   }
 
-  Future<void> createTableForModel<T extends BaseModel> (Database db, T model) async {
+  Future<void> createTableForModel<T extends BaseModel>(Database db, T model) async {
     final fields = model.headerToLight();
     final tableName = model.nameCollection();
     final fieldTypes = model.toLightJsonID();
 
     final createTableStatement = '''
-      CREATE TABLE $tableName (
-        ${fields.map((field) {
-      final fieldType = fieldTypes[field].runtimeType;
+    CREATE TABLE $tableName (
+      ${fields.map((field) {
+      final dynamic fieldType = fieldTypes[field]?.runtimeType;
 
       if (fieldType == String) {
         return '$field TEXT';
@@ -109,26 +122,60 @@ class JuhaDataBase {
       } else if (fieldType == double) {
         return '$field REAL';
       } else if (fieldType == bool) {
-        return '$field INTEGER';
+        return '$field INTEGER'; // SQLite does not support boolean directly, so it's typically stored as INTEGER (1/0)
       } else if (fieldType == DateTime) {
-        return '$field TEXT';
+        return '$field TEXT'; // Store DateTime as TEXT in ISO8601 format
       } else if (fieldType == List || fieldType == Map) {
-        return '$field TEXT';
+        return '$field TEXT'; // JSON serialization to store complex data structures
       } else {
-        throw Exception('Unsupported field type: $fieldType');
+        // Handle null field types, default to TEXT
+        return '$field TEXT';
       }
     }).join(',\n')}
-      )
-    ''';
-    print("Executing SQL: $createTableStatement"); // Logging the SQL statement
+    )
+  ''';
+
+    print("Executing SQL: $createTableStatement");
 
     await db.execute(createTableStatement);
   }
+  // Future<void> createTableForModel<T extends BaseModel> (Database db, T model) async {
+  //   final fields = model.headerToLight();
+  //   final tableName = model.nameCollection();
+  //   final fieldTypes = model.toLightJsonID();
+  //
+  //   final createTableStatement = '''
+  //     CREATE TABLE $tableName (
+  //       ${fields.map((field) {
+  //     final fieldType = fieldTypes[field].runtimeType;
+  //
+  //     if (fieldType == String) {
+  //       return '$field TEXT';
+  //     } else if (fieldType == int) {
+  //       return '$field INTEGER';
+  //     } else if (fieldType == double) {
+  //       return '$field REAL';
+  //     } else if (fieldType == bool) {
+  //       return '$field INTEGER';
+  //     } else if (fieldType == DateTime) {
+  //       return '$field TEXT';
+  //     } else if (fieldType == List || fieldType == Map) {
+  //       return '$field TEXT';
+  //     } else {
+  //       throw Exception('Unsupported field type: $fieldType');
+  //     }
+  //   }).join(',\n')}
+  //     )
+  //   ''';
+  //   print("Executing SQL: $createTableStatement"); // Logging the SQL statement
+  //
+  //   await db.execute(createTableStatement);
+  // }
 
   Future<T> create<T extends BaseModel>(T model) async {
     final db = await instance.database;
     final id = await db.insert(model.nameCollection(), model.toLightJsonID());
-    return model.fromMapID(id.toString(), model.toLightJsonID()) as T;
+    return model.fromMapIDLight(id.toString(), model.toLightJsonID()) as T;
   }
 
   Future<T?> read<T extends BaseModel>(String id, T model) async {
@@ -141,7 +188,7 @@ class JuhaDataBase {
     );
 
     if (maps.isNotEmpty) {
-      return model.fromMap(maps.first) as T;
+      return model.fromMapLight(maps.first) as T;
     } else {
       return null; // Or throw an exception if you prefer
     }
@@ -174,7 +221,7 @@ class JuhaDataBase {
       );
       // print("resultAll: $resultAll");
 
-      return resultAll.map((json) => model.fromMap(json) as T).toList();
+      return resultAll.map((json) => model.fromMapLight(json) as T).toList();
     }catch(exp){
       print('error  readAll  ${   model.nameCollection()} : ${exp.toString()}');
       return [];

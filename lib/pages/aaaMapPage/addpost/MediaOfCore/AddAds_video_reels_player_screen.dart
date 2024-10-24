@@ -242,18 +242,18 @@ class _AddShortsAdsPlayerState extends State<AddShortsAdsPlayer> with RouteAware
                   // ),
 
 
-                  //playIconVisible
-                  Positioned(
-                    bottom: 20,
-                    left: MediaQuery.of(context).size.width/2,
-                    child: Padding(
-
-                        padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 0),
-                        child: (!playIconVisible)
-                            ? const Icon(Icons.play_circle_outline_rounded,color: Colors.white,)
-                            : const Icon(Icons.pause_circle_outline_outlined,color: Colors.white,)
-                    ),
-                  ),
+                  // //playIconVisible
+                  // Positioned(
+                  //   bottom: 20,
+                  //   left: MediaQuery.of(context).size.width/2,
+                  //   child: Padding(
+                  //
+                  //       padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 0),
+                  //       child: (!playIconVisible)
+                  //           ? const Icon(Icons.play_circle_outline_rounded,color: Colors.white,)
+                  //           : const Icon(Icons.pause_circle_outline_outlined,color: Colors.white,)
+                  //   ),
+                  // ),
                 ],
               ),
               // floatingActionButton: FloatingActionButton(

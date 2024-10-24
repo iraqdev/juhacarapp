@@ -359,7 +359,7 @@ class _ChatScreenJuhaState extends State<ChatScreenJuha> with WidgetsBindingObse
       // Ensure the widget is still mounted before calling setState
       if (mounted && data['userId'] == OwnerIdUser) {
         setState(() {
-          _isUserOnline = data['isOnline'];
+          _isUserOnline = data['isOnline'] ?? false; // Assign false if data['isOnline'] is null
         });
       }
     });

@@ -260,16 +260,16 @@ import GoogleMaps
                             height: 40,
                             color: Colors.black,
                           ),
-                          StoreSVGButton(
-                            color: Colors.grey[200],
-                            icon: ImageLinksConstant.rocket,
-                            title: 'باقات المتجر',
-                            ontap: () {
-
-                              Navigator.of(context).pushNamed('/MainWalletStage');
-                              //AdsMangerScreen
-                            },
-                          ),
+                          // StoreSVGButton(
+                          //   color: Colors.grey[200],
+                          //   icon: ImageLinksConstant.rocket,
+                          //   title: 'باقات المتجر',
+                          //   ontap: () {
+                          //
+                          //     Navigator.of(context).pushNamed('/MainWalletStage');
+                          //     //AdsMangerScreen
+                          //   },
+                          // ),
                           // Container(
                           //   width: 1,
                           //   height: 40,
@@ -810,13 +810,10 @@ class _ButtonChangeImageStoreState extends State<ButtonChangeImageStore> {
   @override
   void initState() {
     super.initState();
-    myUsersApp_Provider =
-        Provider.of<MyUsersApp_Provider>(context, listen: false);
-    gSpecialLocalDataProvider =
-        Provider.of<GSpecialLocalDataProvider>(context, listen: false);
+    myUsersApp_Provider = Provider.of<MyUsersApp_Provider>(context, listen: false);
+    gSpecialLocalDataProvider = Provider.of<GSpecialLocalDataProvider>(context, listen: false);
 
-    storeModel =
-        StoresModel.fromMap(gSpecialLocalDataProvider.storesModel.toJsonID());
+    storeModel = StoresModel.fromMap(gSpecialLocalDataProvider.storesModel.toJsonID());
 
 //
   }
@@ -1010,8 +1007,14 @@ class _ButtonChangeImageStoreState extends State<ButtonChangeImageStore> {
           "filesize": FileSize,
         });
         // GSpecialLocalDataProvider gSpecialLocalDataProvider = Provider.of<GSpecialLocalDataProvider>(context, listen: false);
-        gSpecialLocalDataProvider
-            .setStoreModelToLocal(StoresModel.fromMap(storeModel.toJsonID()));
+        gSpecialLocalDataProvider.setStoreModelToLocal(StoresModel.fromMap(storeModel.toJsonID()));
+        myUsersApp_Provider.setUserAppImageStore(new MetaDataModel.fromMap({
+          "filename": Filename,
+          "mime": FileMIME,
+          "filesize": FileSize,
+        }).toJson());
+
+
       }
       setState(() {
         editInfo = false;

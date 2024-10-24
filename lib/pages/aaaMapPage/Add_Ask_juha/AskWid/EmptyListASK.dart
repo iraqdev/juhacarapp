@@ -22,16 +22,16 @@ class EmptyListASK extends StatelessWidget {
     // List of indexes to choose from
     final List<int> listChooses = [1, 2, 3, 4, 5, 7, 8];
 
-    // Generate a random index for the animation
-    int getRandomIndex() {
-      final random = Random();
-      return random.nextInt(listChooses.length);  // Return random index
-    }
+    // // Generate a random index for the animation
+    // int getRandomIndex() {
+    //   final random = Random();
+    //   return random.nextInt(listChooses.length);  // Return random index
+    // }
 
     @override
     Widget build(BuildContext context) {
       // Get a random index to pick from the list
-      final randomIndex = getRandomIndex();
+      final randomIndex =7;// getRandomIndex();
 
       return Column(
       mainAxisAlignment: MainAxisAlignment.start,
@@ -45,7 +45,7 @@ class EmptyListASK extends StatelessWidget {
         //   height: 200,
         // ),
         Lottie.asset(
-          'assets/jsonanam/${ListJsnAna[listChooses[randomIndex]]}',  // 1,2,3,4,5,7,8,
+          'assets/jsonanam/${ListJsnAna[6]}',  // 1,2,3,4,5,7,8,//listChooses[randomIndex]
           // width: 200,  // Adjust the size as needed
           height: 200,
           fit: BoxFit.fill,

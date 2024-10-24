@@ -15,6 +15,7 @@ import 'package:juhacar/provider/GeneralProvider_provider.dart';
 import 'package:juhacar/provider/MyUsersApp_Provider.dart';
 import 'package:juhacar/ramiwork/app_constants/colorsConstant.dart';
 import 'package:juhacar/ramiwork/app_constants/image_links_constant.dart';
+import 'package:juhacar/widgets/GlassDialog.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:provider/provider.dart';
 import 'EditProfile/AboutTTTCPak/PP.dart';
@@ -108,30 +109,51 @@ class _ProfileScreenState extends State<ProfileScreen> with WidgetsBindingObserv
     showDialog(
       context: context,
       builder: (context) {
-        return AlertDialog(
-          title: Text('إعدادات الإشعارات',style: TextStyle(fontSize: 12),),
-          content: Text(message,style: TextStyle(fontSize: 12),),
-          actions: [
-            // if (openSettings)
-              ElevatedButton(
-                onPressed: () async {
-                  // افتح إعدادات الإشعارات
-                  await openAppSettings();
-                  Navigator.of(context).pop();
-                },
-                child: Text('فتح الإعدادات'),
-              ),
-            ElevatedButton(
-              onPressed: () {
-                Navigator.of(context).pop();
-              },
-              child: Text('إغلاق'),
-            ),
-          ],
+        return GlassDialog(
+          title: 'إعدادات الإشعارات',
+          content: message,
+          onConfirm: () async {
+            if (openSettings) {
+              // افتح إعدادات الإشعارات
+              await openAppSettings();
+            }
+            Navigator.of(context).pop();
+          },
+          onCancel: () {
+            Navigator.of(context).pop();
+          },
         );
       },
     );
   }
+  // void showNotificationStatus(BuildContext context, String message, {bool openSettings = false}) {
+  //   showDialog(
+  //     context: context,
+  //     builder: (context) {
+  //       return AlertDialog(
+  //         title: Text('إعدادات الإشعارات',style: TextStyle(fontSize: 12),),
+  //         content: Text(message,style: TextStyle(fontSize: 12),),
+  //         actions: [
+  //           // if (openSettings)
+  //             ElevatedButton(
+  //               onPressed: () async {
+  //                 // افتح إعدادات الإشعارات
+  //                 await openAppSettings();
+  //                 Navigator.of(context).pop();
+  //               },
+  //               child: Text('فتح الإعدادات'),
+  //             ),
+  //           ElevatedButton(
+  //             onPressed: () {
+  //               Navigator.of(context).pop();
+  //             },
+  //             child: Text('إغلاق'),
+  //           ),
+  //         ],
+  //       );
+  //     },
+  //   );
+  // }
   void openNotificationSettings() {
      openNotificationSettings();
   }
@@ -179,25 +201,25 @@ class _ProfileScreenState extends State<ProfileScreen> with WidgetsBindingObserv
             const SizedBox(height: 40,),
             Column(
               children:  [
-                ProfileButton(title:
-                myUsersApp_Provider.userApp.role=='user'?
-                "ترقية الى متجر"
-                    :
-                    'ادارة المتجر'
-                  ,color: Colors.yellow,icon:  ImageLinksConstant.storePlanIcon,  onPress: (){
-                    if(myUsersApp_Provider.userApp.role=='user'){
-                      StoresModel storeModel = StoresModel.fromMap(StoresModel.staticToJsonID());
-                      storeModel.UserId = myUsersApp_Provider.userApp.id;
-                       generalProvider.setViewStoresModelAddEdit(1, storeModel);
-                      Navigator.of(context).push(MaterialPageRoute(builder: (context)=>  Add_Store_Short()));
-                    }else if(myUsersApp_Provider.userApp.role=='store'){
-                      StoresModel storeModel = StoresModel.fromMap(gSpecialLocalDataProvider.storesModel.toJsonID());
-
-                      generalProvider.setViewStoresModelAddEdit(2, storeModel);
-                      Navigator.of(context).push(MaterialPageRoute(builder: (context)=>  MainCreateMarket()));
-                    }
-
-                },),
+                // ProfileButton(title:
+                // myUsersApp_Provider.userApp.role=='user'?
+                // "ترقية الى متجر"
+                //     :
+                //     'ادارة المتجر'
+                //   ,color: Colors.yellow,icon:  ImageLinksConstant.storePlanIcon,  onPress: (){
+                //     if(myUsersApp_Provider.userApp.role=='user'){
+                //       StoresModel storeModel = StoresModel.fromMap(StoresModel.staticToJsonID());
+                //       storeModel.UserId = myUsersApp_Provider.userApp.id;
+                //        generalProvider.setViewStoresModelAddEdit(1, storeModel);
+                //       Navigator.of(context).push(MaterialPageRoute(builder: (context)=>  Add_Store_Short()));
+                //     }else if(myUsersApp_Provider.userApp.role=='store'){
+                //       StoresModel storeModel = StoresModel.fromMap(gSpecialLocalDataProvider.storesModel.toJsonID());
+                //
+                //       generalProvider.setViewStoresModelAddEdit(2, storeModel);
+                //       Navigator.of(context).push(MaterialPageRoute(builder: (context)=>  MainCreateMarket()));
+                //     }
+                //
+                // },),
                 //CreateMarketScreen
                 ProfileButton(title: "المعلومات الشخصية",color: Colors.red,icon:  ImageLinksConstant.atIcon,
                         onPress: (){
@@ -325,7 +347,7 @@ class _ProfileScreenState extends State<ProfileScreen> with WidgetsBindingObserv
                   },),
                 Container(
                   margin: const EdgeInsets.only(top: 10),
-                  child: const Text("Version 0.1",style:   TextStyle(fontSize: 16,color: Colors.grey),),
+                  child: const Text("Version 1.2",style:   TextStyle(fontSize: 16,color: Colors.grey),),
                 ),
                const SizedBox(height: 100,),
               ],

@@ -8,6 +8,7 @@ import 'package:juhacar/model/juhacarModels/ATypePropertyModel.dart';
 import 'package:juhacar/model/juhacarModels/AValuePropertyForAllAppModel.dart';
 import 'package:juhacar/model/juhacarModels/BannerItemModel.dart';
 import 'package:juhacar/model/juhacarModels/ConvMessageModel.dart';
+import 'package:juhacar/model/juhacarModels/ConversationsModel.dart';
 import 'package:juhacar/model/juhacarModels/MyVehicleModel.dart';
 import 'package:juhacar/model/juhacarModels/NotificationModel.dart';
 import 'package:juhacar/model/juhacarModels/SettingActivitiesModel.dart';
@@ -99,7 +100,8 @@ class GSpecialLocalDataProvider extends ChangeNotifier {
   // Check and create missing tables
   Future<void> checkTableFun() async {
     // List of models to check for tables
-    List<BaseModel> models = [ConvMessageModel(), Updatelogtable(),NotificationModel()];
+
+    List<BaseModel> models = [ConversationsModel(),ConvMessageModel(), Updatelogtable(),NotificationModel()];
     await JuhaDataBase.instance..checkTable(models);
   }
 
@@ -822,7 +824,7 @@ class GSpecialLocalDataProvider extends ChangeNotifier {
   
   Map<String,List<AValuePropertyForAllAppModel>> mapListAValuePropertyForAll =  {};
   Map<String,List<AValuePropertyForAllAppModel>> get MapListAValuePropertyForAll => mapListAValuePropertyForAll;
-          getDetailesForMainValue() {
+  getDetailesForMainValue() {
     mapListAValuePropertyForAll = {};
     lATitlePropertyForAllAppModel.forEach((elementAP) {
       List<AValuePropertyForAllAppModel> lAValuePropertyForAllAppModeltmp  = [];

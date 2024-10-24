@@ -60,6 +60,7 @@ Future<void> ToWhereListOrRoomFromIneerOurOuter(String CoreId,[String Conversati
       print('goToChat');
       await Future.microtask(() => gCoreMainProvider.getSingleConversationsModelForCoreIdByInterstedUserId(
           MyApp.navigatorKey.currentContext!,
+          coreMainModel,
           coreMainModel.CoreOrAsk.toString(),
           coreMainModel.id.toString(),
           userApp.id.toString(),

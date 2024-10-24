@@ -1,12 +1,46 @@
 import 'package:flutter/material.dart';
 import 'package:juhacar/buildSqlLiteBuilder/JuhaDataBase.dart';
 import 'package:juhacar/model/juhacarModels/ConvMessageModel.dart';
+import 'package:juhacar/model/juhacarModels/ConversationsModel.dart';
 import 'package:juhacar/model/juhacarModels/NotificationModel.dart';
 import 'package:juhacar/model/juhacarModels/Updatelogtable.dart'; // Make sure you have the correct import
 
 class JuhaDataProvider extends ChangeNotifier {
   final JuhaDataBase _database = JuhaDataBase.instance;
 
+
+  // ConversationsModel CRUD Operations
+  Future<ConversationsModel> createConversationModel(ConversationsModel model) async {
+    final createdModel = await _database.create(model);
+    notifyListeners();
+    return createdModel;
+  }
+
+  Future<ConversationsModel?> readConversationModel(String id) async {
+    return await _database.read(id, ConversationsModel());
+  }
+
+  Future<List<ConversationsModel>> readAllConversationsModel() async {
+    return await _database.readAll(ConversationsModel());
+  }
+
+  Future<int> updateConversationModel(ConversationsModel model) async {
+    final updatedCount = await _database.update(model);
+    notifyListeners();
+    return updatedCount;
+  }
+
+  Future<int> deleteConversationModel(String id) async {
+    final deletedCount = await _database.delete(id, ConversationsModel());
+    notifyListeners();
+    return deletedCount;
+  }
+
+  Future<void> removeAll() async{
+
+    await _database.deleteAll(  ConversationsModel());
+    notifyListeners();
+  }
   // Create method specific to ConvMessageModel
   Future<ConvMessageModel> createConvMessageModel(ConvMessageModel model) async {
     final createdModel = await _database.create(model);

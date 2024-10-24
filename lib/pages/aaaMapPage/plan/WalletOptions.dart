@@ -87,11 +87,11 @@ class WalletOption extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 8.0),
+      padding: const EdgeInsets.symmetric(vertical: 6.0),
       child: GestureDetector(
         onTap: onOptionSelected,
         child: Container(
-          width: 394,
+          width: 396,
           height: 44,
           padding: const EdgeInsets.only(left: 249),
           clipBehavior: Clip.antiAlias,

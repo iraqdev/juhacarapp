@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:intl/intl.dart' as Fintil;
 import 'package:juhacar/FunServices/AddADSFunServicesG.dart';
+import 'package:juhacar/FunServices/ArabicDateView.dart';
 import 'package:juhacar/FunServices/checkOwner.dart';
 import 'package:juhacar/SocketServices/socket.dart';
 import 'package:juhacar/constants/global_variables.dart';
@@ -20,41 +21,9 @@ import 'package:juhacar/ramiwork/app_constants/colorsConstant.dart';
 import 'package:juhacar/ramiwork/app_constants/image_links_constant.dart';
 import 'package:provider/provider.dart';
 import 'package:http/http.dart' as http;
-import 'package:intl/intl.dart' as intelM;
+
 import 'dart:convert';
-String formatDate(DateTime timestamp) {
-  // Arabic months in a list for conversion
-  const arabicMonths = [
-    'يناير',
-    'فبراير',
-    'مارس',
-    'ابريل',
-    'مايو',
-    'يونيو',
-    'يوليو',
-    'أغسطس',
-    'سبتمبر',
-    'أكتوبر',
-    'نوفمبر',
-    'ديسمبر'
-  ];
 
-  // Get current year
-  final currentYear = DateTime.now().year;
-
-  // Get day, month, and time parts
-  String day = intelM.DateFormat('d').format(timestamp);
-  String month = arabicMonths[timestamp.month - 1]; // Convert month to Arabic
-  String time = intelM.DateFormat('h:mm a', 'ar').format(timestamp); // Format time to Arabic (am/pm)
-
-  // If the notification is from a previous year, include the year
-  if (timestamp.year < currentYear) {
-    return '$day $month ${timestamp.year} في $time'; // Add the year
-  }
-
-  // Return the formatted string without the year if it's from the current year
-  return '$day $month في $time';
-}
 
 class ItemForuserTile extends StatelessWidget {
   final  MyUsersApp_Provider myUsersApp_Provider;
@@ -138,6 +107,7 @@ class ItemForuserTile extends StatelessWidget {
     );
   }
 
+
   Widget _buildHeader(BuildContext context) {
     // bool showAction=false;
     // String role = myUsersApp_Provider.userApp.role.toString();
@@ -149,8 +119,8 @@ class ItemForuserTile extends StatelessWidget {
     String URlAvataOwner = '';
     String NameOwner = '';
     if(coreMainModel.UserId.toString().trim()==coreMainModel.StoreId.toString().trim()){
-        URlAvataOwner = coreMainModel.UserImg!.filename.toString();
-        NameOwner     = coreMainModel.UserName.toString();
+      URlAvataOwner = coreMainModel.UserImg!.filename.toString();
+      NameOwner     = coreMainModel.UserName.toString();
     }else{
       URlAvataOwner = coreMainModel.StoreImgLogo!.filename.toString();
       NameOwner     = coreMainModel.StoreName.toString();
@@ -181,9 +151,10 @@ class ItemForuserTile extends StatelessWidget {
                   textDirection: TextDirection.rtl,
                   style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12),
                 ),
+                SizedBox(height: 4,),
                 Text(
                   //Fintil.DateFormat.yMMMMEEEEd().format(coreMainModel.DateCreated!)
-                      formatDate(coreMainModel.DateCreated!.toLocal()) +
+                  formatDate(coreMainModel.DateCreated!.toLocal()) +
                       ' | ' + coreMainModel.Index.toString(),
                   textDirection: TextDirection.rtl,
                   style: TextStyle(color: ColorsConstant.graniteGray2, height: 1.2, fontSize: 11),
@@ -191,61 +162,62 @@ class ItemForuserTile extends StatelessWidget {
               ],
             ),
           ) ,
-          SizedBox(width: 8),
-          CircleAvatar(
-            backgroundColor: Colors.grey,
-            radius: 28,
+          // SizedBox(width: 8),
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 4.0,horizontal: 6),
+            child: CircleAvatar(
+              backgroundColor: Colors.grey,
+              radius: 28,
 
 
-            backgroundImage:
+              backgroundImage:
 
-            URlAvataOwner.isNotEmpty?
-            Image.network(
-              //userApp.urlImageAvatar!['filename'].toString()
-              // '$imageload${"thumbnail"+cart.userApp.urlImageAvatar!['filename'].toString()}',
-              '$imageload${URlAvataOwner.toString()}',
-              loadingBuilder: (BuildContext context, Widget child,
-                  ImageChunkEvent? loadingProgress) {
-                if (loadingProgress == null) {
-                  return child;
-                }
-                return Center(
-                  child: CircularProgressIndicator(
-                    value: loadingProgress.expectedTotalBytes != null
-                        ? loadingProgress.cumulativeBytesLoaded /
-                        loadingProgress.expectedTotalBytes!
-                        : null,
-                  ),
-                );
-              },
-              fit: BoxFit.fitHeight,
-              errorBuilder: (context, exception, stackTrack) => Icon(
-                Icons.error,
-                size: 32,
-              ),
-              height: 32,
-              width: 32,
-              // loadingBuilder: (context, exception, stackTrack) => CircularProgressIndicator(),
-              headers: {
-                'Content-Type': 'application/json; charset=UTF-8',
-                'x-auth-token': token.toString(),
-              },
+              URlAvataOwner.isNotEmpty?
+              Image.network(
+                //userApp.urlImageAvatar!['filename'].toString()
+                // '$imageload${"thumbnail"+cart.userApp.urlImageAvatar!['filename'].toString()}',
+                '$imageload${URlAvataOwner.toString()}',
+                loadingBuilder: (BuildContext context, Widget child,
+                    ImageChunkEvent? loadingProgress) {
+                  if (loadingProgress == null) {
+                    return child;
+                  }
+                  return Center(
+                    child: CircularProgressIndicator(
+                      value: loadingProgress.expectedTotalBytes != null
+                          ? loadingProgress.cumulativeBytesLoaded /
+                          loadingProgress.expectedTotalBytes!
+                          : null,
+                    ),
+                  );
+                },
+                fit: BoxFit.fitHeight,
+                errorBuilder: (context, exception, stackTrack) => Icon(
+                  Icons.error,
+                  size: 32,
+                ),
+                height: 32,
+                width: 32,
+                // loadingBuilder: (context, exception, stackTrack) => CircularProgressIndicator(),
+                headers: {
+                  'Content-Type': 'application/json; charset=UTF-8',
+                  'x-auth-token': token.toString(),
+                },
 
 
 
-            ).image
-                :
-            Image.asset("assets/icons/gallery.png").image ,
-            child: URlAvataOwner.isEmpty
-                ? Icon(Icons.error, size: 32) // Display an icon when image URL is empty
-                : null,
+              ).image
+                  :
+              Image.asset("assets/icons/gallery.png").image ,
+              child: URlAvataOwner.isEmpty
+                  ? Icon(Icons.error, size: 32) // Display an icon when image URL is empty
+                  : null,
+            ),
           ),
         ],
       ),
     );
   }
-
-
 
   Widget _buildPopupMenu(BuildContext context) {
     return PopupMenuButton<String>(

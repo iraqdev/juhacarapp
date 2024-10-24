@@ -1,4 +1,3 @@
-
 import 'dart:async';
 import 'dart:ui';
 import 'dart:math';
@@ -38,15 +37,21 @@ import 'package:juhacar/provider/fillter_provider.dart';
 import 'package:juhacar/ramiwork/app_constants/colorsConstant.dart';
 import 'package:juhacar/ramiwork/app_constants/image_links_constant.dart';
 import 'package:juhacar/ramiwork/provider/markets/markets_provider.dart';
+import 'package:juhacar/widgets/AddThreeOptionCoreAskReels.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
 import 'package:url_launcher/url_launcher.dart';
+
 class JuhaProfilePage extends StatefulWidget {
   final String typeObjectComT;
   final String StoreIdOut;
   final String UserIdOut;
 
-  const JuhaProfilePage({super.key, required this.StoreIdOut, required this.UserIdOut, required this.typeObjectComT});
+  const JuhaProfilePage(
+      {super.key,
+      required this.StoreIdOut,
+      required this.UserIdOut,
+      required this.typeObjectComT});
 
   @override
   State<JuhaProfilePage> createState() => _JuhaProfilePageState();
@@ -54,10 +59,11 @@ class JuhaProfilePage extends StatefulWidget {
 
 class _JuhaProfilePageState extends State<JuhaProfilePage> {
   final PageController _pageController = PageController();
-  GStoreListManagement_provider _gStoreListManagement = GStoreListManagement_provider();
-  String pageKey='coreProfile';
-  int _currentPage=0;
-  String token='';
+  GStoreListManagement_provider _gStoreListManagement =
+      GStoreListManagement_provider();
+  String pageKey = 'coreProfile';
+  int _currentPage = 0;
+  String token = '';
   bool isKeyboardOpen = false;
   String _selectedStore = '';
   bool _isLoading = false;
@@ -76,20 +82,21 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
   late GeneralProvider_provider generalProvider;
   Timer? _debounce;
   Color _textColor = Colors.black54;
-  double offset =150;
-
+  double offset = 150;
 
   double sizeSilver = 360;
   bool get _isSliverAppBarExpanded {
-    return _mainScrollController.hasClients && _mainScrollController.offset > (sizeSilver - kToolbarHeight);
+    return _mainScrollController.hasClients &&
+        _mainScrollController.offset > (sizeSilver - kToolbarHeight);
   }
 
   bool lastStatus = true;
 
   void _onScroll() {
     final screenHeight = MediaQuery.of(context).size.height;
-    final offset   = screenHeight * 0.15; // 8% of screen height
-    if (_mainScrollController.position.pixels >= _mainScrollController.position.maxScrollExtent +offset) {
+    final offset = screenHeight * 0.15; // 8% of screen height
+    if (_mainScrollController.position.pixels >=
+        _mainScrollController.position.maxScrollExtent + offset) {
       print('begin scroll');
       _reloadsearchCorBySubmit(context);
     }
@@ -99,7 +106,6 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
       setState(() {});
     }
   }
-
 
   int indexSelect = 0;
   int haveReels = 0;
@@ -117,14 +123,13 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
     });
   }
 
-
   String dateTimeKey = DateTime.now().millisecondsSinceEpoch.toString();
-  List<SearchDynModel> otherTextExpr=[];
-  String RoleOfYou='';
-  String IdOfYou='';
-  String IdOfYouStore='';
-  bool YourOwnerOnThisData=false;
-  getstoreId(String storeId){
+  List<SearchDynModel> otherTextExpr = [];
+  String RoleOfYou = '';
+  String IdOfYou = '';
+  String IdOfYouStore = '';
+  bool YourOwnerOnThisData = false;
+  getstoreId(String storeId) {
     if (storeId.isNotEmpty) {
       //       SearchDynModel sdm = addToTextExpr(
       //         nameF: StoresModel.idFN(), // Filter by store title
@@ -138,12 +143,12 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
       // //SIMILARITY
       //       //opr1: 'LIKE', // Use LIKE operator to find matching titles
       //       //           valueF1: '%$textSearch%',
-      _gStoreListManagement.getSingleStoreByIdForJuhaProfile(context,storeId  );
-    } else{
+      _gStoreListManagement.getSingleStoreByIdForJuhaProfile(context, storeId);
+    } else {
       print('error');
     }
-
   }
+
   getuserId(String UserID) async {
     if (UserID.isNotEmpty) {
       // SearchDynModel sdm = addToTextExpr(
@@ -155,167 +160,81 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
       //   opr2: '',
       //   valueF2: '',
       // );
-      _gStoreListManagement.getSingleUserByIdForJuhaProfile(context,UserID  );
-
-    } else{
+      _gStoreListManagement.getSingleUserByIdForJuhaProfile(context, UserID);
+    } else {
       print('error');
     }
-
   }
 
-  void _showBottomSheet(BuildContext context) {
-    showModalBottomSheet(
-      context: context,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-      ),
-      builder: (BuildContext context) {
-        return Directionality(
-          textDirection: TextDirection.rtl,
-          child: Padding(
-            padding: const EdgeInsets.all(16.0),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                _buildOption(
-                  context: context,
-                  title: 'انشاء منشور',
-                  iconPath: ImageLinksConstant.adsIcon,//adsgreen,
-                  onTap: () {
-
-                              CoreMainModel coreMainModel = new CoreMainModel.fromMap(CoreMainModel.staticToJsonID());
-                              AddADSFunServicesG(context,1,coreMainModel,false);
-
-                    //       case 0:
-                    //         {
-
-                    //         }
-                    //         break;
-                    //       case 1:
-                    //         {
-
-                    //         }
-                    //         break;
-                    //       case 2:
-                    //         {
-
-                    //         }
-                  },
-                ),
-                _buildOption(
-                  context: context,
-                  title: 'انشاء سؤال',
-                  iconPath: ImageLinksConstant.askJuha2Icon,
-                  onTap: () {
-                              CoreMainModel coreMainModel = new CoreMainModel.fromMap(CoreMainModel.staticToJsonID());
-                              coreMainModel.CoreOrAsk='ask';
-                              // AddADSFunServicesG(context,1,coreMainModel,false);
-                              AddASKFunServicesG(context,1,coreMainModel,false,'select','select','');
-                  },
-                ),
-                _buildOption(
-                  context: context,
-                  title: 'انشاء رييلز',
-                  iconPath: ImageLinksConstant.reelsadd,
-                  onTap: () {
-                              CoreMainModel coreMainModel =  new CoreMainModel.fromMap( CoreMainModel.staticToJsonID());
-                              coreMainModel.JustReel = true;
-                              AddRLSFunServicesG(context, 1, coreMainModel, false);
-                  },
-                ),
-              ],
-            ),
-          ),
-        );
-      },
-    );
-  }
-
-  Widget _buildOption({
-    required BuildContext context,
-    required String title,
-    required String iconPath,
-    required VoidCallback onTap,
-  }) {
-    return ListTile(
-      leading: SvgPicture.asset(
-        iconPath,
-        width: 30,
-        height: 30,
-      ),
-      title: Text(
-        title,
-        style: TextStyle(
-          fontSize: 14,
-          fontWeight: FontWeight.bold,
-        ),
-      ),
-      onTap: onTap,
-    );
-  }
   @override
   void initState() {
     super.initState();
 
-    otherTextExpr=[];
+    otherTextExpr = [];
     _mainScrollController = ScrollController();
     _mainScrollController.addListener(_onScroll);
-    myUsersApp_Provider = Provider.of<MyUsersApp_Provider>(context, listen: false);
+    myUsersApp_Provider =
+        Provider.of<MyUsersApp_Provider>(context, listen: false);
     token = myUsersApp_Provider.userApp.token.toString();
     RoleOfYou = myUsersApp_Provider.userApp.role.toString();
-    IdOfYou =  myUsersApp_Provider.userApp.id.toString();
-    IdOfYouStore=  myUsersApp_Provider.userApp.StoreID.toString();
+    IdOfYou = myUsersApp_Provider.userApp.id.toString();
+    IdOfYouStore = myUsersApp_Provider.userApp.StoreID.toString();
     /*
       final String typeObjectComT;
   final String StoreIdOut;
   final String UserIdOut;
      */
-    YourOwnerOnThisData = checkOwnerData.checkOwnerDataByIDForAll(widget.typeObjectComT, widget.UserIdOut, widget.StoreIdOut, RoleOfYou,RoleOfYou=='store'?IdOfYouStore: IdOfYou);
+    YourOwnerOnThisData = checkOwnerData.checkOwnerDataByIDForAll(
+        widget.typeObjectComT,
+        widget.UserIdOut,
+        widget.StoreIdOut,
+        RoleOfYou,
+        RoleOfYou == 'store' ? IdOfYouStore : IdOfYou);
     var keyboardVisibilityController = KeyboardVisibilityController();
     // Subscribe to keyboard visibility changes
     keyboardVisibilityController.onChange.listen((bool visible) {
-      setState(() {
-        isKeyboardOpen = visible;
-      });
+      if (mounted) {
+        setState(() {
+          isKeyboardOpen = visible;
+        });
+      }
     });
     // Move API calls to post-frame callback to avoid setState() during build phase
 
+    generalProvider =
+        Provider.of<GeneralProvider_provider>(context, listen: false);
 
-    generalProvider = Provider.of<GeneralProvider_provider>(context, listen: false);
-
-    gSpecialLocalDataProvider = Provider.of<GSpecialLocalDataProvider>(context, listen: false);
+    gSpecialLocalDataProvider =
+        Provider.of<GSpecialLocalDataProvider>(context, listen: false);
     gCoreMainProvider = Provider.of<GCoreMainProvider>(context, listen: false);
-    if (widget.typeObjectComT.toString() == 'store'){
-    SearchDynModel sdm =   addToTextExpr(
-      nameF: CoreMainModel.StoreIdFN(),
-      typeF: 'string',
-      haveRange: false,
-      opr1: '=',
-      valueF1: widget.StoreIdOut,
-      opr2: '',
-      valueF2: '',
-    );
-    otherTextExpr.clear();
-    otherTextExpr.add(sdm);
-
-
-    }else if (widget.typeObjectComT.toString() == 'user') {
-
-
-      SearchDynModel sdm =   addToTextExpr(
-        nameF: CoreMainModel.StoreIdFN(),//هذا شي صحيح لان كل الكورات اخزنها بقيمة ستور ايدي سواء ستور ايدي او يوزر ايدي
+    if (widget.typeObjectComT.toString() == 'store') {
+      SearchDynModel sdm = addToTextExpr(
+        nameF: CoreMainModel.StoreIdFN(),
         typeF: 'string',
         haveRange: false,
         opr1: '=',
-        valueF1:  widget.UserIdOut,
+        valueF1: widget.StoreIdOut,
+        opr2: '',
+        valueF2: '',
+      );
+      otherTextExpr.clear();
+      otherTextExpr.add(sdm);
+    } else if (widget.typeObjectComT.toString() == 'user') {
+      SearchDynModel sdm = addToTextExpr(
+        nameF: CoreMainModel
+            .StoreIdFN(), //هذا شي صحيح لان كل الكورات اخزنها بقيمة ستور ايدي سواء ستور ايدي او يوزر ايدي
+        typeF: 'string',
+        haveRange: false,
+        opr1: '=',
+        valueF1: widget.UserIdOut,
         opr2: '',
         valueF2: '',
       );
 
-      otherTextExpr.clear();//.removeWhere((element) => element.nameF ==  CoreMainModel.DepartmentIdFN());
+      otherTextExpr
+          .clear(); //.removeWhere((element) => element.nameF ==  CoreMainModel.DepartmentIdFN());
       otherTextExpr.add(sdm);
     }
-
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (widget.typeObjectComT == 'store') {
@@ -342,7 +261,6 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
     // });
     _fetchCounts(); // Call function to fetch counts
   }
-
 
   int coreCount = 0;
   int askCount = 0;
@@ -380,36 +298,41 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
       isReelsLoading = false;
     });
   }
+
   @override
   void dispose() {
-
     // Provider.of<MarketsProvider>(context, listen: false).resetTabbarSelect();
     _debounce?.cancel();
     _pageController.dispose();
     _mainScrollController.removeListener(_onScroll);
     _mainScrollController.dispose();
+
     super.dispose();
   }
+
   // getDataInit() async {
   //   Future.microtask(() => gCoreMainProvider.getData(context,'ask',false,'',otherTextExpr,[],[],'DESC'));
   // }
-  String CoreOrAsk='core';
-  bool JustReelPR=false;
+  String CoreOrAsk = 'core';
+  bool JustReelPR = false;
   void _searchCorBySubmit(BuildContext context) async {
     gCoreMainProvider.clearList(pageKey);
     _showLoadingIndicator();
 
-    FilterProvider filterProvider = Provider.of<FilterProvider>(context, listen: false);
+    FilterProvider filterProvider =
+        Provider.of<FilterProvider>(context, listen: false);
 
-    await Future.microtask(() => gCoreMainProvider.getData(context,pageKey,CoreOrAsk,JustReelPR, '', otherTextExpr,[],[],'DESC'));
+    await Future.microtask(() => gCoreMainProvider.getData(context, pageKey,
+        CoreOrAsk, JustReelPR, '', otherTextExpr, [], [], 'DESC'));
     _hideLoadingIndicator();
   }
+
   // void _getCountAllType(BuildContext context) async {
   //   _AllCountCoreSubmit(context);
   // }
   Future<int> _AllCountCoreSubmit(BuildContext context) async {
-
-    if(!YourOwnerOnThisData){//if your ugest
+    if (!YourOwnerOnThisData) {
+      //if your ugest
       SearchDynModel sdm3 = addToTextExpr(
         nameF: CoreMainModel.Status_ShowFN(),
         typeF: 'string',
@@ -419,7 +342,8 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
         opr2: '',
         valueF2: '',
       );
-      otherTextExpr.removeWhere((element) => element.nameF ==  CoreMainModel.Status_ShowFN());
+      otherTextExpr.removeWhere(
+          (element) => element.nameF == CoreMainModel.Status_ShowFN());
       otherTextExpr.add(sdm3);
       SearchDynModel sdm4 = addToTextExpr(
         nameF: CoreMainModel.ActionBackOfficeFN(),
@@ -431,20 +355,23 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
         valueF2: '',
       );
 
-      otherTextExpr.removeWhere((element) => element.nameF ==  CoreMainModel.ActionBackOfficeFN());
+      otherTextExpr.removeWhere(
+          (element) => element.nameF == CoreMainModel.ActionBackOfficeFN());
       otherTextExpr.add(sdm4);
     }
 
-   return  await gCoreMainProvider.getCount(context,'core',false, '', otherTextExpr,[],[],'DESC');
+    return await gCoreMainProvider.getCount(
+        context, 'core', false, '', otherTextExpr, [], [], 'DESC');
   }
-
 
   Future<int> _AllCountASKSubmit(BuildContext context) async {
-
-    return  await gCoreMainProvider.getCount(context,'ask',false, '', otherTextExpr,[],[],'DESC');
+    return await gCoreMainProvider.getCount(
+        context, 'ask', false, '', otherTextExpr, [], [], 'DESC');
   }
+
   Future<int> _AllCountReelsSubmit(BuildContext context) async {
-    if(!YourOwnerOnThisData){//if your ugest
+    if (!YourOwnerOnThisData) {
+      //if your ugest
       SearchDynModel sdm3 = addToTextExpr(
         nameF: CoreMainModel.Status_ShowFN(),
         typeF: 'string',
@@ -454,7 +381,8 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
         opr2: '',
         valueF2: '',
       );
-      otherTextExpr.removeWhere((element) => element.nameF ==  CoreMainModel.Status_ShowFN());
+      otherTextExpr.removeWhere(
+          (element) => element.nameF == CoreMainModel.Status_ShowFN());
       otherTextExpr.add(sdm3);
       SearchDynModel sdm4 = addToTextExpr(
         nameF: CoreMainModel.ActionBackOfficeFN(),
@@ -466,18 +394,30 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
         valueF2: '',
       );
 
-      otherTextExpr.removeWhere((element) => element.nameF ==  CoreMainModel.ActionBackOfficeFN());
+      otherTextExpr.removeWhere(
+          (element) => element.nameF == CoreMainModel.ActionBackOfficeFN());
       otherTextExpr.add(sdm4);
     }
-    return  await gCoreMainProvider.getCount(context,'core',true, '', otherTextExpr,[],[],'DESC');
+    return await gCoreMainProvider.getCount(
+        context, 'core', true, '', otherTextExpr, [], [], 'DESC');
   }
-
 
   void _reloadsearchCorBySubmit(BuildContext context) async {
     print('reload');
     _showLoadingIndicator();
-    FilterProvider filterProvider = Provider.of<FilterProvider>(context, listen: false);
-    await Future.microtask(() => gCoreMainProvider.loadMoreData(context,pageKey,CoreOrAsk,JustReelPR, '', gCoreMainProvider.getLocalDataCoreMainModel(pageKey).length,otherTextExpr, [], [],'DESC'));//filterProvider.listAnyListModelSelected,filterProvider.sortDir
+    FilterProvider filterProvider =
+        Provider.of<FilterProvider>(context, listen: false);
+    await Future.microtask(() => gCoreMainProvider.loadMoreData(
+        context,
+        pageKey,
+        CoreOrAsk,
+        JustReelPR,
+        '',
+        gCoreMainProvider.getLocalDataCoreMainModel(pageKey).length,
+        otherTextExpr,
+        [],
+        [],
+        'DESC')); //filterProvider.listAnyListModelSelected,filterProvider.sortDir
     _hideLoadingIndicator();
   }
 
@@ -500,7 +440,7 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
     } else {
       responsiveHeight = responsiveWidth / aspectRatio;
     }
-    sizeSilver = MediaQuery.of(context).size.height*0.48;
+    sizeSilver = MediaQuery.of(context).size.height * 0.48;
     return Scaffold(
       backgroundColor: Colors.white,
       body: CustomScrollView(
@@ -509,95 +449,144 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
           // SliverAppBar with flexible space
           SliverAppBar(
             backgroundColor: Colors.white,
-           leadingWidth:260,
-            leading:
-            Container(
+            leadingWidth: 260,
+            leading: Container(
               width: 260,
               child: Row(
                 children: [
-                  YourOwnerOnThisData==true?
-                  Padding(
-                    padding: const EdgeInsets.all(8.0),
-                    child: GestureDetector(
-                      onTap: () {
-                        _showBottomSheet(context);
-                      },
-                      child:
-                      Container(  height: 36,
-                          width: 36, child: SvgPicture.asset(ImageLinksConstant.siquaradd,)),
-
-                    ),
-                  )
-                      :
-                  SizedBox.shrink(),
-
-                  YourOwnerOnThisData==true?
-                  Padding(
-                    padding: const EdgeInsets.all(8.0),
-                    child: GestureDetector(
-                      onTap: () {
-
-                      },
-                      child:
-                      Container(  height: 36,
-                          width: 36,child: SvgPicture.asset(ImageLinksConstant.msg, color: Colors.black,)),
-
-                    ),
-                  )
-                      :
-                  SizedBox.shrink(),
-                  YourOwnerOnThisData==true?
-                  InkWell(
-                    onTap: (){
-                      Navigator.of(context).pushNamed('/notification-page');
-                    },
-                    child:
-                    Consumer<GSpecialLocalDataProvider>(
-                        builder: (context, gSpecialLocalDataProvider, child)
-                        {
-                          return Container(
-                            alignment: Alignment.center,
-                            height: 36,
-                            width: 36,
-                            child: Stack(
+                  YourOwnerOnThisData == true
+                      ? Padding(
+                          padding: const EdgeInsets.all(8.0),
+                          child: GestureDetector(
+                            onTap: () {
+                              Navigator.of(context).pushNamed('/profile');
+                            },
+                            child: Container(
+                                height: 28,
+                                width: 28,
+                                child: SvgPicture.asset(
+                                  ImageLinksConstant.menusvg,
+                                )),
+                          ),
+                        )
+                      : SizedBox.shrink(),
+                  YourOwnerOnThisData == true
+                      ? Padding(
+                          padding: const EdgeInsets.all(8.0),
+                          child: GestureDetector(
+                            onTap: () {
+                              ShowBottomSheetAddedThreeOption(context);
+                            },
+                            child: Row(
                               children: [
-                                SvgPicture.asset(ImageLinksConstant.bell,
-                                  height: 36,
-                                  width: 36,),
-                                Positioned(
-                                  top: 0,
-                                  right: 2,
-                                  child: Container(
-                                    alignment: Alignment.center,
-                                    padding: const EdgeInsets.all(2),
-                                    decoration: const BoxDecoration(
-                                      color: Colors.red,
-                                      shape: BoxShape.circle,
-                                    ),
-                                    constraints: const BoxConstraints(
-                                      minWidth: 16,
-                                      minHeight: 16,
-                                    ),
-                                    child:   Text(
-                                      gSpecialLocalDataProvider.listLocalNotificationModel.where((test) => test.status.toString() == 'new')
-                                          .toList().length.toString(),
-                                      style: TextStyle(
-                                        color: Colors.white,
-                                        fontWeight: FontWeight.bold,
-                                        fontSize: 12,
-                                      ),
-                                      textAlign: TextAlign.center,
-                                    ),
-                                  ),
+                                Text('اضافة'),
+                                SizedBox(
+                                  width: 4,
                                 ),
+                                Container(
+                                    height: 28,
+                                    width: 28,
+                                    child: SvgPicture.asset(
+                                      ImageLinksConstant.siquaradd,
+                                    )),
                               ],
                             ),
-                          );
-                        }
+                          ),
+                        )
+                      : SizedBox.shrink(),
+
+                  YourOwnerOnThisData == true
+                      ? Padding(
+                    padding: const EdgeInsets.all(8.0),
+                    child: GestureDetector(
+                      onTap: () {
+                        ShowBottomSheetsettingThreeOption(context);
+                      },
+                      child: Row(
+                        children: [
+                          Text('ادارة'),
+                          SizedBox(
+                            width: 4,
+                          ),
+                          Container(
+                              height: 28,
+                              width: 28,
+                              child: SvgPicture.asset(
+                                ImageLinksConstant.storePlanIcon,
+                              )),
+                        ],
+                      ),
                     ),
                   )
-                      :
-                  SizedBox.shrink(),
+                      : SizedBox.shrink(),
+
+                  // YourOwnerOnThisData==true?
+                  // Padding(
+                  //   padding: const EdgeInsets.all(8.0),
+                  //   child: GestureDetector(
+                  //     onTap: () {
+                  //
+                  //     },
+                  //     child:
+                  //     Container(  height: 36,
+                  //         width: 36,child: SvgPicture.asset(ImageLinksConstant.msg, color: Colors.black,)),
+                  //
+                  //   ),
+                  // )
+                  //     :
+                  // SizedBox.shrink(),
+                  // YourOwnerOnThisData==true?
+                  // InkWell(
+                  //   onTap: (){
+                  //     Navigator.of(context).pushNamed('/notification-page');
+                  //   },
+                  //   child:
+                  //   Consumer<GSpecialLocalDataProvider>(
+                  //       builder: (context, gSpecialLocalDataProvider, child)
+                  //       {
+                  //         return Container(
+                  //           alignment: Alignment.center,
+                  //           height: 36,
+                  //           width: 36,
+                  //           child: Stack(
+                  //             children: [
+                  //               SvgPicture.asset(ImageLinksConstant.bell,
+                  //                 height: 36,
+                  //                 width: 36,),
+                  //               Positioned(
+                  //                 top: 0,
+                  //                 right: 2,
+                  //                 child: Container(
+                  //                   alignment: Alignment.center,
+                  //                   padding: const EdgeInsets.all(2),
+                  //                   decoration: const BoxDecoration(
+                  //                     color: Colors.red,
+                  //                     shape: BoxShape.circle,
+                  //                   ),
+                  //                   constraints: const BoxConstraints(
+                  //                     minWidth: 16,
+                  //                     minHeight: 16,
+                  //                   ),
+                  //                   child:   Text(
+                  //                     gSpecialLocalDataProvider.listLocalNotificationModel.where((test) => test.status.toString() == 'new')
+                  //                         .toList().length.toString(),
+                  //                     style: TextStyle(
+                  //                       color: Colors.white,
+                  //                       fontWeight: FontWeight.bold,
+                  //                       fontSize: 12,
+                  //                     ),
+                  //                     textAlign: TextAlign.center,
+                  //                   ),
+                  //                 ),
+                  //               ),
+                  //             ],
+                  //           ),
+                  //         );
+                  //       }
+                  //   ),
+                  // )
+                  //     :
+                  // SizedBox.shrink(),
                   // YourOwnerOnThisData==true?
                   // GestureDetector(
                   //   onTap: () {
@@ -676,17 +665,17 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
               ),
             ),
 
-
             pinned: true,
             floating: false,
             expandedHeight: sizeSilver, // Custom height
             automaticallyImplyLeading: false,
             actions: [
-
-              if (!(myUsersApp_Provider.userApp.role == 'developer' || myUsersApp_Provider.userApp.role == 'FullAdmin'))
+              if (!(myUsersApp_Provider.userApp.role == 'developer' ||
+                  myUsersApp_Provider.userApp.role == 'FullAdmin'))
                 IconButton(
                   onPressed: () {
-                    Provider.of<MarketsProvider>(context, listen: false).changeTabbarSelect(0);
+                    Provider.of<MarketsProvider>(context, listen: false)
+                        .changeTabbarSelect(0);
                     Navigator.pop(context);
                   },
                   icon: Icon(
@@ -702,7 +691,8 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
                   height: sizeSilver,
                   child: Directionality(
                       textDirection: TextDirection.rtl,
-                      child: buildMainCard())), // Custom widget for flexible space
+                      child:
+                          buildMainCard())), // Custom widget for flexible space
             ),
           ),
 
@@ -710,25 +700,24 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
           SliverToBoxAdapter(
             child: SizedBox(
               height: 50,
-              child:
-              Directionality(
+              child: Directionality(
                 textDirection: TextDirection.rtl,
                 child: TypeCoreTabBar(
                   onTabSelected: (index) {
                     print(index);
-                    switch (index){
+                    switch (index) {
                       case 0:
                         {
                           CoreOrAsk = 'core';
                           JustReelPR = false;
-                          pageKey='coreProfile';
+                          pageKey = 'coreProfile';
                           break;
                         }
                       case 1:
                         {
                           CoreOrAsk = 'ask';
                           JustReelPR = false;
-                          pageKey='askProfile';
+                          pageKey = 'askProfile';
                           break;
                         }
 
@@ -736,10 +725,9 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
                         {
                           CoreOrAsk = 'core';
                           JustReelPR = true;
-                          pageKey='reelsProfile';
+                          pageKey = 'reelsProfile';
                           break;
                         }
-
                     }
                     _searchCorBySubmit(context);
                     _pageController.jumpToPage(index); // Change PageView page
@@ -750,25 +738,28 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
           ),
 
           SliverToBoxAdapter(
-            child:
-            Padding(
+            child: Padding(
               padding: const EdgeInsets.only(bottom: 8.0),
               child: Divider(
                 color: Colors.grey, // Customize the color
-                thickness: 1,       // Customize the thickness
-                height: 1,          // Customize the height between TabBar and PageView
+                thickness: 1, // Customize the thickness
+                height: 1, // Customize the height between TabBar and PageView
               ),
             ),
           ),
           // PageView inside SliverToBoxAdapter
           SliverToBoxAdapter(
             child: SizedBox(
-              height: MediaQuery.of(context).size.height, // Make sure the PageView takes full height
+              height: MediaQuery.of(context)
+                  .size
+                  .height, // Make sure the PageView takes full height
               child: PageView(
-                controller: _pageController,  // Use the controller to manage pages
+                controller:
+                    _pageController, // Use the controller to manage pages
                 physics: NeverScrollableScrollPhysics(),
                 onPageChanged: (index) {
-                  Provider.of<MarketsProvider>(context, listen: false).changeTabbarSelect(index);
+                  Provider.of<MarketsProvider>(context, listen: false)
+                      .changeTabbarSelect(index);
                 },
                 children: [
                   // Core 0 with SliverList from Consumer
@@ -776,7 +767,10 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
                     slivers: [
                       Consumer<GCoreMainProvider>(
                         builder: (context, gcProvider, child) {
-                          if (gcProvider.getLocalDataCoreMainModel(pageKey).isEmpty && gcProvider.isLoading) {
+                          if (gcProvider
+                                  .getLocalDataCoreMainModel(pageKey)
+                                  .isEmpty &&
+                              gcProvider.isLoading) {
                             return SliverToBoxAdapter(
                               child: Center(
                                 child: Padding(
@@ -789,52 +783,117 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
 
                           return SliverList(
                             delegate: SliverChildBuilderDelegate(
-                                  (context, index) {
-                                if (gcProvider.getLocalDataCoreMainModel(pageKey).isEmpty) {
+                              (context, index) {
+                                if (gcProvider
+                                    .getLocalDataCoreMainModel(pageKey)
+                                    .isEmpty) {
                                   return gcProvider.isLoading
                                       ? Center(
-                                    child: Shimmer.fromColors(
-                                      baseColor: Colors.grey.withOpacity(0.5),
-                                      highlightColor: Colors.white.withOpacity(0.7),
-                                      child: Container(
-                                        height: MediaQuery.of(context).size.height * 0.51,
-                                        width: MediaQuery.of(context).size.width * 0.98,
-                                        margin: const EdgeInsets.symmetric(vertical: 20, horizontal: 10),
-                                        decoration: BoxDecoration(
-                                          color: Colors.white.withOpacity(0.2),
-                                          borderRadius: BorderRadius.circular(20),
-                                          border: Border.all(
-                                            color: Colors.white.withOpacity(0.3),
+                                          child: Shimmer.fromColors(
+                                            baseColor:
+                                                Colors.grey.withOpacity(0.5),
+                                            highlightColor:
+                                                Colors.white.withOpacity(0.7),
+                                            child: Container(
+                                              height: MediaQuery.of(context)
+                                                      .size
+                                                      .height *
+                                                  0.51,
+                                              width: MediaQuery.of(context)
+                                                      .size
+                                                      .width *
+                                                  0.98,
+                                              margin:
+                                                  const EdgeInsets.symmetric(
+                                                      vertical: 20,
+                                                      horizontal: 10),
+                                              decoration: BoxDecoration(
+                                                color: Colors.white
+                                                    .withOpacity(0.2),
+                                                borderRadius:
+                                                    BorderRadius.circular(20),
+                                                border: Border.all(
+                                                  color: Colors.white
+                                                      .withOpacity(0.3),
+                                                ),
+                                              ),
+                                            ),
                                           ),
-                                        ),
-                                      ),
-                                    ),
-                                  )
-                                      : Center(child: EmptyListASK()); // Custom empty list widget
+                                        )
+                                      : Center(
+                                          child:
+                                              EmptyListASK()); // Custom empty list widget
                                 }
 
-                                if (index == gcProvider.getLocalDataCoreMainModel(pageKey).length) {
+                                if (index ==
+                                    gcProvider
+                                        .getLocalDataCoreMainModel(pageKey)
+                                        .length) {
                                   return gcProvider.isLoading
-                                      ? Center(child: CircularProgressIndicator(color: Colors.green))
+                                      ? Center(
+                                          child: CircularProgressIndicator(
+                                              color: Colors.green))
                                       : SizedBox.shrink();
                                 }
 
-                                return  ItemForuserTile(
-                                  key: ValueKey(gcProvider.getLocalDataCoreMainModel(pageKey)[index].DateUpdate!.millisecondsSinceEpoch.toString()), // Use ValueKey instead of GlobalKey
-                                  myUsersApp_Provider :myUsersApp_Provider,
-                                  coreMainModel: gcProvider.getLocalDataCoreMainModel(pageKey)[index],
+                                return ItemForuserTile(
+                                  key: ValueKey(gcProvider
+                                      .getLocalDataCoreMainModel(pageKey)[index]
+                                      .DateUpdate!
+                                      .millisecondsSinceEpoch
+                                      .toString()), // Use ValueKey instead of GlobalKey
+                                  myUsersApp_Provider: myUsersApp_Provider,
+                                  coreMainModel:
+                                      gcProvider.getLocalDataCoreMainModel(
+                                          pageKey)[index],
                                   index: index,
-                                  onRemove: () => gcProvider.removeItem(context,pageKey,true, index),
-                                  token: myUsersApp_Provider.userApp.token.toString(),
-                                  imagePath: gcProvider.getLocalDataCoreMainModel(pageKey)[index].ListMedia!.firstWhere((element) => element.ViewerType=='Image',orElse: ()=>CoreMediaTable.fromMap(CoreMediaTable.staticToJsonID())).MediaPath!.filename.toString(),
-                                  gSpecialLocalDataProvider: gSpecialLocalDataProvider,
-                                  titleValueProperty: CentralGetCOREWithTypeFilter().getValueInfoForTitle(context,CoreOrAsk,gcProvider.getLocalDataCoreMainModel(pageKey)[index], gSpecialLocalDataProvider),
-                                  titleDepartment: CentralGetCOREWithTypeFilter().getDepartmentForTitle(context,gcProvider.getLocalDataCoreMainModel(pageKey)[index], gSpecialLocalDataProvider),
-                                  titleCategory: CentralGetCOREWithTypeFilter().getCategoriesForTitle(context,gcProvider.getLocalDataCoreMainModel(pageKey)[index], gSpecialLocalDataProvider),
+                                  onRemove: () => gcProvider.removeItem(
+                                      context, pageKey, true, index),
+                                  token: myUsersApp_Provider.userApp.token
+                                      .toString(),
+                                  imagePath: gcProvider
+                                      .getLocalDataCoreMainModel(pageKey)[index]
+                                      .ListMedia!
+                                      .firstWhere(
+                                          (element) =>
+                                              element.ViewerType == 'Image',
+                                          orElse: () => CoreMediaTable.fromMap(
+                                              CoreMediaTable.staticToJsonID()))
+                                      .MediaPath!
+                                      .filename
+                                      .toString(),
+                                  gSpecialLocalDataProvider:
+                                      gSpecialLocalDataProvider,
+                                  titleValueProperty:
+                                      CentralGetCOREWithTypeFilter()
+                                          .getValueInfoForTitle(
+                                              context,
+                                              CoreOrAsk,
+                                              gcProvider
+                                                  .getLocalDataCoreMainModel(
+                                                      pageKey)[index],
+                                              gSpecialLocalDataProvider),
+                                  titleDepartment:
+                                      CentralGetCOREWithTypeFilter()
+                                          .getDepartmentForTitle(
+                                              context,
+                                              gcProvider
+                                                  .getLocalDataCoreMainModel(
+                                                      pageKey)[index],
+                                              gSpecialLocalDataProvider),
+                                  titleCategory: CentralGetCOREWithTypeFilter()
+                                      .getCategoriesForTitle(
+                                          context,
+                                          gcProvider.getLocalDataCoreMainModel(
+                                              pageKey)[index],
+                                          gSpecialLocalDataProvider),
                                   //gSpecialLocalDataProvider.ListSettingCategoriesModel.firstWhere((elementDepartment) => elementDepartment.Categories.toString()== coreMainModel.CategoryId.toString(),orElse: ()=> new SettingCategoriesModel.fromMap(SettingCategoriesModel.staticToJsonID())).CategoriesAr.toString()
-                                );  // Replace with actual content widget
+                                ); // Replace with actual content widget
                               },
-                              childCount: gcProvider.getLocalDataCoreMainModel(pageKey).length + 1,
+                              childCount: gcProvider
+                                      .getLocalDataCoreMainModel(pageKey)
+                                      .length +
+                                  1,
                             ),
                           );
                         },
@@ -847,7 +906,10 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
                     slivers: [
                       Consumer<GCoreMainProvider>(
                         builder: (context, gcProvider, child) {
-                          if (gcProvider.getLocalDataCoreMainModel(pageKey).isEmpty && gcProvider.isLoading) {
+                          if (gcProvider
+                                  .getLocalDataCoreMainModel(pageKey)
+                                  .isEmpty &&
+                              gcProvider.isLoading) {
                             return SliverToBoxAdapter(
                               child: Center(
                                 child: Padding(
@@ -860,59 +922,131 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
 
                           return SliverList(
                             delegate: SliverChildBuilderDelegate(
-                                  (context, index) {
-                                if (gcProvider.getLocalDataCoreMainModel(pageKey).isEmpty) {
+                              (context, index) {
+                                if (gcProvider
+                                    .getLocalDataCoreMainModel(pageKey)
+                                    .isEmpty) {
                                   return gcProvider.isLoading
                                       ? Center(
-                                    child: Shimmer.fromColors(
-                                      baseColor: Colors.grey.withOpacity(0.5),
-                                      highlightColor: Colors.white.withOpacity(0.7),
-                                      child: Container(
-                                        height: MediaQuery.of(context).size.height * 0.51,
-                                        width: MediaQuery.of(context).size.width * 0.98,
-                                        margin: const EdgeInsets.symmetric(vertical: 20, horizontal: 10),
-                                        decoration: BoxDecoration(
-                                          color: Colors.white.withOpacity(0.2),
-                                          borderRadius: BorderRadius.circular(20),
-                                          border: Border.all(
-                                            color: Colors.white.withOpacity(0.3),
+                                          child: Shimmer.fromColors(
+                                            baseColor:
+                                                Colors.grey.withOpacity(0.5),
+                                            highlightColor:
+                                                Colors.white.withOpacity(0.7),
+                                            child: Container(
+                                              height: MediaQuery.of(context)
+                                                      .size
+                                                      .height *
+                                                  0.51,
+                                              width: MediaQuery.of(context)
+                                                      .size
+                                                      .width *
+                                                  0.98,
+                                              margin:
+                                                  const EdgeInsets.symmetric(
+                                                      vertical: 20,
+                                                      horizontal: 10),
+                                              decoration: BoxDecoration(
+                                                color: Colors.white
+                                                    .withOpacity(0.2),
+                                                borderRadius:
+                                                    BorderRadius.circular(20),
+                                                border: Border.all(
+                                                  color: Colors.white
+                                                      .withOpacity(0.3),
+                                                ),
+                                              ),
+                                            ),
                                           ),
-                                        ),
-                                      ),
-                                    ),
-                                  )
-                                      : Center(child: EmptyListASK()); // Custom empty list widget
+                                        )
+                                      : Center(
+                                          child:
+                                              EmptyListASK()); // Custom empty list widget
                                 }
 
-                                if (index == gcProvider.getLocalDataCoreMainModel(pageKey).length) {
+                                if (index ==
+                                    gcProvider
+                                        .getLocalDataCoreMainModel(pageKey)
+                                        .length) {
                                   return gcProvider.isLoading
-                                      ? Center(child: CircularProgressIndicator(color: Colors.green))
+                                      ? Center(
+                                          child: CircularProgressIndicator(
+                                              color: Colors.green))
                                       : SizedBox.shrink();
                                 }
 
-                                return
-                                  Item_Ask_View(
-                                    key: ValueKey(gcProvider.getLocalDataCoreMainModel(pageKey)[index].DateUpdate!.millisecondsSinceEpoch.toString()),//DateTime.now().millisecondsSinceEpoch),
-                                    IsStore:  myUsersApp_Provider.userApp.StoreID.toString() ,
-                                    role:RoleOfYou,
-                                    idUSer:IdOfYou,
-                                    coreMainModel: gcProvider.getLocalDataCoreMainModel(pageKey)[index],
-                                    index: index,
-                                    onRemove: () => gcProvider.removeItem(context, pageKey,true, index),
-                                    token: myUsersApp_Provider.userApp.token.toString(),
-                                    //imagePath: gcProvider.getLocalDataCoreMainModel(pageKey)[index].ListMedia!.length>0?gcProvider.getLocalDataCoreMainModel(pageKey)[index].ListMedia!.firstWhere((element) => element.ViewerType == 'Image', orElse: () => CoreMediaTable.fromMap(CoreMediaTable.staticToJsonID())).MediaPath!.filename.toString():'',
-                                    imagePath: gcProvider.getLocalDataCoreMainModel(pageKey)[index].ListMedia!.isNotEmpty &&
-                                        gcProvider.getLocalDataCoreMainModel(pageKey)[index].ListMedia!.any((element) => element.ViewerType == 'Image')
-                                        ? gcProvider.getLocalDataCoreMainModel(pageKey)[index].ListMedia!.firstWhere((element) => element.ViewerType == 'Image').MediaPath!.filename.toString()
-                                        : '', // Ensure imagePath is valid
-
-                                    gSpecialLocalDataProvider: gSpecialLocalDataProvider,
-                                    titleValueProperty: CentralGetCOREWithTypeFilter().getValueInfoForTitle(context, 'ask', gcProvider.getLocalDataCoreMainModel(pageKey)[index], gSpecialLocalDataProvider),
-                                    titleDepartment: CentralGetCOREWithTypeFilter().getDepartmentForTitle(context, gcProvider.getLocalDataCoreMainModel(pageKey)[index], gSpecialLocalDataProvider),
-                                    titleCategory: CentralGetCOREWithTypeFilter().getCategoriesForTitle(context, gcProvider.getLocalDataCoreMainModel(pageKey)[index], gSpecialLocalDataProvider),
-                                  );// Replace with actual content widget
+                                return Item_Ask_View(
+                                  key: ValueKey(gcProvider
+                                      .getLocalDataCoreMainModel(pageKey)[index]
+                                      .DateUpdate!
+                                      .millisecondsSinceEpoch
+                                      .toString()), //DateTime.now().millisecondsSinceEpoch),
+                                  IsStore: myUsersApp_Provider.userApp.StoreID
+                                      .toString(),
+                                  role: RoleOfYou,
+                                  idUSer: IdOfYou,
+                                  coreMainModel:
+                                      gcProvider.getLocalDataCoreMainModel(
+                                          pageKey)[index],
+                                  index: index,
+                                  onRemove: () => gcProvider.removeItem(
+                                      context, pageKey, true, index),
+                                  token: myUsersApp_Provider.userApp.token
+                                      .toString(),
+                                  //imagePath: gcProvider.getLocalDataCoreMainModel(pageKey)[index].ListMedia!.length>0?gcProvider.getLocalDataCoreMainModel(pageKey)[index].ListMedia!.firstWhere((element) => element.ViewerType == 'Image', orElse: () => CoreMediaTable.fromMap(CoreMediaTable.staticToJsonID())).MediaPath!.filename.toString():'',
+                                  imagePath: gcProvider
+                                              .getLocalDataCoreMainModel(
+                                                  pageKey)[index]
+                                              .ListMedia!
+                                              .isNotEmpty &&
+                                          gcProvider
+                                              .getLocalDataCoreMainModel(
+                                                  pageKey)[index]
+                                              .ListMedia!
+                                              .any((element) =>
+                                                  element.ViewerType == 'Image')
+                                      ? gcProvider
+                                          .getLocalDataCoreMainModel(
+                                              pageKey)[index]
+                                          .ListMedia!
+                                          .firstWhere((element) =>
+                                              element.ViewerType == 'Image')
+                                          .MediaPath!
+                                          .filename
+                                          .toString()
+                                      : '', // Ensure imagePath is valid
+                                  userAppMain: myUsersApp_Provider.userApp,
+                                  gSpecialLocalDataProvider:
+                                      gSpecialLocalDataProvider,
+                                  titleValueProperty:
+                                      CentralGetCOREWithTypeFilter()
+                                          .getValueInfoForTitle(
+                                              context,
+                                              'ask',
+                                              gcProvider
+                                                  .getLocalDataCoreMainModel(
+                                                      pageKey)[index],
+                                              gSpecialLocalDataProvider),
+                                  titleDepartment:
+                                      CentralGetCOREWithTypeFilter()
+                                          .getDepartmentForTitle(
+                                              context,
+                                              gcProvider
+                                                  .getLocalDataCoreMainModel(
+                                                      pageKey)[index],
+                                              gSpecialLocalDataProvider),
+                                  titleCategory: CentralGetCOREWithTypeFilter()
+                                      .getCategoriesForTitle(
+                                          context,
+                                          gcProvider.getLocalDataCoreMainModel(
+                                              pageKey)[index],
+                                          gSpecialLocalDataProvider),
+                                ); // Replace with actual content widget
                               },
-                              childCount: gcProvider.getLocalDataCoreMainModel(pageKey).length + 1,
+                              childCount: gcProvider
+                                      .getLocalDataCoreMainModel(pageKey)
+                                      .length +
+                                  1,
                             ),
                           );
                         },
@@ -924,181 +1058,285 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
                   Directionality(
                     textDirection: TextDirection.rtl,
                     child: CustomScrollView(
-                            slivers: [
-                              Consumer<GCoreMainProvider>(
-                                builder: (context, gcProvider, child) {
-                                  if (gcProvider.getLocalDataCoreMainModel(pageKey).isEmpty && gcProvider.isLoading) {
-                                    return
-                                      SliverToBoxAdapter(
-                    child: Center(
-                      child: Padding(
-                        padding: const EdgeInsets.all(8.0),
-                        child: CircularProgressIndicator(),
-                      ),
-                    ),
-                                    );
-                                  }
-
-                                  return SliverGrid(
-
-                                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: 4, // 4 items per row
-                    childAspectRatio: responsiveWidth / responsiveHeight, // Maintain aspect ratio
-                    mainAxisSpacing: 5, // Adjust spacing between rows
-                    crossAxisSpacing: 2, // Adjust spacing between columns
-                                    ),
-                                    delegate:
-                                    SliverChildBuilderDelegate(
-                        (context, index) {
-                      if (index == 0 && YourOwnerOnThisData) {
-                        // Add button
-                        return Column(
-                          children: [
-                            GestureDetector(
-                              onTap: () {
-                                print('add');
-                                CoreMainModel coreMainModel = CoreMainModel.fromMap(
-                                  CoreMainModel.staticToJsonID(),
-                                );
-                                coreMainModel.JustReel = true;
-                                AddRLSFunServicesG(context, 1, coreMainModel, false);
-                              },
-                              child: Container(
-                                height: responsiveHeight,
-                                width: responsiveWidth,
-                                decoration: BoxDecoration(
-                                  color: Color(0xFFE8F4FE),
-                                  borderRadius: BorderRadius.circular(10),
-                                ),
+                      slivers: [
+                        Consumer<GCoreMainProvider>(
+                          builder: (context, gcProvider, child) {
+                            if (gcProvider
+                                    .getLocalDataCoreMainModel(pageKey)
+                                    .isEmpty &&
+                                gcProvider.isLoading) {
+                              return SliverToBoxAdapter(
                                 child: Center(
-                                  child: SvgPicture.asset(ImageLinksConstant.addcircle),
-                                ),
-                              ),
-                            ),
-                            SizedBox(height: 20, width: responsiveWidth),
-                          ],
-                        );
-                      } else {
-                        // Image item
-                        final dataIndex = YourOwnerOnThisData==true?index - 1:index; // Adjust index for data access
-                        return Column(
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          children: [
-                            GestureDetector(
-                              onTap: () {
-                                if(YourOwnerOnThisData==true){
-                                  indexSelect = dataIndex;
-                                  setState(() {});
-                                }else{
-                                  Navigator.of(context).push(MaterialPageRoute(
-                                    builder: (context) => Vertical_Viewer_Reels(
-                                      lcoreMainModel: gcProvider.getLocalDataCoreMainModel(pageKey).toList(),
-                                      startIndex: dataIndex,
-                                    ),
-                                  ));
-                                }
-
-                              },
-                              child: Stack(
-                                children: [
-                                  Container(
-                                    height: responsiveHeight,
-                                    width: responsiveWidth,
-                                    decoration: BoxDecoration(
-                                      color: Colors.grey,
-                                      borderRadius: BorderRadius.circular(10),
-                                      image: DecorationImage(
-                                        image: gcProvider.getLocalDataCoreMainModel(pageKey)![dataIndex].ListMedia!.indexWhere((Felement) => Felement.ViewerType == 'Image') >= 0
-                                            ? gcProvider.getLocalDataCoreMainModel(pageKey)![dataIndex].ListMedia!.firstWhere((Felement) => Felement.ViewerType == 'Image').AddEditMode == 2
-                                            ? NetworkImage(
-                                          '$imageload${gcProvider.getLocalDataCoreMainModel(pageKey)![dataIndex].ListMedia!.firstWhere((Felement) => Felement.ViewerType == 'Image').MediaPath!.filename.toString()}',
-                                          headers: {
-                                            'Content-Type': 'application/json; charset=UTF-8',
-                                            'x-auth-token': token.toString(),
-                                          },
-                                        )
-                                            : AssetImage(gcProvider.getLocalDataCoreMainModel(pageKey)![dataIndex].ListMedia!.firstWhere((Felement) => Felement.ViewerType == 'Image').photoF!.path.toString()) as ImageProvider
-                                            : AssetImage('assets/juhacarimg/car.png'),
-                                        fit: BoxFit.cover,
-                                      ),
-                                    ),
+                                  child: Padding(
+                                    padding: const EdgeInsets.all(8.0),
+                                    child: CircularProgressIndicator(),
                                   ),
-                                  // Status label
-                                  if(YourOwnerOnThisData==true)
-                                  Positioned(
-                                    top: MediaQuery.of(context).size.height * 0.016, // 2% of screen height from top
-                                    left: -MediaQuery.of(context).size.width * 0.01,
-                                    child: Transform.rotate(
-                                      angle: -pi / 3, // Rotation angle
-                                      child: Container(
-                                        decoration: BoxDecoration(
-                                          color: gcProvider.getLocalDataCoreMainModel(pageKey)![dataIndex].ActionBackOffice == 'accept'
-                                              ? Colors.green.withOpacity(0.6)
-                                              : gcProvider.getLocalDataCoreMainModel(pageKey)![dataIndex].ActionBackOffice == 'pending'
-                                              ? Colors.amber.withOpacity(0.6)
-                                              : Colors.redAccent.withOpacity(0.6),
-                                          borderRadius: BorderRadius.circular(5),
-                                        ),
-                                        child: Text(
-                                          gcProvider.getLocalDataCoreMainModel(pageKey)![dataIndex].ActionBackOffice.toString().toUpperCase(),
-                                          style: TextStyle(
-                                            color: Colors.white,
-                                            fontSize: 10,
-                                            fontWeight: FontWeight.bold,
+                                ),
+                              );
+                            }
+
+                            return SliverGrid(
+                              gridDelegate:
+                                  SliverGridDelegateWithFixedCrossAxisCount(
+                                crossAxisCount: 4, // 4 items per row
+                                childAspectRatio: responsiveWidth /
+                                    responsiveHeight, // Maintain aspect ratio
+                                mainAxisSpacing:
+                                    5, // Adjust spacing between rows
+                                crossAxisSpacing:
+                                    2, // Adjust spacing between columns
+                              ),
+                              delegate: SliverChildBuilderDelegate(
+                                (context, index) {
+                                  if (index == 0 && YourOwnerOnThisData) {
+                                    // Add button
+                                    return Column(
+                                      children: [
+                                        GestureDetector(
+                                          onTap: () {
+                                            print('add');
+                                            CoreMainModel coreMainModel =
+                                                CoreMainModel.fromMap(
+                                              CoreMainModel.staticToJsonID(),
+                                            );
+                                            coreMainModel.JustReel = true;
+                                            AddRLSFunServicesG(context, 1,
+                                                coreMainModel, false);
+                                          },
+                                          child: Container(
+                                            height: responsiveHeight,
+                                            width: responsiveWidth,
+                                            decoration: BoxDecoration(
+                                              color: Color(0xFFE8F4FE),
+                                              borderRadius:
+                                                  BorderRadius.circular(10),
+                                            ),
+                                            child: Center(
+                                              child: SvgPicture.asset(
+                                                  ImageLinksConstant.addcircle),
+                                            ),
                                           ),
                                         ),
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                            indexSelect == dataIndex && YourOwnerOnThisData==true
-                                ? SizedBox(
-                              height: 20,
-                              width: responsiveWidth,
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                children: [
-                                  GestureDetector(
-                                    onTap: () {
-                                      Navigator.of(context).push(MaterialPageRoute(
-                                        builder: (context) => Vertical_Viewer_Reels(
-                                          lcoreMainModel: gcProvider.getLocalDataCoreMainModel(pageKey).toList(),
-                                          startIndex: dataIndex,
+                                        SizedBox(
+                                            height: 20, width: responsiveWidth),
+                                      ],
+                                    );
+                                  } else {
+                                    // Image item
+                                    final dataIndex = YourOwnerOnThisData ==
+                                            true
+                                        ? index - 1
+                                        : index; // Adjust index for data access
+                                    return Column(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.start,
+                                      children: [
+                                        GestureDetector(
+                                          onTap: () {
+                                            if (YourOwnerOnThisData == true) {
+                                              indexSelect = dataIndex;
+                                              setState(() {});
+                                            } else {
+                                              Navigator.of(context)
+                                                  .push(MaterialPageRoute(
+                                                builder: (context) =>
+                                                    Vertical_Viewer_Reels(
+                                                  lcoreMainModel: gcProvider
+                                                      .getLocalDataCoreMainModel(
+                                                          pageKey)
+                                                      .toList(),
+                                                  startIndex: dataIndex,
+                                                ),
+                                              ));
+                                            }
+                                          },
+                                          child: Stack(
+                                            children: [
+                                              Container(
+                                                height: responsiveHeight,
+                                                width: responsiveWidth,
+                                                decoration: BoxDecoration(
+                                                  color: Colors.grey,
+                                                  borderRadius:
+                                                      BorderRadius.circular(10),
+                                                  image: DecorationImage(
+                                                    image: gcProvider
+                                                                .getLocalDataCoreMainModel(pageKey)![
+                                                                    dataIndex]
+                                                                .ListMedia!
+                                                                .indexWhere(
+                                                                    (Felement) =>
+                                                                        Felement.ViewerType ==
+                                                                        'Image') >=
+                                                            0
+                                                        ? gcProvider
+                                                                    .getLocalDataCoreMainModel(pageKey)![
+                                                                        dataIndex]
+                                                                    .ListMedia!
+                                                                    .firstWhere((Felement) =>
+                                                                        Felement.ViewerType ==
+                                                                        'Image')
+                                                                    .AddEditMode ==
+                                                                2
+                                                            ? NetworkImage(
+                                                                '$imageload${gcProvider.getLocalDataCoreMainModel(pageKey)![dataIndex].ListMedia!.firstWhere((Felement) => Felement.ViewerType == 'Image').MediaPath!.filename.toString()}',
+                                                                headers: {
+                                                                  'Content-Type':
+                                                                      'application/json; charset=UTF-8',
+                                                                  'x-auth-token':
+                                                                      token
+                                                                          .toString(),
+                                                                },
+                                                              )
+                                                            : AssetImage(gcProvider
+                                                                .getLocalDataCoreMainModel(pageKey)![
+                                                                    dataIndex]
+                                                                .ListMedia!
+                                                                .firstWhere(
+                                                                    (Felement) =>
+                                                                        Felement.ViewerType ==
+                                                                        'Image')
+                                                                .photoF!
+                                                                .path
+                                                                .toString()) as ImageProvider
+                                                        : AssetImage('assets/juhacarimg/car.png'),
+                                                    fit: BoxFit.cover,
+                                                  ),
+                                                ),
+                                              ),
+                                              // Status label
+                                              if (YourOwnerOnThisData == true)
+                                                Positioned(
+                                                  top: MediaQuery.of(context)
+                                                          .size
+                                                          .height *
+                                                      0.016, // 2% of screen height from top
+                                                  left: -MediaQuery.of(context)
+                                                          .size
+                                                          .width *
+                                                      0.01,
+                                                  child: Transform.rotate(
+                                                    angle: -pi /
+                                                        3, // Rotation angle
+                                                    child: Container(
+                                                      decoration: BoxDecoration(
+                                                        color: gcProvider
+                                                                    .getLocalDataCoreMainModel(pageKey)![
+                                                                        dataIndex]
+                                                                    .ActionBackOffice ==
+                                                                'accept'
+                                                            ? Colors.green
+                                                                .withOpacity(
+                                                                    0.6)
+                                                            : gcProvider
+                                                                        .getLocalDataCoreMainModel(pageKey)![
+                                                                            dataIndex]
+                                                                        .ActionBackOffice ==
+                                                                    'pending'
+                                                                ? Colors.amber
+                                                                    .withOpacity(
+                                                                        0.6)
+                                                                : Colors
+                                                                    .redAccent
+                                                                    .withOpacity(
+                                                                        0.6),
+                                                        borderRadius:
+                                                            BorderRadius
+                                                                .circular(5),
+                                                      ),
+                                                      child: Text(
+                                                        gcProvider
+                                                            .getLocalDataCoreMainModel(
+                                                                pageKey)![dataIndex]
+                                                            .ActionBackOffice
+                                                            .toString()
+                                                            .toUpperCase(),
+                                                        style: TextStyle(
+                                                          color: Colors.white,
+                                                          fontSize: 10,
+                                                          fontWeight:
+                                                              FontWeight.bold,
+                                                        ),
+                                                      ),
+                                                    ),
+                                                  ),
+                                                ),
+                                            ],
+                                          ),
                                         ),
-                                      ));
-                                    },
-                                    child: Container(
-                                      width: responsiveWidth / 2,
-                                      child: Padding(
-                                        padding: const EdgeInsets.all(0),
-                                        child: Icon(Icons.remove_red_eye_outlined),
-                                      ),
-                                    ),
-                                  ),
-                                  Container(
-                                    width: responsiveWidth / 2,
-                                    child: _buildPopupMenu(context, gcProvider.getLocalDataCoreMainModel(pageKey)[dataIndex], dataIndex),
-                                  ),
-                                ],
-                              ),
-                            )
-                                : SizedBox.shrink(),
-                          ],
-                        );
-                      }
-                    },
-                    childCount:YourOwnerOnThisData==true? gcProvider.getLocalDataCoreMainModel(pageKey).length + 1:gcProvider.getLocalDataCoreMainModel(pageKey).length ,
-                                    ),
-                                  );
+                                        indexSelect == dataIndex &&
+                                                YourOwnerOnThisData == true
+                                            ? SizedBox(
+                                                height: 20,
+                                                width: responsiveWidth,
+                                                child: Row(
+                                                  mainAxisAlignment:
+                                                      MainAxisAlignment
+                                                          .spaceBetween,
+                                                  children: [
+                                                    GestureDetector(
+                                                      onTap: () {
+                                                        Navigator.of(context)
+                                                            .push(
+                                                                MaterialPageRoute(
+                                                          builder: (context) =>
+                                                              Vertical_Viewer_Reels(
+                                                            lcoreMainModel:
+                                                                gcProvider
+                                                                    .getLocalDataCoreMainModel(
+                                                                        pageKey)
+                                                                    .toList(),
+                                                            startIndex:
+                                                                dataIndex,
+                                                          ),
+                                                        ));
+                                                      },
+                                                      child: Container(
+                                                        width:
+                                                            responsiveWidth / 2,
+                                                        child: Padding(
+                                                          padding:
+                                                              const EdgeInsets
+                                                                  .all(0),
+                                                          child: Icon(Icons
+                                                              .remove_red_eye_outlined),
+                                                        ),
+                                                      ),
+                                                    ),
+                                                    Container(
+                                                      width:
+                                                          responsiveWidth / 2,
+                                                      child: _buildPopupMenu(
+                                                          context,
+                                                          gcProvider
+                                                                  .getLocalDataCoreMainModel(
+                                                                      pageKey)[
+                                                              dataIndex],
+                                                          dataIndex),
+                                                    ),
+                                                  ],
+                                                ),
+                                              )
+                                            : SizedBox.shrink(),
+                                      ],
+                                    );
+                                  }
                                 },
+                                childCount: YourOwnerOnThisData == true
+                                    ? gcProvider
+                                            .getLocalDataCoreMainModel(pageKey)
+                                            .length +
+                                        1
+                                    : gcProvider
+                                        .getLocalDataCoreMainModel(pageKey)
+                                        .length,
                               ),
-                            ],
-                          ),
+                            );
+                          },
+                        ),
+                      ],
+                    ),
                   )
-
-
                 ],
               ),
             ),
@@ -1108,27 +1346,57 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
     );
   }
 
-
   Widget buildMainCard() {
     return Consumer<GStoreListManagement_provider>(
       builder: (context, gStoreListManagementPRo, child) {
         if (gStoreListManagementPRo.isLoading) {
-          return Center(child: CircularProgressIndicator()); // Display loading indicator
+          return Center(
+              child: CircularProgressIndicator()); // Display loading indicator
         }
 
-        Map<String,String> mabContact={};
-        if(widget.typeObjectComT == 'store'){
-          if( gStoreListManagementPRo.storesModelOfJuhaProfile.StoreFacebookURL.toString().trim().isNotEmpty)
-          mabContact['facebook'] =    gStoreListManagementPRo.storesModelOfJuhaProfile.StoreFacebookURL.toString().trim();
-          if( gStoreListManagementPRo.storesModelOfJuhaProfile.StorewebsiteURL.toString().trim().isNotEmpty)
-          mabContact['website']  =    gStoreListManagementPRo.storesModelOfJuhaProfile.StorewebsiteURL.toString().trim();
-          if( gStoreListManagementPRo.storesModelOfJuhaProfile.StoreMob1WhatsApp.toString().trim().isNotEmpty)
-          mabContact['mob1']     =    gStoreListManagementPRo.storesModelOfJuhaProfile.StoreMob1WhatsApp.toString().trim();
-          if( gStoreListManagementPRo.storesModelOfJuhaProfile.StoreMob2WhatsApp.toString().trim().isNotEmpty)
-          mabContact['mob2']     =    gStoreListManagementPRo.storesModelOfJuhaProfile.StoreMob2WhatsApp.toString().trim();
-        }else{
-          if( gStoreListManagementPRo.userOfJuhaProfile.MobileUser.toString().trim().isNotEmpty)
-          mabContact['mob1']     =    gStoreListManagementPRo.userOfJuhaProfile.MobileUser.toString().trim();
+        Map<String, String> mabContact = {};
+        if (widget.typeObjectComT == 'store') {
+          if (gStoreListManagementPRo.storesModelOfJuhaProfile.StoreFacebookURL
+              .toString()
+              .trim()
+              .isNotEmpty)
+            mabContact['facebook'] = gStoreListManagementPRo
+                .storesModelOfJuhaProfile.StoreFacebookURL
+                .toString()
+                .trim();
+          if (gStoreListManagementPRo.storesModelOfJuhaProfile.StorewebsiteURL
+              .toString()
+              .trim()
+              .isNotEmpty)
+            mabContact['website'] = gStoreListManagementPRo
+                .storesModelOfJuhaProfile.StorewebsiteURL
+                .toString()
+                .trim();
+          if (gStoreListManagementPRo.storesModelOfJuhaProfile.StoreMob1WhatsApp
+              .toString()
+              .trim()
+              .isNotEmpty)
+            mabContact['mob1'] = gStoreListManagementPRo
+                .storesModelOfJuhaProfile.StoreMob1WhatsApp
+                .toString()
+                .trim();
+          if (gStoreListManagementPRo.storesModelOfJuhaProfile.StoreMob2WhatsApp
+              .toString()
+              .trim()
+              .isNotEmpty)
+            mabContact['mob2'] = gStoreListManagementPRo
+                .storesModelOfJuhaProfile.StoreMob2WhatsApp
+                .toString()
+                .trim();
+        } else {
+          if (gStoreListManagementPRo.userOfJuhaProfile.MobileUser
+              .toString()
+              .trim()
+              .isNotEmpty)
+            mabContact['mob1'] = gStoreListManagementPRo
+                .userOfJuhaProfile.MobileUser
+                .toString()
+                .trim();
         }
 
         return Column(
@@ -1141,38 +1409,74 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  CircleAvatar(
-                    radius: 40,
-                    backgroundImage: Image.network(
-                      '$imageload${widget.typeObjectComT == 'store'
-                          ? gStoreListManagementPRo.storesModelOfJuhaProfile.StroeLogoImg!.filename.toString()
-                          : gStoreListManagementPRo.userOfJuhaProfile.urlImageAvatar!['filename'].toString()}',
-                      loadingBuilder: (BuildContext context, Widget child, ImageChunkEvent? loadingProgress) {
-                        if (loadingProgress == null) {
-                          return child;
-                        }
-                        return Center(
-                          child: CircularProgressIndicator(
-                            value: loadingProgress.expectedTotalBytes != null
-                                ? loadingProgress.cumulativeBytesLoaded /
-                                loadingProgress.expectedTotalBytes!
-                                : null,
-                          ),
-                        );
-                      },
-                      fit: BoxFit.cover,
-                      errorBuilder: (context, exception, stackTrack) => Icon(
-                        Icons.error,
-                        size: 32,
-                      ),
-                      height: 80,
-                      width: 80,
-                      headers: {
-                        'Content-Type': 'application/json; charset=UTF-8',
-                        'x-auth-token': token.toString(),
-                      },
-                    ).image,
+                  Consumer<GStoreListManagement_provider>(
+                    builder: (context, gStoreListManagementPRo, child) {
+                      return CircleAvatar(
+                        radius: 40,
+                        backgroundColor: Colors
+                            .grey, // Placeholder background color before image loads
+                        backgroundImage: NetworkImage(
+                          '$imageload${widget.typeObjectComT == 'store' ? gStoreListManagementPRo.storesModelOfJuhaProfile.StroeLogoImg?.filename.toString() ?? '' : gStoreListManagementPRo.userOfJuhaProfile.urlImageAvatar?['filename'].toString() ?? ''}',
+                          headers: {
+                            'Content-Type': 'application/json; charset=UTF-8',
+                            'x-auth-token': token.toString(),
+                          },
+                        ),
+                        onBackgroundImageError: (exception, stackTrace) {
+                          // Error handling, fallback to an error icon
+                          print('Image load failed: $exception');
+                        },
+                        child: (widget.typeObjectComT == 'store' &&
+                                    gStoreListManagementPRo
+                                            .storesModelOfJuhaProfile
+                                            .StroeLogoImg ==
+                                        null) ||
+                                (widget.typeObjectComT != 'store' &&
+                                    gStoreListManagementPRo
+                                            .userOfJuhaProfile.urlImageAvatar ==
+                                        null)
+                            ? Icon(Icons.person,
+                                size: 40,
+                                color: Colors
+                                    .white) // Default icon if image is null
+                            : null, // If image exists, no need for child content
+                      );
+                    },
                   ),
+
+                  // CircleAvatar(
+                  //   radius: 40,
+                  //   backgroundImage: Image.network(
+                  //     '$imageload${widget.typeObjectComT == 'store'
+                  //         ? gStoreListManagementPRo.storesModelOfJuhaProfile.StroeLogoImg!.filename.toString()
+                  //         : gStoreListManagementPRo.userOfJuhaProfile.urlImageAvatar!['filename'].toString()}',
+                  //     loadingBuilder: (BuildContext context, Widget child, ImageChunkEvent? loadingProgress) {
+                  //       if (loadingProgress == null) {
+                  //         return child;
+                  //       }
+                  //       return Center(
+                  //         child: CircularProgressIndicator(
+                  //           value: loadingProgress.expectedTotalBytes != null
+                  //               ? loadingProgress.cumulativeBytesLoaded /
+                  //               loadingProgress.expectedTotalBytes!
+                  //               : null,
+                  //         ),
+                  //       );
+                  //     },
+                  //     fit: BoxFit.cover,
+                  //     errorBuilder: (context, exception, stackTrack) => Icon(
+                  //       Icons.error,
+                  //       size: 32,
+                  //     ),
+                  //     height: 80,
+                  //     width: 80,
+                  //     headers: {
+                  //       'Content-Type': 'application/json; charset=UTF-8',
+                  //       'x-auth-token': token.toString(),
+                  //     },
+                  //   ).image,
+                  // ),
+
                   SizedBox(width: 16),
                   Expanded(
                     child: Column(
@@ -1183,45 +1487,53 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
                             // _buildStatColumn('9', 'Core'),
                             // _buildStatColumn('54', 'Ask'),
                             // _buildStatColumn('200', 'Reels'),
-                            _buildStatColumnWithLoad(isCoreLoading, coreCount, 'منشور'),
-                            _buildStatColumnWithLoad(isAskLoading, askCount, 'سؤال'),
-                            _buildStatColumnWithLoad(isReelsLoading, reelsCount, 'رييلز'),
+                            _buildStatColumnWithLoad(
+                                isCoreLoading, coreCount, 'منشور'),
+                            _buildStatColumnWithLoad(
+                                isAskLoading, askCount, 'سؤال'),
+                            _buildStatColumnWithLoad(
+                                isReelsLoading, reelsCount, 'رييلز'),
                           ],
                         ),
                         SizedBox(height: 10),
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                           children: [
-                            YourOwnerOnThisData==true?
-                            _buildProfileButton('تعديل المعلومات',(){
-                                if(RoleOfYou=='store'){
-                                  StoresModel storeModel = StoresModel.fromMap(gSpecialLocalDataProvider.storesModel.toJsonID());
-                                  generalProvider.setViewStoresModelAddEdit(2, storeModel);
-                                   Navigator.of(context).push(MaterialPageRoute(builder: (context) => MainCreateMarket()));
+                            YourOwnerOnThisData == true
+                                ? _buildProfileButton('تعديل المعلومات', () {
+                                    if (RoleOfYou == 'store') {
+                                      StoresModel storeModel =
+                                          StoresModel.fromMap(
+                                              gSpecialLocalDataProvider
+                                                  .storesModel
+                                                  .toJsonID());
+                                      generalProvider.setViewStoresModelAddEdit(
+                                          2, storeModel);
+                                      Navigator.of(context).push(
+                                          MaterialPageRoute(
+                                              builder: (context) =>
+                                                  MainCreateMarket()));
 
-                                  //
-                                }else{
-                                  Navigator.of(context).push(MaterialPageRoute(builder: (context)=>  EditProfileScreen()));
-
-                                }
-                            })
-                            :
-                            _buildProfileButton('مشاركة الصفحة',(){
-
-                            })
-                            ,
+                                      //
+                                    } else {
+                                      Navigator.of(context).push(
+                                          MaterialPageRoute(
+                                              builder: (context) =>
+                                                  EditProfileScreen()));
+                                    }
+                                  })
+                                : _buildProfileButton('مشاركة الصفحة', () {}),
                             SizedBox(width: 4),
 
-                            _buildProfileButton('جهات الاتصال',(){
+                            _buildProfileButton('جهات الاتصال', () {
                               showModalBottomSheet(
                                 context: context,
                                 builder: (BuildContext context) {
-                                  return _buildContactInfoSheet(context,mabContact);
+                                  return _buildContactInfoSheet(
+                                      context, mabContact);
                                 },
                               );
-                            })
-
-                            ,
+                            }),
 
                             // _buildProfileButton('Share profile'),
                           ],
@@ -1234,123 +1546,183 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
             ),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16.0),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.start,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(widget.typeObjectComT == 'store'
-                      ? gStoreListManagementPRo.storesModelOfJuhaProfile.TitleStore.toString()
-                      : gStoreListManagementPRo.userOfJuhaProfile.NameUser.toString(),
-                      style: TextStyle(fontWeight: FontWeight.bold)),
-                  SizedBox(height: 4),
-                  Text(widget.typeObjectComT == 'store'
-                      ? gStoreListManagementPRo.storesModelOfJuhaProfile.DescriptionStore.toString()
-                      : ''),
-                  SizedBox(height: 4),
-
-                  if(YourOwnerOnThisData==true && RoleOfYou=='store')
-                  SizedBox(height: 16),
-                  if(YourOwnerOnThisData==true && RoleOfYou=='store')
-                    GestureDetector(
-                      onTap: () {
-                        if(YourOwnerOnThisData==true && RoleOfYou=='store')
-                        Navigator.of(context).pushNamed('/yourMarket');
-                      },
-                    child: Container(
-                      padding: const EdgeInsets.all(12),
-                      decoration: BoxDecoration(
-                        color: Colors.grey[200],
-                        borderRadius: BorderRadius.circular(8),
-                      ),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              child: Container(
+                height: sizeSilver * 0.4,
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text('Professional dashboard', style: TextStyle(fontWeight: FontWeight.bold)),
-                          Icon(Icons.arrow_forward_ios, size: 12),
+                          Text(
+                              widget.typeObjectComT == 'store'
+                                  ? gStoreListManagementPRo
+                                      .storesModelOfJuhaProfile.TitleStore
+                                      .toString()
+                                  : gStoreListManagementPRo
+                                      .userOfJuhaProfile.NameUser
+                                      .toString(),
+                              style: TextStyle(fontWeight: FontWeight.bold)),
+                          SizedBox(height: 4),
+                          Text(widget.typeObjectComT == 'store'
+                              ? gStoreListManagementPRo
+                                  .storesModelOfJuhaProfile.DescriptionStore
+                                  .toString()
+                              : ''),
                         ],
                       ),
                     ),
-                  ),
-                  if(YourOwnerOnThisData==true && RoleOfYou=='user')
-                    GestureDetector(
-                      onTap: () {
-                        if(YourOwnerOnThisData==true && RoleOfYou=='user')
-                          {
-                            MyUsersApp_Provider  myUsersApp_Provider = Provider.of<MyUsersApp_Provider>(context, listen: false);
-                            GeneralProvider_provider generalProvider = Provider.of<GeneralProvider_provider>(context, listen: false);
-                            GSpecialLocalDataProvider  gSpecialLocalDataProvider = Provider.of<GSpecialLocalDataProvider>(context, listen: false);
-                            if(myUsersApp_Provider.userApp.role=='user'){
-                              StoresModel storeModel = StoresModel.fromMap(StoresModel.staticToJsonID());
-                              storeModel.UserId = myUsersApp_Provider.userApp.id;
-                              generalProvider.setViewStoresModelAddEdit(1, storeModel);
-                              Navigator.of(context).push(MaterialPageRoute(builder: (context)=>  Add_Store_Short()));
-                            }else if(myUsersApp_Provider.userApp.role=='store'){
-                              StoresModel storeModel = StoresModel.fromMap(gSpecialLocalDataProvider.storesModel.toJsonID());
-
-                              generalProvider.setViewStoresModelAddEdit(2, storeModel);
-                              Navigator.of(context).push(MaterialPageRoute(builder: (context)=>  MainCreateMarket()));
-                            }
-                          }
-                      },
-                      child: Container(
-                        padding: const EdgeInsets.all(12),
-                        decoration: BoxDecoration(
-                          color: Colors.grey[200],
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Text('ترقية الى متجر', style: TextStyle(fontWeight: FontWeight.bold)),
-                            Icon(Icons.arrow_forward_ios, size: 12),
-                          ],
+                    if (YourOwnerOnThisData == true && RoleOfYou == 'store')
+                      GestureDetector(
+                        onTap: () {
+                          if (YourOwnerOnThisData == true && RoleOfYou == 'store')
+                            ShowBottomSheetsettingThreeOption(context);
+                            // Navigator.of(context).pushNamed('/yourMarket');
+                        },
+                        child: Container(
+                          padding: const EdgeInsets.all(12),
+                          decoration: BoxDecoration(
+                            color: Color(0xFFF5FAFF),
+                            borderRadius: BorderRadius.circular(8),
+                          ),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Expanded(
+                                child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.start,
+                                  children: [
+                                    SvgPicture.asset(
+                                      ImageLinksConstant.Marketblue,
+                                    ),
+                                    SizedBox(
+                                      width: 8,
+                                    ),
+                                    Text('ادارة المتجر',
+                                        style: TextStyle(
+                                            fontWeight: FontWeight.bold)),
+                                  ],
+                                ),
+                              ),
+                              Icon(Icons.arrow_forward_ios, size: 12),
+                            ],
+                          ),
                         ),
                       ),
-                    ),
-                ],
+                    if (YourOwnerOnThisData == true && RoleOfYou == 'user')
+                      GestureDetector(
+                        onTap: () {
+                          if (YourOwnerOnThisData == true &&
+                              RoleOfYou == 'user') {
+                            MyUsersApp_Provider myUsersApp_Provider =
+                                Provider.of<MyUsersApp_Provider>(context,
+                                    listen: false);
+                            GeneralProvider_provider generalProvider =
+                                Provider.of<GeneralProvider_provider>(context,
+                                    listen: false);
+                            GSpecialLocalDataProvider
+                                gSpecialLocalDataProvider =
+                                Provider.of<GSpecialLocalDataProvider>(context,
+                                    listen: false);
+                            if (myUsersApp_Provider.userApp.role == 'user') {
+                              StoresModel storeModel = StoresModel.fromMap(
+                                  StoresModel.staticToJsonID());
+                              storeModel.UserId =
+                                  myUsersApp_Provider.userApp.id;
+                              generalProvider.setViewStoresModelAddEdit(
+                                  1, storeModel);
+                              Navigator.of(context).push(MaterialPageRoute(
+                                  builder: (context) => Add_Store_Short()));
+                            } else if (myUsersApp_Provider.userApp.role ==
+                                'store') {
+                              StoresModel storeModel = StoresModel.fromMap(
+                                  gSpecialLocalDataProvider.storesModel
+                                      .toJsonID());
+
+                              generalProvider.setViewStoresModelAddEdit(
+                                  2, storeModel);
+                              Navigator.of(context).push(MaterialPageRoute(
+                                  builder: (context) => MainCreateMarket()));
+                            }
+                          }
+                        },
+                        child: Container(
+                          padding: const EdgeInsets.all(12),
+                          decoration: BoxDecoration(
+                            color: Color(0xFFF5FAFF),
+                            borderRadius: BorderRadius.circular(8),
+                          ),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Expanded(
+                                child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.start,
+                                  children: [
+                                    SvgPicture.asset(
+                                      ImageLinksConstant.Marketblue,
+                                    ),
+                                    SizedBox(
+                                      width: 8,
+                                    ),
+                                    Text('ترقية الى متجر',
+                                        style: TextStyle(
+                                            fontWeight: FontWeight.bold)),
+                                  ],
+                                ),
+                              ),
+                              Icon(Icons.arrow_forward_ios, size: 12),
+                            ],
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
               ),
             ),
-            SizedBox(height: 20),
           ],
         );
       },
     );
   }
 
-
   // Helper widget to build profile stats (Posts, Followers, Following)
   Column _buildStatColumn(String count, String label) {
     return Column(
       children: [
-        Text(count, style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+        Text(count,
+            style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
         SizedBox(height: 4),
         Text(label),
       ],
     );
   }
+
   Widget _buildStatColumnWithLoad(bool isLoading, int count, String label) {
     return Column(
       children: [
         isLoading
             ? Shimmer.fromColors(
-          baseColor: Colors.grey.withOpacity(0.5),
-          highlightColor: Colors.white.withOpacity(0.7),
-          child: Container(
-            width: 30,
-            height: 20,
-            color: Colors.grey,
-          ),
-        )
+                baseColor: Colors.grey.withOpacity(0.5),
+                highlightColor: Colors.white.withOpacity(0.7),
+                child: Container(
+                  width: 30,
+                  height: 20,
+                  color: Colors.grey,
+                ),
+              )
             : Text(
-          count.toString(),
-          style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-        ),
+                count.toString(),
+                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+              ),
         SizedBox(height: 4),
         Text(label),
       ],
     );
   }
-
 
   // Helper widget to build profile buttons (Edit profile, Share profile)
   Expanded _buildProfileButton(String text, VoidCallback onCallFunction) {
@@ -1393,7 +1765,9 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
       ),
     );
   }
-  Widget _buildContactInfoSheet(BuildContext context, Map<String, String> mabContact) {
+
+  Widget _buildContactInfoSheet(
+      BuildContext context, Map<String, String> mabContact) {
     List<Widget> contactWidgets = [];
 
     // Iterate through mabContact to dynamically generate widgets
@@ -1541,17 +1915,17 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
     }
   }
 
-
   // in reels
-  Widget _buildPopupMenu(BuildContext context,CoreMainModel coreMainModel,int dataIndex) {
+  Widget _buildPopupMenu(
+      BuildContext context, CoreMainModel coreMainModel, int dataIndex) {
     return PopupMenuButton<String>(
       padding: const EdgeInsets.all(0),
       icon: Icon(Icons.more_horiz),
       onSelected: (String value) {
         if (value == 'Edit') {
-          AddRLSFunServicesG(context,2,coreMainModel,false);
+          AddRLSFunServicesG(context, 2, coreMainModel, false);
         } else if (value == 'Delete') {
-          _showDeleteDialog(context,dataIndex);
+          _showDeleteDialog(context, dataIndex);
         }
       },
       itemBuilder: (BuildContext context) {
@@ -1563,7 +1937,8 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
     );
   }
 
-  PopupMenuItem<String> _buildPopupMenuItem( String value, IconData icon, String text) {
+  PopupMenuItem<String> _buildPopupMenuItem(
+      String value, IconData icon, String text) {
     return PopupMenuItem(
       value: value,
       child: Row(
@@ -1578,7 +1953,7 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
     );
   }
 
-  void _showDeleteDialog(BuildContext context,int dataIndex) {
+  void _showDeleteDialog(BuildContext context, int dataIndex) {
     showDialog(
       context: context,
       builder: (BuildContext context) {
@@ -1595,12 +1970,13 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
                 child: Text('تراجع'),
               ),
               TextButton(
-                onPressed:(){
+                onPressed: () {
                   GRefreshWidget_provider gRefreshWidget_providerProv =
-                  Provider.of<GRefreshWidget_provider>(context, listen: false);
-                  gRefreshWidget_providerProv.removeItem(context,true, dataIndex);
-
-                }  ,
+                      Provider.of<GRefreshWidget_provider>(context,
+                          listen: false);
+                  gRefreshWidget_providerProv.removeItem(
+                      context, true, dataIndex);
+                },
                 child: Text('حذف', style: TextStyle(color: Colors.redAccent)),
               ),
             ],
@@ -1610,10 +1986,13 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
     );
   }
 }
-class TypeCoreTabBar extends StatelessWidget {
-  final Function(int) onTabSelected; // Add callback to pass index for PageView navigation
 
-  const TypeCoreTabBar({Key? key, required this.onTabSelected}) : super(key: key);
+class TypeCoreTabBar extends StatelessWidget {
+  final Function(int)
+      onTabSelected; // Add callback to pass index for PageView navigation
+
+  const TypeCoreTabBar({Key? key, required this.onTabSelected})
+      : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -1625,7 +2004,8 @@ class TypeCoreTabBar extends StatelessWidget {
             GestureDetector(
               onTap: () {
                 marketsProvider.changeTabbarSelect(0); // Update provider state
-                onTabSelected(0); // Call the callback to switch PageView to page 0
+                onTabSelected(
+                    0); // Call the callback to switch PageView to page 0
               },
               child: Container(
                 height: 36,
@@ -1716,7 +2096,6 @@ class TypeCoreTabBar extends StatelessWidget {
   }
 }
 
-
 class TabbedPageView extends StatelessWidget {
   final String pageKey; // Add the pageKey as a final variable
 
@@ -1731,28 +2110,37 @@ class TabbedPageView extends StatelessWidget {
           onPageChanged: (index) {
             marketsProvider.changeTabbarSelect(index);
           },
-          children:   [
-            CorePageWithSliverList(pageKey: pageKey ,),
-            CorePageWithSliverList(pageKey: pageKey ,),
-            CorePageWithSliverList(pageKey: pageKey ,),
+          children: [
+            CorePageWithSliverList(
+              pageKey: pageKey,
+            ),
+            CorePageWithSliverList(
+              pageKey: pageKey,
+            ),
+            CorePageWithSliverList(
+              pageKey: pageKey,
+            ),
           ],
         );
       },
     );
   }
 }
+
 class CorePage extends StatelessWidget {
   const CorePage({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return ListView.builder(
-      itemCount: 10,  // Example number of posts
+      itemCount: 10, // Example number of posts
       itemBuilder: (context, index) {
         return InstagramPost(
           username: 'User $index',
-          profileImageUrl: 'https://commondatastorage.googleapis.com/codeskulptor-assets/lathrop/asteroid_blend.png',
-          postImageUrl: 'https://commondatastorage.googleapis.com/codeskulptor-assets/lathrop/asteroid_blend.png',
+          profileImageUrl:
+              'https://commondatastorage.googleapis.com/codeskulptor-assets/lathrop/asteroid_blend.png',
+          postImageUrl:
+              'https://commondatastorage.googleapis.com/codeskulptor-assets/lathrop/asteroid_blend.png',
           caption: 'This is a caption for post $index on CorePage',
         );
       },
@@ -1760,19 +2148,20 @@ class CorePage extends StatelessWidget {
   }
 }
 
-
 class AskedPage extends StatelessWidget {
   const AskedPage({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return ListView.builder(
-      itemCount: 5,  // Example number of posts
+      itemCount: 5, // Example number of posts
       itemBuilder: (context, index) {
         return InstagramPost(
           username: 'AskedUser $index',
-          profileImageUrl: 'https://commondatastorage.googleapis.com/codeskulptor-assets/lathrop/asteroid_blend.png',
-          postImageUrl: 'https://commondatastorage.googleapis.com/codeskulptor-assets/lathrop/asteroid_blend.png',
+          profileImageUrl:
+              'https://commondatastorage.googleapis.com/codeskulptor-assets/lathrop/asteroid_blend.png',
+          postImageUrl:
+              'https://commondatastorage.googleapis.com/codeskulptor-assets/lathrop/asteroid_blend.png',
           caption: 'This is a question or post $index on AskedPage',
         );
       },
@@ -1780,26 +2169,26 @@ class AskedPage extends StatelessWidget {
   }
 }
 
-
 class ReelsPage extends StatelessWidget {
   const ReelsPage({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return ListView.builder(
-      itemCount: 8,  // Example number of posts
+      itemCount: 8, // Example number of posts
       itemBuilder: (context, index) {
         return InstagramPost(
           username: 'ReelUser $index',
-          profileImageUrl: 'https://commondatastorage.googleapis.com/codeskulptor-assets/lathrop/asteroid_blend.png',
-          postImageUrl: 'https://commondatastorage.googleapis.com/codeskulptor-assets/lathrop/asteroid_blend.png',
+          profileImageUrl:
+              'https://commondatastorage.googleapis.com/codeskulptor-assets/lathrop/asteroid_blend.png',
+          postImageUrl:
+              'https://commondatastorage.googleapis.com/codeskulptor-assets/lathrop/asteroid_blend.png',
           caption: 'This is a reel post $index on ReelsPage',
         );
       },
     );
   }
 }
-
 
 class InstagramPost extends StatelessWidget {
   final String username;
@@ -1826,7 +2215,8 @@ class InstagramPost extends StatelessWidget {
             leading: CircleAvatar(
               backgroundImage: NetworkImage(profileImageUrl),
             ),
-            title: Text(username, style: TextStyle(fontWeight: FontWeight.bold)),
+            title:
+                Text(username, style: TextStyle(fontWeight: FontWeight.bold)),
             trailing: Icon(Icons.more_vert),
           ),
           Image.network(postImageUrl),
@@ -1855,12 +2245,11 @@ class InstagramPost extends StatelessWidget {
   }
 }
 
-
 class CorePageWithSliverList extends StatelessWidget {
   final String pageKey; // Add the pageKey as a final variable
 
-  const CorePageWithSliverList({Key? key, required this.pageKey}) : super(key: key);
-
+  const CorePageWithSliverList({Key? key, required this.pageKey})
+      : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -1870,44 +2259,50 @@ class CorePageWithSliverList extends StatelessWidget {
           builder: (context, gcProvider, child) {
             return SliverList(
               delegate: SliverChildBuilderDelegate(
-                    (context, index) {
+                (context, index) {
                   if (gcProvider.getLocalDataCoreMainModel(pageKey).isEmpty) {
                     return gcProvider.isLoading
                         ? Center(
-                      child: Shimmer.fromColors(
-                        baseColor: Colors.grey.withOpacity(0.5),
-                        highlightColor: Colors.white.withOpacity(0.7),
-                        child: Container(
-                          height: MediaQuery.of(context).size.height * 0.51,
-                          width: MediaQuery.of(context).size.width * 0.98,
-                          margin: const EdgeInsets.symmetric(vertical: 20, horizontal: 10),
-                          decoration: BoxDecoration(
-                            color: Colors.white.withOpacity(0.2),
-                            borderRadius: BorderRadius.circular(20),
-                            border: Border.all(
-                              color: Colors.white.withOpacity(0.3),
-                            ),
-                          ),
-                          child: ClipRRect(
-                            borderRadius: BorderRadius.circular(20),
-                            child: BackdropFilter(
-                              filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
+                            child: Shimmer.fromColors(
+                              baseColor: Colors.grey.withOpacity(0.5),
+                              highlightColor: Colors.white.withOpacity(0.7),
                               child: Container(
+                                height:
+                                    MediaQuery.of(context).size.height * 0.51,
+                                width: MediaQuery.of(context).size.width * 0.98,
+                                margin: const EdgeInsets.symmetric(
+                                    vertical: 20, horizontal: 10),
                                 decoration: BoxDecoration(
-                                  color: Colors.white.withOpacity(0.1),
+                                  color: Colors.white.withOpacity(0.2),
+                                  borderRadius: BorderRadius.circular(20),
+                                  border: Border.all(
+                                    color: Colors.white.withOpacity(0.3),
+                                  ),
+                                ),
+                                child: ClipRRect(
+                                  borderRadius: BorderRadius.circular(20),
+                                  child: BackdropFilter(
+                                    filter: ImageFilter.blur(
+                                        sigmaX: 10, sigmaY: 10),
+                                    child: Container(
+                                      decoration: BoxDecoration(
+                                        color: Colors.white.withOpacity(0.1),
+                                      ),
+                                    ),
+                                  ),
                                 ),
                               ),
                             ),
-                          ),
-                        ),
-                      ),
-                    )
+                          )
                         : Center(child: EmptyListASK());
                   }
 
-                  if (index == gcProvider.getLocalDataCoreMainModel(pageKey).length) {
+                  if (index ==
+                      gcProvider.getLocalDataCoreMainModel(pageKey).length) {
                     return gcProvider.isLoading
-                        ? Center(child: CircularProgressIndicator(color: Colors.green))
+                        ? Center(
+                            child:
+                                CircularProgressIndicator(color: Colors.green))
                         : SizedBox.shrink();
                   }
 
@@ -1920,7 +2315,8 @@ class CorePageWithSliverList extends StatelessWidget {
                   //   // Add the rest of your item properties here
                   // );
                 },
-                childCount: gcProvider.getLocalDataCoreMainModel(pageKey).length + 1,
+                childCount:
+                    gcProvider.getLocalDataCoreMainModel(pageKey).length + 1,
               ),
             );
           },
@@ -1929,7 +2325,3 @@ class CorePageWithSliverList extends StatelessWidget {
     );
   }
 }
-
-
-
-

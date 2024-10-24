@@ -1,9 +1,13 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:juhacar/MyToFromServer/addQuery.dart';
+import 'package:juhacar/constants/global_variables.dart';
 import 'package:juhacar/model/generateMOd/searchDynModel.dart';
 import 'package:juhacar/model/juhacarModels/CoreMainModel.dart';
+import 'package:juhacar/pages/aaaMapPage/ConversationCenter/MainConversationCenterPage.dart';
 import 'package:juhacar/pages/aaaMapPage/ProfileStoreOrUserDir/MainProfileStoreOrUser.dart';
+import 'package:juhacar/pages/aaaMapPage/search/search_screen.dart';
 import 'package:juhacar/provider/GRefreshWidget_provider.dart';
 import 'package:juhacar/provider/GSpecialLocalData_Provider.dart';
 import 'package:juhacar/provider/MyUsersApp_Provider.dart';
@@ -52,49 +56,17 @@ class _MyNavBarState extends State<MyNavBar> {
           //profile
           InkWell(
             onTap: () {
-              Navigator.of(context).pushNamed('/profile');
-            },
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              mainAxisAlignment: MainAxisAlignment.end,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                SvgPicture.asset(
-                  ImageLinksConstant.userProfileIcon,
-                  fit: BoxFit.contain,
-                  height: iconSize,
-                  width: iconSize,
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  'الاعدادات',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    color: Colors.grey,
-                    fontSize: fontSize,
-                    fontFamily: 'Cairo',
-                    fontWeight: FontWeight.w700,
-                    height: 1.12,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(width: 20),
-
-          InkWell(
-            onTap: () {
-               if (userProvider.userApp.role == 'store') {
+              if (userProvider.userApp.role == 'store') {
                 // Navigator.of(context).pushNamed('/yourMarket');
-                 Navigator.push(
-                   context,
-                   MaterialPageRoute(builder: (context) => JuhaProfilePage(StoreIdOut: userProvider.userApp.StoreID.toString(), UserIdOut:userProvider.userApp.id.toString(), typeObjectComT:userProvider.userApp.role.toString(),)), // Replace YourNextPage with the page you want to navigate to
-                 );
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => JuhaProfilePage(StoreIdOut: userProvider.userApp.StoreID.toString(), UserIdOut:userProvider.userApp.id.toString(), typeObjectComT:userProvider.userApp.role.toString(),)), // Replace YourNextPage with the page you want to navigate to
+                );
               } else {
-                 Navigator.push(
-                   context,
-                   MaterialPageRoute(builder: (context) => JuhaProfilePage(StoreIdOut: '', UserIdOut:userProvider.userApp.id.toString(), typeObjectComT:userProvider.userApp.role.toString(),)), // Replace YourNextPage with the page you want to navigate to
-                 );
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => JuhaProfilePage(StoreIdOut: '', UserIdOut:userProvider.userApp.id.toString(), typeObjectComT:userProvider.userApp.role.toString(),)), // Replace YourNextPage with the page you want to navigate to
+                );
               }
             },
             child: Column(
@@ -102,12 +74,32 @@ class _MyNavBarState extends State<MyNavBar> {
               mainAxisAlignment: MainAxisAlignment.end,
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                SvgPicture.asset(
-                  ImageLinksConstant.adsMangIcon,
-                  fit: BoxFit.contain,
-                  height: iconSize,
-                  width: iconSize,
+                Consumer<MyUsersApp_Provider>(
+                  builder: (context, userProviderC, child) {
+                    return CircleAvatar(
+                      backgroundColor: Colors.grey,
+                      radius: 14,
+                      child: CachedNetworkImage(
+                        imageUrl: userProviderC.userApp.role == 'store'
+                            ? "$imageload${userProviderC.userApp.StoreUrlLogo!['filename']}"
+                            : "$imageload${userProviderC.userApp.urlImageAvatar!['filename']}",
+                        imageBuilder: (context, imageProvider) => Container(
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            image: DecorationImage(
+                              image: imageProvider,
+                              fit: BoxFit.cover,
+                            ),
+                          ),
+                        ),
+                        placeholder: (context, url) => CircularProgressIndicator(),
+                        errorWidget: (context, url, error) => Icon(Icons.error),
+                      ),
+                    );
+                  },
                 ),
+
+
                 const SizedBox(height: 8),
                 Text(
                   userProvider.userApp.role == 'store'? 'متجرك':'معرضك',//userProvider.userApp.role == 'store' ? 'متجرك' : 'المتاجر',
@@ -124,6 +116,76 @@ class _MyNavBarState extends State<MyNavBar> {
             ),
           ),
           const SizedBox(width: 20),
+
+          //search
+          InkWell(
+            onTap: () {
+              // Navigator.of(context).pushNamed('/MarketsScreen');
+              Navigator.of(context).push(MaterialPageRoute(builder: (context)=>const SearchScreen()));
+            },
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              mainAxisAlignment: MainAxisAlignment.end,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                SvgPicture.asset(
+                  ImageLinksConstant.searchFlat ,//userProvider.userApp.role == 'store' ? ImageLinksConstant.askJuha2Icon : ImageLinksConstant.offersIcon,
+                  fit: BoxFit.contain,
+                  color: Colors.black38,
+                  height: iconSize,
+                  width: iconSize,
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  'بحث',// userProvider.userApp.role == 'store' ? 'المتاجر' : 'العروض',//'اجوبة جحا'
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    color: Colors.grey,
+                    fontSize: fontSize,
+                    fontFamily: 'Cairo',
+                    fontWeight: FontWeight.w700,
+                    height: 1.12,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 20),
+
+          //old profile
+          // InkWell(
+          //   onTap: () {
+          //     Navigator.of(context).pushNamed('/profile');
+          //   },
+          //   child: Column(
+          //     mainAxisSize: MainAxisSize.min,
+          //     mainAxisAlignment: MainAxisAlignment.end,
+          //     crossAxisAlignment: CrossAxisAlignment.center,
+          //     children: [
+          //       SvgPicture.asset(
+          //         ImageLinksConstant.userProfileIcon,
+          //         fit: BoxFit.contain,
+          //         height: iconSize,
+          //         width: iconSize,
+          //       ),
+          //       const SizedBox(height: 8),
+          //       Text(
+          //         'الاعدادات',
+          //         textAlign: TextAlign.center,
+          //         style: TextStyle(
+          //           color: Colors.grey,
+          //           fontSize: fontSize,
+          //           fontFamily: 'Cairo',
+          //           fontWeight: FontWeight.w700,
+          //           height: 1.12,
+          //         ),
+          //       ),
+          //     ],
+          //   ),
+          // ),
+          // const SizedBox(width: 20),
+
+
           Column(
             mainAxisSize: MainAxisSize.min,
             mainAxisAlignment: MainAxisAlignment.end,
@@ -136,6 +198,10 @@ class _MyNavBarState extends State<MyNavBar> {
             ],
           ),
           const SizedBox(width: 20),
+
+
+
+          //Store
           InkWell(
             onTap: () {
               // Navigator.of(context).pushNamed('/MarketsScreen');

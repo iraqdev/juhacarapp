@@ -598,6 +598,58 @@ class UserApp {
     };
   }
 
+
+  Map<String, dynamic> toJsonIDAI() {
+    List<dynamic> lOtherRoleJuhacar = [];
+    try {
+      otherRoleJuhacar!.forEach((elemenOtherRoleJuhacar) {
+        lOtherRoleJuhacar.add(elemenOtherRoleJuhacar.toJsonID());
+      });
+    } catch (exp) {
+      lOtherRoleJuhacar = [];
+    }
+
+    return <String, dynamic>{
+      'id': id,
+      'SearchToken': SearchToken ?? '',
+      'isLink': isLink ?? false,
+      'NameUser': NameUser ?? '',
+      'BirthDayUser': BirthDayUser ?? '',
+      'EmailUser': EmailUser ?? '',
+      'GenderUser': GenderUser ?? '',
+      'RegionCode': RegionCode ?? '',
+      'FullAddress': FullAddress ?? '',
+      'MobileUser': MobileUser ?? '',
+      'CivilIdentityNumber': CivilIdentityNumber ?? '',
+      'role': role ?? '',
+      // Properly serialize urlImageAvatar and StoreUrlLogo
+      // 'urlImageAvatar': urlImageAvatar != null ? MetaDataModel.fromMap(urlImageAvatar!).toJson() : MetaDataModel.staticToJsonID(),
+      // 'StoreUrlLogo': StoreUrlLogo != null ? MetaDataModel.fromMap(StoreUrlLogo!).toJson() : MetaDataModel.staticToJsonID(),
+      'urlImageAvatar': urlImageAvatar != null ? urlImageAvatar : MetaDataModel.staticToJsonID(),
+      'StoreUrlLogo': StoreUrlLogo != null ? StoreUrlLogo : MetaDataModel.staticToJsonID(),
+
+      'countryCode': countryCode ?? '',
+      'created': created != null ? created!.toIso8601String() : DateTime.now().toIso8601String(),
+      'lastchangesession': lastchangesession != null ? lastchangesession!.toIso8601String() : DateTime.now().toIso8601String(),
+      'platformStr': platformStr ?? '',
+      'idDevice': idDevice ?? '',
+      'tokenFMC': tokenFMC ?? '',
+      'LangApp': LangApp ?? '',
+      'StatusFromAdmin': StatusFromAdmin ?? 0,
+      'MutliPlatform': MutliPlatform ?? 0,
+      'otherRoleFull': otherRoleFull ?? {},
+      'otherRoleJuhacar': lOtherRoleJuhacar,
+      'StoreID': StoreID ?? '',
+      'StoreName': StoreName ?? '',
+      'isLock': isLock ?? false,
+      'online': online ?? false,
+      'time': time ?? '',
+    };
+  }
+
+
+
+
   Map<String, dynamic> toJsonTokenFCM() => _itemtoJsonTokenFCM(this);
   Map<String, dynamic> _itemtoJsonTokenFCM(UserApp instance) {
     return <String, dynamic>{
@@ -627,8 +679,8 @@ class UserApp {
       'CivilIdentityNumber': '',
       //CivilIdentityNumber
       'role': '',
-      'urlImageAvatar': null,
-      'StoreUrlLogo': null,
+      'urlImageAvatar': {},
+      'StoreUrlLogo': {},
       'countryCode': '',
       'created': DateTime.now()
           .toIso8601String(), //instance.lastchangesession==null  ?  DateTime.now().toIso8601String(): instance.lastchangesession!.toIso8601String(),
@@ -669,13 +721,22 @@ class UserApp {
     this.CivilIdentityNumber = mapData['CivilIdentityNumber'] ?? '';
 
     this.role = mapData['role'] ?? 'user';
-    // this.urlImageAvatar =
-    //     mapData['urlImageAvatar'] == '' ? null : mapData['urlImageAvatar'];
-    // this.StoreUrlLogo =
-    //     mapData['StoreUrlLogo'] == '' ? null : mapData['StoreUrlLogo'];
-    this.urlImageAvatar = (mapData['urlImageAvatar'] != null  && mapData['urlImageAvatar'] !='')?MetaDataModel.fromMap(mapData['urlImageAvatar']).toJsonID(): MetaDataModel.fromMap(MetaDataModel.staticToJsonID()).toJsonID() ;
-    this.StoreUrlLogo = (mapData['StoreUrlLogo'] != null  && mapData['StoreUrlLogo'] !='')?MetaDataModel.fromMap(mapData['StoreUrlLogo']).toJsonID(): MetaDataModel.fromMap(MetaDataModel.staticToJsonID()).toJsonID() ;
 
+    // this.urlImageAvatar = (mapData['urlImageAvatar'] != null  && mapData['urlImageAvatar'] !='')?MetaDataModel.fromMap(mapData['urlImageAvatar']).toJsonID(): MetaDataModel.fromMap(MetaDataModel.staticToJsonID()).toJsonID() ;
+    // this.StoreUrlLogo = (mapData['StoreUrlLogo'] != null  && mapData['StoreUrlLogo'] !='')?MetaDataModel.fromMap(mapData['StoreUrlLogo']).toJsonID(): MetaDataModel.fromMap(MetaDataModel.staticToJsonID()).toJsonID() ;
+
+    if (mapData['urlImageAvatar'] != null && mapData['urlImageAvatar'] is Map<String, dynamic>) {
+      this.urlImageAvatar = Map<String, dynamic>.from(mapData['urlImageAvatar']);
+    } else {
+      this.urlImageAvatar = MetaDataModel.staticToJsonID(); // Default value if null or invalid
+    }
+
+    // Handle StoreUrlLogo
+    if (mapData['StoreUrlLogo'] != null && mapData['StoreUrlLogo'] is Map<String, dynamic>) {
+      this.StoreUrlLogo = Map<String, dynamic>.from(mapData['StoreUrlLogo']);
+    } else {
+      this.StoreUrlLogo = MetaDataModel.staticToJsonID(); // Default value if null or invalid
+    }
     this.countryCode = mapData['countryCode'] ?? '';
     this.created =
         mapData['created'] == null ? null : DateTime.parse(mapData['created']);
@@ -772,11 +833,23 @@ class UserApp {
      this.CivilIdentityNumber = mapData['CivilIdentityNumber'] ?? '';
 
      this.role = mapData['role'] ?? 'user';
-     this.urlImageAvatar = (mapData['urlImageAvatar'] != null  && mapData['urlImageAvatar'] !='')?MetaDataModel.fromMap(mapData['urlImageAvatar']).toJsonID(): MetaDataModel.fromMap(MetaDataModel.staticToJsonID()).toJsonID() ;
-     // this.urlImageAvatar = mapData['urlImageAvatar'] == null ? null : mapData['urlImageAvatar'];
-     //this.StoreUrlLogo = mapData['StoreUrlLogo'] == null? null : mapData['StoreUrlLogo'];
-     this.StoreUrlLogo = (mapData['StoreUrlLogo'] != null  && mapData['StoreUrlLogo'] !='')?MetaDataModel.fromMap(mapData['StoreUrlLogo']).toJsonID(): MetaDataModel.fromMap(MetaDataModel.staticToJsonID()).toJsonID() ;
+     // this.urlImageAvatar = (mapData['urlImageAvatar'] != null  && mapData['urlImageAvatar'] !='')?MetaDataModel.fromMap(mapData['urlImageAvatar']).toJsonID(): MetaDataModel.fromMap(MetaDataModel.staticToJsonID()).toJsonID() ;
+     // // this.urlImageAvatar = mapData['urlImageAvatar'] == null ? null : mapData['urlImageAvatar'];
+     // //this.StoreUrlLogo = mapData['StoreUrlLogo'] == null? null : mapData['StoreUrlLogo'];
+     // this.StoreUrlLogo = (mapData['StoreUrlLogo'] != null  && mapData['StoreUrlLogo'] !='')?MetaDataModel.fromMap(mapData['StoreUrlLogo']).toJsonID(): MetaDataModel.fromMap(MetaDataModel.staticToJsonID()).toJsonID() ;
 
+     if (mapData['urlImageAvatar'] != null && mapData['urlImageAvatar'] is Map<String, dynamic>) {
+       this.urlImageAvatar = Map<String, dynamic>.from(mapData['urlImageAvatar']);
+     } else {
+       this.urlImageAvatar = MetaDataModel.staticToJsonID(); // Default value if null or invalid
+     }
+
+     // Handle StoreUrlLogo
+     if (mapData['StoreUrlLogo'] != null && mapData['StoreUrlLogo'] is Map<String, dynamic>) {
+       this.StoreUrlLogo = Map<String, dynamic>.from(mapData['StoreUrlLogo']);
+     } else {
+       this.StoreUrlLogo = MetaDataModel.staticToJsonID(); // Default value if null or invalid
+     }
 
      this.countryCode = mapData['countryCode'] ?? '';
      this.created = mapData['created'] == null ? null : DateTime.parse(mapData['created']);

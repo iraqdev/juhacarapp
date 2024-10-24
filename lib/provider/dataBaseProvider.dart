@@ -1390,10 +1390,12 @@ class dataBaseProvider extends ChangeNotifier {
       String searchText,
       List<SearchDynModel>? searchExpr,
       String token,
-      List<SearchDynModel>? listElementForSearch) async {
+      List<SearchDynModel>? listElementForSearch,
+      [String AndORSearchDyn='OR']
+      ) async {
     Map<String, dynamic> ConversationsModelFuture =
     await ConversationsModelServiceFutureListDynNextPrev()
-        .find(sort, page, limite, searchText, searchExpr, token,listElementForSearch);
+        .find(sort, page, limite, searchText, searchExpr, token,listElementForSearch,AndORSearchDyn);
 
     //print('ok6');
     return ConversationsModelFuture;

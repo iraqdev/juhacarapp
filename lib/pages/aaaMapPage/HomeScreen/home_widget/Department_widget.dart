@@ -51,11 +51,11 @@ class Department extends StatelessWidget {
     List<Widget> listWD=[];
 
     final List<Color> transitionColors = [
-      Color(0xFFFF0000), // Green
-      Color(0xFF0000FF), // Blue
+      Color(0xFF8F8F5B), // Green
+      Color(0xFF8F8FAE), // Blue
 
-      Color(0xFF056E05),// Red
-      Color(0xFF63631C), // Yellow
+      Color(0xFF859C85),// Red
+      Color(0xFFA9A3BA), // Yellow
     ];
 
     // Function to interpolate between two colors
@@ -108,21 +108,21 @@ class Department extends StatelessWidget {
                           alignment: Alignment.center,
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(19),
-                            border:
-                            Border.all(color: const Color(0xFFFE8788), width: 2),
-                            gradient: const LinearGradient(
+                            border: Border.all(color: dynamicColor, width: 2),
+                            gradient: LinearGradient(
                               begin: Alignment.topCenter,
                               end: Alignment.bottomCenter,
                               colors: [
-                                Color(0xFFFF7777),
-                                Color(0xFFFF2727),
+                                dynamicColor.withOpacity(0.8),
+                                dynamicColor.withOpacity(0.5),
                               ],
                             ),
                             boxShadow: [
                               BoxShadow(
-                                  offset: const Offset(0, 4),
-                                  blurRadius: 15,
-                                  color: const Color(0xFFFF6B6B).withOpacity(0.6))
+                                offset: const Offset(0, 4),
+                                blurRadius: 15,
+                                color: dynamicColor.withOpacity(0.6),
+                              ),
                             ],
                           ),
                           child:
@@ -175,21 +175,21 @@ class Department extends StatelessWidget {
                           width: containerHeight/2,
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(19),
-                            border:
-                            Border.all(color: const Color(0xFF7CCFFF), width: 2),
-                            gradient: const LinearGradient(
+                            border: Border.all(color: dynamicColor, width: 2),
+                            gradient: LinearGradient(
                               begin: Alignment.topCenter,
                               end: Alignment.bottomCenter,
                               colors: [
-                                Color(0xFF43B6FF),
-                                Color(0xFF207DFF),
+                                dynamicColor.withOpacity(0.8),
+                                dynamicColor.withOpacity(0.5),
                               ],
                             ),
                             boxShadow: [
                               BoxShadow(
-                                  offset: const Offset(0, 4),
-                                  blurRadius: 15,
-                                  color: const Color(0xFF3EADFF).withOpacity(0.6))
+                                offset: const Offset(0, 4),
+                                blurRadius: 15,
+                                color: dynamicColor.withOpacity(0.6),
+                              ),
                             ],
                           ),
                           child: Image.asset(

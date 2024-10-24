@@ -78,6 +78,7 @@ import 'pages/aaaMapPage/markets/markets_screen.dart';
 import 'pages/splashPages/splashintro.dart';
 import 'firebase_options.dart';
 import 'pages/aaaMapPage/view_mode/AllViewResultFromSearch.dart';
+import 'provider/GConversationsProvider.dart';
 import 'provider/GCoreMainProvider.dart';
 import 'provider/GlobalKeyStatusForm_Provider.dart';
 import 'package:intl/date_symbol_data_local.dart';
@@ -310,6 +311,9 @@ class _MyAppState extends State<MyApp>   with WidgetsBindingObserver{
         ChangeNotifierProvider<dataBaseProvider>(create: (_) => dataBaseProvider()),
         ChangeNotifierProvider<Media_Provider>(create: (_) => Media_Provider()),
         ChangeNotifierProvider<GSpecialLocalDataProvider>(create: (_) => GSpecialLocalDataProvider()),
+        ChangeNotifierProvider<GConversationsProvider>(create: (_) => GConversationsProvider()),
+
+
         ChangeNotifierProvider<SocketService>(create: (_) => SocketService()),
         ChangeNotifierProvider<ManageGenerateMod_Provider>(create: (_) => ManageGenerateMod_Provider()),
         ChangeNotifierProvider<ManageUsersAppAddEditBuffer_Provider>(create: (_) => ManageUsersAppAddEditBuffer_Provider()),

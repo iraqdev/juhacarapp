@@ -9,6 +9,14 @@ class ImageLinksConstant {
 
   //logoforlogin.svg
 
+  // empty_open_mailbox.svg
+  // empty_txt_msg.svg
+  //
+  //
+  static String empty_open_mailbox = './assets/icons/empty_open_mailbox.svg';
+  static String empty_txt_msg = './assets/icons/empty_txt_msg.svg';
+  static String menusvg = './assets/icons/menu.svg';
+  static String Marketblue = './assets/icons/Marketblue.svg';
   static String siquaradd = './assets/icons/siquaradd.svg';
   static String msg = './assets/icons/msg.svg';
   static String microphone = 'assets/icons/microphone.svg';

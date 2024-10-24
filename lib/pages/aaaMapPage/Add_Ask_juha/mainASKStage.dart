@@ -517,6 +517,7 @@ class _MainAskStageCreateAndListViewState extends State<MainAskStageCreateAndLis
                         token: myUsersApp_Provider.userApp.token.toString(),
                         imagePath: gcProvider.getLocalDataCoreMainModel(pageKey)[index].ListMedia!.firstWhere((element) => element.ViewerType == 'Image', orElse: () => CoreMediaTable.fromMap(CoreMediaTable.staticToJsonID())).MediaPath!.filename.toString(),
 
+                        userAppMain:myUsersApp_Provider.userApp,
                         gSpecialLocalDataProvider: gSpecialLocalDataProvider,
                         titleValueProperty: CentralGetCOREWithTypeFilter().getValueInfoForTitle(context, 'ask', gcProvider.getLocalDataCoreMainModel(pageKey)[index], gSpecialLocalDataProvider),
                         titleDepartment: CentralGetCOREWithTypeFilter().getDepartmentForTitle(context, gcProvider.getLocalDataCoreMainModel(pageKey)[index], gSpecialLocalDataProvider),

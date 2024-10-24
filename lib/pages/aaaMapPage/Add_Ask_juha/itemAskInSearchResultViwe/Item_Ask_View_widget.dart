@@ -2,10 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:intl/intl.dart' as Fintil;
 import 'package:juhacar/FunServices/AddASKFunServicesG.dart';
+import 'package:juhacar/FunServices/ArabicDateView.dart';
 import 'package:juhacar/FunServices/checkOwner.dart';
 import 'package:juhacar/constants/global_variables.dart';
 import 'package:juhacar/model/juhacarModels/ConvMessageModel.dart';
 import 'package:juhacar/model/juhacarModels/CoreMainModel.dart';
+import 'package:juhacar/model/userapp.dart';
 import 'package:juhacar/pages/aaaMapPage/Add_Ask_juha/DetailsAskItemPageDir/DetailsAskItemPage.dart';
 import 'package:juhacar/pages/aaaMapPage/addpost/MediaOfCore/Vertical_Viewer_Media.dart';
 import 'package:juhacar/pages/aaaMapPage/message/ItemWithListConversations/ItemWithListConversationsPage.dart';
@@ -28,6 +30,7 @@ class Item_Ask_View extends StatelessWidget {
   final String titleDepartment;
   final String titleCategory;
   final Key? key;
+  final UserApp userAppMain;
   Item_Ask_View({
     required this.role,
     required this.idUSer,
@@ -36,6 +39,7 @@ class Item_Ask_View extends StatelessWidget {
     required this.onRemove,
     required this.gSpecialLocalDataProvider,
     required this.imagePath,
+    required this.userAppMain,
     required this.token,
     required this.titleValueProperty,
     required this.titleDepartment,
@@ -105,103 +109,105 @@ class Item_Ask_View extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.start,
           crossAxisAlignment: CrossAxisAlignment.end,
           children: [
-            Container(
-              margin: const EdgeInsets.all(5),
+            _buildHeader(context),
+            // Container(
+            //   margin: const EdgeInsets.all(5),
+            //
+            //   child: Row(
+            //     mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            //     children: [
+            //       Row(
+            //         mainAxisAlignment: MainAxisAlignment.start,
+            //         children: [
+            //
+            //             ((idUSer==coreMainModel.UserId.toString() )==true) || (((role.toString() == 'developer' || role.toString() == 'FullAdmin')))?
+            //           _buildPopupMenu(context):
+            //           SizedBox.shrink(),
+            //           const SizedBox(
+            //             width: 2,
+            //           ),
+            //           SizedBox(
+            //             // width: MediaQuery.of(context).size.width * 0.4,
+            //             child: Text(
+            //               Fintil.DateFormat.yMMMMEEEEd()
+            //                   .format(coreMainModel.DateCreated!),
+            //               textDirection: TextDirection.rtl,
+            //               maxLines: 1,
+            //               overflow: TextOverflow.fade,
+            //               style: TextStyle(color: Colors.grey, fontSize: 12),
+            //             ),
+            //           ),
+            //         ],
+            //       ),
+            //       Row(
+            //         mainAxisAlignment: MainAxisAlignment.end,
+            //         children: [
+            //           // Text(
+            //           //   "Asker",
+            //           //   style: TextStyle(color: Colors.orange),
+            //           // ),
+            //           // SizedBox(
+            //           //   width: 10,
+            //           // ),
+            //           Text( NameOwner.toString(),
+            //               overflow: TextOverflow.fade, maxLines: 1),
+            //           SizedBox(
+            //             width: 10,
+            //           ),
+            //
+            //           CircleAvatar(
+            //             backgroundColor: Colors.grey,
+            //             radius: 20,
+            //             backgroundImage:
+            //             URlAvataOwner.isNotEmpty
+            //                 ?
+            //             Image.network(
+            //                     //userApp.urlImageAvatar!['filename'].toString()
+            //                     // '$imageload${"thumbnail"+cart.userApp.urlImageAvatar!['filename'].toString()}',
+            //                     '$imageload${URlAvataOwner.toString()}',
+            //                     loadingBuilder: (BuildContext context,
+            //                         Widget child,
+            //                         ImageChunkEvent? loadingProgress) {
+            //                       if (loadingProgress == null) {
+            //                         return child;
+            //                       }
+            //                       return Center(
+            //                         child: CircularProgressIndicator(
+            //                           value: loadingProgress.expectedTotalBytes !=
+            //                                   null
+            //                               ? loadingProgress
+            //                                       .cumulativeBytesLoaded /
+            //                                   loadingProgress.expectedTotalBytes!
+            //                               : null,
+            //                         ),
+            //                       );
+            //                     },
+            //                     fit: BoxFit.fitHeight,
+            //                     errorBuilder: (context, exception, stackTrack) =>
+            //                         Icon(
+            //                       Icons.error,
+            //                       size: 32,
+            //                     ),
+            //                     height: 114,
+            //                     width: 114,
+            //                     // loadingBuilder: (context, exception, stackTrack) => CircularProgressIndicator(),
+            //                     headers: {
+            //                       'Content-Type':
+            //                           'application/json; charset=UTF-8',
+            //                       'x-auth-token':  token.toString(),
+            //                     },
+            //                   ).image
+            //                 : Image.asset("assets/icons/gallery.png").image,
+            //             child: URlAvataOwner.isEmpty
+            //                 ? Icon(Icons.error, size: 32) // Display an icon when image URL is empty
+            //                 : null,
+            //           )
+            //         ],
+            //       ),
+            //     ],
+            //   ),
+            // ),
 
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    children: [
-
-                        ((idUSer==coreMainModel.UserId.toString() )==true) || (((role.toString() == 'developer' || role.toString() == 'FullAdmin')))?
-                      _buildPopupMenu(context):
-                      SizedBox.shrink(),
-                      const SizedBox(
-                        width: 2,
-                      ),
-                      SizedBox(
-                        // width: MediaQuery.of(context).size.width * 0.4,
-                        child: Text(
-                          Fintil.DateFormat.yMMMMEEEEd()
-                              .format(coreMainModel.DateCreated!),
-                          textDirection: TextDirection.rtl,
-                          maxLines: 1,
-                          overflow: TextOverflow.fade,
-                          style: TextStyle(color: Colors.grey, fontSize: 12),
-                        ),
-                      ),
-                    ],
-                  ),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.end,
-                    children: [
-                      // Text(
-                      //   "Asker",
-                      //   style: TextStyle(color: Colors.orange),
-                      // ),
-                      // SizedBox(
-                      //   width: 10,
-                      // ),
-                      Text( NameOwner.toString(),
-                          overflow: TextOverflow.fade, maxLines: 1),
-                      SizedBox(
-                        width: 10,
-                      ),
-
-                      CircleAvatar(
-                        backgroundColor: Colors.grey,
-                        radius: 20,
-                        backgroundImage:
-                        URlAvataOwner.isNotEmpty
-                            ?
-                        Image.network(
-                                //userApp.urlImageAvatar!['filename'].toString()
-                                // '$imageload${"thumbnail"+cart.userApp.urlImageAvatar!['filename'].toString()}',
-                                '$imageload${URlAvataOwner.toString()}',
-                                loadingBuilder: (BuildContext context,
-                                    Widget child,
-                                    ImageChunkEvent? loadingProgress) {
-                                  if (loadingProgress == null) {
-                                    return child;
-                                  }
-                                  return Center(
-                                    child: CircularProgressIndicator(
-                                      value: loadingProgress.expectedTotalBytes !=
-                                              null
-                                          ? loadingProgress
-                                                  .cumulativeBytesLoaded /
-                                              loadingProgress.expectedTotalBytes!
-                                          : null,
-                                    ),
-                                  );
-                                },
-                                fit: BoxFit.fitHeight,
-                                errorBuilder: (context, exception, stackTrack) =>
-                                    Icon(
-                                  Icons.error,
-                                  size: 32,
-                                ),
-                                height: 114,
-                                width: 114,
-                                // loadingBuilder: (context, exception, stackTrack) => CircularProgressIndicator(),
-                                headers: {
-                                  'Content-Type':
-                                      'application/json; charset=UTF-8',
-                                  'x-auth-token':  token.toString(),
-                                },
-                              ).image
-                            : Image.asset("assets/icons/gallery.png").image,
-                        child: URlAvataOwner.isEmpty
-                            ? Icon(Icons.error, size: 32) // Display an icon when image URL is empty
-                            : null,
-                      )
-                    ],
-                  ),
-                ],
-              ),
-            ),
             coreMainModel.ListMedia!.length>0?
             _buildMEdiaOfAskSection(context)
                 :
@@ -350,34 +356,111 @@ class Item_Ask_View extends StatelessWidget {
   }
 
   Widget _buildHeader(BuildContext context) {
+    // bool showAction=false;
+    // String role = myUsersApp_Provider.userApp.role.toString();
+    // String idOwnerUser = role=='store'? myUsersApp_Provider.userApp.StoreID.toString():myUsersApp_Provider.userApp.id.toString();
+    // String idOwnerCore = role=='store'?coreMainModel.StoreId.toString():coreMainModel.UserId.toString();
+    // if(idOwnerCore==idOwnerUser){
+    //   showAction=true;
+    // }
+    String URlAvataOwner = '';
+    String NameOwner = '';
+    if(coreMainModel.UserId.toString().trim()==coreMainModel.StoreId.toString().trim()){
+      URlAvataOwner = coreMainModel.UserImg!.filename.toString();
+      NameOwner     = coreMainModel.UserName.toString();
+    }else{
+      URlAvataOwner = coreMainModel.StoreImgLogo!.filename.toString();
+      NameOwner     = coreMainModel.StoreName.toString();
+    }
     return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+      // margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
       child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisAlignment: MainAxisAlignment.end,
+        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          _buildPopupMenu(context),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.end,
+          checkOwner.checkOwnerByIDForCore(userAppMain,coreMainModel)?
+          Expanded(child: Row(
+            mainAxisAlignment: MainAxisAlignment.start,
             children: [
-              Text(
-                coreMainModel.StoreName.toString(),
-                textDirection: TextDirection.rtl,
-                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
-              ),
-              Text(
-                Fintil.DateFormat.yMMMMEEEEd()
-                        .format(coreMainModel.DateCreated!) +
-                    ' | ' +
-                    coreMainModel.Index.toString(),
-                textDirection: TextDirection.rtl,
-                style: TextStyle(
-                    color: ColorsConstant.graniteGray2,
-                    height: 1.2,
-                    fontSize: 14),
-              ),
+              _buildPopupMenu(context),
             ],
-          )
+          ))
+              :SizedBox.shrink()
+          ,//ShowAction
+
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 2.0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                Text(
+                  NameOwner,
+                  textDirection: TextDirection.rtl,
+                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12),
+                ),
+                SizedBox(height: 4,),
+                Text(
+                  //Fintil.DateFormat.yMMMMEEEEd().format(coreMainModel.DateCreated!)
+                  formatDate(coreMainModel.DateCreated!.toLocal()) +
+                      ' | ' + coreMainModel.Index.toString(),
+                  textDirection: TextDirection.rtl,
+                  style: TextStyle(color: ColorsConstant.graniteGray2, height: 1.2, fontSize: 11),
+                ),
+              ],
+            ),
+          ) ,
+          // SizedBox(width: 8),
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 4.0,horizontal: 6),
+            child: CircleAvatar(
+              backgroundColor: Colors.grey,
+              radius: 28,
+
+
+              backgroundImage:
+
+              URlAvataOwner.isNotEmpty?
+              Image.network(
+                //userApp.urlImageAvatar!['filename'].toString()
+                // '$imageload${"thumbnail"+cart.userApp.urlImageAvatar!['filename'].toString()}',
+                '$imageload${URlAvataOwner.toString()}',
+                loadingBuilder: (BuildContext context, Widget child,
+                    ImageChunkEvent? loadingProgress) {
+                  if (loadingProgress == null) {
+                    return child;
+                  }
+                  return Center(
+                    child: CircularProgressIndicator(
+                      value: loadingProgress.expectedTotalBytes != null
+                          ? loadingProgress.cumulativeBytesLoaded /
+                          loadingProgress.expectedTotalBytes!
+                          : null,
+                    ),
+                  );
+                },
+                fit: BoxFit.fitHeight,
+                errorBuilder: (context, exception, stackTrack) => Icon(
+                  Icons.error,
+                  size: 32,
+                ),
+                height: 32,
+                width: 32,
+                // loadingBuilder: (context, exception, stackTrack) => CircularProgressIndicator(),
+                headers: {
+                  'Content-Type': 'application/json; charset=UTF-8',
+                  'x-auth-token': token.toString(),
+                },
+
+
+
+              ).image
+                  :
+              Image.asset("assets/icons/gallery.png").image ,
+              child: URlAvataOwner.isEmpty
+                  ? Icon(Icons.error, size: 32) // Display an icon when image URL is empty
+                  : null,
+            ),
+          ),
         ],
       ),
     );

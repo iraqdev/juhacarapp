@@ -277,6 +277,7 @@ class _NotificationListViewState extends State<NotificationListView> {
     }
     return res;
   }
+
   void handleNotificationTap(NotificationModel notification,int index) async {
     setState(() {
       loading = true;
@@ -311,6 +312,8 @@ class _NotificationListViewState extends State<NotificationListView> {
       });
     }
   }
+
+
   @override
   Widget build(BuildContext context) {
     return ListView.builder(

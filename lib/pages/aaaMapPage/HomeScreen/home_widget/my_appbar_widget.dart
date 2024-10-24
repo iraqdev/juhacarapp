@@ -1,12 +1,20 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:juhacar/SocketServices/socket.dart';
+import 'package:juhacar/FunServices/AddADSFunServicesG.dart';
+import 'package:juhacar/FunServices/AddASKFunServicesG.dart';
+import 'package:juhacar/FunServices/AddRLSFunServicesG.dart';
 import 'package:juhacar/hayderWid/AskJuhaMainContainer.dart';
+import 'package:juhacar/model/juhacarModels/CoreMainModel.dart';
 import 'package:juhacar/pages/aaaMapPage/HomeScreen/home_widget/LogPage.dart';
 import 'package:juhacar/pages/aaaMapPage/search/search_screen.dart';
+import 'package:juhacar/SocketServices/socket.dart';
+
+import 'package:juhacar/pages/aaaMapPage/ConversationCenter/MainConversationCenterPage.dart';
+
 import 'package:juhacar/provider/GSpecialLocalData_Provider.dart';
 import 'package:juhacar/ramiwork/app_constants/image_links_constant.dart';
+import 'package:juhacar/widgets/AddThreeOptionCoreAskReels.dart';
 import 'package:provider/provider.dart';
 
 
@@ -14,6 +22,7 @@ import 'package:provider/provider.dart';
 class MyAppBar extends StatelessWidget {
   const MyAppBar({Key? key}) : super(key: key);
 
+  static const   colorHeader =  Color(0xFF282828);
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -68,30 +77,53 @@ class MyAppBar extends StatelessWidget {
               //     },
               //     child: SvgPicture.asset(ImageLinksConstant.infoGeneral, fit: BoxFit.cover,width: 28,)),
               const SizedBox(
-                width: 16,
+                width: 10,
               ),
-              InkWell(
-                  onTap: (){
 
-                    // CoreMainModel coreMainModel = new CoreMainModel.fromMap(CoreMainModel.staticToJsonID());
-                    // coreMainModel.JustReel=true;
-                    // AddRLSFunServicesG(context,1,coreMainModel,false);
-                    // Listuserreels
-                    Navigator.of(context).pushNamed('/Listuserreels');
-                  },
-                  child: SvgPicture.asset(ImageLinksConstant.reelsadd, fit: BoxFit.cover,width: 28,)),
-              const SizedBox(
-                width: 16,
+
+              //reels old i love
+              // InkWell(
+              //     onTap: (){
+              //
+              //       // CoreMainModel coreMainModel = new CoreMainModel.fromMap(CoreMainModel.staticToJsonID());
+              //       // coreMainModel.JustReel=true;
+              //       // AddRLSFunServicesG(context,1,coreMainModel,false);
+              //       // Listuserreels
+              //       Navigator.of(context).pushNamed('/Listuserreels');
+              //     },
+              //     child: SvgPicture.asset(ImageLinksConstant.reelsadd, fit: BoxFit.cover,width: 28,)),
+
+
+
+              //add
+              GestureDetector(
+                onTap: () {
+                  ShowBottomSheetAddedThreeOption(context);
+                },
+                child:
+                Row(
+                  children: [
+                    Text('اضافة',style: TextStyle(color: colorHeader),),
+                    SizedBox(width: 4,),
+                    SvgPicture.asset(ImageLinksConstant.siquaradd, fit: BoxFit.cover,width: 28,color: colorHeader,),
+                  ],
+                ),
+
               ),
+              const SizedBox(
+                width: 10,
+              ),
+              //chat
               InkWell(
                   onTap: (){
                     // Navigator.of(context).pushNamed('/MassageHomeScreen');
-                    Navigator.of(context).push(MaterialPageRoute(builder: (context)=>const SearchScreen()));
+                    Navigator.of(context).push(MaterialPageRoute(builder: (context)=>const MainConversationCenter()));
                   },
-                  child: SvgPicture.asset(ImageLinksConstant.settingSlidersIcon, fit: BoxFit.cover,width: 28,)),
+                  child: SvgPicture.asset(ImageLinksConstant.messageIcon, fit: BoxFit.cover,width: 28,height:32 , color: colorHeader,)),
               const SizedBox(
-                width: 16,
+                width: 10,
               ),
+              //noti
               InkWell(
                 onTap: (){
                   Navigator.of(context).pushNamed('/notification-page');
@@ -100,14 +132,14 @@ class MyAppBar extends StatelessWidget {
                 Consumer<GSpecialLocalDataProvider>(
                     builder: (context, gSpecialLocalDataProvider, child)
                     {
-                    return Container(
+                    return
+                      Container(
                       alignment: Alignment.center,
                       height: 30,
                       width: 30,
                       child: Stack(
                         children: [
-                          SvgPicture.asset(ImageLinksConstant.bell,
-                              fit: BoxFit.cover),
+                          SvgPicture.asset(ImageLinksConstant.bell, fit: BoxFit.cover,width: 28,  color: colorHeader,),
                           Positioned(
                             top: 0,
                             left: 7,
@@ -140,11 +172,37 @@ class MyAppBar extends StatelessWidget {
                   }
                 ),
               ),
-
+              // const SizedBox(
+              //   width: 10,
+              // ),
+              // //menu
+              // InkWell(
+              //   onTap: () {
+              //     Navigator.of(context).pushNamed('/profile');
+              //   },
+              //   child:
+              //   Container(
+              //
+              //     height: 30,
+              //     width: 30,
+              //     child:Icon(Icons.menu,size: 40,)
+              //     //SvgPicture.asset(ImageLinksConstant.menusvg, fit: BoxFit.cover,width: 28,  color: colorHeader,),
+              //   )
+              //   // Container(
+              //   //     height: 28,
+              //   //     width: 28,
+              //   //     child: SvgPicture.asset(
+              //   //       ImageLinksConstant.menusvg,
+              //   //     )),
+              // )
+              //MainConversationCenter
             ],
           )
         ],
       ),
     );
   }
+
+
+
 }

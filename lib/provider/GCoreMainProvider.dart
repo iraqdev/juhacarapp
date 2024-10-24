@@ -43,8 +43,8 @@ class GCoreMainProvider extends ChangeNotifier {
     notifyListeners();
   }
   //يجب ان تعمل واحدة اخرى من هذه الاجراء لغرض جلب الكونفرسيشن مباشرة بواسطة معرفه id
-  Future<void> getSingleConversationsModelForCoreIdByInterstedUserId(BuildContext context,String CoreOrAsk, String coreId,String InterstedUserId,UserApp myuserApp) async {
-    
+  Future<void> getSingleConversationsModelForCoreIdByInterstedUserId(BuildContext context,CoreMainModel coreMainModelPra, String CoreOrAsk, String coreId,String InterstedUserId,UserApp myuserApp) async {
+    print('getSingleConversationsModelForCoreIdByInterstedUserId');
     _isLoading =true;
     notifyListeners();
     //getListConversation(context,CoreOrAsk, coreId,OwnerID);
@@ -67,6 +67,7 @@ class GCoreMainProvider extends ChangeNotifier {
 
       conversationsModelFromData.FromCoreOrAsk=CoreOrAsk;
       conversationsModelFromData.CoreId=coreId;
+
       conversationsModelFromData.OwnerCoreUserId=_coreMainModel.UserId.toString();//Store
       conversationsModelFromData.ConversationName=_coreMainModel.Title;
       conversationsModelFromData.IntrestedInCoreUserId=InterstedUserId.toString();
@@ -78,9 +79,51 @@ class GCoreMainProvider extends ChangeNotifier {
       conversationsModelFromData.Last_timestampe=null;
       conversationsModelFromData.Status_Del=0;
       conversationsModelFromData.Last_Status_Msg=0;
-      conversationsModelFromData.WhoInConverstion=[];conversationsModelFromData.WhoInConverstion!.add(myuserApp) ;
-      conversationsModelFromData.MergedId = coreId.toString()+"_"+InterstedUserId.toString();
+      conversationsModelFromData.WhoInConverstion=[];
 
+      UserApp otherUserApp = new UserApp.fromMap(UserApp.staticToJsonID());
+
+
+      // String? UserId;
+      // String? FromStoreOrUser;
+      // String? UserName;
+      // MetaDataModel? UserImg;
+      //
+      // String? StoreId;
+      // String? StoreName;
+      // MetaDataModel? StoreImgLogo;
+
+
+      otherUserApp.id=coreMainModelPra.UserId;
+      otherUserApp.StoreID=coreMainModelPra.StoreId;
+      if(otherUserApp.id.toString()!=otherUserApp.StoreID.toString()){
+        otherUserApp.role = 'store';
+      }else{
+        otherUserApp.role = 'user';
+      }
+
+
+      otherUserApp.NameUser =coreMainModelPra.UserName.toString() ;
+
+      otherUserApp.StoreName = coreMainModelPra.StoreName.toString() ;
+
+      final Map<String, dynamic> mapData = Map<String, dynamic>.from(coreMainModelPra.UserImg!.toJsonID());
+      otherUserApp.urlImageAvatar = mapData;
+
+      final Map<String, dynamic> mapData2 = Map<String, dynamic>.from(coreMainModelPra.StoreImgLogo!.toJsonID());
+      otherUserApp.StoreUrlLogo = mapData2;
+
+      print('user 1');
+      print(myuserApp.toJson());
+      print('user 2');
+      print(otherUserApp.toJson());
+
+
+      conversationsModelFromData.WhoInConverstion!.add(myuserApp) ;
+      conversationsModelFromData.WhoInConverstion!.add(otherUserApp) ;
+
+      conversationsModelFromData.MergedId = coreId.toString()+"_"+InterstedUserId.toString();
+      print('conversationsModelFromData 2');
       print(conversationsModelFromData.toJson());
       MDbBasicInfoFun basicInfo = new  MDbBasicInfoFun();
       Map<String,dynamic> objRet =   await basicInfo.addAnyDocWithRetObjFun(ConversationsModel.staticNameCollection(),conversationsModelFromData.toJson(),myuserApp.token.toString(),[],context,2);

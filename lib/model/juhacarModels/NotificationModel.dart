@@ -78,14 +78,14 @@ class NotificationModel implements BaseModel {
   }
 
   // تحويل من خريطة إلى نموذج `NotificationModel`
-  NotificationModel fromMap(Map<String, dynamic> map) {
-    return NotificationModel.fromMap(map);
+  NotificationModel fromMapLight(Map<String, dynamic> map) {
+    return NotificationModel.fromMapLight(map);
   }
 
   // تحويل من خريطة مع `id` إلى نموذج `NotificationModel`
-  NotificationModel fromMapID(String id, Map<String, dynamic> map) {
+  NotificationModel fromMapIDLight(String id, Map<String, dynamic> map) {
     this.id = id;
-    return NotificationModel.fromMapID(id, map);
+    return NotificationModel.fromMapIDLight(id, map);
   }
   NotificationModel(
       [
@@ -1084,4 +1084,53 @@ class NotificationModel implements BaseModel {
 
 
   }
+
+  NotificationModel.fromMapLight(Map<String, dynamic> mapData) {
+    this.id = mapData['id'] ?? '';
+    int ind1 = int.parse(mapData['Index']!=null? mapData['Index'].toString(): "0") ;
+    int ind2 = int.parse(mapData['messageIndexNotiIndex']!=null? mapData['NotiIndex'].toString(): "0") ;
+    this.Index = ind1>ind2?ind1:ind2;
+    this.sender_id = mapData['sender_id'] ?? '';
+    this.sender_name = mapData['sender_name'] ?? '';
+    this.sender_image = mapData['sender_image'] ?? '';
+    this.sender_type = mapData['sender_type'] ?? '';
+    this.title = mapData['title'] ?? '';
+    this.target_url = mapData['target_url'] ?? '';
+    this.status = mapData['status'] ?? '';
+    this.created_at = mapData['created_at'] == null ? null : DateTime.parse(mapData['created_at']);
+    this.seen_at = mapData['seen_at'] == null ? null : DateTime.parse(mapData['seen_at']);
+    this.expire_at = mapData['expire_at'] == null ? null : DateTime.parse(mapData['expire_at']);
+    this.CoreOrAsk = mapData['CoreOrAsk'] ?? '';
+    this.idObject = mapData['idObject'] ?? '';
+    this.mediaObject = mapData['mediaObject'] ?? '';
+    this.titleObject = mapData['titleObject'] ?? '';
+    this.ActionType = mapData['ActionType'] ?? '';
+    this.typeMedia = mapData['typeMedia'] ?? '';
+
+  }
+
+  NotificationModel.fromMapIDLight(String? did, Map<String, dynamic> mapData) {
+    this.id = did;
+    int ind1 = int.parse(mapData['Index']!=null? mapData['Index'].toString(): "0") ;
+    int ind2 = int.parse(mapData['messageIndexNotiIndex']!=null? mapData['NotiIndex'].toString(): "0") ;
+    this.Index = ind1>ind2?ind1:ind2;
+    this.sender_id = mapData['sender_id'] ?? '';
+    this.sender_name = mapData['sender_name'] ?? '';
+    this.sender_image = mapData['sender_image'] ?? '';
+    this.sender_type = mapData['sender_type'] ?? '';
+    this.title = mapData['title'] ?? '';
+    this.target_url = mapData['target_url'] ?? '';
+    this.status = mapData['status'] ?? '';
+    this.created_at = mapData['created_at'] == null ? null : DateTime.parse(mapData['created_at']);
+    this.seen_at = mapData['seen_at'] == null ? null : DateTime.parse(mapData['seen_at']);
+    this.expire_at = mapData['expire_at'] == null ? null : DateTime.parse(mapData['expire_at']);
+    this.CoreOrAsk = mapData['CoreOrAsk'] ?? '';
+    this.idObject = mapData['idObject'] ?? '';
+    this.mediaObject = mapData['mediaObject'] ?? '';
+    this.titleObject = mapData['titleObject'] ?? '';
+    this.ActionType = mapData['ActionType'] ?? '';
+    this.typeMedia = mapData['typeMedia'] ?? '';
+
+  }
+
 }

@@ -322,18 +322,29 @@ this.mime
   }
 
 
-  Map<String, dynamic>  toJson ()  => _itemtoJson(this);
-  Map<String, dynamic>  _itemtoJson(MetaDataModel   instance) {
+  // Map<String, dynamic>  toJson ()  => _itemtoJson(this);
+  // Map<String, dynamic>  _itemtoJson(MetaDataModel   instance) {
+  //
+  //   return  <String, dynamic>{
+  //
+  //     'Index':  instance.Index ?? 0,
+  //     'filename':  instance.filename ?? '',
+  //     'filesize':  instance.filesize ?? 0,
+  //     'filetypa':  instance.filetypa ?? '',
+  //     'mime':  instance.mime ??''
+  //
+  //     //without id
+  //   };
+  // }
+  Map<String, dynamic> toJson() => _itemtoJson(this);
 
-    return  <String, dynamic>{
-
-      'Index':  instance.Index ?? 0,
-      'filename':  instance.filename ?? '',
-      'filesize':  instance.filesize ?? 0,
-      'filetypa':  instance.filetypa ?? '',
-      'mime':  instance.mime ??''
-
-      //without id
+  Map<String, dynamic> _itemtoJson(MetaDataModel instance) {
+    return <String, dynamic>{
+      'Index': instance.Index ?? 0,
+      'filename': instance.filename ?? '',
+      'filesize': instance.filesize ?? 0,
+      'filetypa': instance.filetypa ?? '',
+      'mime': instance.mime ?? ''
     };
   }
 

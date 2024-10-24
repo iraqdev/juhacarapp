@@ -84,14 +84,14 @@ class ConvMessageModel implements BaseModel {
   }
 
   @override
-  ConvMessageModel fromMap(Map<String, dynamic> map) {
-    return ConvMessageModel.fromMap(map); // Implement conversion from map
+  ConvMessageModel fromMapLight(Map<String, dynamic> map) {
+    return ConvMessageModel.fromMapLight(map); // Implement conversion from map
   }
 
   @override
-  ConvMessageModel fromMapID(String id, Map<String, dynamic> map) {
+  ConvMessageModel fromMapIDLight(String id, Map<String, dynamic> map) {
     this.id = id;
-    return ConvMessageModel.fromMapID(id, map); // Implement conversion from map
+    return ConvMessageModel.fromMapIDLight(id, map); // Implement conversion from map
   }
 
   // @override
@@ -1099,4 +1099,50 @@ class ConvMessageModel implements BaseModel {
 
 
   }
+
+  ConvMessageModel.fromMapLight(Map<String, dynamic> mapData) {
+    this.id = mapData['id'] ?? '';
+    //messageIndex
+    int ind1 = int.parse(mapData['Index']!=null? mapData['Index'].toString(): "0") ;
+    int ind2 = int.parse(mapData['messageIndex']!=null? mapData['messageIndex'].toString(): "0") ;
+    this.Index = ind1>ind2?ind1:ind2;
+    this.CoreId = mapData['CoreId'] ?? '';
+    this.Id_Conversation = mapData['Id_Conversation'] ?? '';
+    this.msg_timestampe = mapData['msg_timestampe'] == null ? null : DateTime.parse(mapData['msg_timestampe']);
+    this.SenderID = mapData['SenderID'] ?? '';
+    this.ReceiverID = mapData['ReceiverID'] ?? '';
+    this.msg_Content = mapData['msg_Content'] ?? '';
+    this.type_msg = mapData['type_msg'] ?? '';
+    this.Status_Msg = mapData['Status_Msg'] ?? 0;
+    this.TimeRead = mapData['TimeRead'] == null ? null : DateTime.parse(mapData['TimeRead']);
+    this.TimeDelivered = mapData['TimeDelivered'] == null ? null : DateTime.parse(mapData['TimeDelivered']);
+    this.ReactOnMsg = mapData['ReactOnMsg'] ?? '';
+    this.ReplayOnMsg = mapData['ReplayOnMsg'] ?? '';
+    this.Status_Del = mapData['Status_Del'] ?? 0;
+    this.BookMarkPostiom = mapData['BookMarkPostiom'] ?? 0;
+
+  }
+
+  ConvMessageModel.fromMapIDLight(String? did, Map<String, dynamic> mapData) {
+    this.id = did;
+    int ind1 = int.parse(mapData['Index']!=null? mapData['Index'].toString(): "0") ;
+    int ind2 = int.parse(mapData['messageIndex']!=null? mapData['messageIndex'].toString(): "0") ;
+    this.Index = ind1>ind2?ind1:ind2;
+    this.CoreId = mapData['CoreId'] ?? '';
+    this.Id_Conversation = mapData['Id_Conversation'] ?? '';
+    this.msg_timestampe = mapData['msg_timestampe'] == null ? null : DateTime.parse(mapData['msg_timestampe']);
+    this.SenderID = mapData['SenderID'] ?? '';
+    this.ReceiverID = mapData['ReceiverID'] ?? '';
+    this.msg_Content = mapData['msg_Content'] ?? '';
+    this.type_msg = mapData['type_msg'] ?? '';
+    this.Status_Msg = mapData['Status_Msg'] ?? 0;
+    this.TimeRead = mapData['TimeRead'] == null ? null : DateTime.parse(mapData['TimeRead']);
+    this.TimeDelivered = mapData['TimeDelivered'] == null ? null : DateTime.parse(mapData['TimeDelivered']);
+    this.ReactOnMsg = mapData['ReactOnMsg'] ?? '';
+    this.ReplayOnMsg = mapData['ReplayOnMsg'] ?? '';
+    this.Status_Del = mapData['Status_Del'] ?? 0;
+    this.BookMarkPostiom = mapData['BookMarkPostiom'] ?? 0;
+
+  }
+
 }
