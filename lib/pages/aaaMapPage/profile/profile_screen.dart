@@ -251,10 +251,9 @@ class _ProfileScreenState extends State<ProfileScreen> with WidgetsBindingObserv
                 //   authService.logOut(context,mounted);
                 // },),
 
-                ProfileButton(title: "حذف الحساب",color: Colors.red,icon:  ImageLinksConstant.deleteAccountIcon,onPress:  (){ Navigator.of(context).push(MaterialPageRoute(builder: (context)=>const DeleteAccountScreen())); },),
-                ProfileButton(title: "تسجيل خروج",color: Colors.red,icon:  ImageLinksConstant.lockIcon,onPress:  (){
-                  authService.logOut(context);
-                  },),
+
+
+                //Image.asset("assets/toolsbi/exitbutton.png",height: 16,)
                 NotiButton(
                   title: "إعدادات الإشعارات",
                   notificationsEnabledMsg:notificationsEnabledMsg,
@@ -345,6 +344,11 @@ class _ProfileScreenState extends State<ProfileScreen> with WidgetsBindingObserv
                   onPress: (){
                     Navigator.of(context).push(MaterialPageRoute(builder: (context)=>  EmailSender()));
                   },),
+                ExitButton(title: "تسجيل خروج",color: Colors.white54, onPress:  (){
+                  authService.logOut(context);
+                },),
+SizedBox(height: 10,),
+                ProfileButton(title: "حذف الحساب",color: Colors.red,icon:  ImageLinksConstant.deleteAccountIcon,onPress:  (){ Navigator.of(context).push(MaterialPageRoute(builder: (context)=>const DeleteAccountScreen())); },),
                 Container(
                   margin: const EdgeInsets.only(top: 10),
                   child: const Text("Version 1.2",style:   TextStyle(fontSize: 16,color: Colors.grey),),
@@ -607,6 +611,46 @@ final  Color? color;
                  ,height: 21,
 
                ),)
+
+            ,
+          ],
+        ),
+      ),
+    );
+  }
+}
+class ExitButton extends StatelessWidget {
+  final  String? title;
+
+  final  Color? color;
+  var  onPress;
+
+  ExitButton({Key? key,this.title,this.color=Colors.black,this.onPress }) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return  GestureDetector(
+      onTap:onPress ,
+      child: Container(
+        margin: const EdgeInsets.symmetric(horizontal: 20,vertical: 8),
+        padding: const EdgeInsets.symmetric(horizontal: 10),
+        height: 35,
+        decoration: BoxDecoration(
+            color: ColorsConstant.whiteWithGray,
+            borderRadius: BorderRadius.circular(12)
+        ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.end,
+          children:  [
+
+
+
+            Text(title.toString(),style: const TextStyle(fontSize: 16,fontWeight: FontWeight.normal,),),
+            const SizedBox(width: 10,),
+
+            CircleAvatar(radius: 15,
+              backgroundColor: color,
+              child: Image.asset("assets/toolsbi/exitbutton.png",height: 16,))
 
             ,
           ],

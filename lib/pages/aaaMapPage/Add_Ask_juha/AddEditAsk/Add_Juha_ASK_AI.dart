@@ -930,7 +930,44 @@ globalKeyStatusForm_Provider.setKeyFormStateGK(keyFS.currentState!.validate());
                 showImageSourceDialog: showImageSourceDialog, // The function for showing the dialog
               ),
 
+              SizedBox(height: 40,),
+              Padding(
+                padding: const EdgeInsets.all(8.0),
+                child:
+                RichText(
+                  textAlign: TextAlign.right,
+                  text: TextSpan(
+                    children: [
+                      TextSpan(
+                        text: 'سيتم توجيه سؤالك إلى ',
+                        style: TextStyle(fontSize: 16, color: Colors.black87),
+                      ),
+                      TextSpan(
+                        text: 'جميع المتاجر والشركات المتخصصة والخبراء المعنيين',
+                        style: TextStyle(fontSize: 16, color: Colors.black, fontWeight: FontWeight.bold),
+                      ),
+                      TextSpan(
+                        text: '، وستتلقى ',
+                        style: TextStyle(fontSize: 16, color: Colors.black87),
+                      ),
+                      TextSpan(
+                        text: 'إشعارًا فور تجاوب أحدهم',
+                        style: TextStyle(fontSize: 16, color: Colors.black, fontWeight: FontWeight.bold),
+                      ),
+                      TextSpan(
+                        text: ' مع استفسارك لضمان وصول الإجابة بأسرع وقت ممكن.',
+                        style: TextStyle(fontSize: 16, color: Colors.black87),
+                      ),
+                    ],
+                  ),
+                ),
 
+                // Text(
+                //   'سيتم توجيه سؤالك إلى جميع المتاجر والشركات المتخصصة والخبراء المعنيين، وستتلقى إشعارًا فور تجاوب أحدهم مع استفسارك لضمان وصول الإجابة بأسرع وقت ممكن.',
+                //   textAlign: TextAlign.right,
+                //   style: TextStyle(fontSize: 16, color: Colors.black87, fontWeight: FontWeight.bold),
+                // ),
+              ),
               SizedBox(height: 40,),
               GestureDetector(
 
@@ -967,44 +1004,7 @@ globalKeyStatusForm_Provider.setKeyFormStateGK(keyFS.currentState!.validate());
                   ),
                 ),
               ),
-              SizedBox(height: 40,),
-              Padding(
-                padding: const EdgeInsets.all(8.0),
-                child:
-                RichText(
-                  textAlign: TextAlign.right,
-                  text: TextSpan(
-                    children: [
-                      TextSpan(
-                        text: 'سيتم توجيه سؤالك إلى ',
-                        style: TextStyle(fontSize: 16, color: Colors.black87),
-                      ),
-                      TextSpan(
-                        text: 'جميع المتاجر والشركات المتخصصة والخبراء المعنيين',
-                        style: TextStyle(fontSize: 16, color: Colors.blue, fontWeight: FontWeight.bold),
-                      ),
-                      TextSpan(
-                        text: '، وستتلقى ',
-                        style: TextStyle(fontSize: 16, color: Colors.black87),
-                      ),
-                      TextSpan(
-                        text: 'إشعارًا فور تجاوب أحدهم',
-                        style: TextStyle(fontSize: 16, color: Colors.green, fontWeight: FontWeight.bold),
-                      ),
-                      TextSpan(
-                        text: ' مع استفسارك لضمان وصول الإجابة بأسرع وقت ممكن.',
-                        style: TextStyle(fontSize: 16, color: Colors.black87),
-                      ),
-                    ],
-                  ),
-                ),
 
-                // Text(
-                //   'سيتم توجيه سؤالك إلى جميع المتاجر والشركات المتخصصة والخبراء المعنيين، وستتلقى إشعارًا فور تجاوب أحدهم مع استفسارك لضمان وصول الإجابة بأسرع وقت ممكن.',
-                //   textAlign: TextAlign.right,
-                //   style: TextStyle(fontSize: 16, color: Colors.black87, fontWeight: FontWeight.bold),
-                // ),
-              ),
 
             ],
           ),

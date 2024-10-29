@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:juhacar/FunServices/AddADSFunServicesG.dart';
 import 'package:juhacar/SocketServices/socket.dart';
@@ -196,7 +198,6 @@ class _MainHomeScreenState extends State<MainHomeScreen> with WidgetsBindingObse
     );
   }
 }
-
 class AskJuhaFloatButton extends StatelessWidget {
   final VoidCallback onTap;
   const AskJuhaFloatButton({Key? key, required this.onTap}) : super(key: key);
@@ -205,43 +206,39 @@ class AskJuhaFloatButton extends StatelessWidget {
   Widget build(BuildContext context) {
     double screenHeight = MediaQuery.of(context).size.height;
     double screenWidth = MediaQuery.of(context).size.width;
-    double navBarHeight = screenHeight * 0.1; // 12% of the screen height
-    double iconSize = screenWidth * 0.08; // Icon size as a percentage of screen width
-    double fontSize = screenWidth * 0.045; // Font size as a percentage of screen width
-    double sidePadding = screenWidth * 0.04; // 5% of the screen width
-    double bottomPadding = screenHeight * 0.02; // 2.5% of the screen height
-    return  GestureDetector(
-      onTap:onTap,
-      child:
-      Container(
-        height: 90,
-        width: 90,
+    double redContainerSize = screenWidth * 0.20; // Increase red container size
+    double iconSize = screenWidth * 0.10; // Increase icon size
+    double fontSize = screenWidth * 0.045; // Keep the font size smaller for balance
+
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        height: redContainerSize + 60, // Space for the label below the red container
+        width: redContainerSize, // Red container width
         child: Column(
-          mainAxisAlignment: MainAxisAlignment.start,
+          mainAxisAlignment: MainAxisAlignment.end,
           children: [
-            FloatingActionButton(
-              backgroundColor: Colors.transparent,
-              onPressed:onTap,
-              child: Container(
-                padding: const EdgeInsets.all(8),
-
-                decoration: BoxDecoration(
-
-                  boxShadow: const [
-                    BoxShadow(
-                        color: Color(0xFFFF817F),
-                        blurRadius: 15,
-                        offset: Offset(0,4)
-                    )
-                  ],
-                  color: Colors.redAccent, // Change the background color as needed
-                  borderRadius: BorderRadius.circular(18),
-                ),
-                child:  SvgPicture.asset(ImageLinksConstant.juhacarwhite),
-
+            if (!Platform.isAndroid) SizedBox(height: 8), // Only for iOS
+            Container(
+              width: redContainerSize, // Set custom size for the red container
+              height: redContainerSize,
+              padding: const EdgeInsets.all(8), // Adjust padding
+              decoration: BoxDecoration(
+                boxShadow: const [
+                  BoxShadow(
+                      color: Color(0xFFFF817F),
+                      blurRadius: 15,
+                      offset: Offset(0, 4))
+                ],
+                color: Colors.redAccent, // Red background
+                borderRadius: BorderRadius.circular(18),
+              ),
+              child: SvgPicture.asset(
+                ImageLinksConstant.juhacarwhite,
+                height: iconSize, // Adjusted icon size
               ),
             ),
-            SizedBox(height: 8,),
+            SizedBox(height: 12), // Apply 12px for Android
             Text(
               'أسال',
               textAlign: TextAlign.center,
@@ -253,13 +250,80 @@ class AskJuhaFloatButton extends StatelessWidget {
                 height: 1.12,
               ),
             ),
-
+            SizedBox(height: Platform.isAndroid ? 12 : 4), // 12px for Android, 4px for iOS
           ],
         ),
       ),
     );
   }
 }
+
+// class AskJuhaFloatButton extends StatelessWidget {
+//   final VoidCallback onTap;
+//   const AskJuhaFloatButton({Key? key, required this.onTap}) : super(key: key);
+//
+//   @override
+//   Widget build(BuildContext context) {
+//     double screenHeight = MediaQuery.of(context).size.height;
+//     double screenWidth = MediaQuery.of(context).size.width;
+//     double navBarHeight = screenHeight * 0.1; // 12% of the screen height
+//     double iconSize = screenWidth * 0.08; // Icon size as a percentage of screen width
+//     double fontSize = screenWidth * 0.045; // Font size as a percentage of screen width
+//     double sidePadding = screenWidth * 0.04; // 5% of the screen width
+//     double bottomPadding = screenHeight * 0.02; // 2.5% of the screen height
+//     return  GestureDetector(
+//       onTap:onTap,
+//       child:
+//       Container(
+//         height: 90,
+//         width: 90,
+//         child: Column(
+//           mainAxisAlignment: MainAxisAlignment.start,
+//           children: [
+//             FloatingActionButton(
+//               backgroundColor: Colors.transparent,
+//               onPressed:onTap,
+//               child: Container(
+//                 padding: const EdgeInsets.symmetric(horizontal: 2,vertical: 8),
+//
+//
+//                 decoration: BoxDecoration(
+//
+//                   boxShadow: const [
+//                     BoxShadow(
+//                         color: Color(0xFFFF817F),
+//                         blurRadius: 15,
+//                         offset: Offset(0,4)
+//                     )
+//                   ],
+//                   color: Colors.redAccent, // Change the background color as needed
+//                   borderRadius: BorderRadius.circular(18),
+//                 ),
+//                 child:  SvgPicture.asset(ImageLinksConstant.juhacarwhite),
+//
+//               ),
+//             ),
+//             SizedBox(height: 8,),
+//             Text(
+//               'أسال',
+//               textAlign: TextAlign.center,
+//               style: TextStyle(
+//                 color: Color(0xFFFF4343),
+//                 fontSize: fontSize,
+//                 fontFamily: 'Cairo',
+//                 fontWeight: FontWeight.w700,
+//                 height: 1.12,
+//               ),
+//             ),
+//
+//           ],
+//         ),
+//       ),
+//     );
+//   }
+// }
+
+
 class MakeAdsFloatButton extends StatelessWidget {
   final  MyUsersApp_Provider myUsersApp_Provider ;
   final  GSpecialLocalDataProvider  gSpecialLocalDataProvider;
