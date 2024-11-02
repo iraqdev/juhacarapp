@@ -101,7 +101,7 @@ class CategoriesSelectorWithSort extends StatelessWidget {
                                   Text(
                                     listDepartment[index].DepartmentAr.toString(),
                                     style: TextStyle(
-                                        color: ColorsConstant.myBlack2, fontSize: 12),
+                                        color: ColorsConstant.myBlack2, fontSize: 10),
                                   ),
                                 ],
                               ),

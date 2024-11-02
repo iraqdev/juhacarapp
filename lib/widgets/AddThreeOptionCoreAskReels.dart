@@ -94,8 +94,7 @@ void ShowBottomSheetsettingThreeOption(BuildContext context) {
                 title: 'ادارة المنشورات',
                 iconPath: ImageLinksConstant.adsIcon,//adsgreen,
                 onTap: () {
-
-
+                  Navigator.of(context).pushNamed('/yourMarket');
                 },
               ),
               _buildOption(
@@ -103,7 +102,7 @@ void ShowBottomSheetsettingThreeOption(BuildContext context) {
                 title: 'ادارة اسئلة جحا',
                 iconPath: ImageLinksConstant.askJuha2Icon,
                 onTap: () {
-
+                  GoToASK(context);
                 },
               ),
               _buildOption(
@@ -111,27 +110,27 @@ void ShowBottomSheetsettingThreeOption(BuildContext context) {
                 title: 'اداراة الرييلزات',
                 iconPath: ImageLinksConstant.reelsadd,
                 onTap: () {
-
+                  Navigator.of(context).pushNamed('/Listuserreels');
                 },
               ),
-              _buildOption(
-                context: context,
-                title: 'خطة الاشتراك',
-                iconPath: ImageLinksConstant.rocket,
-                onTap: () {
-                      Navigator.of(context).pushNamed('/MainWalletStage');
-                      //AdsMangerScreen
-                },
-              ),
-              _buildOption(
-                context: context,
-                title: 'مساعدة',
-                iconPath: ImageLinksConstant.hearPersonIcon,
-                onTap: () {
-                  // Navigator.of(context).pushNamed('/MainWalletStage');
-                  //AdsMangerScreen
-                },
-              ),
+              // _buildOption(
+              //   context: context,
+              //   title: 'خطة الاشتراك',
+              //   iconPath: ImageLinksConstant.rocket,
+              //   onTap: () {
+              //         // Navigator.of(context).pushNamed('/MainWalletStage');
+              //         //AdsMangerScreen
+              //   },
+              // ),
+              // _buildOption(
+              //   context: context,
+              //   title: 'مساعدة',
+              //   iconPath: ImageLinksConstant.hearPersonIcon,
+              //   onTap: () {
+              //     // Navigator.of(context).pushNamed('/MainWalletStage');
+              //     //AdsMangerScreen
+              //   },
+              // ),
 
             ],
           ),
@@ -162,4 +161,9 @@ Widget _buildOption({
     ),
     onTap: onTap,
   );
+}
+
+GoToASK(BuildContext context) async {
+
+  Navigator.of(context).pushNamed('/ASKStage');
 }

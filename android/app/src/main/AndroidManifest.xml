@@ -21,7 +21,7 @@
     <application
         android:label="juhacar"
         android:name="${applicationName}"
-        android:icon="@mipmap/launcher_icon"
+        android:icon="@mipmap/ic_launcher"
         android:usesCleartextTraffic="true" >
         <meta-data
             android:name="com.google.firebase.messaging.default_notification_channel_id"

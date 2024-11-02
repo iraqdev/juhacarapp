@@ -1123,11 +1123,11 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
                                     );
                                   } else {
                                     // Image item
-                                    final dataIndex = YourOwnerOnThisData ==
-                                            true
+                                    final dataIndex = YourOwnerOnThisData == true
                                         ? index - 1
                                         : index; // Adjust index for data access
-                                    return Column(
+                                    return
+                                      Column(
                                       mainAxisAlignment:
                                           MainAxisAlignment.start,
                                       children: [
@@ -1306,13 +1306,7 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
                                                     Container(
                                                       width:
                                                           responsiveWidth / 2,
-                                                      child: _buildPopupMenu(
-                                                          context,
-                                                          gcProvider
-                                                                  .getLocalDataCoreMainModel(
-                                                                      pageKey)[
-                                                              dataIndex],
-                                                          dataIndex),
+                                                      child: _buildPopupMenuForReels(context, gcProvider.getLocalDataCoreMainModel(pageKey)[dataIndex],dataIndex),
                                                     ),
                                                   ],
                                                 ),
@@ -1323,13 +1317,8 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
                                   }
                                 },
                                 childCount: YourOwnerOnThisData == true
-                                    ? gcProvider
-                                            .getLocalDataCoreMainModel(pageKey)
-                                            .length +
-                                        1
-                                    : gcProvider
-                                        .getLocalDataCoreMainModel(pageKey)
-                                        .length,
+                                    ? gcProvider.getLocalDataCoreMainModel(pageKey).length + 1
+                                    : gcProvider.getLocalDataCoreMainModel(pageKey).length,
                               ),
                             );
                           },
@@ -1916,7 +1905,7 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
   }
 
   // in reels
-  Widget _buildPopupMenu(
+  Widget _buildPopupMenuForReels(
       BuildContext context, CoreMainModel coreMainModel, int dataIndex) {
     return PopupMenuButton<String>(
       padding: const EdgeInsets.all(0),
@@ -1971,11 +1960,13 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
               ),
               TextButton(
                 onPressed: () {
-                  GRefreshWidget_provider gRefreshWidget_providerProv =
-                      Provider.of<GRefreshWidget_provider>(context,
-                          listen: false);
-                  gRefreshWidget_providerProv.removeItem(
-                      context, true, dataIndex);
+                  // GRefreshWidget_provider gRefreshWidget_providerProv =
+                  //     Provider.of<GRefreshWidget_provider>(context,
+                  //         listen: false);
+                  // gRefreshWidget_providerProv.removeItem(context, true, dataIndex);
+
+                  GCoreMainProvider gcProvider =   Provider.of<GCoreMainProvider>(context,listen: false);
+                  gcProvider.removeItem(context, pageKey, true, dataIndex);
                 },
                 child: Text('حذف', style: TextStyle(color: Colors.redAccent)),
               ),
@@ -2048,7 +2039,7 @@ class TypeCoreTabBar extends StatelessWidget {
                   borderRadius: BorderRadius.circular(40),
                 ),
                 child: Text(
-                  "اسئلة حجا",
+                  "الاسئلة",
                   textDirection: TextDirection.rtl,
                   style: TextStyle(
                       fontSize: 16,

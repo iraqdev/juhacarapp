@@ -400,30 +400,30 @@ class item_slider_ads extends StatelessWidget {
                     ),
                   ),
                 ),
-                Container(
-                  alignment: Alignment.topCenter,
-                  margin: const EdgeInsets.only(left: 45, right: 45, top: 10),
-                  height: 30,
-                  width: 100,
-                  decoration: BoxDecoration(
-                    boxShadow: [
-                      BoxShadow(
-                        offset: const Offset(0, 3.9),
-                        blurRadius: 13.7,
-                        color: Colors.green.withOpacity(0.7),
-                      ),
-                    ],
-                    borderRadius: BorderRadius.circular(28),
-                    color: Colors.green,
-                  ),
-                  child: const Text(
-                    "تسوق الان",
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 14,
-                    ),
-                  ),
-                ),
+                // Container(
+                //   alignment: Alignment.topCenter,
+                //   margin: const EdgeInsets.only(left: 45, right: 45, top: 10),
+                //   height: 30,
+                //   width: 100,
+                //   decoration: BoxDecoration(
+                //     boxShadow: [
+                //       BoxShadow(
+                //         offset: const Offset(0, 3.9),
+                //         blurRadius: 13.7,
+                //         color: Colors.green.withOpacity(0.7),
+                //       ),
+                //     ],
+                //     borderRadius: BorderRadius.circular(28),
+                //     color: Colors.green,
+                //   ),
+                //   child: const Text(
+                //     "تسوق الان",
+                //     style: TextStyle(
+                //       color: Colors.white,
+                //       fontSize: 14,
+                //     ),
+                //   ),
+                // ),
               ],
             ),
           ),

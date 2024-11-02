@@ -316,7 +316,7 @@ class ChatUsersRoom extends StatelessWidget {
                                             Text(
                                               gCoreMainProvider.listConversationsModel[index].WhoInConverstion![0].role.toString()=='store' ? "متجر" : 'مستخدم',
                                               textDirection: TextDirection.rtl,
-                                              style: TextStyle(color: Colors.orange),
+                                              style: TextStyle(color: Colors.orange,fontSize: 10),
                                             ),
                                             SizedBox(width: 10),
                                             Text(
@@ -328,7 +328,7 @@ class ChatUsersRoom extends StatelessWidget {
 
                                           ],
                                         ),
-
+                                        SizedBox(height: 4,),
                                         //Last msg
                                         convMessageModel.id.toString().isNotEmpty?
                                         Padding(
@@ -338,7 +338,7 @@ class ChatUsersRoom extends StatelessWidget {
                                             child:   Text(
                                               convMessageModel.msg_Content.toString(),
                                               textDirection: TextDirection.rtl,
-                                              style: TextStyle(color: Colors.black, fontSize: 16),
+                                              style: TextStyle(color: Colors.black, fontSize: 10),
                                             ),
                                           ),
                                         )
@@ -346,7 +346,7 @@ class ChatUsersRoom extends StatelessWidget {
                                         SizedBox.shrink(),
                                       ],
                                     ),
-                                    SizedBox(width: 10),
+                                    // SizedBox(width: 4),
                                     CircleAvatar(
                                             backgroundColor: Colors.grey,
                                             radius: 28,

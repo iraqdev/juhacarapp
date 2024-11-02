@@ -3,8 +3,6 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:ui';
-
-import 'package:audioplayers/audioplayers.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/cupertino.dart';
@@ -12,16 +10,14 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_app_badger/flutter_app_badger.dart';
 import 'package:juhacar/MyConfigFCM/NotificationApi.dart';
-import 'package:juhacar/buildSqlLiteBuilder/JuhaDataBase.dart';
 import 'package:juhacar/constants/global_variables.dart';
 import 'package:juhacar/pages/aaaMapPage/Add_Ask_juha/AddEditAsk/Add_Juha_ASK_AI.dart';
-import 'package:juhacar/pages/aaaMapPage/Add_Ask_juha/AddEditAsk/ask_juha_add_question_screen.dart';
+import 'package:juhacar/pages/aaaMapPage/Add_Ask_juha/AskJuhaItemAI/AskJuhaItemViewAII.dart';
 import 'package:juhacar/pages/aaaMapPage/HomeScreen/HomeScreenPage.dart';
 import 'package:juhacar/pages/aaaMapPage/addReelsCore/ADdJustReels.dart';
 import 'package:juhacar/pages/aaaMapPage/addReelsCore/ListUserReels/ListUserReels.dart';
 import 'package:juhacar/pages/aaaMapPage/addpost/MainSteperADSAddEdit.dart';
 import 'package:juhacar/pages/aaaMapPage/Add_Ask_juha/mainASKStage.dart';
-import 'package:juhacar/pages/aaaMapPage/authPages/whatsapploginsignup.dart';
 import 'package:juhacar/pages/aaaMapPage/message/toWhere.dart';
 import 'package:juhacar/pages/aaaMapPage/notifcation/notifcation_mainscreen.dart';
 import 'package:juhacar/pages/aaaMapPage/plan/MainWalletStage.dart';
@@ -63,7 +59,6 @@ import 'package:juhacar/provider/search_provider.dart';
 import 'package:provider/provider.dart';
 import 'package:toastification/toastification.dart';
 import 'package:uuid/uuid.dart';
-import 'MyConfigFCM/secondScreen.dart';
 import 'SocketServices/socket.dart';
 import 'model/juhacarModels/NotificationModel.dart';
 import 'pages/aaaMapPage/ManageStore/store_Sliver_profile_screen.dart';
@@ -400,7 +395,9 @@ class _MyAppState extends State<MyApp>   with WidgetsBindingObserver{
               case '/mycar':
                 return MaterialPageRoute(builder: (context) => MyCarMainPAge());
               case '/ASKStage':
-                return MaterialPageRoute(builder: (context) => MainAskStageCreateAndListView());
+                // return MaterialPageRoute(builder: (context) => MainAskStageCreateAndListView());
+                return MaterialPageRoute(builder: (context) => AskJuhaItemViewAI());
+
               case '/AskJJuhaAddQuestionScreen':
                 return MaterialPageRoute(builder: (context) => Add_Juha_ASK_AI());
               case '/AskUserDetailsScreen':

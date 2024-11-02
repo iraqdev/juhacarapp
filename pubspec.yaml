@@ -17,7 +17,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
-version: 1.0.2+3
+version: 1.0.2+5
 
 environment:
   sdk: '>=3.4.3 <4.0.0'
@@ -136,14 +136,22 @@ dependency_overrides:
 
 
 flutter_launcher_icons:
-  android: "launcher_icon"
-  ios: true
-  remove_alpha_ios: true
-  adaptive_icon_background: "assets/juhacarimg/icon128.png"
-  adaptive_icon_foreground: "assets/juhacarimg/icon128.png"
-  image_path: "assets/juhacarimg/icon128.png"
-  min_sdk_android: 21 # android min sdk min:16, default 21
+  # Configure Android-specific launcher icon
+  android: true
+  image_path_android: "assets/juhacarimg/14logoimg.png"  # Use a different image for Android
 
+  # Configure iOS-specific launcher icon
+  ios: true
+  remove_alpha_ios: true  # Remove alpha channel for iOS to avoid transparency issues
+  image_path_ios: "assets/juhacarimg/icon128.png"  # Use a different image for iOS
+
+  # Optional: Android adaptive icon settings
+  adaptive_icon_background: "assets/juhacarimg/14logoimg.png"
+  adaptive_icon_foreground: "assets/juhacarimg/14logoimg.png"
+
+  # Optional: Minimum SDK for Android (21 is recommended for adaptive icons)
+  min_sdk_android: 21
+ #//assets/juhacarimg/14logoimg.png
   web:
     generate: true
     image_path: "assets/juhacarimg/icon128.png"

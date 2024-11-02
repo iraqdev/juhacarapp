@@ -159,6 +159,7 @@ class _ShortVideosState extends State<ShortVideos>  //with AutomaticKeepAliveCli
                                 child: Container(
                                   height: responsiveHeight,
                                   width: responsiveWidth,
+                                  margin: const EdgeInsets.all(5),
                                   // margin: const EdgeInsets.all(5),
                                   decoration: BoxDecoration(
                                     color: Color(0xFFE8F4FE),

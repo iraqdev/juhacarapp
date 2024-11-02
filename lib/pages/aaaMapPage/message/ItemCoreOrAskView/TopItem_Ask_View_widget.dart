@@ -173,24 +173,24 @@ class TopItem_Ask_View extends StatelessWidget {
               margin: const EdgeInsets.all(10),
               child: const Text(
                 "التفاصيل",
-                style: TextStyle(color: Colors.black, fontSize: 16),
+                style: TextStyle(color: Colors.black, fontSize: 14),
               ),
             ),
             Container(
               margin: const EdgeInsets.symmetric(horizontal: 10),
               child:   Text(
                 "${titleDepartment}",
-                style: TextStyle(color: Colors.blue, fontSize: 16),
+                style: TextStyle(color: Colors.blue, fontSize: 14),
               ),
             ),
             Container(
-              margin: const EdgeInsets.all(10),
+              margin: const EdgeInsets.all(4),
               child:   Text(
                 titleValueProperty.toString(),
                 textDirection: TextDirection.rtl,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: TextStyle(color: Colors.blue, fontSize: 16),
+                style: TextStyle(color: Colors.blue, fontSize: 14),
               ),
             ),
 
@@ -214,7 +214,7 @@ class TopItem_Ask_View extends StatelessWidget {
               Text(
                 coreMainModel.StoreName.toString(),
                 textDirection: TextDirection.rtl,
-                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
               ),
               Text(
                 Fintil.DateFormat.yMMMMEEEEd()
@@ -335,7 +335,7 @@ class TopItem_Ask_View extends StatelessWidget {
       child: Text(
         coreMainModel.Title.toString(),
         style: TextStyle(
-            color: Colors.black, fontSize: 16, fontWeight: FontWeight.bold),
+            color: Colors.black, fontSize: 14, fontWeight: FontWeight.bold),
       ),
     );
   }
@@ -352,7 +352,7 @@ class TopItem_Ask_View extends StatelessWidget {
         softWrap: false,
         style: TextStyle(
             color: ColorsConstant.graniteGray,
-            fontSize: 16,
+            fontSize: 14,
             fontWeight: FontWeight.normal),
       ),
     );
@@ -378,7 +378,7 @@ class TopItem_Ask_View extends StatelessWidget {
         textDirection: TextDirection.rtl,
         style: TextStyle(
             color: ColorsConstant.graniteGray,
-            fontSize: 16,
+            fontSize: 14,
             fontWeight: FontWeight.normal),
       ),
     );
@@ -526,7 +526,7 @@ class TopItem_Ask_View extends StatelessWidget {
                       text,
                       style: TextStyle(
                           color: Colors.black,
-                          fontSize: 16,
+                          fontSize: 14,
                           fontWeight: FontWeight.bold),
                     ),
                   ),

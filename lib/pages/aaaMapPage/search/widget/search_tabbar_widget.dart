@@ -15,23 +15,23 @@ class SearchTabBar extends StatelessWidget {
         builder: (context, searchProvider, child) {
           return Row(
             children: [
-              GestureDetector(
-                onTap: (){
-                  searchProvider.changeSearchCategory(isPressCategory: false);
-                },
-                child: Container(
-                  alignment: Alignment.center,
-                  height: 36,
-                  width: 198,
-                  decoration: BoxDecoration(
-                      color: (searchProvider.isCategory) ? Colors.transparent : ColorsConstant.blueAccent,
-                      borderRadius: BorderRadius.circular(10)),
-                  child: Text(
-                    "سجل البحث",
-                    style: TextStyle(color: (searchProvider.isCategory) ? ColorsConstant.graniteGray : ColorsConstant.blue),
-                  ),
-                ),
-              ),
+              // GestureDetector(
+              //   onTap: (){
+              //     searchProvider.changeSearchCategory(isPressCategory: false);
+              //   },
+              //   child: Container(
+              //     alignment: Alignment.center,
+              //     height: 36,
+              //     width: 198,
+              //     decoration: BoxDecoration(
+              //         color: (searchProvider.isCategory) ? Colors.transparent : ColorsConstant.blueAccent,
+              //         borderRadius: BorderRadius.circular(10)),
+              //     child: Text(
+              //       "سجل البحث",
+              //       style: TextStyle(color: (searchProvider.isCategory) ? ColorsConstant.graniteGray : ColorsConstant.blue),
+              //     ),
+              //   ),
+              // ),
               Expanded(
                 child: GestureDetector(
                   onTap: (){

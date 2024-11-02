@@ -93,7 +93,7 @@ class Item_Ask_View extends StatelessWidget {
       },
       child: Container(
 
-        height: coreMainModel.ListMedia!.length>0?428 :  162,
+        height: coreMainModel.ListMedia!.length>0?428 :  166,
         margin: const EdgeInsets.symmetric(horizontal: 8, vertical: 16),
         decoration: BoxDecoration(
             color: Colors.white,
@@ -217,21 +217,21 @@ class Item_Ask_View extends StatelessWidget {
               child:   Text(
                 coreMainModel.Title.toString(),
                 textDirection: TextDirection.rtl,
-                style: TextStyle(color: Colors.black, fontSize: 20),
+                style: TextStyle(color: Colors.black, fontSize: 14),
               ),
             ),
             // Container(
             //   margin: const EdgeInsets.all(10),
             //   child: const Text(
             //     "التفاصيل",
-            //     style: TextStyle(color: Colors.black, fontSize: 16),
+            //     style: TextStyle(color: Colors.black, fontSize: 14),
             //   ),
             // ),
             // Container(
             //   margin: const EdgeInsets.symmetric(horizontal: 10),
             //   child:   Text(
             //     "${titleDepartment}",
-            //     style: TextStyle(color: Colors.blue, fontSize: 16),
+            //     style: TextStyle(color: Colors.blue, fontSize: 14),
             //   ),
             // ),
             // Container(
@@ -241,7 +241,7 @@ class Item_Ask_View extends StatelessWidget {
             //     textDirection: TextDirection.rtl,
             //     maxLines: 1,
             //     overflow: TextOverflow.ellipsis,
-            //     style: TextStyle(color: Colors.blue, fontSize: 16),
+            //     style: TextStyle(color: Colors.blue, fontSize: 14),
             //   ),
             // ),
             //Answer button with last message
@@ -325,7 +325,7 @@ class Item_Ask_View extends StatelessWidget {
           margin: const EdgeInsets.symmetric(horizontal: 10),
           child:
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 4),
+            padding: const EdgeInsets.symmetric(horizontal: 2),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
@@ -335,7 +335,7 @@ class Item_Ask_View extends StatelessWidget {
                     //${coreMainModel.Number_Conversations.toString()}
                     // ((${convMessageModel.msg_Content}))
                     '${(IsStore==coreMainModel.StoreId.toString() || idUSer==coreMainModel.UserId.toString() )? "الردود" : "اجب"}',
-                    style: TextStyle(color: Colors.white, fontSize: 22),
+                    style: TextStyle(color: Colors.white, fontSize: 14),
                   ),
                 ),
                 SvgPicture.asset(ImageLinksConstant.messageIcon)
@@ -609,7 +609,7 @@ class Item_Ask_View extends StatelessWidget {
       child: Text(
         coreMainModel.Title.toString(),
         style: TextStyle(
-            color: Colors.black, fontSize: 16, fontWeight: FontWeight.bold),
+            color: Colors.black, fontSize: 14, fontWeight: FontWeight.bold),
       ),
     );
   }
@@ -626,7 +626,7 @@ class Item_Ask_View extends StatelessWidget {
         softWrap: false,
         style: TextStyle(
             color: ColorsConstant.graniteGray,
-            fontSize: 16,
+            fontSize: 14,
             fontWeight: FontWeight.normal),
       ),
     );
@@ -652,7 +652,7 @@ class Item_Ask_View extends StatelessWidget {
         textDirection: TextDirection.rtl,
         style: TextStyle(
             color: ColorsConstant.graniteGray,
-            fontSize: 16,
+            fontSize: 14,
             fontWeight: FontWeight.normal),
       ),
     );
@@ -675,7 +675,7 @@ class Item_Ask_View extends StatelessWidget {
               textDirection: TextDirection.rtl,
               style: TextStyle(
                   color: ColorsConstant.appRed,
-                  fontSize: 26,
+                  fontSize: 14,
                   fontWeight: FontWeight.normal),
             ),
           ),
@@ -806,7 +806,7 @@ class Item_Ask_View extends StatelessWidget {
                       text,
                       style: TextStyle(
                           color: Colors.black,
-                          fontSize: 16,
+                          fontSize: 14,
                           fontWeight: FontWeight.bold),
                     ),
                   ),

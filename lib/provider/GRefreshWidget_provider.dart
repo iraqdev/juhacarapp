@@ -209,14 +209,25 @@ class GRefreshWidget_provider extends ChangeNotifier {
   }
 
   Future<void> removeItem(BuildContext context,bool haveNoti, int index) async {
-    CentralGetCOREWithTypeFilter centralGetCOREWithTypeFilter = CentralGetCOREWithTypeFilter();
-    await centralGetCOREWithTypeFilter.deleteCoreMainModel(_MyLReelsInCoreMainModel[index], context);
-    if(haveNoti==true){
-      Navigator.of(context).pop();
+    if (_MyLReelsInCoreMainModel.isEmpty) {
+      print('Error: Attempted to remove item from an empty list');
+      return; // Exit the function if the list is empty
     }
-    String IdRmObj = _MyLReelsInCoreMainModel[index].id.toString();
-    _lReelsInCoreMainModel.removeWhere((test)=>test.id.toString()==IdRmObj.toString());
-    _MyLReelsInCoreMainModel.removeAt(index);
+    try{
+      CentralGetCOREWithTypeFilter centralGetCOREWithTypeFilter = CentralGetCOREWithTypeFilter();
+      await centralGetCOREWithTypeFilter.deleteCoreMainModel(_MyLReelsInCoreMainModel[index], context);
+      if(haveNoti==true){
+        Navigator.of(context).pop();
+      }
+      // String IdRmObj = _MyLReelsInCoreMainModel[index].id.toString();
+      // _lReelsInCoreMainModel.removeWhere((test)=>test.id.toString()==IdRmObj.toString());
+      // _MyLReelsInCoreMainModel.removeAt(index);
+      String IdRmObj = _MyLReelsInCoreMainModel[index].id.toString();
+      _lReelsInCoreMainModel.removeWhere((test) => test.id.toString() == IdRmObj.toString());
+      _MyLReelsInCoreMainModel.removeAt(index);
+    }catch(exp){
+      print(exp.toString());
+    }
 
     notifyListeners();
   }

@@ -230,7 +230,7 @@ class AskJuhaFloatButton extends StatelessWidget {
                       blurRadius: 15,
                       offset: Offset(0, 4))
                 ],
-                color: Colors.redAccent, // Red background
+                color: Colors.red, // Red background
                 borderRadius: BorderRadius.circular(18),
               ),
               child: SvgPicture.asset(
