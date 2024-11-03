@@ -68,7 +68,9 @@ final UserApp userAppMain;
 
     }
     return Scaffold(
+      backgroundColor: Colors.white,
       appBar: AppBar(
+        backgroundColor: Colors.white,
         automaticallyImplyLeading: false,
         title: Text('تفاصيل الطلب'),
         actions: [

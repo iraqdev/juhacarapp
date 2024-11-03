@@ -258,7 +258,7 @@ class TopItem_Ask_View extends StatelessWidget {
             Container(
               margin: const EdgeInsets.all(10),
               child: const Text(
-                "التفاصيل",
+                "التصنيف",
                 style: TextStyle(color: Colors.black, fontSize: 14),
               ),
             ),

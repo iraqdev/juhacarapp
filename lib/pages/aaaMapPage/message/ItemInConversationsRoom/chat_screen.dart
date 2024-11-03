@@ -421,7 +421,7 @@ class _ChatScreenJuhaState extends State<ChatScreenJuha> with WidgetsBindingObse
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,// ColorsConstant.background,
+      backgroundColor: Colors.white,
 
       appBar: AppBar(
         automaticallyImplyLeading: false,
@@ -443,7 +443,7 @@ class _ChatScreenJuhaState extends State<ChatScreenJuha> with WidgetsBindingObse
               width: MediaQuery.of(context).size.width*0.75,
               margin: const EdgeInsets.symmetric(horizontal: 15),
               decoration: BoxDecoration(
-                  color: ColorsConstant.background,
+
                   borderRadius: BorderRadius.circular(10)
               ),
               child: Column(
