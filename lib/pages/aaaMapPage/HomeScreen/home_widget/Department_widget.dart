@@ -51,11 +51,11 @@ class Department extends StatelessWidget {
     List<Widget> listWD=[];
 
     final List<Color> transitionColors = [
-      Color(0xFF434242), // Green
-      Color(0xFF434242), // Blue
+      Color(0xFF050505), // Green
+      Color(0xFF050505), // Blue
 
-      Color(0xFF434242),// Red
-      Color(0xFF434242), // Yellow
+      Color(0xFF050505),// Red
+      Color(0xFF050505), // Yellow
     ];
 
     // Function to interpolate between two colors

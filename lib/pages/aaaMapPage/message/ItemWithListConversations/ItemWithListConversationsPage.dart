@@ -82,10 +82,10 @@ class _ListConversationsItemWithPageState  extends State<ListConversationsItemWi
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: ColorsConstant.background,
+      backgroundColor: Colors.white,
       appBar: AppBar(
         automaticallyImplyLeading: false,
-        backgroundColor: ColorsConstant.background,
+        backgroundColor: Colors.white,
         elevation: 0.5,
         actions: [
           const Text(
@@ -115,15 +115,30 @@ class _ListConversationsItemWithPageState  extends State<ListConversationsItemWi
           ):
               // SizedBox.shrink()
           TopItem_Ask_View(
-            role: myUsersApp_Provider.userApp.role.toString(),
+            // userAppMain: myUsersApp_Provider.userApp,
+            // role: myUsersApp_Provider.userApp.role.toString(),
+            // idUSer:myUsersApp_Provider.userApp.id.toString(),
+            // token: myUsersApp_Provider.userApp.token.toString(),
+            // coreMainModel: gCoreMainProvider.coreMainModel,
+            // imagePath: gCoreMainProvider.coreMainModel.ListMedia!.firstWhere((element) => element.ViewerType == 'Image', orElse: () => CoreMediaTable.fromMap(CoreMediaTable.staticToJsonID())).MediaPath!.filename.toString(),
+            // gSpecialLocalDataProvider: gSpecialLocalDataProvider,
+            // titleValueProperty: CentralGetCOREWithTypeFilter().getValueInfoForTitle(context, 'ask', gCoreMainProvider.coreMainModel, gSpecialLocalDataProvider),
+            // titleDepartment: CentralGetCOREWithTypeFilter().getDepartmentForTitle(context, gCoreMainProvider.coreMainModel, gSpecialLocalDataProvider),
+            // titleCategory: CentralGetCOREWithTypeFilter().getCategoriesForTitle(context, gCoreMainProvider.coreMainModel, gSpecialLocalDataProvider),
+            key: ValueKey(coreMainModel.DateUpdate!.millisecondsSinceEpoch.toString()),//DateTime.now().millisecondsSinceEpoch),
+            IsStore:  myUsersApp_Provider.userApp.StoreID.toString() ,
+            role:myUsersApp_Provider.userApp.role.toString(),
             idUSer:myUsersApp_Provider.userApp.id.toString(),
+            coreMainModel:coreMainModel,
+
             token: myUsersApp_Provider.userApp.token.toString(),
-            coreMainModel: gCoreMainProvider.coreMainModel,
-            imagePath: gCoreMainProvider.coreMainModel.ListMedia!.firstWhere((element) => element.ViewerType == 'Image', orElse: () => CoreMediaTable.fromMap(CoreMediaTable.staticToJsonID())).MediaPath!.filename.toString(),
+            imagePath: coreMainModel.ListMedia!.firstWhere((element) => element.ViewerType == 'Image', orElse: () => CoreMediaTable.fromMap(CoreMediaTable.staticToJsonID())).MediaPath!.filename.toString(),
+
+            userAppMain:myUsersApp_Provider.userApp,
             gSpecialLocalDataProvider: gSpecialLocalDataProvider,
-            titleValueProperty: CentralGetCOREWithTypeFilter().getValueInfoForTitle(context, 'ask', gCoreMainProvider.coreMainModel, gSpecialLocalDataProvider),
-            titleDepartment: CentralGetCOREWithTypeFilter().getDepartmentForTitle(context, gCoreMainProvider.coreMainModel, gSpecialLocalDataProvider),
-            titleCategory: CentralGetCOREWithTypeFilter().getCategoriesForTitle(context, gCoreMainProvider.coreMainModel, gSpecialLocalDataProvider),
+            titleValueProperty: CentralGetCOREWithTypeFilter().getValueInfoForTitle(context, 'ask', coreMainModel, gSpecialLocalDataProvider),
+            titleDepartment: CentralGetCOREWithTypeFilter().getDepartmentForTitle(context, coreMainModel, gSpecialLocalDataProvider),
+            titleCategory: CentralGetCOREWithTypeFilter().getCategoriesForTitle(context, coreMainModel, gSpecialLocalDataProvider), onRemove: () {  },
           )
 
           ,

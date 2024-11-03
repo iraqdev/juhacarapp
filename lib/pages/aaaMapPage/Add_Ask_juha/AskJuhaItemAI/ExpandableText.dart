@@ -1,16 +1,62 @@
 import 'package:flutter/material.dart';
+//
+// class ExpandableText extends StatefulWidget {
+//   final String text;
+//
+//   ExpandableText({required this.text});
+//
+//   @override
+//   _ExpandableTextState createState() => _ExpandableTextState();
+// }
+//
+// class _ExpandableTextState extends State<ExpandableText> {
+//   bool _isExpanded = false;
+//
+//   @override
+//   Widget build(BuildContext context) {
+//     return GestureDetector(
+//       onTap: () {
+//         setState(() {
+//           _isExpanded = !_isExpanded; // Toggle expansion on tap
+//         });
+//       },
+//       child: Text(
+//         widget.text,
+//         maxLines: _isExpanded ? null : 2, // Show full text if expanded, else limit to 2 lines
+//         overflow: _isExpanded ? TextOverflow.visible : TextOverflow.ellipsis,
+//         style: TextStyle(fontSize: 12),
+//
+//       ),
+//     );
+//   }
+// }
+import 'package:flutter/material.dart';
 
 class ExpandableText extends StatefulWidget {
   final String text;
+  final bool isExpanded; // Default to false
+  final Color color; // Default to black
+  final double fontSize; // Default to 12
 
-  ExpandableText({required this.text});
+  ExpandableText({
+    required this.text,
+    this.isExpanded = false,
+    this.color = Colors.black,
+    this.fontSize = 12,
+  });
 
   @override
   _ExpandableTextState createState() => _ExpandableTextState();
 }
 
 class _ExpandableTextState extends State<ExpandableText> {
-  bool _isExpanded = false;
+  late bool _isExpanded;
+
+  @override
+  void initState() {
+    super.initState();
+    _isExpanded = widget.isExpanded; // Initialize with the provided value
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -24,7 +70,10 @@ class _ExpandableTextState extends State<ExpandableText> {
         widget.text,
         maxLines: _isExpanded ? null : 2, // Show full text if expanded, else limit to 2 lines
         overflow: _isExpanded ? TextOverflow.visible : TextOverflow.ellipsis,
-        style: TextStyle(fontSize: 12),
+        style: TextStyle(
+          fontSize: widget.fontSize,
+          color: widget.color  ,
+        ),
       ),
     );
   }

@@ -421,10 +421,12 @@ class _ChatScreenJuhaState extends State<ChatScreenJuha> with WidgetsBindingObse
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: ColorsConstant.background,
+      backgroundColor: Colors.white,// ColorsConstant.background,
+
       appBar: AppBar(
         automaticallyImplyLeading: false,
-        backgroundColor: ColorsConstant.background,
+        backgroundColor: Colors.white,
+
         elevation: 0.5,
 
         actions: [
@@ -441,7 +443,7 @@ class _ChatScreenJuhaState extends State<ChatScreenJuha> with WidgetsBindingObse
               width: MediaQuery.of(context).size.width*0.75,
               margin: const EdgeInsets.symmetric(horizontal: 15),
               decoration: BoxDecoration(
-                  color: ColorsConstant.whiteWithGray,
+                  color: ColorsConstant.background,
                   borderRadius: BorderRadius.circular(10)
               ),
               child: Column(
@@ -568,16 +570,43 @@ class _ChatScreenJuhaState extends State<ChatScreenJuha> with WidgetsBindingObse
             token: myUsersApp_Provider.userApp.token.toString(),
             gSpecialLocalDataProvider: gSpecialLocalDataProvider,)
               :
+          // TopItem_Ask_View(
+          //   userAppMain: myUsersApp_Provider.userApp,
+          //   role: myUsersApp_Provider.userApp.role.toString(),
+          //   idUSer:myUsersApp_Provider.userApp.id.toString(),
+          //   token: myUsersApp_Provider.userApp.token.toString(),
+          //   coreMainModel: gCoreMainProvider.coreMainModel,
+          //   imagePath: gCoreMainProvider.coreMainModel.ListMedia!.firstWhere((element) => element.ViewerType == 'Image', orElse: () => CoreMediaTable.fromMap(CoreMediaTable.staticToJsonID())).MediaPath!.filename.toString(),
+          //   gSpecialLocalDataProvider: gSpecialLocalDataProvider,
+          //   titleValueProperty: CentralGetCOREWithTypeFilter().getValueInfoForTitle(context, 'ask', gCoreMainProvider.coreMainModel, gSpecialLocalDataProvider),
+          //   titleDepartment: CentralGetCOREWithTypeFilter().getDepartmentForTitle(context, gCoreMainProvider.coreMainModel, gSpecialLocalDataProvider),
+          //   titleCategory: CentralGetCOREWithTypeFilter().getCategoriesForTitle(context, gCoreMainProvider.coreMainModel, gSpecialLocalDataProvider),
+          // )
           TopItem_Ask_View(
-            role: myUsersApp_Provider.userApp.role.toString(),
+            // userAppMain: myUsersApp_Provider.userApp,
+            // role: myUsersApp_Provider.userApp.role.toString(),
+            // idUSer:myUsersApp_Provider.userApp.id.toString(),
+            // token: myUsersApp_Provider.userApp.token.toString(),
+            // coreMainModel: gCoreMainProvider.coreMainModel,
+            // imagePath: gCoreMainProvider.coreMainModel.ListMedia!.firstWhere((element) => element.ViewerType == 'Image', orElse: () => CoreMediaTable.fromMap(CoreMediaTable.staticToJsonID())).MediaPath!.filename.toString(),
+            // gSpecialLocalDataProvider: gSpecialLocalDataProvider,
+            // titleValueProperty: CentralGetCOREWithTypeFilter().getValueInfoForTitle(context, 'ask', gCoreMainProvider.coreMainModel, gSpecialLocalDataProvider),
+            // titleDepartment: CentralGetCOREWithTypeFilter().getDepartmentForTitle(context, gCoreMainProvider.coreMainModel, gSpecialLocalDataProvider),
+            // titleCategory: CentralGetCOREWithTypeFilter().getCategoriesForTitle(context, gCoreMainProvider.coreMainModel, gSpecialLocalDataProvider),
+            key: ValueKey(coreMainModel.DateUpdate!.millisecondsSinceEpoch.toString()),//DateTime.now().millisecondsSinceEpoch),
+            IsStore:  myUsersApp_Provider.userApp.StoreID.toString() ,
+            role:myUsersApp_Provider.userApp.role.toString(),
             idUSer:myUsersApp_Provider.userApp.id.toString(),
+            coreMainModel:coreMainModel,
+
             token: myUsersApp_Provider.userApp.token.toString(),
-            coreMainModel: gCoreMainProvider.coreMainModel,
-            imagePath: gCoreMainProvider.coreMainModel.ListMedia!.firstWhere((element) => element.ViewerType == 'Image', orElse: () => CoreMediaTable.fromMap(CoreMediaTable.staticToJsonID())).MediaPath!.filename.toString(),
+            imagePath: coreMainModel.ListMedia!.firstWhere((element) => element.ViewerType == 'Image', orElse: () => CoreMediaTable.fromMap(CoreMediaTable.staticToJsonID())).MediaPath!.filename.toString(),
+
+            userAppMain:myUsersApp_Provider.userApp,
             gSpecialLocalDataProvider: gSpecialLocalDataProvider,
-            titleValueProperty: CentralGetCOREWithTypeFilter().getValueInfoForTitle(context, 'ask', gCoreMainProvider.coreMainModel, gSpecialLocalDataProvider),
-            titleDepartment: CentralGetCOREWithTypeFilter().getDepartmentForTitle(context, gCoreMainProvider.coreMainModel, gSpecialLocalDataProvider),
-            titleCategory: CentralGetCOREWithTypeFilter().getCategoriesForTitle(context, gCoreMainProvider.coreMainModel, gSpecialLocalDataProvider),
+            titleValueProperty: CentralGetCOREWithTypeFilter().getValueInfoForTitle(context, 'ask', coreMainModel, gSpecialLocalDataProvider),
+            titleDepartment: CentralGetCOREWithTypeFilter().getDepartmentForTitle(context, coreMainModel, gSpecialLocalDataProvider),
+            titleCategory: CentralGetCOREWithTypeFilter().getCategoriesForTitle(context, coreMainModel, gSpecialLocalDataProvider), onRemove: () {  },
           )
           ,
           (isKeyboardOpen)?const SizedBox():const MyDivider(),

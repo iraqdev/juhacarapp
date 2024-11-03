@@ -395,8 +395,8 @@ class _MyAppState extends State<MyApp>   with WidgetsBindingObserver{
               case '/mycar':
                 return MaterialPageRoute(builder: (context) => MyCarMainPAge());
               case '/ASKStage':
-                // return MaterialPageRoute(builder: (context) => MainAskStageCreateAndListView());
-                return MaterialPageRoute(builder: (context) => AskJuhaItemViewAI());
+                 return MaterialPageRoute(builder: (context) => MainAskStageCreateAndListView());
+                // return MaterialPageRoute(builder: (context) => AskJuhaItemViewAI());
 
               case '/AskJJuhaAddQuestionScreen':
                 return MaterialPageRoute(builder: (context) => Add_Juha_ASK_AI());

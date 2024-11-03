@@ -20,6 +20,7 @@ import 'package:juhacar/model/juhacarModels/StoresModel.dart';
 import 'package:juhacar/model/userapp.dart';
 import 'package:juhacar/pages/aaaMapPage/AddStore/MainCreateMarket.dart';
 import 'package:juhacar/pages/aaaMapPage/AddStoreShort/AddStoreShortMain.dart';
+import 'package:juhacar/pages/aaaMapPage/Add_Ask_juha/AskJuhaItemAI/QuestionCard.dart';
 import 'package:juhacar/pages/aaaMapPage/Add_Ask_juha/AskWid/EmptyListASK.dart';
 import 'package:juhacar/pages/aaaMapPage/Add_Ask_juha/itemAskInSearchResultViwe/Item_Ask_View_widget.dart';
 import 'package:juhacar/pages/aaaMapPage/addpost/MediaOfCore/Vertical_Viewer_Reels.dart';
@@ -975,7 +976,7 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
                                       : SizedBox.shrink();
                                 }
 
-                                return Item_Ask_View(
+                                return QuestionCard(
                                   key: ValueKey(gcProvider
                                       .getLocalDataCoreMainModel(pageKey)[index]
                                       .DateUpdate!

@@ -25,6 +25,7 @@ import 'package:lottie/lottie.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
 
+import 'AskJuhaItemAI/QuestionCard.dart';
 import 'AskWid/AboutAskJuha.dart';
 import 'AskWid/EmptyListASK.dart';
 import 'AskWid/PinkPlusButton.dart';
@@ -64,7 +65,7 @@ class _MainAskStageCreateAndListViewState extends State<MainAskStageCreateAndLis
   double offset =150;
 
 
-  double sizeSilver = 250;
+  double sizeSilver = 50;
   bool get _isSliverAppBarExpanded {
     return _mainScrollController.hasClients && _mainScrollController.offset > (sizeSilver - kToolbarHeight);
   }
@@ -188,95 +189,72 @@ class _MainAskStageCreateAndListViewState extends State<MainAskStageCreateAndLis
       CustomScrollView(
         controller: _mainScrollController,
         slivers: <Widget>[
-          SliverAppBar(
+            SliverAppBar(
             automaticallyImplyLeading: false,
             pinned: true,
             floating: false,
             expandedHeight: sizeSilver,
 
-            leadingWidth: 200,
             backgroundColor: Colors.white,
-            centerTitle: false,
-            title:
-            // role!='user'?
-            Text(
-              lastStatus==true?"":"",//   lastStatus==true?"اسأل جحا":"",
-              style: TextStyle(
-                  fontSize: 10,
-                  color: Colors.black,
-                  fontWeight: FontWeight.bold),
-            ),
-              // :SizedBox.shrink(),
-            leading:
-            // role=='user'?
-            Row(
-              children: [
+            centerTitle: true,
+            title:Text('اسال جحا'),
 
-                SizedBox(
-                  width: 40,
-                  child:
-                  PopupMenuButton<String>(
-                    icon: Icon(Icons.tune, color: Colors.black87,size: 32,), // Customize your icon here
-                    // onSelected: (int result) {
-                    //   // Handle your selection
-                    //   print(result);
-                    // },
-                    onSelected: (String result) {
-                      // Handle your selection
-                      switch (result) {
-                        case 'search':
-                          _showSearchDialog(context);
-                          break;
-                        case 'filter':
-                          print('Filter selected');
-                          _showFilterDialog(context);
-                          break;
-                        case 'statistics':
-                          print('statistics');
-                          break;
-                        default:
-                          break;
-                      }
-                    },
-                    itemBuilder: (BuildContext context) => <PopupMenuEntry<String>>[
-                      PopupMenuItem<String>(
-                        value: 'search',
-                        child: ListTile(
-                          leading: Icon(Icons.search),
-                          title: Text('Search'),
-                        ),
-                      ),
-                      PopupMenuItem<String>(
-                        value: 'filter',
-                        child: ListTile(
-                          leading: Icon(Icons.filter_list),
-                          title: Text('Filter'),
-                        ),
-                      ),
-                      PopupMenuItem<String>(
-                        value: 'statistics',
-                        child: ListTile(
-                          leading: Icon(Icons.bar_chart),
-                          title: Text('Statistics'),
-                        ),
-                      ),
-                    ],
+            leading:
+            PopupMenuButton<String>(
+              color: Colors.white,
+              icon: Icon(Icons.tune, color: Colors.black87,size: 32,), // Customize your icon here
+              // onSelected: (int result) {
+              //   // Handle your selection
+              //   print(result);
+              // },
+              onSelected: (String result) {
+                // Handle your selection
+                switch (result) {
+                  case 'search':
+                    _showSearchDialog(context);
+                    break;
+                  case 'filter':
+                    print('Filter selected');
+                    _showFilterDialog(context);
+                    break;
+                  case 'statistics':
+                    print('statistics');
+                    break;
+                  default:
+                    break;
+                }
+              },
+              itemBuilder: (BuildContext context) => <PopupMenuEntry<String>>[
+                PopupMenuItem<String>(
+                  value: 'search',
+                  child: ListTile(
+                    leading: Icon(Icons.search),
+                    title: Text('Search'),
                   ),
                 ),
-                Expanded(
-                  child: Padding(
-                    padding: const EdgeInsets.all(8.0),
-                    child: PinkPlusButton(),
+                PopupMenuItem<String>(
+                  value: 'filter',
+                  child: ListTile(
+                    leading: Icon(Icons.filter_list),
+                    title: Text('Filter'),
+                  ),
+                ),
+                PopupMenuItem<String>(
+                  value: 'statistics',
+                  child: ListTile(
+                    leading: Icon(Icons.bar_chart),
+                    title: Text('Statistics'),
                   ),
                 ),
               ],
             ),
-                // :SizedBox.shrink(),
 
             actions: [
               if (!(myUsersApp_Provider.userApp.role.toString() == 'developer' || myUsersApp_Provider.userApp.role.toString() == 'FullAdmin'))
                 IconButton(
                   onPressed: () {
+                    AskCoreBtnBar_provider askCoreBtnBar_provider = Provider.of<AskCoreBtnBar_provider>(context, listen: false);
+                    askCoreBtnBar_provider.setIndexMenu(100);
                     Navigator.pop(context);
                   },
                   icon: Icon(
@@ -285,34 +263,6 @@ class _MainAskStageCreateAndListViewState extends State<MainAskStageCreateAndLis
                     size: 30,
                   )),
             ],
-            flexibleSpace: FlexibleSpaceBar(
-
-              background:Container(
-                color: Colors.white,
-                child:
-                Center(
-                  child: Lottie.asset(
-                    /*
-                    Animation - 1729284949517.json
-                    Animation - 1729285088801.json
-                    Animation - 1729285093007.json
-                    Animation - 1729285095973.json
-                    Animation - 1729285128904.json
-                    Animation - 1729285209174.json
-                    Animation - 1729285209174 (1).json
-                    Animation - 1729285226989.json
-                    Animation - 1729285230974.json
-                    buscaronroad.json
-                     */
-                    'assets/jsonanam/${ListJsnAna[9]}',  // Path to your Lottie file
-                    // width: 200,  // Adjust the size as needed
-                    // height: 180,
-                    fit: BoxFit.fill,
-                  ),
-                ),
-              )
-              //AboutAskJuha(),
-            ),
 
             bottom:
             PreferredSize(
@@ -345,7 +295,7 @@ class _MainAskStageCreateAndListViewState extends State<MainAskStageCreateAndLis
 
           ),
 
-          if(words.length>0)
+            if(words.length>0)
             SliverToBoxAdapter(
               child: Container(
                 height: 50,
@@ -506,7 +456,7 @@ class _MainAskStageCreateAndListViewState extends State<MainAskStageCreateAndLis
                         return gcProvider.getIsLoading(pageKey) ? Center(child: CircularProgressIndicator(color: Colors.green,)) : SizedBox.shrink();//
                       }
 
-                      return Item_Ask_View(
+                      return QuestionCard(
                         key: ValueKey(gcProvider.getLocalDataCoreMainModel(pageKey)[index].DateUpdate!.millisecondsSinceEpoch.toString()),//DateTime.now().millisecondsSinceEpoch),
                         IsStore:  myUsersApp_Provider.userApp.StoreID.toString() ,
                         role:role,
@@ -532,6 +482,25 @@ class _MainAskStageCreateAndListViewState extends State<MainAskStageCreateAndLis
 
         ],
       ),
+      floatingActionButton: FloatingActionButton.extended(
+        onPressed: () {
+          CoreMainModel coreMainModel = new CoreMainModel.fromMap(CoreMainModel.staticToJsonID());
+          coreMainModel.CoreOrAsk='ask';
+          // AddADSFunServicesG(context,1,coreMainModel,false);
+          AddASKFunServicesG(context,1,coreMainModel,false,'select','select','');
+        },
+        label: Text(
+          "اسال",
+          style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold,color: Colors.white),
+        ),
+        backgroundColor: Colors.pinkAccent,
+        icon: Icon(Icons.add, color: Colors.white),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(50),
+        ),
+        elevation: 5,
+        extendedPadding: EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+      ),
     );
   }
 
@@ -547,6 +516,12 @@ class _MainAskStageCreateAndListViewState extends State<MainAskStageCreateAndLis
     List<Widget> Lw=[];
     Lw =
     [
+      // Container(
+      //   width: 1,
+      //   height: 40,
+      //   color: Colors.black,
+      // ),
+      SizedBox(width: 5,),
       Consumer<GCoreMainProvider>(
           builder: (context, gcProvider, child) {
 
@@ -559,10 +534,10 @@ class _MainAskStageCreateAndListViewState extends State<MainAskStageCreateAndLis
 
 
                 indBtn: 100,
-                color: Colors.grey[200],
+                color: Colors.white,
                 icon: ImageLinksConstant.askJuhaIcon,
                 title:  "اسئلتك",
-                ontap: () {
+                onTap: () {
                   //AskCoreBtnBar_provider
                   AskCoreBtnBar_provider askCoreBtnBar_provider = Provider.of<AskCoreBtnBar_provider>(context, listen: false);
                   askCoreBtnBar_provider.setIndexMenu(100);
@@ -585,11 +560,7 @@ class _MainAskStageCreateAndListViewState extends State<MainAskStageCreateAndLis
               );
           }
       ),
-      Container(
-        width: 1,
-        height: 40,
-        color: Colors.black,
-      ),
+
     ];
     if(myUsersApp_Provider.userApp.role=='user'){
 
@@ -613,10 +584,10 @@ class _MainAskStageCreateAndListViewState extends State<MainAskStageCreateAndLis
 
 
                   indBtn: 101,
-                  color: Colors.grey[200],
+                  color: Colors.white,
                   icon: ImageLinksConstant.askJuhaIcon,
                   title:  "اسئلة موجهة لك",
-                  ontap: () {
+                  onTap: () {
                     //AskCoreBtnBar_provider
                     AskCoreBtnBar_provider askCoreBtnBar_provider = Provider.of<AskCoreBtnBar_provider>(context, listen: false);
                     askCoreBtnBar_provider.setIndexMenu(101);
@@ -640,11 +611,7 @@ class _MainAskStageCreateAndListViewState extends State<MainAskStageCreateAndLis
                 );
             }
         ),
-        // Container(
-        //   width: 1,
-        //   height: 40,
-        //   color: Colors.black,
-        // ),
+
       ]);
 
 
@@ -656,14 +623,15 @@ class _MainAskStageCreateAndListViewState extends State<MainAskStageCreateAndLis
            Consumer<GCoreMainProvider>(
                builder: (context, gcProvider, child) {
 
-                 return StoreSVGButton(
+                 return
+                   StoreSVGButton(
                    isLoading: gcProvider.getIsLoading(pageKey),
 
                    indBtn: dep.Index??0,
-                   color: Colors.grey[200],
+                   color: Colors.white,
                    icon: './assets/${dep.AssetsImg.toString()}',
                    title:  "اسئلة ${dep.DepartmentAr.toString()}",
-                   ontap: () {
+                   onTap: () {
                      AskCoreBtnBar_provider askCoreBtnBar_provider = Provider.of<AskCoreBtnBar_provider>(context, listen: false);
                      askCoreBtnBar_provider.setIndexMenu( dep.Index??0);
 
@@ -710,7 +678,7 @@ class _MainAskStageCreateAndListViewState extends State<MainAskStageCreateAndLis
           color: Colors.grey[200],
           icon: ImageLinksConstant.rocket,
           title: 'جميع الاسئلة',
-          ontap: () {
+          onTap: () {
 
             // Navigator.of(context).pushNamed('/MainWalletStage');
             //AdsMangerScreen
@@ -725,7 +693,7 @@ class _MainAskStageCreateAndListViewState extends State<MainAskStageCreateAndLis
           color: Colors.grey[200],
           icon: ImageLinksConstant.rocket,
           title: 'باقات المتجر',
-          ontap: () {
+          onTap: () {
 
             // Navigator.of(context).pushNamed('/MainWalletStage');
             //AdsMangerScreen
@@ -740,7 +708,7 @@ class _MainAskStageCreateAndListViewState extends State<MainAskStageCreateAndLis
           color: Colors.grey[200],
           icon: ImageLinksConstant.rocket,
           title: 'باقات المتجر',
-          ontap: () {
+          onTap: () {
 
             // Navigator.of(context).pushNamed('/MainWalletStage');
             //AdsMangerScreen
@@ -843,99 +811,111 @@ class _MainAskStageCreateAndListViewState extends State<MainAskStageCreateAndLis
 }
 
 
+ 
 class StoreSVGButton extends StatelessWidget {
-  final Color? color;
+  final Color color;
   final String icon;
   final String title;
   final int indBtn;
   final bool isLoading;
+  final VoidCallback onTap;
 
-  final VoidCallback ontap;
-  const StoreSVGButton(
-      {Key? key,
-        required  this.color,// = Colors.black,
-        required this.ontap,
-        required this.title,
-        required this.icon,
-        required this.indBtn,
-        required this.isLoading
-      })
-      : super(key: key);
+  const StoreSVGButton({
+    Key? key,
+    required this.color,
+    required this.onTap,
+    required this.title,
+    required this.icon,
+    required this.indBtn,
+    required this.isLoading,
+  }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
-        onTap: isLoading ? null : ontap,
-      child:
-      //AskCoreBtnBar_provider
-      Consumer<AskCoreBtnBar_provider>(
-        builder: (context, askCoreBtnBar_provider, child) {
-          return  Container(
-            height: 44,
-            margin: const EdgeInsets.all(5),
-            decoration:
-            BoxDecoration(color:askCoreBtnBar_provider.indBtn ==indBtn?Colors.black87: color, borderRadius: BorderRadius.circular(8)),
-            child:
-            isLoading==true?
-            Shimmer.fromColors(
-              baseColor: Colors.grey.withOpacity(0.5),
-              highlightColor: Colors.white.withOpacity(0.7),
-              child: Container(
-                height: 44,
-                width: 96,
-                margin: const EdgeInsets.all(5),
-                decoration: BoxDecoration(
-                  color: Colors.white.withOpacity(0.2),
-                  borderRadius: BorderRadius.circular(20),
-                  border: Border.all(
-                    color: Colors.white.withOpacity(0.3),
-                  ),
+    return Consumer<AskCoreBtnBar_provider>(
+      builder: (context, askCoreBtnBar_provider, child) {
+        bool isSelected = askCoreBtnBar_provider.indBtn == indBtn;
+
+        return Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 5.0),
+          child: SizedBox(
+            width: (MediaQuery.of(context).size.width/2)-15,
+            child: ElevatedButton(
+
+              onPressed: isLoading ? null : () {
+                onTap();
+                askCoreBtnBar_provider.setIndexMenu(indBtn);
+              },
+              style:
+              isSelected?
+              ElevatedButton.styleFrom(
+                backgroundColor: isSelected ? Colors.black : color,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(10),
                 ),
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(20),
-                  child: BackdropFilter(
-                    filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
-                    child: Container(
-                      decoration: BoxDecoration(
-                        color: Colors.white.withOpacity(0.1),
-                      ),
-                    ),
-                  ),
+                // padding: EdgeInsets.symmetric(horizontal: 8, vertical: 10),
+              )
+              :
+              OutlinedButton.styleFrom(
+                backgroundColor: Colors.white,
+                side: BorderSide(color: Colors.grey),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(10),
                 ),
               ),
-            )
-                :
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Padding(
-                    padding: const EdgeInsets.all(8.0),
-                    child:
-                    icon.toLowerCase().endsWith('.svg')?
-                    SvgPicture.asset(
-                      icon,
-                      color: askCoreBtnBar_provider.indBtn ==indBtn?color:Colors.black87,
-                      fit: BoxFit.contain,
-                    )
-                        :
-                    Image.asset(
-                      icon,
-                      color: askCoreBtnBar_provider.indBtn ==indBtn?color:Colors.black87,
-                      fit: BoxFit.contain,
-                    )
-                ),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 8.0),
-                  child: Text(
-                    title,
-                    style: TextStyle(fontSize: 18, color:askCoreBtnBar_provider.indBtn ==indBtn?color: Colors.black87),
-                  ),
-                )
-              ],
-            ),
-          );
-        })
+              child: isLoading
+                  ? Stack(
+                alignment: AlignmentDirectional.center,
+                    children: [
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                        if(isSelected)
+                          Icon(
+                            Icons.circle,
+                            color: Colors.blue,
+                            size: 10,
+                          ),
+                          SizedBox(width: 5),
+                          Text(
+                            title,
+                            style: TextStyle(color: !isSelected ? Colors.black : color, fontSize: 12),
+                            textAlign: TextAlign.center,
+                          ),
+                        ],
+                      ),
+                      Positioned(
+                        child: CircularProgressIndicator(
+                          color: Colors.grey,
+                          strokeWidth: 1,
 
+                        ),
+                      ),
+                    ],
+                  )
+                  :
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  if(isSelected)
+                    Icon(
+                      Icons.circle,
+                      color: Colors.blue,
+                      size: 10,
+                    ),
+                  SizedBox(width: 5),
+                  Text(
+                    title,
+                    style: TextStyle(color: !isSelected ? Colors.black : color, fontSize: 12),
+                    textAlign: TextAlign.center,
+                  ),
+                ],
+              ),
+            ),
+          ),
+        );
+      },
     );
   }
 }
+

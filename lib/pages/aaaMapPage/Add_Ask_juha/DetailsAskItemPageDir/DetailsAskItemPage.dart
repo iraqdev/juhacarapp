@@ -3,10 +3,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:intl/intl.dart' as Fintil;
 import 'package:juhacar/FunServices/AddASKFunServicesG.dart';
+import 'package:juhacar/FunServices/ArabicDateView.dart';
 import 'package:juhacar/FunServices/checkOwner.dart';
 import 'package:juhacar/constants/global_variables.dart';
 import 'package:juhacar/model/juhacarModels/ConvMessageModel.dart';
 import 'package:juhacar/model/juhacarModels/CoreMainModel.dart';
+import 'package:juhacar/model/userapp.dart';
+import 'package:juhacar/pages/aaaMapPage/Add_Ask_juha/AskJuhaItemAI/ExpandableText.dart';
+import 'package:juhacar/pages/aaaMapPage/Add_Ask_juha/AskJuhaItemAI/MediaCarousel.dart';
 import 'package:juhacar/pages/aaaMapPage/Add_Ask_juha/DetailsAskItemPageDir/DetailsAskItemPage.dart';
 import 'package:juhacar/pages/aaaMapPage/addpost/MediaOfCore/Vertical_Viewer_Media.dart';
 import 'package:juhacar/pages/aaaMapPage/message/ItemWithListConversations/ItemWithListConversationsPage.dart';
@@ -26,7 +30,7 @@ class DetailsAskItemPage extends StatelessWidget {
   final String titleValueProperty;
   final String titleDepartment;
   final String titleCategory;
-
+final UserApp userAppMain;
   var key;
 
   DetailsAskItemPage({
@@ -41,13 +45,14 @@ class DetailsAskItemPage extends StatelessWidget {
     required this.titleDepartment,
     required this.titleCategory,
     required this.IsStore,
-    this.key, // Adding the key parameter
+    this.key, required this.userAppMain, // Adding the key parameter
   }) : super(key: key); //
 
   @override
   Widget build(BuildContext context) {
     String URlAvataOwner = '';
     String NameOwner = '';
+
     String OwnerIdUser = coreMainModel.UserId.toString().trim();
     String OwnerIdStore = coreMainModel.StoreId.toString().trim();
     String goToStoreOrUser='';
@@ -81,7 +86,7 @@ class DetailsAskItemPage extends StatelessWidget {
           child: Column(
             children: [
               Container(
-                height: coreMainModel.ListMedia!.length > 0 ? 550 : 300,
+                // height: coreMainModel.ListMedia!.length > 0 ? 550 : 300,
                 // margin: const EdgeInsets.symmetric(horizontal: 2, vertical: 16),
                 decoration: BoxDecoration(
                     color: Colors.white,
@@ -96,102 +101,131 @@ class DetailsAskItemPage extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.start,
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
-                    Container(
-                      margin: const EdgeInsets.all(5),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.start,
-                            children: [
-                              ((idUSer == coreMainModel.UserId.toString()) == true) ||
-                                  ((role.toString() == 'developer' || role.toString() == 'FullAdmin'))
-                                  ? _buildPopupMenu(context)
-                                  : SizedBox.shrink(),
-                              const SizedBox(
-                                width: 2,
-                              ),
-                              SizedBox(
-                                child: Text(
-                                  Fintil.DateFormat.yMMMMEEEEd().format(coreMainModel.DateCreated!),
+                    Row(
+
+                      children: [
+                        checkOwner.checkOwnerByIDForCore(userAppMain,coreMainModel)?
+                        _buildPopupMenu(context)
+                            :SizedBox.shrink()
+                        ,
+
+                        Expanded(
+                          child:
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 2.0),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.end,
+                              children: [
+                                Text(
+                                  NameOwner,
                                   textDirection: TextDirection.rtl,
-                                  maxLines: 1,
-                                  overflow: TextOverflow.fade,
-                                  style: TextStyle(color: Colors.grey, fontSize: 12),
+                                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12),
                                 ),
+                                SizedBox(height: 4,),
+                                Text(
+                                  //Fintil.DateFormat.yMMMMEEEEd().format(coreMainModel.DateCreated!)
+                                  formatDate(coreMainModel.DateCreated!.toLocal()) +
+                                      ' | ' + coreMainModel.Index.toString(),
+                                  textDirection: TextDirection.rtl,
+                                  style: TextStyle(color: ColorsConstant.graniteGray2, height: 1.2, fontSize: 11),
+                                ),
+                              ],
+                            ),
+                          ) ,
+                          // Column(
+                          //   crossAxisAlignment: CrossAxisAlignment.start,
+                          //   children: [
+                          //     Text(
+                          //       "كرار الحسناوي",
+                          //       style: TextStyle(fontWeight: FontWeight.bold),
+                          //     ),
+                          //     Text(
+                          //       "منذ 3 أيام",
+                          //       style: TextStyle(color: Colors.grey, fontSize: 12),
+                          //     ),
+                          //   ],
+                          // ),
+                        ),
+                        SizedBox(width: 10),
+                        Padding(
+                          padding: const EdgeInsets.only(top: 5.0,right: 5),
+                          child: CircleAvatar(
+                            backgroundColor: Colors.grey,
+                            radius: 22,
+
+
+                            backgroundImage:
+
+                            URlAvataOwner.isNotEmpty?
+                            Image.network(
+                              //userApp.urlImageAvatar!['filename'].toString()
+                              // '$imageload${"thumbnail"+cart.userApp.urlImageAvatar!['filename'].toString()}',
+                              '$imageload${URlAvataOwner.toString()}',
+                              loadingBuilder: (BuildContext context, Widget child,
+                                  ImageChunkEvent? loadingProgress) {
+                                if (loadingProgress == null) {
+                                  return child;
+                                }
+                                return Center(
+                                  child: CircularProgressIndicator(
+                                    value: loadingProgress.expectedTotalBytes != null
+                                        ? loadingProgress.cumulativeBytesLoaded /
+                                        loadingProgress.expectedTotalBytes!
+                                        : null,
+                                  ),
+                                );
+                              },
+                              fit: BoxFit.fitHeight,
+                              errorBuilder: (context, exception, stackTrack) => Icon(
+                                Icons.error,
+                                size: 32,
                               ),
-                            ],
+                              height: 32,
+                              width: 32,
+                              // loadingBuilder: (context, exception, stackTrack) => CircularProgressIndicator(),
+                              headers: {
+                                'Content-Type': 'application/json; charset=UTF-8',
+                                'x-auth-token': token.toString(),
+                              },
+
+
+
+                            ).image
+                                :
+                            Image.asset("assets/icons/gallery.png").image ,
+                            child: URlAvataOwner.isEmpty
+                                ? Icon(Icons.error, size: 32) // Display an icon when image URL is empty
+                                : null,
                           ),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.end,
-                            children: [
-                              Text(NameOwner.toString(), overflow: TextOverflow.fade, maxLines: 1),
-                              SizedBox(width: 10),
-                              CircleAvatar(
-                                backgroundColor: Colors.grey,
-                                radius: 20,
-                                backgroundImage:
-                                URlAvataOwner.isNotEmpty
-                                    ?
-                                Image.network(
-                                  //userApp.urlImageAvatar!['filename'].toString()
-                                  // '$imageload${"thumbnail"+cart.userApp.urlImageAvatar!['filename'].toString()}',
-                                  '$imageload${URlAvataOwner.toString()}',
-                                  loadingBuilder: (BuildContext context,
-                                      Widget child,
-                                      ImageChunkEvent? loadingProgress) {
-                                    if (loadingProgress == null) {
-                                      return child;
-                                    }
-                                    return Center(
-                                      child: CircularProgressIndicator(
-                                        value: loadingProgress.expectedTotalBytes !=
-                                            null
-                                            ? loadingProgress
-                                            .cumulativeBytesLoaded /
-                                            loadingProgress.expectedTotalBytes!
-                                            : null,
-                                      ),
-                                    );
-                                  },
-                                  fit: BoxFit.fitHeight,
-                                  errorBuilder: (context, exception, stackTrack) =>
-                                      Icon(
-                                        Icons.error,
-                                        size: 32,
-                                      ),
-                                  height: 114,
-                                  width: 114,
-                                  // loadingBuilder: (context, exception, stackTrack) => CircularProgressIndicator(),
-                                  headers: {
-                                    'Content-Type':
-                                    'application/json; charset=UTF-8',
-                                    'x-auth-token':  token.toString(),
-                                  },
-                                ).image
-                                    : Image.asset("assets/icons/gallery.png").image,
-                                child: URlAvataOwner.isEmpty
-                                    ? Icon(Icons.error, size: 32) // Display an icon when image URL is empty
-                                    : null,
-                              )
-                            ],
-                          ),
-                        ],
-                      ),
+                        ),
+
+                      ],
                     ),
-                    coreMainModel.ListMedia!.length > 0 ? _buildMEdiaOfAskSection(context) : SizedBox.shrink(),
-                    Container(
-                      margin: const EdgeInsets.all(10),
-                      child: Text(
-                        coreMainModel.Title.toString(),
+                    coreMainModel.ListMedia!.length>0?
+                    ImageCarousel(
+                        coreMainModelFormData: coreMainModel
+                    )
+                        :
+                    SizedBox.shrink(),
+                    SizedBox(height: 20,),
+                    Padding(
+                      padding: const EdgeInsets.only(right: 16.0,left: 16),
+                      child:
+                      Directionality(
                         textDirection: TextDirection.rtl,
-                        style: TextStyle(color: Colors.black, fontSize: 20),
+                        child: ExpandableText(text:
+                        coreMainModel.Title.toString(),
+                          isExpanded: true,
+                          fontSize: 14,
+                          //"احتاج الى مساعدة في اصلاح سيارتي,احتاج الى مساعدة في اصلاح سيارتي,احتاج الى مساعدة في اصلاح سيارتي,احتاج الى مساعدة في اصلاح سيارتي,احتاج الى مساعدة في اصلاح سيارتي,احتاج الى مساعدة في اصلاح سيارتي,احتاج الى مساعدة في اصلاح سيارتي"
+                        ),
                       ),
+
                     ),
                     Container(
                       margin: const EdgeInsets.all(10),
                       child: const Text(
-                        "التفاصيل",
+                        "التصنيف",
                         style: TextStyle(color: Colors.black, fontSize: 16),
                       ),
                     ),

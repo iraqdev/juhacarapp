@@ -84,7 +84,8 @@ class _ListViewMediaState extends State<ListViewMedia> {
            margin: const EdgeInsets.all(10),
            padding: const EdgeInsets.all(5),
            height: 200,
-           child: ListView.builder(
+           child:
+           ListView.builder(
                       shrinkWrap: false,
                       reverse: true,
                       controller: _scrollController,

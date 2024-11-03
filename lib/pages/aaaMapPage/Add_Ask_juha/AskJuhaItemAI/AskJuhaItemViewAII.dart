@@ -36,6 +36,7 @@ class AskJuhaItemViewAI extends StatelessWidget {
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16.0),
+
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -62,7 +63,8 @@ class AskJuhaItemViewAI extends StatelessWidget {
             Row(
               children: [
                 Expanded(
-                  child: ElevatedButton(
+                  child:
+                  ElevatedButton(
                     onPressed: () {},
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.black,
@@ -71,11 +73,12 @@ class AskJuhaItemViewAI extends StatelessWidget {
                       ),
                     ),
                     child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
+                      mainAxisAlignment: MainAxisAlignment.start,
                       children: [
                         Text(
                           "الأسئلة الموجهة لك",
-                          style: TextStyle(color: Colors.white),
+                          style: TextStyle(color: Colors.white,fontSize: 11),
+                          textAlign: TextAlign.center,
                         ),
                         SizedBox(width: 5),
                         Icon(Icons.circle, color: Colors.blue, size: 10),
@@ -105,7 +108,7 @@ class AskJuhaItemViewAI extends StatelessWidget {
               ],
             ),
             SizedBox(height: 20),
-            QuestionCard(),
+            // QuestionCard(),
           ],
         ),
       ),

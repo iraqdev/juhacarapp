@@ -81,7 +81,7 @@ class Item_Ask_View extends StatelessWidget {
             idUSer:idUSer,
             coreMainModel: coreMainModel,
             index: index,
-
+            userAppMain:userAppMain,
             token: token,
             imagePath: imagePath,
             gSpecialLocalDataProvider: gSpecialLocalDataProvider,
@@ -412,7 +412,8 @@ class Item_Ask_View extends StatelessWidget {
           // SizedBox(width: 8),
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 4.0,horizontal: 6),
-            child: CircleAvatar(
+            child:
+            CircleAvatar(
               backgroundColor: Colors.grey,
               radius: 28,
 
@@ -468,8 +469,27 @@ class Item_Ask_View extends StatelessWidget {
 
   Widget _buildPopupMenu(BuildContext context) {
     return PopupMenuButton<String>(
+      color: Colors.white,
       onSelected: (String value) {
-        if (value == 'Edit') {
+        if(value=='details'){
+          Navigator.of(context).push(MaterialPageRoute(
+            builder: (context) => DetailsAskItemPage(
+              key: key,
+              IsStore:  IsStore,
+              role:role,
+              idUSer:idUSer,
+              coreMainModel: coreMainModel,
+              index: index,
+              userAppMain:userAppMain,
+              token: token,
+              imagePath: imagePath,
+              gSpecialLocalDataProvider: gSpecialLocalDataProvider,
+              titleValueProperty:titleValueProperty,
+              titleDepartment: titleDepartment,
+              titleCategory: titleCategory,
+            ),
+          ));
+        } else if (value == 'Edit') {
           // AddADSFunServicesG(context, 2, coreMainModel, false);
           AddASKFunServicesG(context,2,coreMainModel,false,coreMainModel.DepartmentId.toString(),coreMainModel.Governorate.toString(),coreMainModel.Phone_Contact.toString());
         } else if (value == 'Delete') {
@@ -478,6 +498,7 @@ class Item_Ask_View extends StatelessWidget {
       },
       itemBuilder: (BuildContext context) {
         return [
+          _buildPopupMenuItem('details', Icons.remove, 'التفاصيل'),
           _buildPopupMenuItem('Edit', Icons.edit, 'تعديل'),
           _buildPopupMenuItem('Delete', Icons.remove, 'حذف'),
         ];
