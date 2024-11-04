@@ -42,7 +42,7 @@ class ExpandableText extends StatefulWidget {
     required this.text,
     this.isExpanded = false,
     this.color = Colors.black,
-    this.fontSize = 12,
+    this.fontSize = 14,
   });
 
   @override

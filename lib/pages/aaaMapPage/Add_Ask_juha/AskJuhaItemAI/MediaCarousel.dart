@@ -55,7 +55,7 @@ class _ImageCarouselState extends State<ImageCarousel> {
         children: [
           ListView.builder(
             shrinkWrap: false,
-            reverse: true,
+            reverse: false,
             itemCount: widget.coreMainModelFormData.ListMedia!.length,
             scrollDirection: Axis.horizontal,
             itemBuilder: (context, index) {

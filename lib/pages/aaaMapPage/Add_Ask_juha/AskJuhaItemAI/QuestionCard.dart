@@ -85,11 +85,14 @@ class QuestionCard extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Card(
-                color: Colors.white,
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+              Container(
+
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(10),
+                ),
                 margin: EdgeInsets.symmetric(vertical: 5),
-                elevation: 0.5,
+                // elevation: 0.5,
                 child: Padding(
                   padding: const EdgeInsets.all(4.0),
                   child: Column(
@@ -255,27 +258,93 @@ class QuestionCard extends StatelessWidget {
               Row(
                 children: [
                   Expanded(
-                    child: ElevatedButton(
-                      onPressed: () {
-                        ToWhereListOrRoomFromIneerOurOuter(coreMainModel.id.toString());
-                      },
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.black, // Background color
-                        foregroundColor: Colors.white, // Text and icon color
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(8),
+                    child:
+                    // ElevatedButton(
+                    //   onPressed: () {
+                    //     ToWhereListOrRoomFromIneerOurOuter(coreMainModel.id.toString());
+                    //   },
+                    //   style: ElevatedButton.styleFrom(
+                    //     backgroundColor: Colors.grey, // Background color
+                    //     foregroundColor: Colors.black, // Text and icon color
+                    //     shape: RoundedRectangleBorder(
+                    //       borderRadius: BorderRadius.circular(8),
+                    //     ),
+                    //     padding: EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                    //   ),
+                    //   child: Row(
+                    //     mainAxisSize: MainAxisSize.min,
+                    //     children: [
+                    //       Icon(Icons.reply),
+                    //       SizedBox(width: 5),
+                    //       Text( '${(IsStore==coreMainModel.StoreId.toString() || idUSer==coreMainModel.UserId.toString() )? "الردود" : "رد"}',),
+                    //     ],
+                    //   ),
+                    // ),
+                      ElevatedButton(
+
+
+                        onPressed: () {
+                          ToWhereListOrRoomFromIneerOurOuter(coreMainModel.id.toString());
+                        },
+                        style:
+                        // isSelected?
+                        // ElevatedButton.styleFrom(
+                        //   backgroundColor:   Colors.white  ,
+                        //   shape: RoundedRectangleBorder(
+                        //     borderRadius: BorderRadius.circular(10),
+                        //   ),
+                        //   // padding: EdgeInsets.symmetric(horizontal: 8, vertical: 10),
+                        // )
+                        //     :
+                        OutlinedButton.styleFrom(
+                          backgroundColor:      Color(0xFFF7F7F7),
+                          side: BorderSide(color: Colors.black),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                            elevation:0
                         ),
-                        padding: EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                      ),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Icon(Icons.reply),
-                          SizedBox(width: 5),
-                          Text( '${(IsStore==coreMainModel.StoreId.toString() || idUSer==coreMainModel.UserId.toString() )? "الردود" : "رد"}',),
-                        ],
-                      ),
-                    ),
+                        child:
+                        // isLoading
+                        //     ? Stack(
+                        //   alignment: AlignmentDirectional.center,
+                        //   children: [
+                        //     Row(
+                        //       mainAxisAlignment: MainAxisAlignment.center,
+                        //       children: [
+                        //         if(isSelected)
+                        //           Icon(
+                        //             Icons.circle,
+                        //             color: Colors.blue,
+                        //             size: 10,
+                        //           ),
+                        //         SizedBox(width: 5),
+                        //         Text(
+                        //           title,
+                        //           style: TextStyle(color: !isSelected ? Colors.black : color, fontSize: 12),
+                        //           textAlign: TextAlign.center,
+                        //         ),
+                        //       ],
+                        //     ),
+                        //     Positioned(
+                        //       child: CircularProgressIndicator(
+                        //         color: Colors.grey,
+                        //         strokeWidth: 1,
+                        //
+                        //       ),
+                        //     ),
+                        //   ],
+                        // )
+                        //     :
+                          Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(Icons.reply),
+                              SizedBox(width: 5),
+                              Text( '${(IsStore==coreMainModel.StoreId.toString() || idUSer==coreMainModel.UserId.toString() )? "الردود" : "رد"}',),
+                            ],
+                          ),
+                      )
                   ),
                 ],
               )

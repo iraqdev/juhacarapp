@@ -840,7 +840,8 @@ class StoreSVGButton extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 5.0),
           child: SizedBox(
             width: (MediaQuery.of(context).size.width/2)-15,
-            child: ElevatedButton(
+            child:
+            ElevatedButton(
 
               onPressed: isLoading ? null : () {
                 onTap();
@@ -879,7 +880,7 @@ class StoreSVGButton extends StatelessWidget {
                           SizedBox(width: 5),
                           Text(
                             title,
-                            style: TextStyle(color: !isSelected ? Colors.black : color, fontSize: 12),
+                            style: TextStyle(color: !isSelected ? Colors.black : color, fontSize: 12,fontWeight: FontWeight.bold),
                             textAlign: TextAlign.center,
                           ),
                         ],
