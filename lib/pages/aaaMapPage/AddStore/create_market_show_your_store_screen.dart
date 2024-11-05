@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:juhacar/constants/global_variables.dart';
 import 'package:juhacar/model/juhacarModels/SettingCategoriesModel.dart';
 import 'package:juhacar/model/juhacarModels/StoresModel.dart';
+import 'package:juhacar/pages/aaaMapPage/Add_Ask_juha/AskJuhaItemAI/ExpandableText.dart';
 import 'package:juhacar/provider/GSpecialLocalData_Provider.dart';
 import 'package:juhacar/provider/GeneralProvider_provider.dart';
 import 'package:juhacar/provider/GlobalKeyStatusForm_Provider.dart';
@@ -81,7 +82,7 @@ class _CreateMarketShowYourStoreScreenState
           height: 32,
         ),
         Container(
-          height: 500,
+          // height: 500,
           margin: const EdgeInsets.symmetric(horizontal: 18),
           decoration: BoxDecoration(
               color: Colors.white,
@@ -183,14 +184,15 @@ class _CreateMarketShowYourStoreScreenState
               Container(
                 margin: const EdgeInsets.symmetric(horizontal: 7),
                 alignment: Alignment.centerRight,
-                child: Text(
-                  storeModel.DescriptionStore.toString(),
+                child: ExpandableText(
+                  text: storeModel.DescriptionStore.toString(),
                   textDirection: TextDirection.rtl,
-                  softWrap: true,
-                  style: TextStyle(
-                      color: ColorsConstant.graniteGray,
-                      fontWeight: FontWeight.normal,
-                      fontSize: 16),
+                  color:  ColorsConstant.graniteGray,
+                  // softWrap: true,
+                  // style: TextStyle(
+                  //     color: ColorsConstant.graniteGray,
+                  //     fontWeight: FontWeight.normal,
+                  //     fontSize: 16),
                 ),
               ),
               const SizedBox(
@@ -215,6 +217,9 @@ class _CreateMarketShowYourStoreScreenState
                     Icons.location_on_sharp,
                     color: Colors.black,
                   )),
+              const SizedBox(
+                height: 30,
+              ),
             ],
           ),
         ),
@@ -293,7 +298,7 @@ class SocialContent extends StatelessWidget {
             alignment: Alignment.centerRight,
             child: Text(
               text!.toString(),
-              textDirection: TextDirection.rtl,
+              textDirection: TextDirection.ltr,
               style: const TextStyle(
                   color: Colors.blue,
                   fontWeight: FontWeight.normal,

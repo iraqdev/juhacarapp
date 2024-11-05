@@ -769,6 +769,7 @@ globalKeyStatusForm_Provider.setKeyFormStateGK(keyFS.currentState!.validate());
               TextFieldContainerGPT(
                 inputType:'String',
                 maxLines: 1,
+                maxLength: 80,
                 isRequired: true,
                 title: "القسم",isReadOnly: true,controller: _DepartmentSelected,label: "حدد القسم المعني"
                 ,onTap: (){
@@ -839,6 +840,7 @@ globalKeyStatusForm_Provider.setKeyFormStateGK(keyFS.currentState!.validate());
               TextFieldContainerGPT(
                   inputType:'String',
                   maxLines:  2,
+                  maxLength: 255,
                   title: "ماهو السؤال",
                   isReadOnly: true,
                   controller: _CoreTitle,
@@ -897,7 +899,9 @@ globalKeyStatusForm_Provider.setKeyFormStateGK(keyFS.currentState!.validate());
                                   Padding(
                                     padding: const EdgeInsets.all(8.0),
                                     child: TextFieldContainerGPT(
-                                      inputType:'String',maxLines:  2,  title: "وصف السؤال",
+                                      inputType:'String',maxLines:  2,
+                                      maxLength: 255,
+                                      title: "وصف السؤال",
                                       isReadOnly: false,
                                       controller: _CoreTitle,
                                       label: 'وصف الموضوع (سؤال، استفسار، طلب)',

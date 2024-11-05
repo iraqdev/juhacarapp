@@ -30,6 +30,11 @@ class ContactWid extends StatelessWidget {
 
     return
 
+    /*
+    phonehand
+redmessage
+whatsappnew
+     */
       Consumer<GCoreMainProvider>(
           builder: (context, gCoreMainProvider, child)
           {
@@ -80,22 +85,11 @@ class ContactWid extends StatelessWidget {
                             onTap: (){
                               ToWhereListOrRoomFromIneerOurOuter(coreMainModel.id.toString());
                             },
-                            child: Container(
-                              width: parentWidth* 0.12,
-                              height: 40,
-                              margin: const EdgeInsets.all(5),
-                              decoration: BoxDecoration(
-                                color: ColorsConstant.appBlue2,
-                                borderRadius: BorderRadius.circular(10),
-                              ),
-                              child: Padding(
-                                padding: const EdgeInsets.all(4),
-                                child: SvgPicture.asset(
-                                  ImageLinksConstant.messageIcon,
-                                  fit: BoxFit.fitHeight,
-                                  height: 20,
-                                  width: 20,
-                                ),
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                              child: SvgPicture.asset(
+                                ImageLinksConstant.redmessage,
+
                               ),
                             ),
                           ),
@@ -103,71 +97,50 @@ class ContactWid extends StatelessWidget {
                             onTap: (){
                               makePhoneCall(gCoreMainProvider.coreMainModel.Phone_Contact.toString());
                             },
-                            child: Container(
-                                width: parentWidth* 0.12,
-                                height: 40,
-                                margin: const EdgeInsets.all(5),
-                                decoration: BoxDecoration(
-                                  color: ColorsConstant.appRed,
-                                  borderRadius: BorderRadius.circular(10),
-                                ),
-                                child: Padding(
-                                  padding: const EdgeInsets.all(4),
-                                  child: SvgPicture.asset(
-                                    ImageLinksConstant.phoneIcon,
-                                    fit: BoxFit.fitHeight,
-                                    height: 16,
-                                    width: 16,
-                                  ),
-                                )),
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                              child: SvgPicture.asset(
+                                ImageLinksConstant.phonehand,
+
+                              ),
+                            ),
                           ),
                           // Whatsapp btn
-                          InkWell(
-                            onTap: () async {
-
-                              if(gCoreMainProvider.coreMainModel.AddEditMode==2){
-                                String title = gCoreMainProvider.coreMainModel.Title.toString();
-                                String description = gCoreMainProvider.coreMainModel.Title.toString() ;
-                                String mediaUrl = gCoreMainProvider.coreMainModel.ListMedia!.firstWhere(
-                                        (element) => element.ViewerType == 'Image',
-                                    orElse: () => CoreMediaTable.fromMap(CoreMediaTable.staticToJsonID())
-                                ).MediaPath!.filename.toString() ;
-                                const typeMedia = "image";
-                                String phoneNumber = gCoreMainProvider.coreMainModel.Phone_Contact.toString();
-                                // Check if phoneNumber is not empty or null
-                                if (phoneNumber.isEmpty || phoneNumber == "null") {
-                                  // If there's no phone number, show a notification (for example, using a SnackBar)
-                                  ScaffoldMessenger.of(context).showSnackBar(
-                                      SnackBar(content: Text('You don\'t have a number'))
-                                  );
-                                } else {
-                                  // If phoneNumber exists, proceed to send the WhatsApp message
-                                  sendWhatsAppMessage(phoneNumber, title,description,mediaUrl,typeMedia);
-
-                                }
-                              }
-
-
-                            },
-                            child:
-                            Container(
-                                width: parentWidth* 0.12,
-                                height: 40,
-                                margin: const EdgeInsets.all(5),
-                                decoration: BoxDecoration(
-                                  color: ColorsConstant.appGreen,
-                                  borderRadius: BorderRadius.circular(10),
-                                ),
-                                child: Padding(
-                                  padding: const EdgeInsets.all(0),
-                                  child:Image.asset( 'assets/images/w3.png', fit: BoxFit.scaleDown)
-                                )),
-                            // SizedBox(
-                            //   width: parentWidth* 0.12,
-                            //   height: 40,
-                            //   child: Image.asset( 'assets/images/w3.png', fit: BoxFit.cover),
-                            // ),
-                          ),
+                          // InkWell(
+                          //   onTap: () async {
+                          //
+                          //     if(gCoreMainProvider.coreMainModel.AddEditMode==2){
+                          //       String title = gCoreMainProvider.coreMainModel.Title.toString();
+                          //       String description = gCoreMainProvider.coreMainModel.Title.toString() ;
+                          //       String mediaUrl = gCoreMainProvider.coreMainModel.ListMedia!.firstWhere(
+                          //               (element) => element.ViewerType == 'Image',
+                          //           orElse: () => CoreMediaTable.fromMap(CoreMediaTable.staticToJsonID())
+                          //       ).MediaPath!.filename.toString() ;
+                          //       const typeMedia = "image";
+                          //       String phoneNumber = gCoreMainProvider.coreMainModel.Phone_Contact.toString();
+                          //       // Check if phoneNumber is not empty or null
+                          //       if (phoneNumber.isEmpty || phoneNumber == "null") {
+                          //         // If there's no phone number, show a notification (for example, using a SnackBar)
+                          //         ScaffoldMessenger.of(context).showSnackBar(
+                          //             SnackBar(content: Text('You don\'t have a number'))
+                          //         );
+                          //       } else {
+                          //         // If phoneNumber exists, proceed to send the WhatsApp message
+                          //         sendWhatsAppMessage(phoneNumber, title,description,mediaUrl,typeMedia);
+                          //
+                          //       }
+                          //     }
+                          //
+                          //
+                          //   },
+                          //   child: Padding(
+                          //     padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                          //     child: SvgPicture.asset(
+                          //       ImageLinksConstant.whatsappnew,
+                          //
+                          //     ),
+                          //   ),
+                          // ),
                         ],
                       );
 

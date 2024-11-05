@@ -29,6 +29,10 @@ class ImageLinksConstant {
   static String marketingImage = './assets/icons/Marketing.png';
   static String brakeDiscs = './assets/icons/brakeDiscs.png';
 
+  static String phonehand = './assets/icons/forcartITem/phonehand.svg';
+  static String redmessage = './assets/icons/forcartITem/redmesssage3.svg';
+  static String whatsappnew = './assets/icons/forcartITem/whatsappnew.svg';
+  //assets/icons/forcartITem/phonehand.svg
 
   static String sparePart = './assets/icons/partapp/sparePart.svg';
   static String centerService = './assets/icons/partapp/centerService.svg';

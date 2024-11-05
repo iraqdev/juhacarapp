@@ -40,6 +40,7 @@ import 'package:juhacar/provider/IndexMainISO_provider.dart';
 import 'package:juhacar/provider/IndexSideMenuWeb_provider.dart';
 import 'package:juhacar/provider/IndexTabMobilePage_provider.dart';
 import 'package:juhacar/provider/JuhaDataProvider.dart';
+import 'package:juhacar/provider/LoadingProvider.dart';
 import 'package:juhacar/provider/ManageGenerateMod_Provider.dart';
 import 'package:juhacar/provider/ManageUsersApp_Provider.dart';
 import 'package:juhacar/provider/MediaManager_Provider.dart';
@@ -308,7 +309,7 @@ class _MyAppState extends State<MyApp>   with WidgetsBindingObserver{
         ChangeNotifierProvider<GSpecialLocalDataProvider>(create: (_) => GSpecialLocalDataProvider()),
         ChangeNotifierProvider<GConversationsProvider>(create: (_) => GConversationsProvider()),
 
-
+        ChangeNotifierProvider(create: (_) => LoadingProvider()),
         ChangeNotifierProvider<SocketService>(create: (_) => SocketService()),
         ChangeNotifierProvider<ManageGenerateMod_Provider>(create: (_) => ManageGenerateMod_Provider()),
         ChangeNotifierProvider<ManageUsersAppAddEditBuffer_Provider>(create: (_) => ManageUsersAppAddEditBuffer_Provider()),

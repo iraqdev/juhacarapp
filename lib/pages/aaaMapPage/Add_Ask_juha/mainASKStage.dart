@@ -854,15 +854,17 @@ class StoreSVGButton extends StatelessWidget {
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(10),
                 ),
+                elevation: 0
                 // padding: EdgeInsets.symmetric(horizontal: 8, vertical: 10),
               )
               :
               OutlinedButton.styleFrom(
                 backgroundColor: Colors.white,
-                side: BorderSide(color: Colors.grey),
+                side: BorderSide(color: Colors.grey,width: 0.5),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(10),
                 ),
+                  elevation: 0
               ),
               child: isLoading
                   ? Stack(
@@ -907,7 +909,7 @@ class StoreSVGButton extends StatelessWidget {
                   SizedBox(width: 5),
                   Text(
                     title,
-                    style: TextStyle(color: !isSelected ? Colors.black : color, fontSize: 12),
+                    style: TextStyle(color: !isSelected ? Colors.black : color, fontSize: 14),
                     textAlign: TextAlign.center,
                   ),
                 ],

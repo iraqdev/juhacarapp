@@ -5,6 +5,7 @@ class TextFieldContainerGPT extends StatefulWidget {
   final String title;
   final String label;
   final int maxLines;
+  final int maxLength;
   final VoidCallback onTap;
   final String inputType;
   final TextEditingController? controller;
@@ -19,6 +20,7 @@ class TextFieldContainerGPT extends StatefulWidget {
     this.isReadOnly = false,
     this.controller,
     required this.maxLines,
+    required this.maxLength,
     required this.inputType,
     required this.isRequired,
   }) : super(key: key);
@@ -69,6 +71,7 @@ class _TextFieldContainerGPTState extends State<TextFieldContainerGPT> {
               controller: widget.controller,
               onTap: widget.onTap,
               maxLines: widget.maxLines,
+              maxLength: widget.maxLength,
               keyboardType: widget.inputType == 'number'
                   ? const TextInputType.numberWithOptions(decimal: true)
                   : TextInputType.text,
@@ -87,12 +90,12 @@ class _TextFieldContainerGPTState extends State<TextFieldContainerGPT> {
                   borderSide: BorderSide.none,
                   borderRadius: BorderRadius.circular(10),
                 ),
-                labelText: widget.label.isEmpty?null:widget.label,
-                hintStyle: const TextStyle(
-                  color: Colors.grey,
-                  fontSize: 12,
-                  fontWeight: FontWeight.w400,
-                ),
+                // labelText: widget.label.isEmpty?null:widget.label,
+                // hintStyle: const TextStyle(
+                //   color: Colors.grey,
+                //   fontSize: 12,
+                //   fontWeight: FontWeight.w400,
+                // ),
               ),
               validator: widget.isRequired ? _validateInput : null,
             ),

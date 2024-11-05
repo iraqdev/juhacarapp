@@ -882,7 +882,9 @@ globalKeyStatusForm_Provider.setKeyFormStateGK(keyFS.currentState!.validate());
                        TextFieldContainerGPT(
                          inputType:'String',
                          maxLines: 1,
+                         maxLength: 80,
                          isRequired: true,
+
                          title: "القسم",isReadOnly: true,controller: _DepartmentSelected,label: "حدد القسم المعني"
                          ,onTap: (){
                          showModalBottomSheet(

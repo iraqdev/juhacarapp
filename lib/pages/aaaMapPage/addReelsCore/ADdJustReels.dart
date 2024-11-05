@@ -332,6 +332,23 @@ print(ListCategories.length.toString());
     return LWb;
   }
  int statusButtonColor=0;
+ String statusofBackOffice(String stringOfStatus){
+    String strRet='';
+    switch(stringOfStatus)
+    {
+      case 'accept':
+        strRet='موافقة';
+        break;
+      case 'reject':
+        strRet='رفض';
+        break;
+      case 'pending':
+        strRet='انتظار';
+        break;
+default:strRet='غير محدد';
+    }
+    return strRet;
+  }
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -423,6 +440,7 @@ print(ListCategories.length.toString());
               TextFieldContainerGPT(
                 inputType:'String',
                 maxLines: 1,
+                maxLength: 80,
                 isRequired: true,
                 title: "القسم",
                 isReadOnly: true,
@@ -497,7 +515,9 @@ print(ListCategories.length.toString());
               //الفرعي Categories
               TextFieldContainerGPT(
                   inputType:'String',
-                  maxLines:  1,  title: "القسم الفرعي",isReadOnly: true,
+                  maxLines:  1,
+                  maxLength: 80,
+                  title: "القسم الفرعي",isReadOnly: true,
                   controller: _CategoriesSelected,
                   label: "القسم الفرعي",
                   isRequired: true,
@@ -578,6 +598,7 @@ print(ListCategories.length.toString());
                   controller: _CoreTitle,
                   label: 'عنوان المقطع',
                   isRequired: true,
+                  maxLength: 100, // Add this line here as well
                   onTap: (){
                     showModalBottomSheet(
                       isDismissible: true,
@@ -631,7 +652,9 @@ print(ListCategories.length.toString());
                                   Padding(
                                     padding: const EdgeInsets.all(8.0),
                                     child: TextFieldContainerGPT(
-                                      inputType:'String',maxLines:  1,  title: "وصف المقطع",
+                                      inputType:'String',maxLines:  1,
+                                      maxLength: 100,
+                                      title: "وصف المقطع",
                                       isReadOnly: false,
                                       controller: _CoreTitle,
                                       label: 'وصف مقطع الريليز',
@@ -689,21 +712,38 @@ print(ListCategories.length.toString());
                   ),
                 ],
               ),
+
               Padding(
-                padding: const EdgeInsets.all(8.0),
-                child: Container(
-                  height: 50,
-                  width: MediaQuery.of(context).size.width,
-                  color: coreMainModelFromData.ActionBackOffice.toString()=='accept'? Colors.green : coreMainModelFromData.ActionBackOffice.toString()=='pending'?Colors.amber:Colors.redAccent,
-                  child: Row(
-                    children: [
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 8.0),
-                        child: Text(coreMainModelFromData.ActionBackOffice.toString().toUpperCase()),
-                      ),
-                      Text(' : '),
-                      Text(coreMainModelFromData.ActionBOMessage.toString()),
-                    ],
+                padding: const EdgeInsets.symmetric(horizontal: 8.0,vertical: 16),
+                child: Directionality(
+                  textDirection: TextDirection.rtl,
+                  child: Container(
+                    height: 50,
+                    decoration: BoxDecoration(
+                      border: Border.all(color: Colors.blue, width: 1.2), // Optional: Adds a border color and width
+                      borderRadius: BorderRadius.circular(12), // Rounded corners with a radius of 12
+                      color: coreMainModelFromData.ActionBackOffice.toString()=='accept'? Colors.green : coreMainModelFromData.ActionBackOffice.toString()=='pending'?Colors.amber:Colors.redAccent,
+                    ),
+                    width: MediaQuery.of(context).size.width,
+                   // color: coreMainModelFromData.ActionBackOffice.toString()=='accept'? Colors.green : coreMainModelFromData.ActionBackOffice.toString()=='pending'?Colors.amber:Colors.redAccent,
+                    child: Row(
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                          child: Text(
+                              statusofBackOffice(coreMainModelFromData.ActionBackOffice.toString().toLowerCase())
+
+                          ),
+                        ),
+                        Text(' : '),
+                        Text(
+                            coreMainModelFromData.ActionBackOffice.toString()=='pending' ?
+                                'بانتظار موافقة ادارة التطبيق'
+                            :
+                            coreMainModelFromData.ActionBOMessage.toString()
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),
@@ -1274,7 +1314,7 @@ class AddImageButtons extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 12),
           margin: const EdgeInsets.symmetric(horizontal: 10),
           decoration: ShapeDecoration(
-            color: Colors.white,
+            color: Colors.black,
             shape: RoundedRectangleBorder(
               side: BorderSide(width: 1, color: Color(0xFFB9BCBE)),
               borderRadius: BorderRadius.circular(8),
@@ -1321,7 +1361,7 @@ class AddImageButtons extends StatelessWidget {
                 '${lengthType} صور ',
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  color: Colors.black54,
+                  color: Colors.white,
                   fontSize: 16,
                   fontFamily: 'Cairo',
                   fontWeight: FontWeight.w600,

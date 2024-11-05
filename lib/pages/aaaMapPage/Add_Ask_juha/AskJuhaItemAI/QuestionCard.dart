@@ -9,7 +9,9 @@ import 'package:juhacar/model/userapp.dart';
 import 'package:juhacar/pages/aaaMapPage/Add_Ask_juha/DetailsAskItemPageDir/DetailsAskItemPage.dart';
 import 'package:juhacar/pages/aaaMapPage/message/toWhere.dart';
 import 'package:juhacar/provider/GSpecialLocalData_Provider.dart';
+import 'package:juhacar/provider/LoadingProvider.dart';
 import 'package:juhacar/ramiwork/app_constants/colorsConstant.dart';
+import 'package:provider/provider.dart';
 
 import 'ExpandableText.dart';
 import 'MediaCarousel.dart';
@@ -47,6 +49,15 @@ class QuestionCard extends StatelessWidget {
     this.key, // Adding the key parameter
   }) : super(key: key); //
 
+  void _handleReplyPress(BuildContext context) async {
+    final loadingProvider = Provider.of<LoadingProvider>(context, listen: false);
+
+    loadingProvider.setLoading(index, true);
+
+    await ToWhereListOrRoomFromIneerOurOuter(coreMainModel.id.toString());
+
+    loadingProvider.setLoading(index, false);
+  }
 
 
 
@@ -73,282 +84,265 @@ class QuestionCard extends StatelessWidget {
       goToStoreOrUser='store';
 
     }
+    final loadingProvider = Provider.of<LoadingProvider>(context);
+    final isLoading = loadingProvider.isLoading(index);
+
     return Directionality(
       textDirection: TextDirection.rtl,
-      child: Card(
-        color: Color(0xFFF7F7F7),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-        margin: EdgeInsets.symmetric(vertical: 10),
-        elevation: 0.5,
-        child: Padding(
-          padding: const EdgeInsets.all(8.0),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Container(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 10.0),
+        child: Card(
+          color: Color(0xFFF7F7F7),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+          margin: EdgeInsets.symmetric(vertical: 10),
+          elevation: 0.5,
+          child: Padding(
+            padding: const EdgeInsets.all(8.0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Container(
 
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                margin: EdgeInsets.symmetric(vertical: 5),
-                // elevation: 0.5,
-                child: Padding(
-                  padding: const EdgeInsets.all(4.0),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  margin: EdgeInsets.symmetric(vertical: 5),
+                  // elevation: 0.5,
+                  child: Padding(
+                    padding: const EdgeInsets.all(4.0),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
 
-                      Row(
-                        children: [
-                          CircleAvatar(
-                            backgroundColor: Colors.grey,
-                            radius: 22,
-
-
-                            backgroundImage:
-
-                            URlAvataOwner.isNotEmpty?
-                            Image.network(
-                              //userApp.urlImageAvatar!['filename'].toString()
-                              // '$imageload${"thumbnail"+cart.userApp.urlImageAvatar!['filename'].toString()}',
-                              '$imageload${URlAvataOwner.toString()}',
-                              loadingBuilder: (BuildContext context, Widget child,
-                                  ImageChunkEvent? loadingProgress) {
-                                if (loadingProgress == null) {
-                                  return child;
-                                }
-                                return Center(
-                                  child: CircularProgressIndicator(
-                                    value: loadingProgress.expectedTotalBytes != null
-                                        ? loadingProgress.cumulativeBytesLoaded /
-                                        loadingProgress.expectedTotalBytes!
-                                        : null,
-                                  ),
-                                );
-                              },
-                              fit: BoxFit.fitHeight,
-                              errorBuilder: (context, exception, stackTrack) => Icon(
-                                Icons.error,
-                                size: 32,
-                              ),
-                              height: 32,
-                              width: 32,
-                              // loadingBuilder: (context, exception, stackTrack) => CircularProgressIndicator(),
-                              headers: {
-                                'Content-Type': 'application/json; charset=UTF-8',
-                                'x-auth-token': token.toString(),
-                              },
+                        Row(
+                          children: [
+                            CircleAvatar(
+                              backgroundColor: Colors.grey,
+                              radius: 22,
 
 
+                              backgroundImage:
 
-                            ).image
-                                :
-                            Image.asset("assets/icons/gallery.png").image ,
-                            child: URlAvataOwner.isEmpty
-                                ? Icon(Icons.error, size: 32) // Display an icon when image URL is empty
-                                : null,
-                          ),
-                          SizedBox(width: 10),
-                          Expanded(
-                            child:
-                            Padding(
-                              padding: const EdgeInsets.symmetric(horizontal: 2.0),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    NameOwner,
-                                    textDirection: TextDirection.rtl,
-                                    style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12),
-                                  ),
-                                  SizedBox(height: 4,),
-                                  Text(
-                                    //Fintil.DateFormat.yMMMMEEEEd().format(coreMainModel.DateCreated!)
-                                    formatDate(coreMainModel.DateCreated!.toLocal()) +
-                                        ' | ' + coreMainModel.Index.toString(),
-                                    textDirection: TextDirection.rtl,
-                                    style: TextStyle(color: ColorsConstant.graniteGray2, height: 1.2, fontSize: 11),
-                                  ),
-                                ],
-                              ),
-                            ) ,
-                            // Column(
-                            //   crossAxisAlignment: CrossAxisAlignment.start,
-                            //   children: [
-                            //     Text(
-                            //       "كرار الحسناوي",
-                            //       style: TextStyle(fontWeight: FontWeight.bold),
-                            //     ),
-                            //     Text(
-                            //       "منذ 3 أيام",
-                            //       style: TextStyle(color: Colors.grey, fontSize: 12),
-                            //     ),
-                            //   ],
-                            // ),
-                          ),
-
-                          checkOwner.checkOwnerByIDForCore(userAppMain,coreMainModel)?
-                        _buildPopupMenu(context)
-                          :
-                          InkWell(
-                            onTap: (){
-                              Navigator.of(context).push(MaterialPageRoute(
-                                builder: (context) => DetailsAskItemPage(
-                                  key: key,
-                                  IsStore:  IsStore,
-                                  role:role,
-                                  idUSer:idUSer,
-                                  coreMainModel: coreMainModel,
-                                  index: index,
-                                  userAppMain:userAppMain,
-                                  token: token,
-                                  imagePath: imagePath,
-                                  gSpecialLocalDataProvider: gSpecialLocalDataProvider,
-                                  titleValueProperty:titleValueProperty,
-                                  titleDepartment: titleDepartment,
-                                  titleCategory: titleCategory,
+                              URlAvataOwner.isNotEmpty?
+                              Image.network(
+                                //userApp.urlImageAvatar!['filename'].toString()
+                                // '$imageload${"thumbnail"+cart.userApp.urlImageAvatar!['filename'].toString()}',
+                                '$imageload${URlAvataOwner.toString()}',
+                                loadingBuilder: (BuildContext context, Widget child,
+                                    ImageChunkEvent? loadingProgress) {
+                                  if (loadingProgress == null) {
+                                    return child;
+                                  }
+                                  return Center(
+                                    child: CircularProgressIndicator(
+                                      value: loadingProgress.expectedTotalBytes != null
+                                          ? loadingProgress.cumulativeBytesLoaded /
+                                          loadingProgress.expectedTotalBytes!
+                                          : null,
+                                    ),
+                                  );
+                                },
+                                fit: BoxFit.fitHeight,
+                                errorBuilder: (context, exception, stackTrack) => Icon(
+                                  Icons.error,
+                                  size: 32,
                                 ),
-                              ));
-                            },
-                            child: Container(width: 50,child:  Row(
-                              mainAxisAlignment: MainAxisAlignment.end,
-                              children: [
-                                Icon(Icons.expand),
-                                // Padding(
-                                //   padding: const EdgeInsets.symmetric(horizontal: 8.0),
-                                //   child: Text('التفاصيل'),
-                                // ),
-                              ],
-                            ),),
-                          )
+                                height: 32,
+                                width: 32,
+                                // loadingBuilder: (context, exception, stackTrack) => CircularProgressIndicator(),
+                                headers: {
+                                  'Content-Type': 'application/json; charset=UTF-8',
+                                  'x-auth-token': token.toString(),
+                                },
 
-                          ,
-                        ],
-                      ),
-                      SizedBox(height: 10),
-                      Padding(
-                        padding: const EdgeInsets.only(right: 16.0,left: 16),
-                        child:
-                        ExpandableText(text:
-                        coreMainModel.Title.toString(),
-                        //"احتاج الى مساعدة في اصلاح سيارتي,احتاج الى مساعدة في اصلاح سيارتي,احتاج الى مساعدة في اصلاح سيارتي,احتاج الى مساعدة في اصلاح سيارتي,احتاج الى مساعدة في اصلاح سيارتي,احتاج الى مساعدة في اصلاح سيارتي,احتاج الى مساعدة في اصلاح سيارتي"
-                           ),
 
-                      ),
-                      SizedBox(height: 10),
-                      coreMainModel.ListMedia!.length>0?
-                      ImageCarousel(
-                          coreMainModelFormData: coreMainModel
-                      )
-                          :
-                      SizedBox.shrink(),
 
-                    ],
+                              ).image
+                                  :
+                              Image.asset("assets/icons/gallery.png").image ,
+                              child: URlAvataOwner.isEmpty
+                                  ? Icon(Icons.error, size: 32) // Display an icon when image URL is empty
+                                  : null,
+                            ),
+                            SizedBox(width: 10),
+                            Expanded(
+                              child:
+                              Padding(
+                                padding: const EdgeInsets.symmetric(horizontal: 2.0),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      NameOwner,
+                                      textDirection: TextDirection.rtl,
+                                      style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12),
+                                    ),
+                                    SizedBox(height: 4,),
+                                    Text(
+                                      //Fintil.DateFormat.yMMMMEEEEd().format(coreMainModel.DateCreated!)
+                                      formatDate(coreMainModel.DateCreated!.toLocal()) +
+                                          ' | ' + coreMainModel.Index.toString(),
+                                      textDirection: TextDirection.rtl,
+                                      style: TextStyle(color: ColorsConstant.graniteGray2, height: 1.2, fontSize: 11),
+                                    ),
+                                  ],
+                                ),
+                              ) ,
+                              // Column(
+                              //   crossAxisAlignment: CrossAxisAlignment.start,
+                              //   children: [
+                              //     Text(
+                              //       "كرار الحسناوي",
+                              //       style: TextStyle(fontWeight: FontWeight.bold),
+                              //     ),
+                              //     Text(
+                              //       "منذ 3 أيام",
+                              //       style: TextStyle(color: Colors.grey, fontSize: 12),
+                              //     ),
+                              //   ],
+                              // ),
+                            ),
+
+                            checkOwner.checkOwnerByIDForCore(userAppMain,coreMainModel)?
+                          _buildPopupMenu(context)
+                            :
+                            InkWell(
+                              onTap: (){
+                                Navigator.of(context).push(MaterialPageRoute(
+                                  builder: (context) => DetailsAskItemPage(
+                                    key: key,
+                                    IsStore:  IsStore,
+                                    role:role,
+                                    idUSer:idUSer,
+                                    coreMainModel: coreMainModel,
+                                    index: index,
+                                    userAppMain:userAppMain,
+                                    token: token,
+                                    imagePath: imagePath,
+                                    gSpecialLocalDataProvider: gSpecialLocalDataProvider,
+                                    titleValueProperty:titleValueProperty,
+                                    titleDepartment: titleDepartment,
+                                    titleCategory: titleCategory,
+                                  ),
+                                ));
+                              },
+                              child: Container(width: 50,child:  Row(
+                                mainAxisAlignment: MainAxisAlignment.end,
+                                children: [
+                                  Icon(Icons.expand),
+                                  // Padding(
+                                  //   padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                                  //   child: Text('التفاصيل'),
+                                  // ),
+                                ],
+                              ),),
+                            )
+
+                            ,
+                          ],
+                        ),
+                        SizedBox(height: 10),
+                        Padding(
+                          padding: const EdgeInsets.only(right: 16.0,left: 16),
+                          child:
+                          ExpandableText(text:
+                          coreMainModel.Title.toString(),
+                          //"احتاج الى مساعدة في اصلاح سيارتي,احتاج الى مساعدة في اصلاح سيارتي,احتاج الى مساعدة في اصلاح سيارتي,احتاج الى مساعدة في اصلاح سيارتي,احتاج الى مساعدة في اصلاح سيارتي,احتاج الى مساعدة في اصلاح سيارتي,احتاج الى مساعدة في اصلاح سيارتي"
+                             ),
+
+                        ),
+                        SizedBox(height: 10),
+                        coreMainModel.ListMedia!.length>0?
+                        ImageCarousel(
+                            coreMainModelFormData: coreMainModel
+                        )
+                            :
+                        SizedBox.shrink(),
+
+                      ],
+                    ),
                   ),
                 ),
-              ),
-              convMessageModel.id.toString().isNotEmpty?
-              LastReplayMessage(
-                howSay: '${(IsStore==convMessageModel.SenderID.toString() || idUSer==convMessageModel.SenderID.toString() )? "انا : " : "هو : "}',
-                lastReplayText: '${convMessageModel.msg_Content}',)
-                  :
-              SizedBox.shrink(),
-              Divider(),
-              Row(
-                children: [
-                  Expanded(
-                    child:
-                    // ElevatedButton(
-                    //   onPressed: () {
-                    //     ToWhereListOrRoomFromIneerOurOuter(coreMainModel.id.toString());
-                    //   },
-                    //   style: ElevatedButton.styleFrom(
-                    //     backgroundColor: Colors.grey, // Background color
-                    //     foregroundColor: Colors.black, // Text and icon color
-                    //     shape: RoundedRectangleBorder(
-                    //       borderRadius: BorderRadius.circular(8),
-                    //     ),
-                    //     padding: EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                    //   ),
-                    //   child: Row(
-                    //     mainAxisSize: MainAxisSize.min,
-                    //     children: [
-                    //       Icon(Icons.reply),
-                    //       SizedBox(width: 5),
-                    //       Text( '${(IsStore==coreMainModel.StoreId.toString() || idUSer==coreMainModel.UserId.toString() )? "الردود" : "رد"}',),
-                    //     ],
-                    //   ),
-                    // ),
-                      ElevatedButton(
+                convMessageModel.id.toString().isNotEmpty?
+                LastReplayMessage(
+                  howSay: '${(IsStore==convMessageModel.SenderID.toString() || idUSer==convMessageModel.SenderID.toString() )? "انا : " : "هو : "}',
+                  lastReplayText: '${convMessageModel.msg_Content}',)
+                    :
+                SizedBox.shrink(),
+                // Divider(),
+                Row(
+                  children: [
+                    Expanded(
+                      child:
+                      // ElevatedButton(
+                      //   onPressed: () {
+                      //     ToWhereListOrRoomFromIneerOurOuter(coreMainModel.id.toString());
+                      //   },
+                      //   style: ElevatedButton.styleFrom(
+                      //     backgroundColor: Colors.grey, // Background color
+                      //     foregroundColor: Colors.black, // Text and icon color
+                      //     shape: RoundedRectangleBorder(
+                      //       borderRadius: BorderRadius.circular(8),
+                      //     ),
+                      //     padding: EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                      //   ),
+                      //   child: Row(
+                      //     mainAxisSize: MainAxisSize.min,
+                      //     children: [
+                      //       Icon(Icons.reply),
+                      //       SizedBox(width: 5),
+                      //       Text( '${(IsStore==coreMainModel.StoreId.toString() || idUSer==coreMainModel.UserId.toString() )? "الردود" : "رد"}',),
+                      //     ],
+                      //   ),
+                      // ),
+                        ElevatedButton(
 
+                          onPressed: isLoading ? null : () => _handleReplyPress(context),
+                          // onPressed: () {
+                          //   ToWhereListOrRoomFromIneerOurOuter(coreMainModel.id.toString());
+                          // },
+                          style:
+                          // isSelected?
+                          // ElevatedButton.styleFrom(
+                          //   backgroundColor:   Colors.white  ,
+                          //   shape: RoundedRectangleBorder(
+                          //     borderRadius: BorderRadius.circular(10),
+                          //   ),
+                          //   // padding: EdgeInsets.symmetric(horizontal: 8, vertical: 10),
+                          // )
+                          //     :
+                          OutlinedButton.styleFrom(
 
-                        onPressed: () {
-                          ToWhereListOrRoomFromIneerOurOuter(coreMainModel.id.toString());
-                        },
-                        style:
-                        // isSelected?
-                        // ElevatedButton.styleFrom(
-                        //   backgroundColor:   Colors.white  ,
-                        //   shape: RoundedRectangleBorder(
-                        //     borderRadius: BorderRadius.circular(10),
-                        //   ),
-                        //   // padding: EdgeInsets.symmetric(horizontal: 8, vertical: 10),
-                        // )
-                        //     :
-                        OutlinedButton.styleFrom(
-                          backgroundColor:      Color(0xFFF7F7F7),
-                          side: BorderSide(color: Colors.black),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(10),
+                            backgroundColor:      Color(0xFFF7F7F7),
+                            side: BorderSide(color: Colors.black,width: 0.5),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(10),
+
+                            ),
+                              elevation:0
                           ),
-                            elevation:0
-                        ),
-                        child:
-                        // isLoading
-                        //     ? Stack(
-                        //   alignment: AlignmentDirectional.center,
-                        //   children: [
-                        //     Row(
-                        //       mainAxisAlignment: MainAxisAlignment.center,
-                        //       children: [
-                        //         if(isSelected)
-                        //           Icon(
-                        //             Icons.circle,
-                        //             color: Colors.blue,
-                        //             size: 10,
-                        //           ),
-                        //         SizedBox(width: 5),
-                        //         Text(
-                        //           title,
-                        //           style: TextStyle(color: !isSelected ? Colors.black : color, fontSize: 12),
-                        //           textAlign: TextAlign.center,
-                        //         ),
-                        //       ],
-                        //     ),
-                        //     Positioned(
-                        //       child: CircularProgressIndicator(
-                        //         color: Colors.grey,
-                        //         strokeWidth: 1,
-                        //
-                        //       ),
-                        //     ),
-                        //   ],
-                        // )
-                        //     :
-                          Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Icon(Icons.reply),
-                              SizedBox(width: 5),
-                              Text( '${(IsStore==coreMainModel.StoreId.toString() || idUSer==coreMainModel.UserId.toString() )? "الردود" : "رد"}',),
-                            ],
-                          ),
-                      )
-                  ),
-                ],
-              )
-            ],
+                          child:
+                          isLoading
+                              ? CircularProgressIndicator(
+                            color: Colors.black,
+                            strokeWidth: 2,
+                          )
+                              :
+                            Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Icon(Icons.reply,color: Colors.black,),
+                                SizedBox(width: 5),
+                                Text( '${(IsStore==coreMainModel.StoreId.toString() || idUSer==coreMainModel.UserId.toString() )? "الردود" : "رد"}',style: TextStyle(color: Colors.black),),
+                              ],
+                            ),
+                        )
+                    ),
+                  ],
+                )
+              ],
+            ),
           ),
         ),
       ),

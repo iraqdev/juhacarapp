@@ -7,6 +7,7 @@ import 'package:juhacar/FunServices/checkOwner.dart';
 import 'package:juhacar/SocketServices/socket.dart';
 import 'package:juhacar/constants/global_variables.dart';
 import 'package:juhacar/model/juhacarModels/CoreMainModel.dart';
+import 'package:juhacar/pages/aaaMapPage/Add_Ask_juha/AskJuhaItemAI/ExpandableText.dart';
 import 'package:juhacar/pages/aaaMapPage/addpost/MediaOfCore/Vertical_Viewer_Media.dart';
 import 'package:juhacar/pages/aaaMapPage/message/ItemWithListConversations/ItemWithListConversationsPage.dart';
 import 'package:juhacar/pages/aaaMapPage/message/toWhere.dart';
@@ -79,7 +80,7 @@ class ItemForuserTile extends StatelessWidget {
 
       },
       child: Container(
-        height: MediaQuery.of(context).size.height * 0.49,
+        // height: MediaQuery.of(context).size.height * 0.49,
         width: MediaQuery.of(context).size.width * 0.98,
         margin: const EdgeInsets.symmetric(vertical: 10),
         padding: const EdgeInsets.symmetric(horizontal: 8),
@@ -101,6 +102,7 @@ class ItemForuserTile extends StatelessWidget {
             //myUsersApp_Provider.userApp.role.toString(),myUsersApp_Provider.userApp.id.toString(),myUsersApp_Provider.userApp.StoreID.toString(),coreMainModel.UserId.toString(),coreMainModel.StoreId.toString())
             if( checkOwner.checkOwnerByIDForCore(myUsersApp_Provider.userApp,coreMainModel) && coreMainModel.ActionBackOffice.toString() ==  'reject')//
               _buildStatusOfBackOffice(context),
+            SizedBox(height: 8,)
           ],
         ),
       ),
@@ -371,9 +373,14 @@ class ItemForuserTile extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 10),
       alignment: Alignment.centerRight,
-      child: Text(
-        coreMainModel.Title.toString(),
-        style: TextStyle(color: Colors.black, fontSize: 12, fontWeight: FontWeight.bold),
+      child: ExpandableText(
+      text:  coreMainModel.Title.toString(),
+        numberLine: 1,
+        isExpanded: true,
+        color: Colors.black,
+        fontSize: 12,
+        fontWeight: FontWeight.bold
+
       ),
     );
   }

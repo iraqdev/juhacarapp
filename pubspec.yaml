@@ -197,6 +197,10 @@ flutter:
     - assets/
     - assets/images/
     - assets/icons/partapp/
+    - assets/icons/forcartITem/
+    - assets/icons/forcartITem/phonehand.svg
+    - assets/icons/forcartITem/redmesssage3.svg
+    - assets/icons/forcartITem/whatsappnew.svg
     - assets/juhacarimg/juhacarimg.png
     - assets/juhacarimg/
     - assets/toolsbi/

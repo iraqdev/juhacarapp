@@ -235,8 +235,11 @@ class TopItem_Ask_View extends StatelessWidget {
               ],
             ),
             coreMainModel.ListMedia!.length>0?
-            ImageCarousel(
-                coreMainModelFormData: coreMainModel
+            Directionality(
+              textDirection: TextDirection.rtl,
+              child: ImageCarousel(
+                  coreMainModelFormData: coreMainModel
+              ),
             )
                 :
             SizedBox.shrink(),

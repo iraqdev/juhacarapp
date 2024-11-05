@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart' as intelM;
 import 'package:juhacar/constants/global_variables.dart';
 import 'package:juhacar/model/juhacarModels/NotificationModel.dart';
+import 'package:juhacar/pages/aaaMapPage/Add_Ask_juha/AskJuhaItemAI/ExpandableText.dart';
 import 'package:juhacar/pages/aaaMapPage/message/toWhere.dart';
 import 'package:juhacar/provider/GSpecialLocalData_Provider.dart';
 import 'package:juhacar/provider/MyUsersApp_Provider.dart';
@@ -385,9 +386,10 @@ class _NotificationListViewState extends State<NotificationListView> {
                           mainAxisAlignment: MainAxisAlignment.start,
                           crossAxisAlignment: CrossAxisAlignment.end,
                           children: [
-                            Text(
-                              notification.title
+                            ExpandableText(
+                              text:notification.title
                                   .toString(), // Use the notification's title
+                              numberLine: 1,
                               textDirection: TextDirection.rtl,
                             ),
                             Text(

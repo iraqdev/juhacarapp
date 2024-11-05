@@ -326,6 +326,7 @@ globalKeyStatusForm_Provider.setKeyFormStateGK(keyFS.currentState!.validate());
               TextFieldContainerGPT(
                 inputType:'String',
                 maxLines: 1,
+                maxLength: 80,
                 isRequired: true,
                 title: "القسم",isReadOnly: true,controller: _DepartmentSelected,label: "تمم تحديد قسم متجرك وفق بيانات المتجر"
                 ,onTap: (){
@@ -335,7 +336,9 @@ globalKeyStatusForm_Provider.setKeyFormStateGK(keyFS.currentState!.validate());
               //الفرعي Categories
               TextFieldContainerGPT(
                   inputType:'String',
-                  maxLines:  1,  title: "القسم الفرعي",isReadOnly: true,
+                  maxLines:  1,
+                  maxLength: 80,
+                  title: "القسم الفرعي",isReadOnly: true,
                   controller: _CategoriesSelected,
                   label: "القسم الفرعي",
                   isRequired: true,
@@ -409,7 +412,9 @@ globalKeyStatusForm_Provider.setKeyFormStateGK(keyFS.currentState!.validate());
 
               //title core
               TextFieldContainerGPT(
-                  inputType:'String',maxLines:  1,  title: "عنوان الاعلان"
+                  inputType:'String',maxLines:  1,
+                  maxLength: 80,
+                  title: "عنوان الاعلان"
                   ,isReadOnly: true,
                   controller: _CoreTitle,
                   isRequired: true,
@@ -499,7 +504,9 @@ globalKeyStatusForm_Provider.setKeyFormStateGK(keyFS.currentState!.validate());
               //BuildGovermanteWid
               myUsersApp_Provider.userApp.role.toString()=='user'?
               TextFieldContainerGPT(
-                  inputType:'String',maxLines:  1,  title: "المحافظة"
+                  inputType:'String',maxLines:  1,
+                  maxLength: 80,
+                  title: "المحافظة"
                   ,isReadOnly: true,
                   controller: _CoreGovernorate,
                   isRequired: true,
@@ -582,6 +589,7 @@ globalKeyStatusForm_Provider.setKeyFormStateGK(keyFS.currentState!.validate());
               TextFieldContainerGPT(
                   inputType:'String',
                   maxLines:  2,
+                  maxLength: 255,
                   title: "وصف الاعلان",
                   isReadOnly: true,
                   controller: _CoreDescrption,
@@ -640,7 +648,9 @@ globalKeyStatusForm_Provider.setKeyFormStateGK(keyFS.currentState!.validate());
                                   Padding(
                                     padding: const EdgeInsets.all(8.0),
                                     child: TextFieldContainerGPT(
-                                      inputType:'String',maxLines:  2,  title: "وصف الاعلان",
+                                      inputType:'String',maxLines:  2,
+                                      maxLength: 255,
+                                      title: "وصف الاعلان",
                                       isReadOnly: false,
                                       controller: _CoreDescrption,
                                       label: 'وصف الاعلان',
@@ -667,7 +677,8 @@ globalKeyStatusForm_Provider.setKeyFormStateGK(keyFS.currentState!.validate());
               // ),
               //عرض السعر
               TextFieldContainerGPT(
-                  inputType:'String',maxLines:  1,  title: "هل السعر يعرض؟",isReadOnly: true,
+                  inputType:'String',maxLines:  1,  maxLength: 80,
+                  title: "هل السعر يعرض؟",isReadOnly: true,
                   controller: _CoreShowPrice,
                   label: 'عرض السعر',
                   isRequired: true,
@@ -743,7 +754,8 @@ globalKeyStatusForm_Provider.setKeyFormStateGK(keyFS.currentState!.validate());
               //     }),
               coreMainModelFormData.ShowPrice != 'private'?
               TextFieldContainerGPT(
-                  inputType:'String',maxLines:  1,  title: "السعر المطلوب",isReadOnly: true,
+                  inputType:'String',maxLines:  1, maxLength: 80,
+                  title: "السعر المطلوب",isReadOnly: true,
                   controller: _CorePrice,
 
                   label: 'السعر المطلوب',
@@ -803,6 +815,7 @@ globalKeyStatusForm_Provider.setKeyFormStateGK(keyFS.currentState!.validate());
                                     child: TextFieldContainerGPT(
                                       inputType:'number',
                                       maxLines:  1,
+                                      maxLength: 80,
                                       title: "السعر المطلوب",isReadOnly: false,
                                       controller: _CorePrice,
 

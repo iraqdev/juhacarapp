@@ -20,9 +20,11 @@ import 'package:juhacar/model/juhacarModels/StoresModel.dart';
 import 'package:juhacar/model/userapp.dart';
 import 'package:juhacar/pages/aaaMapPage/AddStore/MainCreateMarket.dart';
 import 'package:juhacar/pages/aaaMapPage/AddStoreShort/AddStoreShortMain.dart';
+import 'package:juhacar/pages/aaaMapPage/Add_Ask_juha/AskJuhaItemAI/ExpandableText.dart';
 import 'package:juhacar/pages/aaaMapPage/Add_Ask_juha/AskJuhaItemAI/QuestionCard.dart';
 import 'package:juhacar/pages/aaaMapPage/Add_Ask_juha/AskWid/EmptyListASK.dart';
 import 'package:juhacar/pages/aaaMapPage/Add_Ask_juha/itemAskInSearchResultViwe/Item_Ask_View_widget.dart';
+import 'package:juhacar/pages/aaaMapPage/addpost/AddWidCore/EmptyListCore.dart';
 import 'package:juhacar/pages/aaaMapPage/addpost/MediaOfCore/Vertical_Viewer_Reels.dart';
 import 'package:juhacar/pages/aaaMapPage/profile/EditProfile/EditProfileScreen.dart';
 import 'package:juhacar/pages/aaaMapPage/profile/RegistrationDir/RegistrationPage.dart';
@@ -823,7 +825,7 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
                                         )
                                       : Center(
                                           child:
-                                              EmptyListASK()); // Custom empty list widget
+                                          EmptyListCore()); // Custom empty list widget
                                 }
 
                                 if (index ==
@@ -1557,11 +1559,16 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
                                       .toString(),
                               style: TextStyle(fontWeight: FontWeight.bold)),
                           SizedBox(height: 4),
-                          Text(widget.typeObjectComT == 'store'
+                          ExpandableText(
+                              text:
+                              widget.typeObjectComT == 'store'
                               ? gStoreListManagementPRo
                                   .storesModelOfJuhaProfile.DescriptionStore
                                   .toString()
-                              : ''),
+                              : '',
+                            textDirection: TextDirection.rtl,
+                            color:  ColorsConstant.graniteGray,
+                          ),
                         ],
                       ),
                     ),

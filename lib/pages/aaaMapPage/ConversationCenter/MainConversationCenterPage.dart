@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:juhacar/constants/global_variables.dart';
 import 'package:juhacar/model/userapp.dart';
+import 'package:juhacar/pages/aaaMapPage/Add_Ask_juha/AskJuhaItemAI/ExpandableText.dart';
 import 'package:juhacar/pages/aaaMapPage/message/toWhere.dart';
 import 'package:juhacar/provider/MyUsersApp_Provider.dart';
 import 'package:juhacar/ramiwork/app_constants/image_links_constant.dart';
@@ -337,7 +338,7 @@ String token='';
                               ),
                             ],
                           ),
-                          subtitle: Text(conversationTitle ?? ''),
+                          subtitle: ExpandableText(text:conversationTitle ?? ''),
                           trailing:
                           Column(
                             mainAxisAlignment: MainAxisAlignment.end,
