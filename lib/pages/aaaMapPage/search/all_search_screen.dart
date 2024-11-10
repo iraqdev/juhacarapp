@@ -19,7 +19,7 @@ class _AllSearchScreenState extends State<AllSearchScreen> {
       backgroundColor: Colors.white,
 
       appBar: AppBar(
-        elevation: 0.3,
+        elevation: 0,
         backgroundColor: Colors.white,
         leadingWidth: 100,
         leading:  Container(

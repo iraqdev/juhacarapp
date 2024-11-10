@@ -159,6 +159,7 @@ import GoogleMaps
         controller: _scrollController,
         slivers: <Widget>[
           SliverAppBar(
+            elevation: 0,
             automaticallyImplyLeading: false,
             pinned: true,
             floating: false,

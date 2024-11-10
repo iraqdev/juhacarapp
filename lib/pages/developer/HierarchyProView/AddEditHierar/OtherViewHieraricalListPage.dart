@@ -267,6 +267,7 @@ class DetailPage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text(value.toString()),
+        elevation: 0,
       ),
       body: Center(
         child: Text(value.toString()),

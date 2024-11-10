@@ -86,7 +86,7 @@ class _ListConversationsItemWithPageState  extends State<ListConversationsItemWi
       appBar: AppBar(
         automaticallyImplyLeading: false,
         backgroundColor: Colors.white,
-        elevation: 0.5,
+        elevation: 0,
         actions: [
           const Text(
             "المحادثات",

@@ -33,6 +33,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
       child: Scaffold(
         appBar: AppBar(
           title: Text('تسجيل الحساب'),
+          elevation: 0,
         ),
         body: Padding(
           padding: const EdgeInsets.all(16.0),

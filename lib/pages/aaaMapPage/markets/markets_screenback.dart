@@ -42,7 +42,7 @@ class _MarketsScreenState extends State<markets_screenback> {
       appBar: AppBar(
         automaticallyImplyLeading: false,
         backgroundColor: ColorsConstant.background,
-        elevation: 0.5,
+        elevation: 0,
         actions: [
           const Text(
             "المتاجر",

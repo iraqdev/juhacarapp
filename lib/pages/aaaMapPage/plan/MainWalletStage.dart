@@ -17,6 +17,7 @@ class _MainWalletStageState extends State<MainWalletStage> {
     return Scaffold(
       appBar: AppBar(
         title: Text('الباقات والمحفظة'),
+        elevation: 0,
       ),
       body: SingleChildScrollView(
         child: Column(

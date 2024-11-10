@@ -6,6 +6,7 @@ class AboutAppPage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text('About JuhaCar'),
+        elevation: 0,
       ),
       body: Container(
         padding: EdgeInsets.all(16.0),

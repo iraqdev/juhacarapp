@@ -61,6 +61,7 @@ class _EmailSenderState extends State<EmailSender> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        elevation: 0,
         title: Text('التواصل مع اادرة التطبيق'),
         actions: <Widget>[
           IconButton(

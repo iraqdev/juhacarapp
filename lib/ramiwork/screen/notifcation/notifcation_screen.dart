@@ -33,7 +33,7 @@ class _NotificationScreenState extends State<NotificationScreen>
         child: Scaffold(
             appBar: AppBar(
                 backgroundColor: ColorsConstant.background,
-                elevation: 0.5,
+                elevation: 0,
                 actions: [
                   const Text(
                     "الاشعارات",

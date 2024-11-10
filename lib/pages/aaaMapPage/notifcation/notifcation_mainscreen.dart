@@ -67,7 +67,7 @@ class _NotificationMainScreenState extends State<NotificationMainScreen>
                 appBar: AppBar(
                     automaticallyImplyLeading: false,
                     backgroundColor: ColorsConstant.background,
-                    elevation: 0.5,
+                    elevation: 0,
                     leading:  IconButton(
   onPressed: () {
     Navigator.of(context).pop();

@@ -56,7 +56,7 @@ class _MainSteperADSAddEditState extends State<MainSteperADSAddEdit> {
         appBar: AppBar(
           automaticallyImplyLeading:false,
           backgroundColor: ColorsConstant.background,
-          elevation: 0.5,
+          elevation: 0,
           actions: [
             // PopupMenuButton<String>(
             //   onSelected: (String value) {

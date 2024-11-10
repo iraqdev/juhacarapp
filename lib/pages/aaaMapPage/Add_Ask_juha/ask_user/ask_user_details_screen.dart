@@ -18,7 +18,7 @@ class _AskUserDetailsScreenState extends State<AskUserDetailsScreen> {
       appBar: AppBar(
         automaticallyImplyLeading: false,
         backgroundColor: ColorsConstant.background,
-        elevation: 0.5,
+        elevation: 0,
         actions: [
           const Text(
             "محادثات الزبائن",

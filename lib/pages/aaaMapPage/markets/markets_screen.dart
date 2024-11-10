@@ -85,6 +85,7 @@ class _MarketsScreenState extends State<MarketsScreen> {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
+        elevation: 0,
         backgroundColor: Colors.white,
         title: Text('المتاجر'),
         automaticallyImplyLeading: false,

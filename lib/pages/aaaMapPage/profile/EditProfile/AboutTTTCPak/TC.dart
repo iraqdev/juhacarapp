@@ -9,6 +9,7 @@ class TermCondition extends StatelessWidget {
       backgroundColor: Colors.white,
       appBar: AppBar(
         title: Text('Terms and Conditions'),
+        elevation: 0,
       ),
       body: SingleChildScrollView(
         child: Padding(

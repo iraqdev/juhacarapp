@@ -9,6 +9,7 @@ class PrivacyPolicyScreen extends StatelessWidget {
         backgroundColor: Colors.black,
         appBar: AppBar(
           title: Text('سياسة الخصوصية'),
+          elevation: 0,
         ),
         body: SingleChildScrollView(
           child: Padding(

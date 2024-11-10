@@ -452,6 +452,7 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
           // SliverAppBar with flexible space
           SliverAppBar(
             backgroundColor: Colors.white,
+            elevation: 0,
             leadingWidth: 260,
             leading: Container(
               width: 260,

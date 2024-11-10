@@ -19,7 +19,7 @@ class _AdsMangerScreenState extends State<AdsMangerScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        elevation: 0.5,
+        elevation: 0,
         backgroundColor: Colors.white,
         actions: [
           Container(

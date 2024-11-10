@@ -116,7 +116,7 @@ class _ListuserreelsState extends State<Listuserreels>
       appBar: AppBar(
         automaticallyImplyLeading: false,
         backgroundColor: ColorsConstant.background,
-        elevation: 0.5,
+        elevation: 0,
         actions: [
           const Text(
             " رييلز",

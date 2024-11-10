@@ -379,7 +379,7 @@ class _MyAppState extends State<MyApp>   with WidgetsBindingObserver{
                 return MaterialPageRoute(builder: (context) => TermCondition());
               case '/content':
                 return MaterialPageRoute(builder: (context) {
-                  return Scaffold(backgroundColor: Colors.white, body: AdvanceKeybord());
+                  return Scaffold( backgroundColor: Colors.white, body: AdvanceKeybord());
                 });
               case '/login':
                 // return MaterialPageRoute(builder: (context) => WhatsAppLoginSignup());

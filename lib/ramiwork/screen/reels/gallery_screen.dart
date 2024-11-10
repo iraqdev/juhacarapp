@@ -11,6 +11,7 @@ class GalleryScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text('Gallery'),
+        elevation: 0,
       ),
       body: GridView.count(
         crossAxisCount: 3,

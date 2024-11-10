@@ -11,6 +11,7 @@ class TermCondition extends StatelessWidget {
         backgroundColor: Colors.black,
         appBar: AppBar(
           title: Text('شروط الخدمة'),
+          elevation: 0,
         ),
         body: SingleChildScrollView(
 

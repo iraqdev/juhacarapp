@@ -6,6 +6,7 @@ class PrivacyPolicyScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text('سياسة الخصوصية'),
+        elevation: 0,
       ),
       body: Directionality(
         textDirection: TextDirection.rtl,

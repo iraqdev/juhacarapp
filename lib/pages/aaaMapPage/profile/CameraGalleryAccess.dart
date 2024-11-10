@@ -52,6 +52,7 @@ class _CameraGalleryAccessState extends State<CameraGalleryAccess> {
     return Scaffold(
       appBar: AppBar(
         title: Text('Access Camera & Gallery'),
+        elevation: 0,
       ),
       body: Center(
         child: Column(

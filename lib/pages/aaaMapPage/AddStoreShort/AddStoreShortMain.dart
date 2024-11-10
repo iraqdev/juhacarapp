@@ -799,7 +799,7 @@ globalKeyStatusForm_Provider.setKeyFormStateGK(keyFS.currentState!.validate());
        appBar: AppBar(
          automaticallyImplyLeading: false,
          backgroundColor: ColorsConstant.background,
-         elevation: 0.5,
+         elevation: 0,
          actions: [
            const Text(
              "بيانات متجرك",
