@@ -1,9 +1,9 @@
 
+import 'package:app_badge_plus/app_badge_plus.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_app_badger/flutter_app_badger.dart';
 Future _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   print("Handling a background message: ${message.messageId}");
 }
@@ -88,13 +88,15 @@ class _notifaction_FCMState extends State<notifaction_FCM> {
   @override
   void initState(){
     requestAndRegisterNotification();
-    FlutterAppBadger.removeBadge();
+    // FlutterAppBadger.removeBadge();
+    AppBadgePlus.updateBadge(0);
     FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) {
       PushNotification notification = PushNotification(
         title: message.notification?.title,
         body: message.notification?.body,
       );
-      FlutterAppBadger.removeBadge();
+      // FlutterAppBadger.removeBadge();
+      AppBadgePlus.updateBadge(0);
       /*
        // Navigate into pages, avoiding to open the notification details page over another details page already opened
     MyApp.navigatorKey.currentState?.pushNamedAndRemoveUntil('/notification-page',

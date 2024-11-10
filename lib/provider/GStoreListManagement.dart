@@ -5,6 +5,7 @@ import 'package:juhacar/FunServices/CentralGETStoresWithtypeFilter.dart';
 
 import 'package:juhacar/model/generateMOd/AnyFilterModel.dart';
 import 'package:juhacar/model/generateMOd/searchDynModel.dart';
+import 'package:juhacar/model/juhacarModels/MetaDataModel.dart';
 import 'package:juhacar/model/juhacarModels/StoresModel.dart';
 import 'package:juhacar/model/userapp.dart';
 
@@ -119,7 +120,7 @@ class GStoreListManagement_provider extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> removeItem(BuildContext context,bool haveNoti, int index) async {
+  Future<void> removeStroeFroListStoreByIndex(BuildContext context,bool haveNoti, int index) async {
     CentralGETStoresWithtypeFilter centralGetCOREWithTypeFilter = CentralGETStoresWithtypeFilter();
     await centralGetCOREWithTypeFilter.deleteStoresModel(_localDataStoresModel[index], context);
     if(haveNoti==true){
@@ -129,7 +130,15 @@ class GStoreListManagement_provider extends ChangeNotifier {
     _localDataStoresModel.removeAt(index);
     notifyListeners();
   }
+  Future<void> removeStroeFroListStoreByID(BuildContext context,StoresModel storeModel) async {
+    CentralGETStoresWithtypeFilter centralGetCOREWithTypeFilter = CentralGETStoresWithtypeFilter();
+    await centralGetCOREWithTypeFilter.deleteStoresModel(storeModel, context);
 
+    _localDataStoresModel.removeWhere((test)=>test.id.toString()==storeModel.id.toString());
+
+
+    notifyListeners();
+  }
 
   Future<void> addItem(BuildContext context, StoresModel storesModel) async {
 
@@ -202,10 +211,16 @@ class GStoreListManagement_provider extends ChangeNotifier {
     _isLoading = false;
     notifyListeners();
   }
-  /*
 
-   */
-
+  changeStoreImgForJuhaProfile( Map<String,dynamic> storeImgUrl){
+    this._userOfJuhaProfile.StoreUrlLogo =storeImgUrl;
+    this._storesModelOfJuhaProfile.StroeLogoImg = new MetaDataModel.fromMap(storeImgUrl);
+    notifyListeners();
+  }
+  changeAvataImgForJuhaProfile( Map<String,dynamic> storeImgUrl){
+    this._userOfJuhaProfile.urlImageAvatar =storeImgUrl;
+    notifyListeners();
+  }
 
 
 

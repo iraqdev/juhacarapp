@@ -97,63 +97,42 @@ import 'package:juhacar/FunServices/convertStringToHixInt.dart';
                          width: 64,
                          child:
 
-                         CircleAvatar(
-                           backgroundColor: Colors.white,
-                           radius: 40,
-                           child:
+                         LocListAnyListModel[index].ImageInfo != null ?
 
-
-                           CircleAvatar(
-                             backgroundColor: Color(0xFF282828),
-                             radius: 39,
-
-
-                             // backgroundImage:
-
-                             child:ClipOval(child:
-
-                             LocListAnyListModel[index].ImageInfo != null ?
-
-                             Image.network(
-                               '$imageload${LocListAnyListModel[index].ImageInfo!['filename'].toString()}',
-                               loadingBuilder: (BuildContext context, Widget child,
-                                   ImageChunkEvent? loadingProgress) {
-                                 if (loadingProgress == null) {
-                                   return child;
-                                 }
-                                 return Center(
-                                   child: CircularProgressIndicator(
-                                     value: loadingProgress.expectedTotalBytes != null
-                                         ? loadingProgress.cumulativeBytesLoaded /
-                                         loadingProgress.expectedTotalBytes!
-                                         : null,
-                                   ),
-                                 );
-                               },
-                               fit: BoxFit.scaleDown,
-                               errorBuilder: (context, exception, stackTrack) => Icon(
-                                 Icons.error,
-                                 size: 32,
+                         Image.network(
+                           '$imageload${LocListAnyListModel[index].ImageInfo!['filename'].toString()}',
+                           loadingBuilder: (BuildContext context, Widget child,
+                               ImageChunkEvent? loadingProgress) {
+                             if (loadingProgress == null) {
+                               return child;
+                             }
+                             return Center(
+                               child: CircularProgressIndicator(
+                                 value: loadingProgress.expectedTotalBytes != null
+                                     ? loadingProgress.cumulativeBytesLoaded /
+                                     loadingProgress.expectedTotalBytes!
+                                     : null,
                                ),
-                               height: 40,
-                               width: 40,
-                               // loadingBuilder: (context, exception, stackTrack) => CircularProgressIndicator(),
-                               headers: {
-                                 'Content-Type': 'application/json; charset=UTF-8',
-                                 'x-auth-token':widget.token.toString(),
-                               },
+                             );
+                           },
+                           fit: BoxFit.scaleDown,
+                           errorBuilder: (context, exception, stackTrack) => Icon(
+                             Icons.error,
+                             size: 32,
+                           ),
+                           height: 40,
+                           width: 40,
+                           // loadingBuilder: (context, exception, stackTrack) => CircularProgressIndicator(),
+                           headers: {
+                             'Content-Type': 'application/json; charset=UTF-8',
+                             'x-auth-token':widget.token.toString(),
+                           },
 
 
 
-                             )
-                                 :
-                             Image.asset("assets/juhacarimg/car.png")
-                             )
-                             ,
-                           )
-
-                           ,
                          )
+                             :
+                         Image.asset("assets/juhacarimg/car.png",width: 32,height: 32,color: Colors.black,)
 
 
                      )

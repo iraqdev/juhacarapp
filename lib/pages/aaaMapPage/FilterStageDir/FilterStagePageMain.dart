@@ -284,8 +284,8 @@ class _FilterStagePageMainState extends State<FilterStagePageMain> {
                                                   overflow: TextOverflow.ellipsis,
                                                   maxLines: 1,
                                                   style: const TextStyle(
-                                                    fontWeight: FontWeight.bold,
-                                                    fontSize: 16,
+                                                    // fontWeight: FontWeight.bold,
+                                                    fontSize: 14,
                                                   ),
                                                 ),
                                               ),

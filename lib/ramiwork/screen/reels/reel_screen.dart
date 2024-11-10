@@ -15,7 +15,7 @@ import 'package:juhacar/ramiwork/app_constants/localData.dart';
 import 'package:juhacar/ramiwork/model/reel_video_model.dart';
 import 'package:juhacar/ramiwork/screen/reels/camera_reels_screen.dart';
 import 'package:juhacar/ramiwork/screen/reels/video_reels_player_screen.dart';
-import 'package:share_plus/share_plus.dart';
+// import 'package:share_plus/share_plus.dart';
 
 
 
@@ -409,10 +409,10 @@ class _ReelsMainScreenState extends State<ReelsMainScreen> {
                                             const EdgeInsets.only(bottom: 10),
                                         child: InkWell(
                                           onTap: () {
-                                            Share.share(widget
-                                                .postDetails[index]
-                                                .submission
-                                                .mediaUrl);
+                                            // Share.share(widget
+                                            //     .postDetails[index]
+                                            //     .submission
+                                            //     .mediaUrl);
                                           },
                                           child: Column(
                                             children: [

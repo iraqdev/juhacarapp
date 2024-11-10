@@ -16,7 +16,7 @@ class _SliderWithAdsState extends State<SliderWithAds>
     with SingleTickerProviderStateMixin {
   late AnimationController _animationController;
   late Animation<double> _animation;
-  final CarouselController _carouselController = CarouselController();
+  final  CarouselSliderController _carouselController = CarouselSliderController();
   Timer? _timer; // Declare the timer as a field
   mySliderAnimation() {
     _animation = Tween<double>(begin: 0.2, end: 1).animate(_animationController);

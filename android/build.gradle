@@ -3,6 +3,24 @@ allprojects {
         google()
         mavenCentral()
     }
+
+//    tasks.withType(JavaCompile).configureEach {
+//        options.release.set(17) // Set to 17 to match Kotlin's jvmTarget
+//    }
+
+    tasks.withType(JavaCompile).configureEach {
+        sourceCompatibility = JavaVersion.VERSION_1_8
+        targetCompatibility = JavaVersion.VERSION_1_8
+        javaCompiler = javaToolchains.compilerFor {
+            languageVersion.set(JavaLanguageVersion.of(17)) // Allows dependencies to use Java 17
+        }
+    }
+
+    tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
+        kotlinOptions {
+            jvmTarget = "1.8"
+        }
+    }
 }
 
 rootProject.buildDir = "../build"

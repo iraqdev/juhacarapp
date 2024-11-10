@@ -45,6 +45,8 @@ import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import 'ButtonChangeImageGeneraleProfile.dart';
+
 class JuhaProfilePage extends StatefulWidget {
   final String typeObjectComT;
   final String StoreIdOut;
@@ -62,8 +64,7 @@ class JuhaProfilePage extends StatefulWidget {
 
 class _JuhaProfilePageState extends State<JuhaProfilePage> {
   final PageController _pageController = PageController();
-  GStoreListManagement_provider _gStoreListManagement =
-      GStoreListManagement_provider();
+
   String pageKey = 'coreProfile';
   int _currentPage = 0;
   String token = '';
@@ -72,7 +73,7 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
   bool _isLoading = false;
   late MyUsersApp_Provider myUsersApp_Provider;
 
-  late StoresModel storesModelJuhaProfile;
+  // late StoresModel storesModelJuhaProfile;
   late UserApp userAppJuhaProfile;
   //----
   bool _pinned = true;
@@ -81,7 +82,7 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
   late GCoreMainProvider gCoreMainProvider;
   late ScrollController _mainScrollController;
   late GSpecialLocalDataProvider gSpecialLocalDataProvider;
-
+  late GStoreListManagement_provider _gStoreListManagement;// = GStoreListManagement_provider();
   late GeneralProvider_provider generalProvider;
   Timer? _debounce;
   Color _textColor = Colors.black54;
@@ -89,8 +90,7 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
 
   double sizeSilver = 360;
   bool get _isSliverAppBarExpanded {
-    return _mainScrollController.hasClients &&
-        _mainScrollController.offset > (sizeSilver - kToolbarHeight);
+    return _mainScrollController.hasClients && _mainScrollController.offset > (sizeSilver - kToolbarHeight);
   }
 
   bool lastStatus = true;
@@ -207,8 +207,8 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
     generalProvider =
         Provider.of<GeneralProvider_provider>(context, listen: false);
 
-    gSpecialLocalDataProvider =
-        Provider.of<GSpecialLocalDataProvider>(context, listen: false);
+    gSpecialLocalDataProvider = Provider.of<GSpecialLocalDataProvider>(context, listen: false);
+    _gStoreListManagement = Provider.of<GStoreListManagement_provider>(context, listen: false);
     gCoreMainProvider = Provider.of<GCoreMainProvider>(context, listen: false);
     if (widget.typeObjectComT.toString() == 'store') {
       SearchDynModel sdm = addToTextExpr(
@@ -457,8 +457,9 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
               width: 260,
               child: Row(
                 children: [
-                  YourOwnerOnThisData == true
-                      ? Padding(
+                  (YourOwnerOnThisData == true && !(myUsersApp_Provider.userApp.role == 'developer' || myUsersApp_Provider.userApp.role == 'FullAdmin'))
+                      ?
+                  Padding(
                           padding: const EdgeInsets.all(8.0),
                           child: GestureDetector(
                             onTap: () {
@@ -473,8 +474,9 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
                           ),
                         )
                       : SizedBox.shrink(),
-                  YourOwnerOnThisData == true
-                      ? Padding(
+                  (YourOwnerOnThisData == true && !(myUsersApp_Provider.userApp.role == 'developer' || myUsersApp_Provider.userApp.role == 'FullAdmin'))
+                      ?
+                  Padding(
                           padding: const EdgeInsets.all(8.0),
                           child: GestureDetector(
                             onTap: () {
@@ -498,8 +500,9 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
                         )
                       : SizedBox.shrink(),
 
-                  YourOwnerOnThisData == true
-                      ? Padding(
+                  (YourOwnerOnThisData == true && !(myUsersApp_Provider.userApp.role == 'developer' || myUsersApp_Provider.userApp.role == 'FullAdmin'))
+                      ?
+                  Padding(
                     padding: const EdgeInsets.all(8.0),
                     child: GestureDetector(
                       onTap: () {
@@ -522,148 +525,32 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
                     ),
                   )
                       : SizedBox.shrink(),
+                    (myUsersApp_Provider.userApp.role == 'developer' || myUsersApp_Provider.userApp.role == 'FullAdmin')
+                      ?
+                  Padding(
+                    padding: const EdgeInsets.all(8.0),
+                    child: GestureDetector(
+                      onTap: () {
+                        ShowBottomSheetForBackOffice(context,_gStoreListManagement.storesModelOfJuhaProfile);
+                      },
+                      child: Row(
+                        children: [
+                          Text('ادارة'),
+                          SizedBox(
+                            width: 4,
+                          ),
+                          Container(
+                              height: 28,
+                              width: 28,
+                              child: SvgPicture.asset(
+                                ImageLinksConstant.storePlanIcon,
+                              )),
+                        ],
+                      ),
+                    ),
+                  )
+                      : SizedBox.shrink(),
 
-                  // YourOwnerOnThisData==true?
-                  // Padding(
-                  //   padding: const EdgeInsets.all(8.0),
-                  //   child: GestureDetector(
-                  //     onTap: () {
-                  //
-                  //     },
-                  //     child:
-                  //     Container(  height: 36,
-                  //         width: 36,child: SvgPicture.asset(ImageLinksConstant.msg, color: Colors.black,)),
-                  //
-                  //   ),
-                  // )
-                  //     :
-                  // SizedBox.shrink(),
-                  // YourOwnerOnThisData==true?
-                  // InkWell(
-                  //   onTap: (){
-                  //     Navigator.of(context).pushNamed('/notification-page');
-                  //   },
-                  //   child:
-                  //   Consumer<GSpecialLocalDataProvider>(
-                  //       builder: (context, gSpecialLocalDataProvider, child)
-                  //       {
-                  //         return Container(
-                  //           alignment: Alignment.center,
-                  //           height: 36,
-                  //           width: 36,
-                  //           child: Stack(
-                  //             children: [
-                  //               SvgPicture.asset(ImageLinksConstant.bell,
-                  //                 height: 36,
-                  //                 width: 36,),
-                  //               Positioned(
-                  //                 top: 0,
-                  //                 right: 2,
-                  //                 child: Container(
-                  //                   alignment: Alignment.center,
-                  //                   padding: const EdgeInsets.all(2),
-                  //                   decoration: const BoxDecoration(
-                  //                     color: Colors.red,
-                  //                     shape: BoxShape.circle,
-                  //                   ),
-                  //                   constraints: const BoxConstraints(
-                  //                     minWidth: 16,
-                  //                     minHeight: 16,
-                  //                   ),
-                  //                   child:   Text(
-                  //                     gSpecialLocalDataProvider.listLocalNotificationModel.where((test) => test.status.toString() == 'new')
-                  //                         .toList().length.toString(),
-                  //                     style: TextStyle(
-                  //                       color: Colors.white,
-                  //                       fontWeight: FontWeight.bold,
-                  //                       fontSize: 12,
-                  //                     ),
-                  //                     textAlign: TextAlign.center,
-                  //                   ),
-                  //                 ),
-                  //               ),
-                  //             ],
-                  //           ),
-                  //         );
-                  //       }
-                  //   ),
-                  // )
-                  //     :
-                  // SizedBox.shrink(),
-                  // YourOwnerOnThisData==true?
-                  // GestureDetector(
-                  //   onTap: () {
-                  //     // Your action here, e.g., open a form to add a post/question/reel
-                  //     final marketsProvider =   Provider.of<MarketsProvider>(context, listen: false);
-                  //     switch (marketsProvider.tabbarSelect) {
-                  //       case 0:
-                  //         {
-                  //           CoreMainModel coreMainModel = new CoreMainModel.fromMap(CoreMainModel.staticToJsonID());
-                  //           AddADSFunServicesG(context,1,coreMainModel,false);
-                  //         }
-                  //         break;
-                  //       case 1:
-                  //         {
-                  //           CoreMainModel coreMainModel = new CoreMainModel.fromMap(CoreMainModel.staticToJsonID());
-                  //           coreMainModel.CoreOrAsk='ask';
-                  //           // AddADSFunServicesG(context,1,coreMainModel,false);
-                  //           AddASKFunServicesG(context,1,coreMainModel,false,'select','select','');
-                  //         }
-                  //         break;
-                  //       case 2:
-                  //         {
-                  //           CoreMainModel coreMainModel =  new CoreMainModel.fromMap( CoreMainModel.staticToJsonID());
-                  //           coreMainModel.JustReel = true;
-                  //           AddRLSFunServicesG(context, 1, coreMainModel, false);
-                  //         }
-                  //         break;
-                  //
-                  //     }
-                  //   },
-                  //   child: Consumer<MarketsProvider>(
-                  //     builder: (context, marketsProvider, child) {
-                  //       String buttonText = '';
-                  //       switch (marketsProvider.tabbarSelect) {
-                  //         case 0:
-                  //           buttonText = "اضافة منشور";
-                  //           break;
-                  //         case 1:
-                  //           buttonText = "اضافة سؤال";
-                  //           break;
-                  //         case 2:
-                  //           buttonText = "اضافة رييلز";
-                  //           break;
-                  //         default:
-                  //           buttonText = "اضافة";
-                  //       }
-                  //
-                  //       return Padding(
-                  //         padding: const EdgeInsets.symmetric(horizontal: 8.0),
-                  //         child: Row(
-                  //           children: [
-                  //             Icon(
-                  //               Icons.add,
-                  //               color: ColorsConstant.eerieBlack,
-                  //               size: 30,
-                  //             ),
-                  //             SizedBox(width: 8), // Add some spacing between icon and text
-                  //             Expanded(
-                  //               child: Text(
-                  //                 buttonText,
-                  //                 style: TextStyle(
-                  //                   color: ColorsConstant.eerieBlack,
-                  //                   fontSize: 14,
-                  //                 ),
-                  //               ),
-                  //             ),
-                  //           ],
-                  //         ),
-                  //       );
-                  //     },
-                  //   ),
-                  // )
-                  //     :
-                  // SizedBox.shrink()
                 ],
               ),
             ),
@@ -673,12 +560,11 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
             expandedHeight: sizeSilver, // Custom height
             automaticallyImplyLeading: false,
             actions: [
-              if (!(myUsersApp_Provider.userApp.role == 'developer' ||
-                  myUsersApp_Provider.userApp.role == 'FullAdmin'))
+              // if (!(myUsersApp_Provider.userApp.role == 'developer' ||
+              //     myUsersApp_Provider.userApp.role == 'FullAdmin'))
                 IconButton(
                   onPressed: () {
-                    Provider.of<MarketsProvider>(context, listen: false)
-                        .changeTabbarSelect(0);
+                    Provider.of<MarketsProvider>(context, listen: false).changeTabbarSelect(0);
                     Navigator.pop(context);
                   },
                   icon: Icon(
@@ -1401,73 +1287,47 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Consumer<GStoreListManagement_provider>(
-                    builder: (context, gStoreListManagementPRo, child) {
-                      return CircleAvatar(
-                        radius: 40,
-                        backgroundColor: Colors
-                            .grey, // Placeholder background color before image loads
-                        backgroundImage: NetworkImage(
-                          '$imageload${widget.typeObjectComT == 'store' ? gStoreListManagementPRo.storesModelOfJuhaProfile.StroeLogoImg?.filename.toString() ?? '' : gStoreListManagementPRo.userOfJuhaProfile.urlImageAvatar?['filename'].toString() ?? ''}',
-                          headers: {
-                            'Content-Type': 'application/json; charset=UTF-8',
-                            'x-auth-token': token.toString(),
-                          },
-                        ),
-                        onBackgroundImageError: (exception, stackTrace) {
-                          // Error handling, fallback to an error icon
-                          print('Image load failed: $exception');
-                        },
-                        child: (widget.typeObjectComT == 'store' &&
-                                    gStoreListManagementPRo
-                                            .storesModelOfJuhaProfile
-                                            .StroeLogoImg ==
-                                        null) ||
-                                (widget.typeObjectComT != 'store' &&
-                                    gStoreListManagementPRo
-                                            .userOfJuhaProfile.urlImageAvatar ==
-                                        null)
-                            ? Icon(Icons.person,
-                                size: 40,
-                                color: Colors
-                                    .white) // Default icon if image is null
-                            : null, // If image exists, no need for child content
-                      );
-                    },
-                  ),
-
-                  // CircleAvatar(
-                  //   radius: 40,
-                  //   backgroundImage: Image.network(
-                  //     '$imageload${widget.typeObjectComT == 'store'
-                  //         ? gStoreListManagementPRo.storesModelOfJuhaProfile.StroeLogoImg!.filename.toString()
-                  //         : gStoreListManagementPRo.userOfJuhaProfile.urlImageAvatar!['filename'].toString()}',
-                  //     loadingBuilder: (BuildContext context, Widget child, ImageChunkEvent? loadingProgress) {
-                  //       if (loadingProgress == null) {
-                  //         return child;
-                  //       }
-                  //       return Center(
-                  //         child: CircularProgressIndicator(
-                  //           value: loadingProgress.expectedTotalBytes != null
-                  //               ? loadingProgress.cumulativeBytesLoaded /
-                  //               loadingProgress.expectedTotalBytes!
-                  //               : null,
-                  //         ),
-                  //       );
-                  //     },
-                  //     fit: BoxFit.cover,
-                  //     errorBuilder: (context, exception, stackTrack) => Icon(
-                  //       Icons.error,
-                  //       size: 32,
-                  //     ),
-                  //     height: 80,
-                  //     width: 80,
-                  //     headers: {
-                  //       'Content-Type': 'application/json; charset=UTF-8',
-                  //       'x-auth-token': token.toString(),
-                  //     },
-                  //   ).image,
+                  // Consumer<GStoreListManagement_provider>(
+                  //   builder: (context, gStoreListManagementPRo, child) {
+                  //     return CircleAvatar(
+                  //       radius: 40,
+                  //       backgroundColor: Colors
+                  //           .grey, // Placeholder background color before image loads
+                  //       backgroundImage:
+                  //       NetworkImage(
+                  //         '$imageload${widget.typeObjectComT == 'store' ?
+                  //         gStoreListManagementPRo.storesModelOfJuhaProfile.StroeLogoImg?.filename.toString() ?? ''
+                  //             :
+                  //         gStoreListManagementPRo.userOfJuhaProfile.urlImageAvatar?['filename'].toString() ?? ''}',
+                  //         headers: {
+                  //           'Content-Type': 'application/json; charset=UTF-8',
+                  //           'x-auth-token': token.toString(),
+                  //         },
+                  //       ),
+                  //       onBackgroundImageError: (exception, stackTrace) {
+                  //         // Error handling, fallback to an error icon
+                  //         print('Image load failed: $exception');
+                  //       },
+                  //       child:
+                  //       (widget.typeObjectComT == 'store' &&
+                  //                   gStoreListManagementPRo
+                  //                           .storesModelOfJuhaProfile
+                  //                           .StroeLogoImg ==
+                  //                       null) ||
+                  //               (widget.typeObjectComT != 'store' &&
+                  //                   gStoreListManagementPRo
+                  //                           .userOfJuhaProfile.urlImageAvatar ==
+                  //                       null)
+                  //           ? Icon(Icons.person,
+                  //               size: 40,
+                  //               color: Colors
+                  //                   .white) // Default icon if image is null
+                  //           : null, // If image exists, no need for child content
+                  //     );
+                  //   },
                   // ),
+
+                  ButtonChangeImageGeneraleProfile(statusSilver: true,roleOfProfileJuha: widget.typeObjectComT,yourOwner: YourOwnerOnThisData,),
 
                   SizedBox(width: 16),
                   Expanded(
@@ -1549,15 +1409,33 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
                         mainAxisAlignment: MainAxisAlignment.start,
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(
-                              widget.typeObjectComT == 'store'
-                                  ? gStoreListManagementPRo
-                                      .storesModelOfJuhaProfile.TitleStore
-                                      .toString()
-                                  : gStoreListManagementPRo
-                                      .userOfJuhaProfile.NameUser
-                                      .toString(),
-                              style: TextStyle(fontWeight: FontWeight.bold)),
+                          InkWell(
+                            onTap: YourOwnerOnThisData==true?
+                                () {
+                                 if( widget.typeObjectComT == 'store'){
+                                   StoresModel storeModel = StoresModel.fromMap(gSpecialLocalDataProvider.storesModel.toJsonID());
+                                   generalProvider.setViewStoresModelAddEdit(2, storeModel);
+                                   Navigator.of(context).push(MaterialPageRoute(builder: (context) => MainCreateMarket()));
+                                 } else{
+                                   Navigator.of(context).push(MaterialPageRoute(builder: (context)=>  EditProfileScreen()));
+                                 }
+
+
+                                     }
+                                :
+                            null
+
+                            ,
+                            child: Text(
+                                widget.typeObjectComT == 'store'
+                                    ? gStoreListManagementPRo
+                                        .storesModelOfJuhaProfile.TitleStore
+                                        .toString()
+                                    : gStoreListManagementPRo
+                                        .userOfJuhaProfile.NameUser
+                                        .toString(),
+                                style: TextStyle(color :YourOwnerOnThisData==true?Colors.blue:Colors.black ,fontWeight: FontWeight.bold)),
+                          ),
                           SizedBox(height: 4),
                           ExpandableText(
                               text:

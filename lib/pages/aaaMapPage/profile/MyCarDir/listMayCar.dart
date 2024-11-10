@@ -409,7 +409,7 @@ class _ListViewDataMyVehicleModelPageState extends State<ListViewDataMyVehicleMo
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 providerAddEditBufferProvider.myVehicleModel.isBusyForDelete == true && providerAddEditBufferProvider.myVehicleModel.id == myVehicleModel.id
-                    ? Image.asset('assets/loader.gif')
+                    ?SizedBox(width: 50,child: Center(child: CircularProgressIndicator()),)
                     : IconButton(
                   icon: Icon(Icons.delete),
                   onPressed: () {

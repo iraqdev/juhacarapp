@@ -510,7 +510,7 @@ class _ListViewDataSettingSchemaModelPageState extends State<ListViewDataSetting
                 width: 120,
                 child:
                 beginSave==true?
-                Image.asset('assets/loader.gif'):
+                SizedBox(width:50,child: Center(child: CircularProgressIndicator())):
                 ElevatedButton.icon(
                   style: TextButton.styleFrom(
                     padding: EdgeInsets.symmetric(
@@ -699,7 +699,7 @@ class _ListViewDataSettingSchemaModelPageState extends State<ListViewDataSetting
           }
         }, icon: Icon(Icons.arrow_upward_sharp))
         :
-        Image.asset('assets/loader.gif')
+        SizedBox(width:50,child: Center(child: CircularProgressIndicator()))
         ,
         Text(settingSchemaModel.Index.toString(), overflow: TextOverflow.ellipsis, maxLines: 1, softWrap: false),
         beginSave==false?
@@ -733,7 +733,7 @@ class _ListViewDataSettingSchemaModelPageState extends State<ListViewDataSetting
 
         }, icon: Icon(Icons.arrow_downward_outlined))
             :
-        Image.asset('assets/loader.gif'),
+        SizedBox(width:50,child: Center(child: CircularProgressIndicator())),
 
       ],),
     )
@@ -832,7 +832,7 @@ class _ListViewDataSettingSchemaModelPageState extends State<ListViewDataSetting
                   child: Text(settingSchemaModel.SchemaStatus.toString(),style: TextStyle(color:settingSchemaModel.SchemaStatus.toString()=='Hold'?Colors.red: Colors.green,fontWeight: FontWeight.bold,fontSize: 16),),
                 ),
                 providerAddEditBufferProvider.settingSchemaModel.isBusyForDelete == true && providerAddEditBufferProvider.settingSchemaModel.id == settingSchemaModel.id
-                    ? Image.asset('assets/loader.gif')
+                    ? SizedBox(width:50,child: Center(child: CircularProgressIndicator()))
                     :
                 IconButton(
                   icon: Icon(settingSchemaModel.SchemaStatus.toString()=='Hold'?Icons.upload:Icons.download),
@@ -900,7 +900,7 @@ class _ListViewDataSettingSchemaModelPageState extends State<ListViewDataSetting
                         //     :
                         // Padding(
                         //   padding: const EdgeInsets.all(8.0),
-                        //   child: Image.asset('assets/loader.gif'),
+                        //   child:SizedBox(width: 50,child: Center(child: CircularProgressIndicator()),),
                         // )
                             ,
                                 ElevatedButton(
@@ -926,7 +926,7 @@ class _ListViewDataSettingSchemaModelPageState extends State<ListViewDataSetting
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 providerAddEditBufferProvider.settingSchemaModel.isBusyForDelete == true && providerAddEditBufferProvider.settingSchemaModel.id == settingSchemaModel.id
-                    ? Image.asset('assets/loader.gif')
+                    ? SizedBox(width:50,child: Center(child: CircularProgressIndicator()))
                     : IconButton(
                   icon: Icon(Icons.delete),
                   onPressed: () {

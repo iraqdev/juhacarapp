@@ -323,7 +323,7 @@ if(lATitlePropertyForAllAppModeltmp!=null){
           }
         }, icon: Icon(Icons.arrow_upward_sharp))
         :
-        Image.asset('assets/loader.gif')
+       SizedBox(width: 50,child: Center(child: CircularProgressIndicator()),)
         ,
         Text(aTitlePropertyForAllAppModel.Index.toString(), overflow: TextOverflow.ellipsis, maxLines: 1, softWrap: false),
         beginSave==false?
@@ -357,7 +357,7 @@ if(lATitlePropertyForAllAppModeltmp!=null){
 
         }, icon: Icon(Icons.arrow_downward_outlined))
             :
-        Image.asset('assets/loader.gif'),
+       SizedBox(width: 50,child: Center(child: CircularProgressIndicator()),),
 
       ],),
     )
@@ -452,7 +452,7 @@ if(lATitlePropertyForAllAppModeltmp!=null){
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 providerAddEditBufferProvider.aTitlePropertyForAllAppModel.isBusyForDelete == true && providerAddEditBufferProvider.aTitlePropertyForAllAppModel.id == aTitlePropertyForAllAppModel.id
-                    ? Image.asset('assets/loader.gif')
+                    ?SizedBox(width: 50,child: Center(child: CircularProgressIndicator()),)
                     : IconButton(
                   icon: Icon(Icons.delete),
                   onPressed: () {

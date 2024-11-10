@@ -1503,7 +1503,7 @@ class _AddEditMainSubLinkState extends State<AddEditMainSubLink> {
                         }
                       },
                       icon: Icon(Icons.arrow_upward_sharp))
-                  : Image.asset('assets/loader.gif'),
+                  :SizedBox(width: 50,child: Center(child: CircularProgressIndicator()),),
               Text(subLinkModel.Index.toString(),
                   overflow: TextOverflow.ellipsis,
                   maxLines: 1,
@@ -1525,7 +1525,7 @@ class _AddEditMainSubLinkState extends State<AddEditMainSubLink> {
                         }
                       },
                       icon: Icon(Icons.arrow_downward_outlined))
-                  : Image.asset('assets/loader.gif'),
+                  :SizedBox(width: 50,child: Center(child: CircularProgressIndicator()),),
             ],
           ),
         )),
@@ -1574,7 +1574,7 @@ class _AddEditMainSubLinkState extends State<AddEditMainSubLink> {
           children: [
             subLinkModel.isBusyForDelete == true
                 //&& subLinkModel.id == subLinkModel.id
-                ? Image.asset('assets/loader.gif')
+                ?SizedBox(width: 50,child: Center(child: CircularProgressIndicator()),)
                 : IconButton(
                     icon: Icon(Icons.delete),
                     onPressed: () {

@@ -275,7 +275,7 @@
 //             },
 //           )),
 //           DataCell(providerAddEditBufferProvider.userApp.isBusyForDelete == true && providerAddEditBufferProvider.userApp.id == userApp.id
-//               ? Image.asset('assets/loader.gif')
+//               ?SizedBox(width: 50,child: Center(child: CircularProgressIndicator()),)
 //               : IconButton(
 //             icon:const Icon(Icons.delete),
 //             onPressed: () {

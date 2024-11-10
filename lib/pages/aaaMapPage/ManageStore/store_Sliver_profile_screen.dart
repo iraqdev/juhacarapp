@@ -802,8 +802,7 @@ class _ButtonChangeImageStoreState extends State<ButtonChangeImageStore> {
   final GlobalKey<FormState> keyFS = GlobalKey<FormState>();
   late MyUsersApp_Provider myUsersApp_Provider;
   late GSpecialLocalDataProvider gSpecialLocalDataProvider;
-  late StoresModel storeModel =
-      StoresModel.fromMap(StoresModel.staticToJsonID());
+  late StoresModel storeModel =  StoresModel.fromMap(StoresModel.staticToJsonID());
 
   // print(widget.keyFGK.currentState!.validate());
   int AddEditMode = 0;
@@ -831,7 +830,7 @@ class _ButtonChangeImageStoreState extends State<ButtonChangeImageStore> {
             radius: 22,
             backgroundColor: Colors.black.withOpacity(0.5),
             child: editInfo == true
-                ? Image.asset('assets/loader.gif')
+                ?SizedBox(width: 50,child: Center(child: CircularProgressIndicator()),)
                 :
 
             Consumer<GSpecialLocalDataProvider>(
@@ -906,11 +905,7 @@ class _ButtonChangeImageStoreState extends State<ButtonChangeImageStore> {
                     );
                   })
 
-            // _isSliverAppBarExpanded ?
-            //   const Icon(
-            // CupertinoIcons.camera_fill,
-            // color: Colors.white,
-            //   ),
+
             ),
       ),
     );

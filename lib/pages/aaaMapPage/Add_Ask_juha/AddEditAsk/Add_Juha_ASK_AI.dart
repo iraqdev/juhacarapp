@@ -145,7 +145,7 @@ class _Add_Juha_ASK_AIState extends State<Add_Juha_ASK_AI> {
     ListFieldWidget =[];
 
     // Limit the number of fields to 3 by default, but show all if showAllFields is true
-    int maxFieldsToShow = showAllFields ? settingSchemaModel.SchemaDetails!.length : 3;
+    int maxFieldsToShow = showAllFields ? settingSchemaModel.SchemaDetails!.length : 2;
 
     settingSchemaModel.SchemaDetails!.take(maxFieldsToShow).forEach((elementSD) {
 
@@ -718,8 +718,8 @@ globalKeyStatusForm_Provider.setKeyFormStateGK(keyFS.currentState!.validate());
       backgroundColor:Colors.white,
       appBar: AppBar(
         automaticallyImplyLeading: false,
-        backgroundColor: ColorsConstant.background,
-        elevation: 0.5,
+        backgroundColor:Colors.white,
+        elevation: 0.0,
         leading: GestureDetector(onTap:_sendMessageOnWhatsApp,child: Container(width:100,child: Icon(Icons.headset_mic))),
         actions: [
           const Text(
@@ -924,7 +924,7 @@ globalKeyStatusForm_Provider.setKeyFormStateGK(keyFS.currentState!.validate());
               SizedBox(height: 8,),
               ...ListFieldWidget,
 
-              SizedBox(height: 8,),
+              // SizedBox(height: 8,),
               MediaGroupWidget(
                 coreMainModelFromData: coreMainModelFromData,
                 onClear: (CoreMediaTable coreMediaTable) async {
@@ -934,45 +934,50 @@ globalKeyStatusForm_Provider.setKeyFormStateGK(keyFS.currentState!.validate());
                 showImageSourceDialog: showImageSourceDialog, // The function for showing the dialog
               ),
 
-              SizedBox(height: 40,),
+              SizedBox(height: 8,),
               Padding(
-                padding: const EdgeInsets.all(8.0),
-                child:
-                RichText(
-                  textAlign: TextAlign.right,
-                  text: TextSpan(
-                    children: [
-                      TextSpan(
-                        text: 'سيتم توجيه سؤالك إلى ',
-                        style: TextStyle(fontSize: 16, color: Colors.black87),
+                padding: const EdgeInsets.symmetric(horizontal: 10.0),
+                child: Container(
+                  decoration: BoxDecoration(
+                    border: Border.all(color: Colors.red.withOpacity(0.5), width: 0.5),
+                    borderRadius: BorderRadius.circular(8), // Optional: Add rounded corners
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.all(8.0),
+                    child: Directionality(
+                      textDirection: TextDirection.rtl,
+                      child: RichText(
+                        textAlign: TextAlign.right,
+                        text: TextSpan(
+                          children: [
+                            TextSpan(
+                              text: 'سيتم توجيه سؤالك إلى ',
+                              style: TextStyle(fontSize: 16, color: Colors.black87),
+                            ),
+                            TextSpan(
+                              text: 'جميع المتاجر والشركات المتخصصة والخبراء المعنيين',
+                              style: TextStyle(fontSize: 16, color: Colors.black, fontWeight: FontWeight.bold),
+                            ),
+                            TextSpan(
+                              text: '، وستتلقى ',
+                              style: TextStyle(fontSize: 16, color: Colors.black87),
+                            ),
+                            TextSpan(
+                              text: 'إشعارًا فور تجاوب أحدهم',
+                              style: TextStyle(fontSize: 16, color: Colors.black, fontWeight: FontWeight.bold),
+                            ),
+                            TextSpan(
+                              text: ' مع استفسارك لضمان وصول الإجابة بأسرع وقت ممكن.',
+                              style: TextStyle(fontSize: 16, color: Colors.black87),
+                            ),
+                          ],
+                        ),
                       ),
-                      TextSpan(
-                        text: 'جميع المتاجر والشركات المتخصصة والخبراء المعنيين',
-                        style: TextStyle(fontSize: 16, color: Colors.black, fontWeight: FontWeight.bold),
-                      ),
-                      TextSpan(
-                        text: '، وستتلقى ',
-                        style: TextStyle(fontSize: 16, color: Colors.black87),
-                      ),
-                      TextSpan(
-                        text: 'إشعارًا فور تجاوب أحدهم',
-                        style: TextStyle(fontSize: 16, color: Colors.black, fontWeight: FontWeight.bold),
-                      ),
-                      TextSpan(
-                        text: ' مع استفسارك لضمان وصول الإجابة بأسرع وقت ممكن.',
-                        style: TextStyle(fontSize: 16, color: Colors.black87),
-                      ),
-                    ],
+                    ),
                   ),
                 ),
-
-                // Text(
-                //   'سيتم توجيه سؤالك إلى جميع المتاجر والشركات المتخصصة والخبراء المعنيين، وستتلقى إشعارًا فور تجاوب أحدهم مع استفسارك لضمان وصول الإجابة بأسرع وقت ممكن.',
-                //   textAlign: TextAlign.right,
-                //   style: TextStyle(fontSize: 16, color: Colors.black87, fontWeight: FontWeight.bold),
-                // ),
               ),
-              SizedBox(height: 40,),
+              SizedBox(height: 8,),
               GestureDetector(
 
                 onTap: (){

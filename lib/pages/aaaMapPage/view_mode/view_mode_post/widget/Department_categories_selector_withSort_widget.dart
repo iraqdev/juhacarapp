@@ -88,7 +88,7 @@ class CategoriesSelectorWithSort extends StatelessWidget {
                             child: Container(
                               margin: const EdgeInsets.only(left: 10),
                               alignment: Alignment.center,
-                              width: listDepartment[index].DepartmentAr.toString().length*8,
+                              // width: listDepartment[index].DepartmentAr.toString().length*8,
                               height: 36,
                               decoration: BoxDecoration(
                                   border: Border.all(
@@ -98,10 +98,13 @@ class CategoriesSelectorWithSort extends StatelessWidget {
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 crossAxisAlignment: CrossAxisAlignment.center,
                                 children: [
-                                  Text(
-                                    listDepartment[index].DepartmentAr.toString(),
-                                    style: TextStyle(
-                                        color: ColorsConstant.myBlack2, fontSize: 10),
+                                  Padding(
+                                    padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                                    child: Text(
+                                      listDepartment[index].DepartmentAr.toString(),
+                                      style: TextStyle(
+                                          color: ColorsConstant.myBlack2, fontSize: 14),
+                                    ),
                                   ),
                                 ],
                               ),
@@ -144,7 +147,7 @@ class CategoriesSelectorWithSort extends StatelessWidget {
                             child: Container(
                               margin: const EdgeInsets.only(left: 10),
                               alignment: Alignment.center,
-                              width: filterProvider.listCategoriesAvailable[index].CategoriesAr.toString().length*8,
+                              // width: filterProvider.listCategoriesAvailable[index].CategoriesAr.toString().length*8,
                               height: 36,
                               decoration: BoxDecoration(
                                   border: Border.all(
@@ -154,10 +157,13 @@ class CategoriesSelectorWithSort extends StatelessWidget {
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 crossAxisAlignment: CrossAxisAlignment.center,
                                 children: [
-                                  Text(
-                                    filterProvider.listCategoriesAvailable[index].CategoriesAr.toString(),
-                                    style: TextStyle(
-                                        color: ColorsConstant.myBlack2, fontSize: 12),
+                                  Padding(
+                                    padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                                    child: Text(
+                                      filterProvider.listCategoriesAvailable[index].CategoriesAr.toString(),
+                                      style: TextStyle(
+                                          color: ColorsConstant.myBlack2, fontSize: 14),
+                                    ),
                                   ),
                                 ],
                               ),

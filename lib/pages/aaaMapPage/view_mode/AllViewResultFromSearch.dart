@@ -245,6 +245,8 @@ class _AllViewResultFromSearchState extends State<AllViewResultFromSearch> {
       CustomScrollView(
         controller: _scrollController,
         slivers: <Widget>[
+
+          //AppBar Icon fillter iraq search
           SliverToBoxAdapter(
             child: Column(
               children: [
@@ -258,9 +260,11 @@ class _AllViewResultFromSearchState extends State<AllViewResultFromSearch> {
 
           ),
 
-            words_filterselector(pageKey: pageKey,),
+          //Selected Filter we selected
+          words_filterselector(pageKey: pageKey,),
 
 
+          //Sort + Department + Category Available
           SliverToBoxAdapter(
             child: Column(
               children: [
@@ -277,6 +281,7 @@ class _AllViewResultFromSearchState extends State<AllViewResultFromSearch> {
 
           ),
 
+          //Reels
           SliverToBoxAdapter(
             child: Consumer<FilterProvider>(
               builder: (context, filterProviderP, child) {
@@ -512,7 +517,7 @@ class _ButtonChangeImageStoreState extends State<ButtonChangeImageStore> {
             radius: 22,
             backgroundColor: Colors.black.withOpacity(0.5),
             child: editInfo == true
-                ? Image.asset('assets/loader.gif')
+                ?SizedBox(width: 50,child: Center(child: CircularProgressIndicator()),)
                 :
 
             Consumer<GSpecialLocalDataProvider>(

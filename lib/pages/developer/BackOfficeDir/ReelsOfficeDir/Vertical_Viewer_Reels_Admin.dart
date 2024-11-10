@@ -27,7 +27,6 @@ import 'package:juhacar/provider/SelectedIndexCoreToReviweProvider.dart';
 import 'package:juhacar/ramiwork/app_constants/image_links_constant.dart';
 import 'package:juhacar/widgets/MyStrokeText.dart';
 import 'package:provider/provider.dart';
-import 'package:share_plus/share_plus.dart';
 import 'package:shimmer/shimmer.dart';
 
 class Vertical_Viewer_Reels_Admin extends StatefulWidget {

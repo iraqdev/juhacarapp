@@ -287,7 +287,7 @@ class _MainAddEditSettingSchemaModelPageState extends State<MainAddEditSettingSc
                   }
                 }, icon: Icon(Icons.arrow_upward_sharp))
                     :
-                Image.asset('assets/loader.gif')
+                SizedBox(width:50,child: Center(child: CircularProgressIndicator()))
                 ,
                 Text(settingSchemaDetailsModel.Index.toString(), overflow: TextOverflow.ellipsis, maxLines: 1, softWrap: false),
                 beginSave==false?
@@ -321,7 +321,7 @@ class _MainAddEditSettingSchemaModelPageState extends State<MainAddEditSettingSc
 
                 }, icon: Icon(Icons.arrow_downward_outlined))
                     :
-                Image.asset('assets/loader.gif'),
+               SizedBox(width: 50,child: Center(child: CircularProgressIndicator()),),
 
               ],),
             )

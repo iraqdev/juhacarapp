@@ -224,7 +224,7 @@
 //                 //     padding: const EdgeInsets.symmetric(
 //                 //         vertical: 8.0, horizontal: 2),
 //                 //     child: beginSave == true
-//                 //         ? Image.asset('assets/loader.gif')
+//                 //         ?SizedBox(width: 50,child: Center(child: CircularProgressIndicator()),)
 //                 //         : rowAction()),
 //
 //                 // MypathOfModelForm()

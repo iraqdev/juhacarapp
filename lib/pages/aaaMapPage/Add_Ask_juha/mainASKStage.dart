@@ -195,6 +195,7 @@ class _MainAskStageCreateAndListViewState extends State<MainAskStageCreateAndLis
             floating: false,
             expandedHeight: sizeSilver,
 
+            elevation: 0,
             backgroundColor: Colors.white,
             centerTitle: true,
             title:Text('اسال جحا'),

@@ -39,7 +39,7 @@ class _ImagesSliderReviewerState extends State<ImagesSliderReviewer> {
 
   int _current = 0;
   PageController pageViewController = PageController();
-  final CarouselController _controller = CarouselController();
+  final CarouselSliderController _controller = CarouselSliderController();
 
   List<CoreMediaTable> images = [];
 

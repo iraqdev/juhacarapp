@@ -412,7 +412,7 @@ class _PageViewExampleState extends State<PageViewExample>
                   textDirection: TextDirection.rtl,
                   style: TextStyle(color: Colors.white, fontSize: 20),
                 ):
-                Image.asset('assets/loader.gif')
+               SizedBox(width: 50,child: Center(child: CircularProgressIndicator()),)
                 ,
               ),
             ))
@@ -456,7 +456,7 @@ class _PageViewExampleState extends State<PageViewExample>
               textDirection: TextDirection.rtl,
               style: TextStyle(color: Colors.white, fontSize: 20),
             ):
-            Image.asset('assets/loader.gif')
+            SizedBox(width:50,child: Center(child: CircularProgressIndicator()))
             ,
           ),
         ),
@@ -492,7 +492,7 @@ class _PageViewExampleState extends State<PageViewExample>
               textDirection: TextDirection.rtl,
               style: TextStyle(color: Colors.white, fontSize: 20),
             ):
-            Image.asset('assets/loader.gif')
+            SizedBox(width:50,child: Center(child: CircularProgressIndicator()))
             ,
           ),
         ),

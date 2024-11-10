@@ -12,16 +12,23 @@ import 'package:juhacar/pages/aaaMapPage/addpost/MediaOfCore/AddAds_video_reels_
  import 'package:panorama_viewer/panorama_viewer.dart';
 
 import 'Vertical_Viewer_Media.dart';
-class ListViewMedia extends StatefulWidget {
-  final  CoreMainModel coreMainModelFormData ;
-  final Function onClear;
-  final int  length_media;
+ class ListViewMedia extends StatefulWidget {
+   final CoreMainModel coreMainModelFormData;
+   final Function onClear;
+   final int length_media;
+   final Widget? additionalWidget; // Optional widget parameter
 
-  const ListViewMedia({Key? key, required this.coreMainModelFormData, required this.onClear,   this.length_media=7}) : super(key: key);
+   const ListViewMedia({
+     Key? key,
+     required this.coreMainModelFormData,
+     required this.onClear,
+     this.length_media = 7,
+     this.additionalWidget, // Initialize here
+   }) : super(key: key);
 
-  @override
-  State<ListViewMedia> createState() => _ListViewMediaState();
-}
+   @override
+   State<ListViewMedia> createState() => _ListViewMediaState();
+ }
 
 class _ListViewMediaState extends State<ListViewMedia> {
 
@@ -89,9 +96,13 @@ class _ListViewMediaState extends State<ListViewMedia> {
                       shrinkWrap: false,
                       reverse: true,
                       controller: _scrollController,
-                      itemCount: widget.coreMainModelFormData.ListMedia!.length,
+                      itemCount:widget.additionalWidget !=null? widget.coreMainModelFormData.ListMedia!.length+1:widget.coreMainModelFormData.ListMedia!.length,
                       scrollDirection: Axis.horizontal,
-                        itemBuilder: (context, index) {
+                        itemBuilder: (context, indexData) {
+                        int index =widget.additionalWidget !=null? indexData-1:indexData;
+                        if(widget.additionalWidget !=null && indexData==0){
+                          return widget.additionalWidget;
+                        }
                              return  Stack(
                                children: [
                                   ViewerWidget(widget.coreMainModelFormData.ListMedia![index]),
@@ -158,12 +169,12 @@ class _ListViewMediaState extends State<ListViewMedia> {
              ],
            ),
          ),
-         Container(
-           alignment: Alignment.centerRight,
-           margin: const EdgeInsets.symmetric(horizontal: 20),
-           child: Text("الملفات :  ${widget.coreMainModelFormData.ListMedia!.length}/${widget.length_media}",
-               style: TextStyle(color: ColorsConstant.graniteGray)),
-         )
+         // Container(
+         //   alignment: Alignment.centerRight,
+         //   margin: const EdgeInsets.symmetric(horizontal: 20),
+         //   child: Text("الملفات :  ${widget.coreMainModelFormData.ListMedia!.length}/${widget.length_media}",
+         //       style: TextStyle(color: ColorsConstant.graniteGray)),
+         // )
        ],
      );
    }

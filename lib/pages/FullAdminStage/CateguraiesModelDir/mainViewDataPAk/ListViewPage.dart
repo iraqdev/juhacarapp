@@ -303,7 +303,7 @@ if(lSettingCategoriesModeltmp!=null){
           }
         }, icon: Icon(Icons.arrow_upward_sharp))
         :
-        Image.asset('assets/loader.gif')
+       SizedBox(width: 50,child: Center(child: CircularProgressIndicator()),)
         ,
         Text(settingCategoriesModel.Index.toString(), overflow: TextOverflow.ellipsis, maxLines: 1, softWrap: false),
         beginSave==false?
@@ -337,7 +337,7 @@ if(lSettingCategoriesModeltmp!=null){
 
         }, icon: Icon(Icons.arrow_downward_outlined))
             :
-        Image.asset('assets/loader.gif'),
+       SizedBox(width: 50,child: Center(child: CircularProgressIndicator()),),
 
       ],),
     )
@@ -420,7 +420,7 @@ if(lSettingCategoriesModeltmp!=null){
                   child: Text(settingCategoriesModel.CategoriesStatus.toString(),style: TextStyle(color:settingCategoriesModel.CategoriesStatus.toString()=='Hold'?Colors.red: Colors.green,fontWeight: FontWeight.bold,fontSize: 16),),
                 ),
                 providerAddEditBufferProvider.settingCategoriesModel.isBusyForDelete == true && providerAddEditBufferProvider.settingCategoriesModel.id == settingCategoriesModel.id
-                    ? Image.asset('assets/loader.gif')
+                    ?SizedBox(width: 50,child: Center(child: CircularProgressIndicator()),)
                     :
                 IconButton(
                   icon: Icon(settingCategoriesModel.CategoriesStatus.toString()=='Hold'?Icons.upload:Icons.download),
@@ -488,7 +488,7 @@ if(lSettingCategoriesModeltmp!=null){
                         //     :
                         // Padding(
                         //   padding: const EdgeInsets.all(8.0),
-                        //   child: Image.asset('assets/loader.gif'),
+                        //   child:SizedBox(width: 50,child: Center(child: CircularProgressIndicator()),),
                         // )
                             ,
                                 ElevatedButton(
@@ -527,7 +527,7 @@ if(lSettingCategoriesModeltmp!=null){
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 providerAddEditBufferProvider.settingCategoriesModel.isBusyForDelete == true && providerAddEditBufferProvider.settingCategoriesModel.id == settingCategoriesModel.id
-                    ? Image.asset('assets/loader.gif')
+                    ?SizedBox(width: 50,child: Center(child: CircularProgressIndicator()),)
                     : IconButton(
                   icon: Icon(Icons.delete),
                   onPressed: () {

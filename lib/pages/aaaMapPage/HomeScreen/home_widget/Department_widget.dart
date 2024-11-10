@@ -58,27 +58,27 @@ class Department extends StatelessWidget {
       Color(0xFF050505), // Yellow
     ];
 
-    // Function to interpolate between two colors
-    Color interpolateColor(Color a, Color c, double t) {
-      int r = (a.red + (c.red - a.red) * t).round();
-      int g = (a.green + (c.green - a.green) * t).round();
-      int b = (a.blue + (c.blue - a.blue) * t).round();
-      return Color.fromARGB(255, r, g, b);
-    }
+    // // Function to interpolate between two colors
+    // Color interpolateColor(Color a, Color c, double t) {
+    //   int r = (a.red + (c.red - a.red) * t).round();
+    //   int g = (a.green + (c.green - a.green) * t).round();
+    //   int b = (a.blue + (c.blue - a.blue) * t).round();
+    //   return Color.fromARGB(255, r, g, b);
+    // }
 
-    // Function to get a color from the transition list based on index
-    Color getColorFromIndex(int index, int maxIndex) {
-      int segmentLength = (maxIndex / (transitionColors.length - 1)).floor();
-      int segmentIndex = index ~/ segmentLength;
-      double t = (index % segmentLength) / segmentLength.toDouble();
-      if (segmentIndex >= transitionColors.length - 1) {
-        return transitionColors.last;
-      }
-      return interpolateColor(transitionColors[segmentIndex], transitionColors[segmentIndex + 1], t);
-    }
+    // // Function to get a color from the transition list based on index
+    // Color getColorFromIndex(int index, int maxIndex) {
+    //   int segmentLength = (maxIndex / (transitionColors.length - 1)).floor();
+    //   int segmentIndex = index ~/ segmentLength;
+    //   double t = (index % segmentLength) / segmentLength.toDouble();
+    //   if (segmentIndex >= transitionColors.length - 1) {
+    //     return transitionColors.last;
+    //   }
+    //   return interpolateColor(transitionColors[segmentIndex], transitionColors[segmentIndex + 1], t);
+    // }
     final  gSpecialLocalDataProvider = Provider.of<GSpecialLocalDataProvider>(context, listen: false);
     gSpecialLocalDataProvider.ListSettingDepartmentModel.reversed.forEachIndexed((indexD, department) {
-      Color dynamicColor = getColorFromIndex(indexD,  gSpecialLocalDataProvider.ListSettingDepartmentModel.length - 1);
+      Color dynamicColor =Colors.black;// getColorFromIndex(indexD,  gSpecialLocalDataProvider.ListSettingDepartmentModel.length - 1);
 
       if(indexD==0){
         listWD.add(

@@ -230,7 +230,7 @@ class GConversationsProvider extends ChangeNotifier {
   void _sortConversations() {
     _listLocalConversationsModel.sort((a, b) {
       if (a.pinned == b.pinned) {
-        return a.Index!.compareTo(b.Index!);
+        return b.Index!.compareTo(a.Index!);
       }
       return b.pinned! ? 1 : -1;
     });

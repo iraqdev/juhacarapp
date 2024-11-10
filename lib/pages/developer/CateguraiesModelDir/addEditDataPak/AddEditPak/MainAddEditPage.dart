@@ -162,7 +162,7 @@ class _MainAddEditSettingCategoriesModelPageState extends State<MainAddEditSetti
 
             SizedBox(height: defaultPadding),
             beginSave==true
-                ?Image.asset('assets/loader.gif')
+                ?SizedBox(width:50,child: Center(child: CircularProgressIndicator()))
                 :rowAction()
           ],
         ),

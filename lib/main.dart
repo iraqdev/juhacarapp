@@ -3,12 +3,12 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:ui';
+import 'package:app_badge_plus/app_badge_plus.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_app_badger/flutter_app_badger.dart';
 import 'package:juhacar/MyConfigFCM/NotificationApi.dart';
 import 'package:juhacar/constants/global_variables.dart';
 import 'package:juhacar/pages/aaaMapPage/Add_Ask_juha/AddEditAsk/Add_Juha_ASK_AI.dart';
@@ -244,15 +244,16 @@ class _MyAppState extends State<MyApp>   with WidgetsBindingObserver{
     WidgetsBinding.instance.addObserver(this);
     print('b 3');
     notificationHandler();
-    FlutterAppBadger.removeBadge();
-
+    // FlutterAppBadger.removeBadge();
+    AppBadgePlus.updateBadge(0);
   }
 
 
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
-    FlutterAppBadger.removeBadge();
+    // FlutterAppBadger.removeBadge();
+    AppBadgePlus.updateBadge(0);
     print('b 2');
     super.dispose();
   }
@@ -274,7 +275,8 @@ class _MyAppState extends State<MyApp>   with WidgetsBindingObserver{
           }
         });
         print('try clear');
-        FlutterAppBadger.removeBadge();
+        // FlutterAppBadger.removeBadge();
+        AppBadgePlus.updateBadge(0);
         NotificationApi.clearAlNotiBadge();
 
 

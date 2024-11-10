@@ -1,4 +1,5 @@
 import 'package:carousel_slider/carousel_slider.dart';
+import 'package:carousel_slider/carousel_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:juhacar/constants/global_variables.dart';
 import 'package:juhacar/model/juhacarModels/CoreMainModel.dart';
@@ -39,7 +40,7 @@ class _ImagesSliderReviewerState extends State<ImagesSliderReviewer> {
 
   int _current = 0;
   PageController pageViewController = PageController();
-  final CarouselController _controller = CarouselController();
+  final CarouselSliderController _controller = CarouselSliderController();
 
   List<CoreMediaTable> images = [];
   //   'https://imageio.forbes.com/specials-images/imageserve/5d35eacaf1176b0008974b54/2020-Chevrolet-Corvette-Stingray/0x0.jpg?format=jpg&crop=4560,2565,x790,y784,safe&width=960',
@@ -86,14 +87,13 @@ class _ImagesSliderReviewerState extends State<ImagesSliderReviewer> {
         child: Stack(
         children: [
           CarouselSlider.builder(
-
-            itemCount:images.length,// images.length,
-            carouselController: _controller,
+            itemCount: images.length,
+            carouselController: _controller, // Assign CarouselSliderController instance here
             options: CarouselOptions(
               autoPlay: true,
-              aspectRatio:  1,//images[_current].aspectRatio!
+              aspectRatio: 1,
               viewportFraction: 1,
-              height: MediaQuery.of(context).size.height * 0.20,
+              height: MediaQuery.of(context).size.height * 0.40,
               enlargeCenterPage: false,
               autoPlayAnimationDuration: const Duration(seconds: 2),
               autoPlayInterval: const Duration(seconds: 4),
@@ -106,21 +106,34 @@ class _ImagesSliderReviewerState extends State<ImagesSliderReviewer> {
               scrollPhysics: const BouncingScrollPhysics(),
             ),
             itemBuilder: (context, index, realIdx) {
-              return
-                ViewerWidget(images[index]);
-              //   images[index].AddEditMode==1?
-              //   Image.file(
-              //     images[index].photoF!,
-              //     fit: BoxFit.cover,
-              //   )
-              //       :
-              //
-              //   Image.network(
-              //   images[index].MediaPath!.filename.toString(),
-              //   fit: BoxFit.cover,
-              // );
+              return ViewerWidget(images[index]);
             },
           ),
+          // CarouselSlider.builder(
+          //
+          //   itemCount:images.length,// images.length,
+          //   carouselController: _controller,
+          //   options: CarouselOptions(
+          //     autoPlay: true,
+          //     aspectRatio:  1,//images[_current].aspectRatio!
+          //     viewportFraction: 1,
+          //     height: MediaQuery.of(context).size.height * 0.20,
+          //     enlargeCenterPage: false,
+          //     autoPlayAnimationDuration: const Duration(seconds: 2),
+          //     autoPlayInterval: const Duration(seconds: 4),
+          //     autoPlayCurve: Curves.easeInOutSine,
+          //     onPageChanged: (index, reason) {
+          //       setState(() {
+          //         _current = index;
+          //       });
+          //     },
+          //     scrollPhysics: const BouncingScrollPhysics(),
+          //   ),
+          //   itemBuilder: (context, index, realIdx) {
+          //     return
+          //       ViewerWidget(images[index]);
+          //   },
+          // ),
           Positioned(
               top:10,
               right:10,

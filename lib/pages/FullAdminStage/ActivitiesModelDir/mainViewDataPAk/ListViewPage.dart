@@ -298,7 +298,7 @@ if(lSettingActivitiesModeltmp!=null){
           }
         }, icon: Icon(Icons.arrow_upward_sharp))
         :
-        Image.asset('assets/loader.gif')
+       SizedBox(width: 50,child: Center(child: CircularProgressIndicator()),)
         ,
         Text(settingActivitiesModel.Index.toString(), overflow: TextOverflow.ellipsis, maxLines: 1, softWrap: false),
         beginSave==false?
@@ -332,7 +332,7 @@ if(lSettingActivitiesModeltmp!=null){
 
         }, icon: Icon(Icons.arrow_downward_outlined))
             :
-        Image.asset('assets/loader.gif'),
+       SizedBox(width: 50,child: Center(child: CircularProgressIndicator()),),
 
       ],),
     )
@@ -371,7 +371,7 @@ if(lSettingActivitiesModeltmp!=null){
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 providerAddEditBufferProvider.settingActivitiesModel.isBusyForDelete == true && providerAddEditBufferProvider.settingActivitiesModel.id == settingActivitiesModel.id
-                    ? Image.asset('assets/loader.gif')
+                    ?SizedBox(width: 50,child: Center(child: CircularProgressIndicator()),)
                     : IconButton(
                   icon: Icon(Icons.delete),
                   onPressed: () {

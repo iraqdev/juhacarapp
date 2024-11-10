@@ -80,12 +80,12 @@ class words_filterselector extends StatelessWidget {
                               } else {
                                 textTitle = 'Unknown';
                               }
-                              double calculatedWidth = (textTitle.length * 10.0) + 50;
+                              // double calculatedWidth = (textTitle.length * 10.0) + 50;
                               return
                                 Container(
                                   margin: const EdgeInsets.only(left: 10),
                                   alignment: Alignment.center,
-                                  width: calculatedWidth,
+                                  // width: calculatedWidth,
                                   height: 36,
                                   decoration: BoxDecoration(
                                     color: Colors.blue,
@@ -131,29 +131,30 @@ class words_filterselector extends StatelessWidget {
                                           filterProvider.removeByObject(item);
                                           _searchCorBySubmit(context); // Uncomment this if needed
                                         },
-                                        child: Padding(
-                                          padding: const EdgeInsets.symmetric(horizontal: 8.0),
-                                          child: Icon(
-                                            Icons.clear,
-                                            size: 20,
-                                            color: Colors.white,
+                                        child: SizedBox(
+                                          width:50,
+
+                                          child: Center(
+                                            child: Icon(
+                                              Icons.clear,
+                                              size: 20,
+                                              color: Colors.white,
+                                            ),
                                           ),
                                         ),
                                       ),
                                       // SizedBox(width: 5),
-                                      Expanded(
-                                        child: Padding(
-                                          padding: const EdgeInsets.symmetric(horizontal: 8.0),
-                                          child: Text(
-                                              textTitle,//filterProvider.words[index].toString(),
-                                            style: TextStyle(
-                                              color: Colors.white,
-                                              fontSize: 14,
-                                            ),
-                                            overflow: TextOverflow.ellipsis,
-                                            softWrap: false,
-                                            textDirection: TextDirection.rtl,
+                                      Padding(
+                                        padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                                        child: Text(
+                                            textTitle,//filterProvider.words[index].toString(),
+                                          style: TextStyle(
+                                            color: Colors.white,
+                                            fontSize: 14,
                                           ),
+                                          overflow: TextOverflow.ellipsis,
+                                          softWrap: false,
+                                          textDirection: TextDirection.rtl,
                                         ),
                                       ),
                                     ],

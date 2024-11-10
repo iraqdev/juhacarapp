@@ -338,7 +338,7 @@ DataRow allUserDataRow(  ${modelName} ${smallModelName},GeneralProvider_provider
         },
       )),
       DataCell(providerAddEditBufferProvider.${smallModelName}.isBusyForDelete == true && providerAddEditBufferProvider.${smallModelName}.id == ${smallModelName}.id
-          ? Image.asset('assets/loader.gif')
+          ?SizedBox(width: 50,child: Center(child: CircularProgressIndicator()),)
           : IconButton(
               icon: Icon(Icons.delete),
               onPressed: () {

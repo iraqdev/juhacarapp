@@ -30,7 +30,7 @@ import 'package:juhacar/ramiwork/app_constants/localData.dart';
 import 'package:juhacar/ramiwork/screen/reels/camera_reels_screen.dart';
 import 'package:juhacar/widgets/MyStrokeText.dart';
 import 'package:provider/provider.dart';
-import 'package:share_plus/share_plus.dart';
+// import 'package:share_plus/share_plus.dart';
 import 'package:shimmer/shimmer.dart';
 
 import 'ADDADS_ImageViewer.dart';
@@ -452,9 +452,9 @@ class _Vertical_Viewer_MediaState extends State<Vertical_Viewer_Media> {
                               child: InkWell(
                                 onTap: () {
 
-                                  Share.share(
-                                      '$imageload${ widget.coreMainModel.ListMedia!.firstWhere((elementM)=> elementM.ViewerType.toString()=='Reels', orElse:()=>CoreMediaTable.fromMap(CoreMediaTable.staticToJsonID())).MediaPath!.filename.toString()}'
-                                  );
+                                  // Share.share(
+                                  //     '$imageload${ widget.coreMainModel.ListMedia!.firstWhere((elementM)=> elementM.ViewerType.toString()=='Reels', orElse:()=>CoreMediaTable.fromMap(CoreMediaTable.staticToJsonID())).MediaPath!.filename.toString()}'
+                                  // );
                                   //.ListMedia!.firstWhere((elementM)=> elementM.ViewerType.toString()=='Reels', orElse:()=>CoreMediaTable.fromMap(CoreMediaTable.staticToJsonID())), index)
                                 },
                                 child: SizedBox(

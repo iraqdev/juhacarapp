@@ -1292,7 +1292,7 @@ mainAxisAlignment: MainAxisAlignment.end,
           ],
         )),
         DataCell(providerAddEditBufferProvider.userApp.isBusyForDelete == true && providerAddEditBufferProvider.userApp.id == userApp.id
-            ? Image.asset('assets/loader.gif')
+            ?SizedBox(width: 50,child: Center(child: CircularProgressIndicator()),)
             : Row(
           mainAxisAlignment: MainAxisAlignment.center,
               children: [

@@ -68,7 +68,7 @@ class TabBarProperty extends StatelessWidget {
                               ? Colors.black
                               : ColorsConstant.blue
                               : Colors.grey,
-                          fontSize: 20),
+                          fontSize: 14),
                     ),
                   ),
                 )
@@ -119,7 +119,7 @@ class TabBarProperty extends StatelessWidget {
                                       ? Colors.black
                                       : ColorsConstant.blue
                                       : Colors.grey,
-                                  fontSize: 20),
+                                  fontSize: 14),
                             ),
                           ),
                         ],

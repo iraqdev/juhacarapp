@@ -6,7 +6,6 @@ import 'package:juhacar/model/juhacarModels/CoreMainModel.dart';
 import 'package:juhacar/model/juhacarModels/CoreMediaTable.dart';
 import 'package:juhacar/pages/aaaMapPage/addpost/MediaOfCore/AddAds_video_reels_player_screen.dart';
 import 'package:juhacar/pages/aaaMapPage/addpost/MediaOfCore/Vertical_Viewer_Media.dart';
-import 'package:juhacar/provider/GeneralProvider_provider.dart';
 import 'package:juhacar/provider/MyUsersApp_Provider.dart';
 import 'package:juhacar/ramiwork/app_constants/colorsConstant.dart';
 import 'package:panorama_viewer/panorama_viewer.dart';
@@ -42,7 +41,7 @@ class _ImagesSliderReviewerState extends State<ImagesSliderReviewer> {
 
   int _current = 0;
   PageController pageViewController = PageController();
-  final CarouselController _controller = CarouselController();
+  final CarouselSliderController _controller = CarouselSliderController();
 
   List<CoreMediaTable> images = [];
 

@@ -92,7 +92,8 @@ class QuestionCard extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 10.0),
         child: Card(
-          color: Color(0xFFF7F7F7),
+          color: Color(0xF4F2F2FF),//background: #D9D9D9;//Color(0xFFF7F7F7),//Color(0xFFD9D9D9),
+
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
           margin: EdgeInsets.symmetric(vertical: 10),
           elevation: 0.5,
@@ -314,7 +315,7 @@ class QuestionCard extends StatelessWidget {
                           //     :
                           OutlinedButton.styleFrom(
 
-                            backgroundColor:      Color(0xFFF7F7F7),
+                            backgroundColor:  Colors.white,
                             side: BorderSide(color: Colors.black,width: 0.5),
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(10),

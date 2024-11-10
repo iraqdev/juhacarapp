@@ -661,7 +661,9 @@ class UserApp {
   static String staticNameCollection() {
     return 'UserApp';
   }
-
+  static String  urlImageAvatarFN () {
+    return  'urlImageAvatar' ;
+  }
   static Map<String, dynamic> staticToJsonID() {
     return <String, dynamic>{
       'id': '',
