@@ -15,9 +15,12 @@ import 'package:juhacar/model/juhacarModels/StoresModel.dart';
 import 'package:juhacar/model/userapp.dart';
 import 'package:juhacar/pages/aaaMapPage/AddStore/MainCreateMarket.dart';
 import 'package:juhacar/pages/aaaMapPage/FilterStageDir/FilterStagePageMain.dart';
+import 'package:juhacar/pages/aaaMapPage/ZStatistcs/StatisticsPage.dart';
 import 'package:juhacar/pages/aaaMapPage/view_mode/view_mode_post/widget/ItemForuserTile.dart';
+import 'package:juhacar/provider/CountAllTypeProvider.dart';
 import 'package:juhacar/provider/GCoreMainProvider.dart';
 import 'package:juhacar/provider/GSpecialLocalData_Provider.dart';
+import 'package:juhacar/provider/GStoreListManagement.dart';
 import 'package:juhacar/provider/GeneralProvider_provider.dart';
 import 'package:juhacar/provider/MyUsersApp_Provider.dart';
 import 'package:juhacar/provider/fillter_provider.dart';
@@ -305,7 +308,12 @@ import GoogleMaps
                               _showFilterDialog(context);
                               break;
                             case 'statistics':
-                              print('statistics');
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) => StatisticsPage(),
+                                ),
+                              );
                               break;
                             default:
                               break;
@@ -509,7 +517,10 @@ import GoogleMaps
                         key: ValueKey(gcProvider.getLocalDataCoreMainModel(pageKey)[index].DateUpdate!.millisecondsSinceEpoch.toString()),
                       coreMainModel: gcProvider.getLocalDataCoreMainModel(pageKey)[index],
                       index: index,
-                      onRemove: () => gcProvider.removeItem(context,pageKey,true, index),
+                      onRemove: () {
+                          gcProvider.removeItem(context,pageKey,true, index);
+                          Provider.of<CountAllTypeProvider>(context, listen: false).addRemoveCore(context, -1);
+                          },
                         token: myUsersApp_Provider.userApp.token.toString(),
                         imagePath: gcProvider.getLocalDataCoreMainModel(pageKey)[index].ListMedia!.firstWhere((element) => element.ViewerType=='Image',orElse: ()=>CoreMediaTable.fromMap(CoreMediaTable.staticToJsonID())).MediaPath!.filename.toString(),
                         gSpecialLocalDataProvider: gSpecialLocalDataProvider,
@@ -941,7 +952,7 @@ class _ButtonChangeImageStoreState extends State<ButtonChangeImageStore> {
     });
 
     String Filename = pathF.basename(_photo!.path);
-
+    GStoreListManagement_provider _gStoreListManagement=   Provider.of<GStoreListManagement_provider>(context, listen: false);
     var FileMIME = lookupMimeType(
         Filename); //_photo.absolute;// await controller1.getFileMIME(event);
     var FileSize = await _photo!.length();
@@ -974,18 +985,52 @@ class _ButtonChangeImageStoreState extends State<ButtonChangeImageStore> {
     if (FileMIME == 'image/jpeg' || FileMIME == 'image/png') {
       // if(mounted){}
       bool retAvatar = await mDbBasicInfoFun.setReplaceOnceImageFun(
-          StoresModel.staticNameCollection(),
-          storeModel.id.toString(),
-          // {"urlImageAvatar": Filename},
+          // StoresModel.staticNameCollection(),
+          // storeModel.id.toString(),
+          // // {"urlImageAvatar": Filename},
+          // {
+          //   'StroeLogoImg': {
+          //     "filename": Filename,
+          //     "mime": FileMIME,
+          //     "filesize": FileSize,
+          //   }
+          // },
+          // myUsersApp_Provider.userApp.token.toString(),
+          // 'StroeLogoImg',
+          // {
+          //   "blop": headerB64,
+          //   "blopthumbnail": thumbnailDataU8HeaderB64,
+          //   "filename": Filename,
+          //   "mime": FileMIME,
+          //   "filesize": FileSize,
+          // },
+          myUsersApp_Provider.userApp.role.toString()=='store'?
+          StoresModel.staticNameCollection()
+              :
+          UserApp.staticNameCollection()
+          ,
+          myUsersApp_Provider.userApp.role.toString()=='store'?
+
+          storeModel.id.toString()
+              :
+          myUsersApp_Provider.userApp.id.toString(),
+
           {
-            'StroeLogoImg': {
+            myUsersApp_Provider.userApp.role.toString()=='store'?
+            StoresModel.StroeLogoImgFN()
+                :
+            UserApp.urlImageAvatarFN()
+                : {
               "filename": Filename,
               "mime": FileMIME,
               "filesize": FileSize,
             }
           },
           myUsersApp_Provider.userApp.token.toString(),
-          'StroeLogoImg',
+          myUsersApp_Provider.userApp.role.toString()=='store'?
+          StoresModel.StroeLogoImgFN()
+              :
+          UserApp.urlImageAvatarFN() ,
           {
             "blop": headerB64,
             "blopthumbnail": thumbnailDataU8HeaderB64,
@@ -997,19 +1042,57 @@ class _ButtonChangeImageStoreState extends State<ButtonChangeImageStore> {
 
       print(retAvatar);
       if (retAvatar == true) {
-        storeModel.StroeLogoImg = new MetaDataModel.fromMap({
-          "filename": Filename,
-          "mime": FileMIME,
-          "filesize": FileSize,
-        });
-        // GSpecialLocalDataProvider gSpecialLocalDataProvider = Provider.of<GSpecialLocalDataProvider>(context, listen: false);
-        gSpecialLocalDataProvider.setStoreModelToLocal(StoresModel.fromMap(storeModel.toJsonID()));
-        myUsersApp_Provider.setUserAppImageStore(new MetaDataModel.fromMap({
-          "filename": Filename,
-          "mime": FileMIME,
-          "filesize": FileSize,
-        }).toJson());
+        // storeModel.StroeLogoImg = new MetaDataModel.fromMap({
+        //   "filename": Filename,
+        //   "mime": FileMIME,
+        //   "filesize": FileSize,
+        // });
+        // // GSpecialLocalDataProvider gSpecialLocalDataProvider = Provider.of<GSpecialLocalDataProvider>(context, listen: false);
+        // gSpecialLocalDataProvider.setStoreModelToLocal(StoresModel.fromMap(storeModel.toJsonID()));
+        // myUsersApp_Provider.setUserAppImageStore(new MetaDataModel.fromMap({
+        //   "filename": Filename,
+        //   "mime": FileMIME,
+        //   "filesize": FileSize,
+        // }).toJson());
+        if(myUsersApp_Provider.userApp.role.toString()=='store'){
+          storeModel.StroeLogoImg = new MetaDataModel.fromMap({
+            "filename": Filename,
+            "mime": FileMIME,
+            "filesize": FileSize,
+          });
+          // GSpecialLocalDataProvider gSpecialLocalDataProvider = Provider.of<GSpecialLocalDataProvider>(context, listen: false);
+          gSpecialLocalDataProvider.setStoreModelToLocal(StoresModel.fromMap(storeModel.toJsonID()));
+          myUsersApp_Provider.setUserAppImageStore(new MetaDataModel.fromMap({
+            "filename": Filename,
+            "mime": FileMIME,
+            "filesize": FileSize,
+          }).toJson());
 
+          if(_gStoreListManagement.storesModelOfJuhaProfile.id.toString()== storeModel.id.toString()){
+            _gStoreListManagement.changeStoreImgForJuhaProfile(new MetaDataModel.fromMap({
+              "filename": Filename,
+              "mime": FileMIME,
+              "filesize": FileSize,
+            }).toJson());
+          }
+
+        }else {
+
+          myUsersApp_Provider.setUserAppImageAvatar(new MetaDataModel.fromMap({
+            "filename": Filename,
+            "mime": FileMIME,
+            "filesize": FileSize,
+          }).toJson());
+
+
+          if(_gStoreListManagement.userOfJuhaProfile.id.toString()== myUsersApp_Provider.userApp.id.toString()){
+            _gStoreListManagement.changeAvataImgForJuhaProfile(new MetaDataModel.fromMap({
+              "filename": Filename,
+              "mime": FileMIME,
+              "filesize": FileSize,
+            }).toJson());
+          }
+        }
 
       }
       setState(() {

@@ -22,15 +22,16 @@ import 'package:juhacar/pages/aaaMapPage/message/toWhere.dart';
 import 'package:juhacar/pages/aaaMapPage/notifcation/notifcation_mainscreen.dart';
 import 'package:juhacar/pages/aaaMapPage/plan/MainWalletStage.dart';
 import 'package:juhacar/pages/aaaMapPage/plan/plans_screen.dart';
+import 'package:juhacar/pages/aaaMapPage/profile/EditProfile/AboutTTTCPak/PP.dart';
+import 'package:juhacar/pages/aaaMapPage/profile/EditProfile/AboutTTTCPak/TC.dart';
 import 'package:juhacar/pages/aaaMapPage/profile/MyCarDir/MyCarMainPage.dart';
 import 'package:juhacar/pages/aaaMapPage/profile/profile_screen.dart';
-import 'package:juhacar/pages/aaaMapPage/tearmsandcondition/PP.dart';
-import 'package:juhacar/pages/aaaMapPage/tearmsandcondition/TC.dart';
 import 'package:juhacar/hayderWid/AdvanceKeybord.dart';
 import 'package:juhacar/pages/developer/MainDeveloperAdminGroupPage.dart';
 import 'package:juhacar/provider/ActionBar_provider.dart';
 import 'package:juhacar/provider/AdminOrganization_Provider.dart';
 import 'package:juhacar/provider/AskCoreBtnBar_provider.dart';
+import 'package:juhacar/provider/CountAllTypeProvider.dart';
 import 'package:juhacar/provider/DepartmentAndCategory_Provider.dart';
 import 'package:juhacar/provider/EIMSDefine_Provider.dart';
 import 'package:juhacar/provider/GSpecialLocalData_Provider.dart';
@@ -62,13 +63,15 @@ import 'package:toastification/toastification.dart';
 import 'package:uuid/uuid.dart';
 import 'SocketServices/socket.dart';
 import 'model/juhacarModels/NotificationModel.dart';
+import 'pages/WebLangingPage/tearmsandcondition/PP.dart';
+import 'pages/WebLangingPage/tearmsandcondition/TC.dart';
 import 'pages/aaaMapPage/ManageStore/store_Sliver_profile_screen.dart';
 import 'pages/aaaMapPage/addpost/MediaOfCore/AddAds_video_reels_player_screen.dart';
 import 'pages/aaaMapPage/Add_Ask_juha/ask_user/ask_user_chat_screen.dart';
 import 'pages/aaaMapPage/Add_Ask_juha/ask_user/ask_user_details_screen.dart';
 import 'pages/aaaMapPage/authAIpages/EditUserInfoPage.dart';
 import 'pages/aaaMapPage/authAIpages/LoginAIpage.dart';
-import 'pages/aaaMapPage/authPages/LandingPage.dart';
+import 'pages/WebLangingPage/LandingPage.dart';
 import 'pages/aaaMapPage/authPages/OptWithBlackCard.dart';
 import 'pages/aaaMapPage/markets/markets_screen.dart';
 import 'pages/splashPages/splashintro.dart';
@@ -237,7 +240,17 @@ class _MyAppState extends State<MyApp>   with WidgetsBindingObserver{
 
   }
 
-
+  void clearBadge() {
+    if (!kIsWeb) {
+      try {
+        AppBadgePlus.updateBadge(0);
+      } catch (e) {
+        debugPrint("Badge update failed: $e");
+      }
+    } else {
+      debugPrint("AppBadgePlus is not supported on the web.");
+    }
+  }
   @override
   void initState() {
     super.initState();
@@ -245,7 +258,7 @@ class _MyAppState extends State<MyApp>   with WidgetsBindingObserver{
     print('b 3');
     notificationHandler();
     // FlutterAppBadger.removeBadge();
-    AppBadgePlus.updateBadge(0);
+    clearBadge();
   }
 
 
@@ -253,7 +266,7 @@ class _MyAppState extends State<MyApp>   with WidgetsBindingObserver{
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     // FlutterAppBadger.removeBadge();
-    AppBadgePlus.updateBadge(0);
+    clearBadge();
     print('b 2');
     super.dispose();
   }
@@ -276,7 +289,7 @@ class _MyAppState extends State<MyApp>   with WidgetsBindingObserver{
         });
         print('try clear');
         // FlutterAppBadger.removeBadge();
-        AppBadgePlus.updateBadge(0);
+        clearBadge();
         NotificationApi.clearAlNotiBadge();
 
 
@@ -297,7 +310,7 @@ class _MyAppState extends State<MyApp>   with WidgetsBindingObserver{
         ChangeNotifierProvider<MarketsProvider>(create: (context) => MarketsProvider()),
         ChangeNotifierProvider<PlanProvider>(create: (context) => PlanProvider()),
         ChangeNotifierProvider<GlobalKeyStatusForm_Provider>(create: (context) => GlobalKeyStatusForm_Provider()),
-
+        ChangeNotifierProvider(create: (_) => CountAllTypeProvider()),
         ChangeNotifierProvider<MyUsersApp_Provider>(create: (_) => MyUsersApp_Provider()),
         ChangeNotifierProvider<IndexTabMobilePageprovider>(create: (_) => IndexTabMobilePageprovider()),
         ChangeNotifierProvider<MenuProController>(create: (_) => MenuProController()),
@@ -374,7 +387,7 @@ class _MyAppState extends State<MyApp>   with WidgetsBindingObserver{
               case '/':
                 return MaterialPageRoute(builder: (context) => kIsWeb == true ? LandingPage() : SplashIntro());
               case '/pp':
-                return MaterialPageRoute(builder: (context) => PrivacyPolicyScreen());
+                return MaterialPageRoute(builder: (context) => PrivacyPolicyPage());
               case '/tc':
                 return MaterialPageRoute(builder: (context) => TermCondition());
               case '/content':

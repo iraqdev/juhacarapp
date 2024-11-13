@@ -38,6 +38,7 @@ class _LoginAIPageState extends State<LoginAIPage> {
   Widget build(BuildContext context) {
     return Scaffold(
 
+      backgroundColor: Colors.white,
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 24.0),
         child: Column(

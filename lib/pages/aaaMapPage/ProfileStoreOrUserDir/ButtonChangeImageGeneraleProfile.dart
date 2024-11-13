@@ -278,11 +278,13 @@ class _ButtonChangeImageGeneraleProfileState extends State<ButtonChangeImageGene
           }).toJson());
 
           //
-          _gStoreListManagement.changeStoreImgForJuhaProfile(new MetaDataModel.fromMap({
-            "filename": Filename,
-            "mime": FileMIME,
-            "filesize": FileSize,
-          }).toJson());
+          if(_gStoreListManagement.storesModelOfJuhaProfile.id.toString()== storeModel.id.toString()){
+            _gStoreListManagement.changeStoreImgForJuhaProfile(new MetaDataModel.fromMap({
+              "filename": Filename,
+              "mime": FileMIME,
+              "filesize": FileSize,
+            }).toJson());
+          }
         }else {
 
           myUsersApp_Provider.setUserAppImageAvatar(new MetaDataModel.fromMap({
@@ -292,11 +294,13 @@ class _ButtonChangeImageGeneraleProfileState extends State<ButtonChangeImageGene
           }).toJson());
 
           //
-          _gStoreListManagement.changeAvataImgForJuhaProfile(new MetaDataModel.fromMap({
-            "filename": Filename,
-            "mime": FileMIME,
-            "filesize": FileSize,
-          }).toJson());
+          if(_gStoreListManagement.userOfJuhaProfile.id.toString()== myUsersApp_Provider.userApp.id.toString()){
+            _gStoreListManagement.changeAvataImgForJuhaProfile(new MetaDataModel.fromMap({
+              "filename": Filename,
+              "mime": FileMIME,
+              "filesize": FileSize,
+            }).toJson());
+          }
         }
 
 

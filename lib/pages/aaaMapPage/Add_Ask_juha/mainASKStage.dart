@@ -13,7 +13,9 @@ import 'package:juhacar/model/juhacarModels/StoresModel.dart';
 import 'package:juhacar/pages/aaaMapPage/FilterStageDir/FilterStagePageMain.dart';
 import 'package:juhacar/pages/aaaMapPage/Add_Ask_juha/AskWid/AskJuhaContainer.dart';
 import 'package:juhacar/pages/aaaMapPage/Add_Ask_juha/itemAskInSearchResultViwe/Item_Ask_View_widget.dart';
+import 'package:juhacar/pages/aaaMapPage/ZStatistcs/StatisticsPage.dart';
 import 'package:juhacar/provider/AskCoreBtnBar_provider.dart';
+import 'package:juhacar/provider/CountAllTypeProvider.dart';
 import 'package:juhacar/provider/GCoreMainProvider.dart';
 import 'package:juhacar/provider/GSpecialLocalData_Provider.dart';
 import 'package:juhacar/provider/GeneralProvider_provider.dart';
@@ -219,7 +221,12 @@ class _MainAskStageCreateAndListViewState extends State<MainAskStageCreateAndLis
                     _showFilterDialog(context);
                     break;
                   case 'statistics':
-                    print('statistics');
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => StatisticsPage(),
+                      ),
+                    );
                     break;
                   default:
                     break;
@@ -464,7 +471,11 @@ class _MainAskStageCreateAndListViewState extends State<MainAskStageCreateAndLis
                         idUSer:idUSer,
                         coreMainModel: gcProvider.getLocalDataCoreMainModel(pageKey)[index],
                         index: index,
-                        onRemove: () => gcProvider.removeItem(context, pageKey,true, index),
+                        onRemove: ()
+                        {
+                        gcProvider.removeItem(context, pageKey, true, index);
+                          Provider.of<CountAllTypeProvider>(context, listen: false).addRemoveAsk(context, -1);
+                      },
                         token: myUsersApp_Provider.userApp.token.toString(),
                         imagePath: gcProvider.getLocalDataCoreMainModel(pageKey)[index].ListMedia!.firstWhere((element) => element.ViewerType == 'Image', orElse: () => CoreMediaTable.fromMap(CoreMediaTable.staticToJsonID())).MediaPath!.filename.toString(),
 

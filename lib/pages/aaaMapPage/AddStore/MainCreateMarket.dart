@@ -5,6 +5,7 @@ import 'package:juhacar/model/juhacarModels/MetaDataModel.dart';
 import 'package:juhacar/model/juhacarModels/StoresModel.dart';
 import 'package:juhacar/model/userapp.dart';
 import 'package:juhacar/provider/GSpecialLocalData_Provider.dart';
+import 'package:juhacar/provider/GStoreListManagement.dart';
 import 'package:juhacar/provider/GeneralProvider_provider.dart';
 import 'package:juhacar/provider/GlobalKeyStatusForm_Provider.dart';
 import 'package:juhacar/provider/MyUsersApp_Provider.dart';
@@ -53,6 +54,7 @@ class _MainCreateMarketState extends State<MainCreateMarket> {
   Widget build(BuildContext context) {
     return Scaffold(
       resizeToAvoidBottomInset: false,
+      backgroundColor: Colors.white,
       appBar: AppBar(
         automaticallyImplyLeading: false,
         backgroundColor: ColorsConstant.background,
@@ -124,6 +126,7 @@ class _PageViewExampleState extends State<PageViewExample>
 
     return Stack(
       alignment: Alignment.bottomCenter,
+
       children: <Widget>[
         PageView(
           pageSnapping: false,
@@ -440,8 +443,16 @@ class _PageViewExampleState extends State<PageViewExample>
           });
           //toJsonWithOutImage
 
-          GSpecialLocalDataProvider gSpecialLocalDataProvider = Provider.of<GSpecialLocalDataProvider>(context, listen: false);
+          //changeInfoStoreForJuhaProfile
+          GStoreListManagement_provider _gStoreListManagement=   Provider.of<GStoreListManagement_provider>(context, listen: false);
+          if(_gStoreListManagement.storesModelOfJuhaProfile.id.toString()==storesModelFromData.id.toString()) {
+          _gStoreListManagement.changeInfoStoreForJuhaProfile(
+              StoresModel.fromMap(storesModelFromData.toJsonWithOutImage()));
+        }
+
+        GSpecialLocalDataProvider gSpecialLocalDataProvider = Provider.of<GSpecialLocalDataProvider>(context, listen: false);
           gSpecialLocalDataProvider.setStoreModelToLocal(StoresModel.fromMap(storesModelFromData.toJsonID()));
+
           provider.setViewStoresModelAddEdit(0,  StoresModel.fromMapID('', StoresModel.staticToJsonID()));
           Navigator.pop(context);
         }

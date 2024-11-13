@@ -29,6 +29,7 @@ import 'package:juhacar/pages/aaaMapPage/addpost/MediaOfCore/Vertical_Viewer_Ree
 import 'package:juhacar/pages/aaaMapPage/profile/EditProfile/EditProfileScreen.dart';
 import 'package:juhacar/pages/aaaMapPage/profile/RegistrationDir/RegistrationPage.dart';
 import 'package:juhacar/pages/aaaMapPage/view_mode/view_mode_post/widget/ItemForuserTile.dart';
+import 'package:juhacar/provider/CountAllTypeProvider.dart';
 import 'package:juhacar/provider/GCoreMainProvider.dart';
 import 'package:juhacar/provider/GRefreshWidget_provider.dart';
 import 'package:juhacar/provider/GSpecialLocalData_Provider.dart';
@@ -246,7 +247,7 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
         getuserId(widget.UserIdOut);
       }
       _searchCorBySubmit(context);
-
+      _fetchCounts(); // Call function to fetch counts
       // _getCountAllType(context);
     });
     // Add a listener to track the page changes
@@ -262,7 +263,7 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
     //     });
     //   }
     // });
-    _fetchCounts(); // Call function to fetch counts
+
   }
 
   int coreCount = 0;
@@ -275,32 +276,48 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
 
   Future<void> _fetchCounts() async {
     // Fetch Core Count
-    setState(() {
-      isCoreLoading = true;
-    });
-    coreCount = await _AllCountCoreSubmit(context);
-    setState(() {
-      isCoreLoading = false;
-    });
+
+     _AllCountCoreSubmit(context);
+
 
     // Fetch Ask Count
-    setState(() {
-      isAskLoading = true;
-    });
-    askCount = await _AllCountASKSubmit(context);
-    setState(() {
-      isAskLoading = false;
-    });
+
+      _AllCountASKSubmit(context);
+
 
     // Fetch Reels Count
-    setState(() {
-      isReelsLoading = true;
-    });
-    reelsCount = await _AllCountReelsSubmit(context);
-    setState(() {
-      isReelsLoading = false;
-    });
+
+   _AllCountReelsSubmit(context);
+
   }
+  // Future<void> _fetchCounts() async {
+  //   // Fetch Core Count
+  //   setState(() {
+  //     isCoreLoading = true;
+  //   });
+  //   coreCount = await _AllCountCoreSubmit(context);
+  //   setState(() {
+  //     isCoreLoading = false;
+  //   });
+  //
+  //   // Fetch Ask Count
+  //   setState(() {
+  //     isAskLoading = true;
+  //   });
+  //   askCount = await _AllCountASKSubmit(context);
+  //   setState(() {
+  //     isAskLoading = false;
+  //   });
+  //
+  //   // Fetch Reels Count
+  //   setState(() {
+  //     isReelsLoading = true;
+  //   });
+  //   reelsCount = await _AllCountReelsSubmit(context);
+  //   setState(() {
+  //     isReelsLoading = false;
+  //   });
+  // }
 
   @override
   void dispose() {
@@ -333,7 +350,7 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
   // void _getCountAllType(BuildContext context) async {
   //   _AllCountCoreSubmit(context);
   // }
-  Future<int> _AllCountCoreSubmit(BuildContext context) async {
+  Future<void> _AllCountCoreSubmit(BuildContext context) async {
     if (!YourOwnerOnThisData) {
       //if your ugest
       SearchDynModel sdm3 = addToTextExpr(
@@ -345,8 +362,7 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
         opr2: '',
         valueF2: '',
       );
-      otherTextExpr.removeWhere(
-          (element) => element.nameF == CoreMainModel.Status_ShowFN());
+      otherTextExpr.removeWhere((element) => element.nameF == CoreMainModel.Status_ShowFN());
       otherTextExpr.add(sdm3);
       SearchDynModel sdm4 = addToTextExpr(
         nameF: CoreMainModel.ActionBackOfficeFN(),
@@ -358,21 +374,20 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
         valueF2: '',
       );
 
-      otherTextExpr.removeWhere(
-          (element) => element.nameF == CoreMainModel.ActionBackOfficeFN());
+      otherTextExpr.removeWhere((element) => element.nameF == CoreMainModel.ActionBackOfficeFN());
       otherTextExpr.add(sdm4);
     }
 
-    return await gCoreMainProvider.getCount(
-        context, 'core', false, '', otherTextExpr, [], [], 'DESC');
+    Provider.of<CountAllTypeProvider>(context, listen: false)
+        .fetchCoreCount(context, otherTextExpr);
   }
 
-  Future<int> _AllCountASKSubmit(BuildContext context) async {
-    return await gCoreMainProvider.getCount(
-        context, 'ask', false, '', otherTextExpr, [], [], 'DESC');
+  Future<void> _AllCountASKSubmit(BuildContext context) async {
+    Provider.of<CountAllTypeProvider>(context, listen: false)
+        .fetchAskCount(context, otherTextExpr);
   }
 
-  Future<int> _AllCountReelsSubmit(BuildContext context) async {
+  Future<void> _AllCountReelsSubmit(BuildContext context) async {
     if (!YourOwnerOnThisData) {
       //if your ugest
       SearchDynModel sdm3 = addToTextExpr(
@@ -384,8 +399,7 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
         opr2: '',
         valueF2: '',
       );
-      otherTextExpr.removeWhere(
-          (element) => element.nameF == CoreMainModel.Status_ShowFN());
+      otherTextExpr.removeWhere((element) => element.nameF == CoreMainModel.Status_ShowFN());
       otherTextExpr.add(sdm3);
       SearchDynModel sdm4 = addToTextExpr(
         nameF: CoreMainModel.ActionBackOfficeFN(),
@@ -397,12 +411,11 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
         valueF2: '',
       );
 
-      otherTextExpr.removeWhere(
-          (element) => element.nameF == CoreMainModel.ActionBackOfficeFN());
+      otherTextExpr.removeWhere((element) => element.nameF == CoreMainModel.ActionBackOfficeFN());
       otherTextExpr.add(sdm4);
     }
-    return await gCoreMainProvider.getCount(
-        context, 'core', true, '', otherTextExpr, [], [], 'DESC');
+    Provider.of<CountAllTypeProvider>(context, listen: false)
+        .fetchReelsCount(context, otherTextExpr);
   }
 
   void _reloadsearchCorBySubmit(BuildContext context) async {
@@ -637,6 +650,8 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
               ),
             ),
           ),
+
+
           // PageView inside SliverToBoxAdapter
           SliverToBoxAdapter(
             child: SizedBox(
@@ -737,8 +752,12 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
                                       gcProvider.getLocalDataCoreMainModel(
                                           pageKey)[index],
                                   index: index,
-                                  onRemove: () => gcProvider.removeItem(
-                                      context, pageKey, true, index),
+                                  onRemove: ()
+                                  {
+                                    gcProvider.removeItem(
+                                        context, pageKey, true, index);
+                                    Provider.of<CountAllTypeProvider>(context, listen: false).addRemoveCore(context, -1);
+                                  },
                                   token: myUsersApp_Provider.userApp.token
                                       .toString(),
                                   imagePath: gcProvider
@@ -879,8 +898,11 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
                                       gcProvider.getLocalDataCoreMainModel(
                                           pageKey)[index],
                                   index: index,
-                                  onRemove: () => gcProvider.removeItem(
-                                      context, pageKey, true, index),
+                                  onRemove: ()
+                                  {
+                                    gcProvider.removeItem(context, pageKey, true, index);
+                                    Provider.of<CountAllTypeProvider>(context, listen: false).addRemoveAsk(context, -1);
+                                  },
                                   token: myUsersApp_Provider.userApp.token
                                       .toString(),
                                   //imagePath: gcProvider.getLocalDataCoreMainModel(pageKey)[index].ListMedia!.length>0?gcProvider.getLocalDataCoreMainModel(pageKey)[index].ListMedia!.firstWhere((element) => element.ViewerType == 'Image', orElse: () => CoreMediaTable.fromMap(CoreMediaTable.staticToJsonID())).MediaPath!.filename.toString():'',
@@ -1335,18 +1357,35 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
                     child: Column(
                       children: [
                         Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                          children: [
-                            // _buildStatColumn('9', 'Core'),
-                            // _buildStatColumn('54', 'Ask'),
-                            // _buildStatColumn('200', 'Reels'),
-                            _buildStatColumnWithLoad(
-                                isCoreLoading, coreCount, 'منشور'),
-                            _buildStatColumnWithLoad(
-                                isAskLoading, askCount, 'سؤال'),
-                            _buildStatColumnWithLoad(
-                                isReelsLoading, reelsCount, 'رييلز'),
-                          ],
+                          mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [
+                          Consumer<CountAllTypeProvider>(
+                            builder: (context, provider, _) => _buildStatColumnWithLoad(
+                              provider.isCoreLoading, provider.coreCount, 'منشور',
+                            ),
+                          ),
+                          Consumer<CountAllTypeProvider>(
+                            builder: (context, provider, _) => _buildStatColumnWithLoad(
+                              provider.isAskLoading, provider.askCount, 'سؤال',
+                            ),
+                          ),
+                          Consumer<CountAllTypeProvider>(
+                            builder: (context, provider, _) => _buildStatColumnWithLoad(
+                              provider.isReelsLoading, provider.reelsCount, 'رييلز',
+                            ),
+                          ),
+                        ],
+
+                          // children: [
+                          //   // _buildStatColumn('9', 'Core'),
+                          //   // _buildStatColumn('54', 'Ask'),
+                          //   // _buildStatColumn('200', 'Reels'),
+                          //   _buildStatColumnWithLoad(
+                          //       isCoreLoading, coreCount, 'منشور'),
+                          //   _buildStatColumnWithLoad(
+                          //       isAskLoading, askCount, 'سؤال'),
+                          //   _buildStatColumnWithLoad(
+                          //       isReelsLoading, reelsCount, 'رييلز'),
+                          // ],
                         ),
                         SizedBox(height: 10),
                         Row(
@@ -1854,6 +1893,7 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
 
                   GCoreMainProvider gcProvider =   Provider.of<GCoreMainProvider>(context,listen: false);
                   gcProvider.removeItem(context, pageKey, true, dataIndex);
+                  Provider.of<CountAllTypeProvider>(context, listen: false).addRemoveReels(context, -1);
                 },
                 child: Text('حذف', style: TextStyle(color: Colors.redAccent)),
               ),

@@ -38,7 +38,7 @@ class LandingPage extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
                             Text(
-                              'شروط الخدمة',
+                              'Term Condition',
                               style: TextStyle(
                                 color: Colors.white,
                                 fontSize: 20,
@@ -75,7 +75,7 @@ class LandingPage extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
                             Text(
-                              'سياسة الخصوصية',
+                              'Privacy Policy',
                               style: TextStyle(
                                 color: Colors.white,
                                 fontSize: 20,
@@ -147,9 +147,9 @@ class LandingPage extends StatelessWidget {
                     children: [
                     SizedBox(width: 2,height: 20,),
                     Container(
-                      width: 160,
+                      // width: 160,
                       height: 52,
-                      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
                       decoration: ShapeDecoration(
                         color: Colors.black,
                         shape: RoundedRectangleBorder(
@@ -157,7 +157,8 @@ class LandingPage extends StatelessWidget {
                           borderRadius: BorderRadius.circular(8),
                         ),
                       ),
-                      child: Row(
+                      child:
+                      Row(
                         mainAxisSize: MainAxisSize.min,
                         mainAxisAlignment: MainAxisAlignment.center,
                         crossAxisAlignment: CrossAxisAlignment.center,
@@ -198,9 +199,9 @@ class LandingPage extends StatelessWidget {
                     ),
                     SizedBox(width: 8,height: 20,),
                     Container(
-                      width: 160,
+                      // width: 160,
                       height: 52,
-                      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
                       decoration: ShapeDecoration(
                         color: Colors.black,
                         shape: RoundedRectangleBorder(
@@ -249,9 +250,9 @@ class LandingPage extends StatelessWidget {
                     ),
                     SizedBox(width: 8,height: 20,),
                     Container(
-                      width: 160,
+                      // width: 160,
                       height: 52,
-                      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
                       decoration: ShapeDecoration(
                         color: Colors.black,
                         shape: RoundedRectangleBorder(

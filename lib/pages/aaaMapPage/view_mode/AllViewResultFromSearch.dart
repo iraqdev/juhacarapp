@@ -12,6 +12,7 @@ import 'package:juhacar/model/juhacarModels/MetaDataModel.dart';
 import 'package:juhacar/model/juhacarModels/StoresModel.dart';
 import 'package:juhacar/model/userapp.dart';
 import 'package:juhacar/pages/aaaMapPage/HomeScreen/home_widget/shortvide_container_widget.dart';
+import 'package:juhacar/provider/CountAllTypeProvider.dart';
 import 'package:juhacar/provider/GCoreMainProvider.dart';
 import 'package:juhacar/provider/GSpecialLocalData_Provider.dart';
 import 'package:juhacar/provider/MyUsersApp_Provider.dart';
@@ -351,7 +352,11 @@ class _AllViewResultFromSearchState extends State<AllViewResultFromSearch> {
                         myUsersApp_Provider :myUsersApp_Provider,
                         coreMainModel: gcProvider.getLocalDataCoreMainModel(pageKey)[index],
                         index: index,
-                        onRemove: () => gcProvider.removeItem(context,pageKey,true, index),
+                        onRemove: ()
+                        {
+                        gcProvider.removeItem(context, pageKey, true, index);
+                        Provider.of<CountAllTypeProvider>(context, listen: false).addRemoveCore(context, -1);
+                      },
                         token: myUsersApp_Provider.userApp.token.toString(),
                         imagePath: gcProvider.getLocalDataCoreMainModel(pageKey)[index].ListMedia!.firstWhere((element) => element.ViewerType=='Image',orElse: ()=>CoreMediaTable.fromMap(CoreMediaTable.staticToJsonID())).MediaPath!.filename.toString(),
                         gSpecialLocalDataProvider: gSpecialLocalDataProvider,

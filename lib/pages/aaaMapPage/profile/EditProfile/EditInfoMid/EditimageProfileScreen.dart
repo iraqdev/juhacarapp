@@ -5,8 +5,11 @@ import 'dart:io';
 import 'dart:typed_data';
 import 'package:juhacar/MyToFromServer/MDbBasicInfo.dart';
 import 'package:juhacar/MyToFromServer/uploadservices/uint8listToBase64.dart'; 
-import 'package:juhacar/constants/utils.dart'; 
-import 'package:juhacar/model/userapp.dart'; 
+import 'package:juhacar/constants/utils.dart';
+import 'package:juhacar/model/juhacarModels/MetaDataModel.dart';
+import 'package:juhacar/model/juhacarModels/StoresModel.dart';
+import 'package:juhacar/model/userapp.dart';
+import 'package:juhacar/provider/GStoreListManagement.dart';
 import 'package:juhacar/provider/MyUsersApp_Provider.dart'; 
 import 'package:juhacar/provider/ViewEditAvatar.dart'; 
 import 'package:mime/mime.dart';
@@ -180,7 +183,7 @@ class _EditimageProfileScreenState extends State<EditimageProfileScreen> {
     var fileType = FileMIME!.split('/')[0];
     myimage.Image? image = await myimage.decodeImage(FileData);
     myimage.Image thumbnail = myimage.copyResize( image!, width: 128, height: 128);
-
+    GStoreListManagement_provider _gStoreListManagement=   Provider.of<GStoreListManagement_provider>(context, listen: false);
 //// Encode the thumbnail as a JPEG file
     List<int> thumbnailData = myimage.encodeJpg(thumbnail);
     Uint8List? thumbnailDataU8 = Uint8List.fromList(thumbnailData);
@@ -191,43 +194,129 @@ class _EditimageProfileScreenState extends State<EditimageProfileScreen> {
     Filename = (custom_length_id + Filename);
     if (FileMIME == 'image/jpeg' || FileMIME == 'image/png') {
       // if(mounted){}
-      bool retAvatar =   await mDbBasicInfoFun.setReplaceOnceImageFun(
-          UserApp.staticNameCollection(),
+      // bool retAvatar =   await mDbBasicInfoFun.setReplaceOnceImageFun(
+      //     UserApp.staticNameCollection(),
+      //     myUsersApp_Provider.userApp.id.toString(),
+      //     // {"urlImageAvatar": Filename},
+      //     {"urlImageAvatar":
+      //     { "filename": Filename,
+      //       "mime": FileMIME,
+      //       "filesize": FileSize,
+      //     }},
+      //     myUsersApp_Provider.userApp.token.toString(),
+      //     "urlImageAvatar",
+      //     { "blop": headerB64,
+      //       "blopthumbnail": thumbnailDataU8HeaderB64,
+      //       "filename": Filename,
+      //       "mime": FileMIME,
+      //       "filesize": FileSize,
+      //     },
+      //
+      //     context
+      // );
+      //
+      // print(retAvatar);
+      // if(retAvatar==true){
+      //
+      //   UserApp userApp = myUsersApp_Provider.userApp;
+      //   userApp.setDynVal("urlImageAvatar",
+      //
+      //       { "filename": Filename,
+      //         "mime": FileMIME,
+      //         "filesize": FileSize,
+      //       });
+      //   // doc[field]);
+      //   print(userApp.toJson());
+      //   myUsersApp_Provider.setUserApp(userApp, userApp.token!);
+      // }
+      bool retAvatar = await mDbBasicInfoFun.setReplaceOnceImageFun(
+        // StoresModel.staticNameCollection(),
+        // storeModel.id.toString(),
+        // // {"urlImageAvatar": Filename},
+        // {
+        //   'StroeLogoImg': {
+        //     "filename": Filename,
+        //     "mime": FileMIME,
+        //     "filesize": FileSize,
+        //   }
+        // },
+        // myUsersApp_Provider.userApp.token.toString(),
+        // 'StroeLogoImg',
+        // {
+        //   "blop": headerB64,
+        //   "blopthumbnail": thumbnailDataU8HeaderB64,
+        //   "filename": Filename,
+        //   "mime": FileMIME,
+        //   "filesize": FileSize,
+        // },
+          myUsersApp_Provider.userApp.role.toString()=='store'?
+          StoresModel.staticNameCollection()
+              :
+          UserApp.staticNameCollection()
+          ,
+          myUsersApp_Provider.userApp.role.toString()=='store'?
+
+          myUsersApp_Provider.userApp.id.toString()
+              :
           myUsersApp_Provider.userApp.id.toString(),
-          // {"urlImageAvatar": Filename},
-          {"urlImageAvatar":
-          { "filename": Filename,
-            "mime": FileMIME,
-            "filesize": FileSize,
-          }},
+
+          {
+            myUsersApp_Provider.userApp.role.toString()=='store'?
+            StoresModel.StroeLogoImgFN()
+                :
+            UserApp.urlImageAvatarFN()
+                : {
+              "filename": Filename,
+              "mime": FileMIME,
+              "filesize": FileSize,
+            }
+          },
           myUsersApp_Provider.userApp.token.toString(),
-          "urlImageAvatar",
-          { "blop": headerB64,
+          myUsersApp_Provider.userApp.role.toString()=='store'?
+          StoresModel.StroeLogoImgFN()
+              :
+          UserApp.urlImageAvatarFN() ,
+          {
+            "blop": headerB64,
             "blopthumbnail": thumbnailDataU8HeaderB64,
             "filename": Filename,
             "mime": FileMIME,
             "filesize": FileSize,
           },
-
-          context
-      );
+          context);
 
       print(retAvatar);
-      if(retAvatar==true){
+      if (retAvatar == true) {
+        // storeModel.StroeLogoImg = new MetaDataModel.fromMap({
+        //   "filename": Filename,
+        //   "mime": FileMIME,
+        //   "filesize": FileSize,
+        // });
+        // // GSpecialLocalDataProvider gSpecialLocalDataProvider = Provider.of<GSpecialLocalDataProvider>(context, listen: false);
+        // gSpecialLocalDataProvider.setStoreModelToLocal(StoresModel.fromMap(storeModel.toJsonID()));
+        // myUsersApp_Provider.setUserAppImageStore(new MetaDataModel.fromMap({
+        //   "filename": Filename,
+        //   "mime": FileMIME,
+        //   "filesize": FileSize,
+        // }).toJson());
 
-        UserApp userApp = myUsersApp_Provider.userApp;
-        userApp.setDynVal("urlImageAvatar",
+          myUsersApp_Provider.setUserAppImageAvatar(new MetaDataModel.fromMap({
+            "filename": Filename,
+            "mime": FileMIME,
+            "filesize": FileSize,
+          }).toJson());
 
-            { "filename": Filename,
+          if(_gStoreListManagement.userOfJuhaProfile.id.toString()== myUsersApp_Provider.userApp.id.toString()){
+            _gStoreListManagement.changeAvataImgForJuhaProfile(new MetaDataModel.fromMap({
+              "filename": Filename,
               "mime": FileMIME,
               "filesize": FileSize,
-            });
-        // doc[field]);
-        print(userApp.toJson());
-        myUsersApp_Provider.setUserApp(userApp, userApp.token!);
+            }).toJson());
+          }
+
+
+
       }
-      // print(userApp.toJson());
-      // widget.onDroppedFile(droppedFile);
       setState(() {
         editInfo=false;
       });

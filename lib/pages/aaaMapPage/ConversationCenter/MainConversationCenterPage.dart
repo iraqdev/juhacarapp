@@ -321,6 +321,15 @@ String token='';
                             ),
                           ),
                           title:
+                          loading && loadingIndex == index
+                              ? Center(
+                            child: SizedBox(
+                              height: 50,
+                              width: 50,
+                              child: CircularProgressIndicator(),
+                            ),
+                          )
+                              :
                           Row(
 
                             children: [
@@ -339,8 +348,16 @@ String token='';
                               ),
                             ],
                           ),
-                          subtitle: ExpandableText(text:conversationTitle ?? ''),
+                          subtitle:
+                          loading && loadingIndex == index
+                              ? SizedBox.shrink() // Hide subtitle when loading
+                              :
+                          ExpandableText(text:conversationTitle ?? ''),
+
                           trailing:
+                          loading && loadingIndex == index
+                              ? SizedBox.shrink() // Hide trailing when loading
+                              :
                           Column(
                             mainAxisAlignment: MainAxisAlignment.end,
                             crossAxisAlignment: CrossAxisAlignment.end,

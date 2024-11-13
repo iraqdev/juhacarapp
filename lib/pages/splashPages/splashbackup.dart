@@ -1,14 +1,11 @@
-// import 'package:firebase_messaging/firebase_messaging.dart';
+//
 // import 'package:flutter/foundation.dart';
 // import 'package:flutter/material.dart';
-// import 'package:flutter_local_notifications/flutter_local_notifications.dart';
-// import 'package:juhacar/MyConfigFCM/BackgroundNotificationHandler.dart';
 // import 'package:juhacar/MyConfigFCM/FCMTokenManager.dart';
-// import 'package:juhacar/MyConfigFCM/ForegroundNotificationHandler.dart';
-// import 'package:juhacar/MyConfigFCM/builderTest/PermissionsAndToken.dart';
-// import 'package:juhacar/MyToFromServer/MDbBasicInfo.dart';
 // import 'package:juhacar/MyToFromServer/auth_service.dart';
+// import 'package:juhacar/main.dart';
 // import 'package:juhacar/model/userapp.dart';
+// import 'package:juhacar/pages/aaaMapPage/HomeScreen/HomeScreenPage.dart';
 // import 'package:juhacar/provider/GSpecialLocalData_Provider.dart';
 // import 'package:juhacar/provider/MyUsersApp_Provider.dart';
 // import 'package:provider/provider.dart';
@@ -28,13 +25,8 @@
 //
 //   @override
 //   void initState() {
-//
 //     super.initState();
-//
 //     getTokenAndCheck();
-//
-//
-//
 //   }
 //
 //   Future<void> getTokenAndCheck() async{
@@ -103,6 +95,9 @@
 //     else  if (role == 'store') {
 //       print('store');
 //       Navigator.of(context).pushNamedAndRemoveUntil('/home', (route) => false);
+//       // Navigator.of(MyApp.navigatorKey.currentContext!).pushReplacement(
+//       //   MaterialPageRoute(builder: (context) => MainHomeScreen()),
+//       // );
 //     }
 //     else  if (role == 'user') {
 //       Navigator.of(context).pushNamedAndRemoveUntil('/home', (route) => false);
@@ -163,8 +158,8 @@
 //                   top: imageTop,
 //                   child: Image.asset(
 //                     "assets/juhacarimg/whitejuhacar.png",
-//                     height: 88 * scaleFactor, // Scale image height
-//                     width: 194 * scaleFactor, // Scale image width
+//                     height: (88 * scaleFactor)+10, // Scale image height
+//                     width: (194 * scaleFactor)+10, // Scale image width
 //                   ),
 //                 ),
 //                 Positioned(
@@ -210,11 +205,11 @@
 //                     child: Directionality(
 //                       textDirection: TextDirection.rtl,
 //                       child: Text(
-//                         'مع جحا كار، ما تحتار...',
+//                         'تجربة فريدة',
 //                         textAlign: isMobile ? TextAlign.center : TextAlign.left,
 //                         style: TextStyle(
 //                           color: Color(0xFF606060),
-//                           fontSize: subheadingFontSize,
+//                           fontSize: subheadingFontSize+10,
 //                           fontWeight: FontWeight.w600,
 //                         ),
 //                       ),

@@ -9,6 +9,7 @@ import 'package:juhacar/constants/global_variables.dart';
 import 'package:juhacar/model/generateMOd/searchDynModel.dart';
 import 'package:juhacar/model/juhacarModels/CoreMainModel.dart';
 import 'package:juhacar/pages/aaaMapPage/addpost/MediaOfCore/Vertical_Viewer_Reels.dart';
+import 'package:juhacar/provider/CountAllTypeProvider.dart';
 import 'package:juhacar/provider/GRefreshWidget_provider.dart';
 import 'package:juhacar/provider/MyUsersApp_Provider.dart';
 import 'package:juhacar/ramiwork/app_constants/colorsConstant.dart';
@@ -530,6 +531,7 @@ class _ListuserreelsState extends State<Listuserreels>
         GRefreshWidget_provider gRefreshWidget_providerProv =
         Provider.of<GRefreshWidget_provider>(context, listen: false);
         gRefreshWidget_providerProv.removeItem(context,true, dataIndex);
+        Provider.of<CountAllTypeProvider>(context, listen: false).addRemoveReels(context, -1);
 
         }  ,
                 child: Text('حذف', style: TextStyle(color: Colors.redAccent)),

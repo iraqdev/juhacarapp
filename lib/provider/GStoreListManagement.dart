@@ -221,6 +221,15 @@ class GStoreListManagement_provider extends ChangeNotifier {
     this._userOfJuhaProfile.urlImageAvatar =storeImgUrl;
     notifyListeners();
   }
+  changeInfoUserForJuhaProfile(UserApp userAppForChange){
+    this._userOfJuhaProfile =new UserApp.fromMap(userAppForChange.toJsonID());
+    notifyListeners();
+  }
+
+  changeInfoStoreForJuhaProfile(StoresModel storeModelForChange){
+    this._storesModelOfJuhaProfile =new StoresModel.fromMap( storeModelForChange.toJsonID());
+    notifyListeners();
+  }
 
 
 

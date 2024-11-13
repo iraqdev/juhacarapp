@@ -5,9 +5,10 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:juhacar/MyToFromServer/MDbBasicInfo.dart';
 import 'package:juhacar/MyToFromServer/auth_service.dart';
 import 'package:juhacar/constants/global_variables.dart';
-import 'package:juhacar/model/juhacarModels/StoresModel.dart';
-import 'package:juhacar/pages/aaaMapPage/AddStore/MainCreateMarket.dart';
-import 'package:juhacar/pages/aaaMapPage/AddStoreShort/AddStoreShortMain.dart';
+import 'package:juhacar/pages/MainPermision/MediaPermissionPage.dart';
+import 'package:juhacar/pages/MainPermision/PermissionsSettingsPage.dart';
+import 'package:juhacar/pages/WebLangingPage/tearmsandcondition/PP.dart';
+import 'package:juhacar/pages/WebLangingPage/tearmsandcondition/TC.dart';
 import 'package:juhacar/pages/aaaMapPage/profile/EditProfile/AboutTTTCPak/AboutApp.dart';
 import 'package:juhacar/pages/aaaMapPage/profile/EditProfile/delete_account_screen.dart';
 import 'package:juhacar/provider/GSpecialLocalData_Provider.dart';
@@ -74,9 +75,11 @@ class _ProfileScreenState extends State<ProfileScreen> with WidgetsBindingObserv
   Future<void> getcheckNotificationStatus() async {
     print('check');
     notificationsEnabled = await checkNotificationStatus();
-    setState(() {
-      // قم بتحديث واجهة المستخدم هنا بعد الحصول على حالة الإشعارات
-    });
+    if (mounted) { // Ensure widget is still in the tree
+      setState(() {
+        // Update UI after getting the notification status
+      });
+    }
   }
   Future<bool> checkNotificationStatus() async {
     // احصل على إذن الإشعارات الحالي
@@ -268,6 +271,33 @@ class _ProfileScreenState extends State<ProfileScreen> with WidgetsBindingObserv
                     }
                   },
                 ),
+                NotiButton(
+                  title: "اعدادات الصور",
+                  notificationsEnabledMsg:'test 1',
+                  color: Colors.green,
+                  icon: ImageLinksConstant.galleryIcon,
+                  notificationsEnabled: notificationsEnabled, // Pass the state here
+                  onPress: () async {
+
+                    Navigator.of(context).push(MaterialPageRoute(builder: (context)=>  MediaPermissionHandlerPage()));
+
+
+                  },
+                ),
+                NotiButton(
+                  title: "جميع الاعدادات",
+                  notificationsEnabledMsg:'test 1',
+                  color: Colors.green,
+                  icon: ImageLinksConstant.bell,
+                  notificationsEnabled: notificationsEnabled, // Pass the state here
+                  onPress: () async {
+
+                    Navigator.of(context).push(MaterialPageRoute(builder: (context)=>  PermissionsSettingsPage()));
+                    // Navigator.of(context).push(MaterialPageRoute(builder: (context)=>  PermissionHandlerPage()));
+
+
+                  },
+                ),
                 /*
                   bool _mediaStatusEnable =false;
   String _mediaStatus = 'غير محدد';
@@ -328,7 +358,7 @@ class _ProfileScreenState extends State<ProfileScreen> with WidgetsBindingObserv
 
                 ProfileButton(title: "سياسة الخصوصية",color: Colors.purple,icon:  ImageLinksConstant.fileIcon,
                   onPress: (){
-                    Navigator.of(context).push(MaterialPageRoute(builder: (context)=>  PrivacyPolicyScreen()));
+                    Navigator.of(context).push(MaterialPageRoute(builder: (context)=>  PrivacyPolicyPage()));
                   },
                 ),
                 ProfileButton(title: "شروط الاستخدام",color: Colors.purple,icon:  ImageLinksConstant.fileIcon,

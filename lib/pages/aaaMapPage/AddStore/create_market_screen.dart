@@ -146,6 +146,7 @@ class _CreateMarketScreenState extends State<CreateMarketScreen> {
   Widget build(BuildContext context) {
     return
       Form(
+
         onChanged: () {
           setState(() {
             print('from form ${keyFS.currentState!.validate()}');
@@ -163,6 +164,7 @@ class _CreateMarketScreenState extends State<CreateMarketScreen> {
         // <-- Add this widget. (Don't forget to close it!)
         autovalidateMode: AutovalidateMode.onUserInteraction, // <-- Add this line
         key: keyFS, //
+
         child:
         Column(
           children:   [

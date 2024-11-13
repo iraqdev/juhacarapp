@@ -10,6 +10,7 @@ import 'package:juhacar/model/juhacarModels/StoresModel.dart';
 import 'package:juhacar/pages/aaaMapPage/ANavBarMain/MyNavBar.dart';
 import 'package:juhacar/pages/aaaMapPage/AddStore/WidgetStore/UpgradeToStoreMainContainer.dart';
 import 'package:juhacar/pages/aaaMapPage/authPages/CompleteRegistration.dart';
+import 'package:juhacar/pages/aaaMapPage/profile/EditProfile/EditProfileScreen.dart';
 import 'package:juhacar/provider/GSpecialLocalData_Provider.dart';
 import 'package:juhacar/provider/GeneralProvider_provider.dart';
 import 'package:juhacar/provider/MyUsersApp_Provider.dart';
@@ -44,47 +45,85 @@ class _MainHomeScreenState extends State<MainHomeScreen> with WidgetsBindingObse
   AppLifecycleState? _appLifecycleState;
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
-
-
-    myUsersApp_Provider       = Provider.of<MyUsersApp_Provider>(context, listen: false);
-    Map<String, dynamic>?  urlImageAvatar = myUsersApp_Provider.userApp.urlImageAvatar;
-    String?  NameUser = myUsersApp_Provider.userApp.NameUser;
-    String?   RegionCode = myUsersApp_Provider.userApp.RegionCode;
-    bool itsMostEditInfo=false;
-    if(urlImageAvatar==null || urlImageAvatar['filename'].toString().isEmpty){
-      print('not have urlImageAvatar');
-      itsMostEditInfo=true;
-    }
-    if(NameUser==null  || NameUser.isEmpty){
-      print('not have NameUser');
-      itsMostEditInfo=true;
-    }
-    if(RegionCode==null  || RegionCode.isEmpty){
-      print('not have RegionCode');
-      itsMostEditInfo=true;
-    }
-    if(   itsMostEditInfo==true){
-      // Navigator.of(context).pushNamedAndRemoveUntil('/', (route) => false);
-      Navigator.of(context).push(MaterialPageRoute(builder: (context)=>  CompleteRegistrationPage()));
-
-    }
-
+    myUsersApp_Provider = Provider.of<MyUsersApp_Provider>(context, listen: false);
     gSpecialLocalDataProvider = Provider.of<GSpecialLocalDataProvider>(context, listen: false);
-    storeModel                = StoresModel.fromMap(gSpecialLocalDataProvider.storesModel.toJsonID());
-    generalProvider           = Provider.of<GeneralProvider_provider>(context, listen: false);
-    final   socketService     = Provider.of<SocketService>(context, listen: false);
-    //not right use uid with room name;
-    print('token auth to socket${myUsersApp_Provider.userApp.token.toString()}');
-    print('FCM to socket ${myUsersApp_Provider.userApp.tokenFMC.toString()}');
+    generalProvider = Provider.of<GeneralProvider_provider>(context, listen: false);
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      Map<String, dynamic>? urlImageAvatar = myUsersApp_Provider.userApp.urlImageAvatar;
+      String? nameUser = myUsersApp_Provider.userApp.NameUser;
+      String? regionCode = myUsersApp_Provider.userApp.RegionCode;
+      bool itsMostEditInfo = false;
+
+      if (urlImageAvatar == null || urlImageAvatar['filename'].toString().isEmpty) {
+        print('No urlImageAvatar');
+        itsMostEditInfo = true;
+      }
+      if (nameUser == null || nameUser.isEmpty) {
+        print('No NameUser');
+        itsMostEditInfo = true;
+      }
+      if (regionCode == null || regionCode.isEmpty) {
+        print('No RegionCode');
+        itsMostEditInfo = true;
+      }
+
+      if (itsMostEditInfo) {
+        Navigator.of(context).push(MaterialPageRoute(builder: (context) => EditProfileScreen()));
+      }
+    });
+
+    // Socket initialization
+    final socketService = Provider.of<SocketService>(context, listen: false);
     socketService.connect('GroupJuhaUsers${myUsersApp_Provider.userApp.id}',
         myUsersApp_Provider.userApp.token.toString(),
-        myUsersApp_Provider.userApp.tokenFMC.toString()
-    );
+        myUsersApp_Provider.userApp.tokenFMC.toString());
     WidgetsBinding.instance.addObserver(this);
-
   }
+  // @override
+  // void initState() {
+  //   // TODO: implement initState
+  //   super.initState();
+  //
+  //
+  //   myUsersApp_Provider       = Provider.of<MyUsersApp_Provider>(context, listen: false);
+  //   Map<String, dynamic>?  urlImageAvatar = myUsersApp_Provider.userApp.urlImageAvatar;
+  //   String?  NameUser = myUsersApp_Provider.userApp.NameUser;
+  //   String?   RegionCode = myUsersApp_Provider.userApp.RegionCode;
+  //   bool itsMostEditInfo=false;
+  //   if(urlImageAvatar==null || urlImageAvatar['filename'].toString().isEmpty){
+  //     print('not have urlImageAvatar');
+  //     itsMostEditInfo=true;
+  //   }
+  //   if(NameUser==null  || NameUser.isEmpty){
+  //     print('not have NameUser');
+  //     itsMostEditInfo=true;
+  //   }
+  //   if(RegionCode==null  || RegionCode.isEmpty){
+  //     print('not have RegionCode');
+  //     itsMostEditInfo=true;
+  //   }
+  //   if(   itsMostEditInfo==true){
+  //     // Navigator.of(context).pushNamedAndRemoveUntil('/', (route) => false);
+  //     Navigator.of(context).push(MaterialPageRoute(builder: (context)=>  EditProfileScreen()));
+  //
+  //   }
+  //
+  //   gSpecialLocalDataProvider = Provider.of<GSpecialLocalDataProvider>(context, listen: false);
+  //   storeModel                = StoresModel.fromMap(gSpecialLocalDataProvider.storesModel.toJsonID());
+  //   generalProvider           = Provider.of<GeneralProvider_provider>(context, listen: false);
+  //   final   socketService     = Provider.of<SocketService>(context, listen: false);
+  //   //not right use uid with room name;
+  //   print('token auth to socket${myUsersApp_Provider.userApp.token.toString()}');
+  //   print('FCM to socket ${myUsersApp_Provider.userApp.tokenFMC.toString()}');
+  //   socketService.connect('GroupJuhaUsers${myUsersApp_Provider.userApp.id}',
+  //       myUsersApp_Provider.userApp.token.toString(),
+  //       myUsersApp_Provider.userApp.tokenFMC.toString()
+  //   );
+  //   WidgetsBinding.instance.addObserver(this);
+  //
+  // }
 
   @override
   void dispose() {

@@ -14,6 +14,7 @@ import 'package:juhacar/model/juhacarModels/StoresModel.dart';
 import 'package:juhacar/model/juhacarModels/SubLinkModel.dart';
 import 'package:juhacar/pages/aaaMapPage/addpost/textWidToAdsAdd.dart';
 import 'package:juhacar/pages/aaaMapPage/search/widget/categroy_search_widget.dart';
+import 'package:juhacar/provider/CountAllTypeProvider.dart';
 import 'package:juhacar/provider/GCoreMainProvider.dart';
 import 'package:juhacar/provider/GRefreshWidget_provider.dart';
 import 'package:juhacar/ramiwork/app_constants/colorsConstant.dart';
@@ -89,13 +90,21 @@ class _ADdJustReelsState extends State<ADdJustReels> {
     generalProvider = Provider.of<GeneralProvider_provider>(context, listen: false);
     gRefreshWidget_providerProv = Provider.of<GRefreshWidget_provider>(context, listen: false);
     coreMainModelFromData         = new CoreMainModel.fromMap(generalProvider.coreMainModel.toJsonID());
-
+    print('_CategoriesSelected' + _CategoriesSelected.text);
+    if(myUsersApp_Provider.userApp.role.toString()=='Store'){
+      storeModel = StoresModel.fromMap(gSpecialLocalDataProvider.storesModel.toJsonID());
+    }
     AddEditMode = generalProvider.viewCoreMainModelAddEdit;
     coreMainModelFromData.AddEditMode=AddEditMode;
     coreMainModelFromData.ListMedia!.forEach((action){
       action.AddEditMode=AddEditMode;
     });
+    if(AddEditMode==1){
+      coreMainModelFromData.Governorate = myUsersApp_Provider.userApp.role.toString()=='store'?storeModel.StoreGovernorate.toString():myUsersApp_Provider.userApp.RegionCode.toString();
+      coreMainModelFromData.Address_location='';
+      coreMainModelFromData.Phone_Contact=myUsersApp_Provider.userApp.role.toString()=='store'?storeModel.StoreMob1WhatsApp.toString():myUsersApp_Provider.userApp.MobileUser.toString();
 
+    }
 
     gSpecialLocalDataProvider = Provider.of<GSpecialLocalDataProvider>(context, listen: false);
     globalKeyStatusForm_Provider = Provider.of<GlobalKeyStatusForm_Provider>(context, listen: false);
@@ -120,10 +129,7 @@ class _ADdJustReelsState extends State<ADdJustReels> {
     print(ListCategories.length);
     String Ct = ListCategories.firstWhere((element) => element.Categories.toString()==coreMainModelFromData.CategoryId.toString(),orElse: ()=>new SettingCategoriesModel.fromMap(SettingDepartmentModel.staticToJsonID())).CategoriesAr.toString();
     _CategoriesSelected.text =  Ct.toString();
-    print('_CategoriesSelected' + _CategoriesSelected.text);
-    if(myUsersApp_Provider.userApp.role.toString()=='Store'){
-      storeModel = StoresModel.fromMap(gSpecialLocalDataProvider.storesModel.toJsonID());
-    }
+
 
 
 
@@ -1120,7 +1126,7 @@ default:strRet='غير محدد';
           }
           //gCoreMainProvider.addItem(context,  coreMainModelreturn);
         }
-
+        Provider.of<CountAllTypeProvider>(context, listen: false).addRemoveReels(context, 1);
 
         print('end save');
         await getDataMyShort(token);

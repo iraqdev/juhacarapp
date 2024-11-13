@@ -26,11 +26,15 @@ class ViewAvatarWid extends StatelessWidget {
 
                 backgroundImage:
 
-                cart.userApp.urlImageAvatar!=null ?
+                 cart.userApp.urlImageAvatar!['filename']!.isNotEmpty?
+
                 Image.network(
                   //userApp.urlImageAvatar!['filename'].toString()
                   // '$imageload${"thumbnail"+cart.userApp.urlImageAvatar!['filename'].toString()}',
-                  '$imageload${cart.userApp.urlImageAvatar!['filename'].toString()}',
+
+                  '$imageload${cart.userApp.urlImageAvatar!['filename'].toString()}'
+
+                  ,
                   loadingBuilder: (BuildContext context, Widget child,
                       ImageChunkEvent? loadingProgress) {
                     if (loadingProgress == null) {

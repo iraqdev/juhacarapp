@@ -87,9 +87,24 @@ whatsappnew
                             },
                             child: Padding(
                               padding: const EdgeInsets.symmetric(horizontal: 8.0),
-                              child: SvgPicture.asset(
-                                ImageLinksConstant.redmessage,
+                              child: Container(
+                                width: MediaQuery.of(context).size.width * 0.12,
+                                height: 40,
+                                // margin: const EdgeInsets.all(5),
+                                decoration: BoxDecoration(
+                                  border: Border.all(color:coreReactUserModel.id.toString().isEmpty? Colors.white:Colors.redAccent),
+                                  borderRadius: BorderRadius.circular(10),
+                                ),
+                                child: Padding(
+                                  padding: const EdgeInsets.all(4.0),
+                                  child: SvgPicture.asset(
+                                    ImageLinksConstant.redmessage,
+                                    color: Colors.green,
+                                    // height: 32,
+                                    // width: 32,
 
+                                  ),
+                                ),
                               ),
                             ),
                           ),
@@ -99,9 +114,21 @@ whatsappnew
                             },
                             child: Padding(
                               padding: const EdgeInsets.symmetric(horizontal: 8.0),
-                              child: SvgPicture.asset(
-                                ImageLinksConstant.phonehand,
+                              child: Container(
+                                width: MediaQuery.of(context).size.width * 0.12,
+                                height: 40,
+                                // margin: const EdgeInsets.all(5),
+                                decoration: BoxDecoration(
+                                  border: Border.all(color:coreReactUserModel.id.toString().isEmpty? Colors.white:Colors.redAccent),
+                                  borderRadius: BorderRadius.circular(10),
+                                ),
+                                child: Padding(
+                                  padding: const EdgeInsets.all(4.0),
+                                  child: SvgPicture.asset(
+                                    ImageLinksConstant.phonehand,
 
+                                  ),
+                                ),
                               ),
                             ),
                           ),

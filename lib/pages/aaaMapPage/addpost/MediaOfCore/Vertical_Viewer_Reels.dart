@@ -503,7 +503,7 @@ class _Vertical_Viewer_ReelsState extends State<Vertical_Viewer_Reels> {
                   ),
                 ),
 
-//like + dislike + comments + share options
+                //like + dislike + comments + share options
                 Positioned(
                   bottom: 70,
                   left: 10,
@@ -605,6 +605,7 @@ class _Vertical_Viewer_ReelsState extends State<Vertical_Viewer_Reels> {
                             }
                         ),
 // Whatsapp btn
+                        listCoreMainToReels[index].AddEditMode==2 && listCoreMainToReels[index].Phone_Contact!.isNotEmpty?
                         Padding(
                           padding:
                           const EdgeInsets.only(bottom: 15),
@@ -640,29 +641,31 @@ class _Vertical_Viewer_ReelsState extends State<Vertical_Viewer_Reels> {
                               child: Image.asset( 'assets/images/w3.png', fit: BoxFit.cover),
                             ),
                           ),
-                        ),
+                        ):
+                        SizedBox.shrink()
+                        ,
 // share btn
-                        Padding(
-                          padding:
-                          const EdgeInsets.only(bottom: 15),
-                          child: InkWell(
-                            onTap: () {
-
-                              // Share.share(
-                              //     '$imageload${ listCoreMainToReels[index].ListMedia!.firstWhere((elementM)=> elementM.ViewerType.toString()=='Reels', orElse:()=>CoreMediaTable.fromMap(CoreMediaTable.staticToJsonID())).MediaPath!.filename.toString()}'
-                              // );
-
-                            },
-                            child: SizedBox(
-                              height: 24,
-                              width: 24,
-                              child: Image.asset(
-                                  ImageLinksConstant
-                                      .shearIcon,
-                                  fit: BoxFit.cover),
-                            ),
-                          ),
-                        ),
+//                         Padding(
+//                           padding:
+//                           const EdgeInsets.only(bottom: 15),
+//                           child: InkWell(
+//                             onTap: () {
+//
+//                               // Share.share(
+//                               //     '$imageload${ listCoreMainToReels[index].ListMedia!.firstWhere((elementM)=> elementM.ViewerType.toString()=='Reels', orElse:()=>CoreMediaTable.fromMap(CoreMediaTable.staticToJsonID())).MediaPath!.filename.toString()}'
+//                               // );
+//
+//                             },
+//                             child: SizedBox(
+//                               height: 24,
+//                               width: 24,
+//                               child: Image.asset(
+//                                   ImageLinksConstant
+//                                       .shearIcon,
+//                                   fit: BoxFit.cover),
+//                             ),
+//                           ),
+//                         ),
 // PostDetailsScreen
 
                         if(listCoreMainToReels[index].JustReel==false)

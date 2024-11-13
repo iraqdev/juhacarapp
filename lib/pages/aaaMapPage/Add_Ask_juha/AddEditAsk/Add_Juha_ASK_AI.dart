@@ -15,6 +15,7 @@ import 'package:juhacar/model/juhacarModels/SubLinkModel.dart';
 import 'package:juhacar/pages/aaaMapPage/Add_Ask_juha/AddEditAsk/MediaGroupWidget.dart';
 import 'package:juhacar/pages/aaaMapPage/addpost/textWidToAdsAdd.dart';
 import 'package:juhacar/pages/aaaMapPage/search/widget/categroy_search_widget.dart';
+import 'package:juhacar/provider/CountAllTypeProvider.dart';
 import 'package:juhacar/provider/GCoreMainProvider.dart';
 import 'package:juhacar/ramiwork/app_constants/colorsConstant.dart';
 import 'package:juhacar/ramiwork/app_constants/image_links_constant.dart';
@@ -27,7 +28,7 @@ import 'package:juhacar/provider/GSpecialLocalData_Provider.dart';
 import 'package:juhacar/provider/GeneralProvider_provider.dart';
 import 'package:juhacar/provider/GlobalKeyStatusForm_Provider.dart';
 import 'package:juhacar/provider/MyUsersApp_Provider.dart';
-import 'package:juhacar/requestPermission.dart';
+import 'package:juhacar/pages/MainPermision/requestPermission.dart';
 import 'package:juhacar/widgets/builderSchemaDetailesForm/MultiChoose.dart';
 import 'package:juhacar/widgets/builderSchemaDetailesForm/SingleChoose.dart';
 import 'package:juhacar/widgets/builderSchemaDetailesForm/bottomsheetFromAnyWhere.dart';
@@ -1640,7 +1641,7 @@ globalKeyStatusForm_Provider.setKeyFormStateGK(keyFS.currentState!.validate());
           gCoreMainProvider.addItem(context, pageKey, coreMainModelreturn);
         }
 
-
+        Provider.of<CountAllTypeProvider>(context, listen: false).addRemoveAsk(context, 1);
         print('end save');
 
       }else{

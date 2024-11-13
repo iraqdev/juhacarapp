@@ -11,7 +11,7 @@ class ColorsConstant{
  static Color graniteGray4= const Color(0xFFD9D9D9);
 
 
- static Color background= const Color(0xFFFFFFFF);
+ static Color background=   Colors.white;
  static Color whiteWithGray= const Color(0xFFF7F7F7);
  static Color eerieBlack= const Color(0xFF1E1E1E);
  static Color myBlack2= const Color(0xFF000000);

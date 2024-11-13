@@ -3,7 +3,10 @@ import 'package:flutter/material.dart';
 import 'package:juhacar/FunServices/CentralGetCOREWithTypeFilter.dart';
 import 'package:juhacar/FunServices/CompareTwoJson.dart';
 import 'package:juhacar/MyToFromServer/MDbBasicInfo.dart';
+import 'package:juhacar/MyToFromServer/addQuery.dart';
+import 'package:juhacar/model/generateMOd/searchDynModel.dart';
 import 'package:juhacar/model/juhacarModels/CoreMainModel.dart';
+import 'package:juhacar/provider/CountAllTypeProvider.dart';
 import 'package:juhacar/provider/GCoreMainProvider.dart';
 import 'package:juhacar/provider/GSpecialLocalData_Provider.dart';
 import 'package:juhacar/provider/GeneralProvider_provider.dart';
@@ -598,7 +601,7 @@ class _PageViewExampleState extends State<PageViewExample>
           }
           gCoreMainProvider.addItem(context,pageKey,  coreMainModelreturn);
         }
-       
+        Provider.of<CountAllTypeProvider>(context, listen: false).addRemoveCore(context, 1);
 
          print('end save');
 
@@ -628,6 +631,7 @@ class _PageViewExampleState extends State<PageViewExample>
     }
 
   }
+
 
 }
 

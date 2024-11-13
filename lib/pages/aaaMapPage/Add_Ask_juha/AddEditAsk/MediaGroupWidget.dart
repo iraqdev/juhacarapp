@@ -29,12 +29,12 @@ class MediaGroupWidget extends StatelessWidget {
       ),
       builder: (BuildContext context) {
         return FractionallySizedBox(
-          heightFactor: 0.4,
+          heightFactor: 0.5,
           child: Directionality(
             textDirection: TextDirection.rtl,
             child: Column(
               children: [
-                SizedBox(height: 20,),
+                SizedBox(height: 10,),
                 ListTile(
                   leading: Container(width: 32,height: 32, child: SvgPicture.asset(ImageLinksConstant.addImageslist,color: Colors.green, fit: BoxFit.cover,)),
                   title: Text('اضافة صور'),
@@ -77,7 +77,7 @@ class MediaGroupWidget extends StatelessWidget {
                     // }
                   },
                 ),
-                SizedBox(height: 50,),
+                SizedBox(height: 40,),
               ],
             ),
           ),

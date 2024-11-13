@@ -4,6 +4,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:juhacar/FunServices/CentralGetCOREWithTypeFilter.dart';
+import 'package:juhacar/FunServices/callphone.dart';
 import 'package:juhacar/constants/global_variables.dart';
 import 'package:juhacar/model/juhacarModels/CoreMediaTable.dart';
 import 'package:juhacar/model/juhacarModels/CoreReactUserModel.dart';
@@ -269,24 +270,33 @@ class TopItemCoreViewWidget extends StatelessWidget {
                       ),
                     ),
                   ),
-
-                  Container(
-                      width: MediaQuery.of(context).size.width * 0.35,
-                      height: 40,
-                      margin: const EdgeInsets.all(5),
-                      decoration: BoxDecoration(
-                        color: ColorsConstant.appGreen,
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                      child: Padding(
-                        padding: const EdgeInsets.all(4),
-                        child: SvgPicture.asset(
-                          ImageLinksConstant.phoneIcon,
-                          fit: BoxFit.fitHeight,
-                          height: 16,
-                          width: 16,
+                  gCoreMainProvider.coreMainModel.Phone_Contact!.isNotEmpty?
+                  InkWell(
+                    onTap: (){
+                      makePhoneCall(gCoreMainProvider.coreMainModel.Phone_Contact.toString());
+                    },
+                    child: Container(
+                        width: MediaQuery.of(context).size.width * 0.35,
+                        height: 40,
+                        margin: const EdgeInsets.all(5),
+                        decoration: BoxDecoration(
+                          color: ColorsConstant.appGreen,
+                          borderRadius: BorderRadius.circular(10),
                         ),
-                      )),
+                        child: Padding(
+                          padding: const EdgeInsets.all(4),
+                          child: SvgPicture.asset(
+                            ImageLinksConstant.phoneIcon,
+                            fit: BoxFit.fitHeight,
+                            height: 16,
+                            width: 16,
+                          ),
+                        )),
+                  )
+                  :
+                  SizedBox.shrink()
+                  ,
+
                 ],
               )
             ],

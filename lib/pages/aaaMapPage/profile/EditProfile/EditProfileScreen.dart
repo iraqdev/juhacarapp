@@ -6,6 +6,7 @@
 
 import 'package:juhacar/MyToFromServer/MDbBasicInfo.dart';
 import 'package:juhacar/model/userapp.dart';
+import 'package:juhacar/provider/GStoreListManagement.dart';
 import 'package:juhacar/provider/MyUsersApp_Provider.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -152,6 +153,8 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                     );
                   },
                 ),
+
+
                 // Spacer(),
                 // ElevatedButton(
                 //   onPressed: () {
@@ -221,12 +224,15 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
   MDbBasicInfoFun mDbBasicInfoFun = MDbBasicInfoFun();
   Future<void> updateValue(BuildContext context, UserApp UserAppFormData) async {
     MyUsersApp_Provider  myUsersApp_Provider = Provider.of<MyUsersApp_Provider>(context, listen: false);
-
+    GStoreListManagement_provider _gStoreListManagement=   Provider.of<GStoreListManagement_provider>(context, listen: false);
     myUsersApp_Provider.setViewMainAddEdit(2,UserAppFormData);
     bool retDataEdit =   await mDbBasicInfoFun.updateDocFun(UserApp.staticNameCollection(),UserAppFormData.id.toString(),UserAppFormData.toJsonWithOutImage(),myUsersApp_Provider.userApp.token.toString(),context);
 
     if(retDataEdit==true){
       myUsersApp_Provider.setViewMainAddEdit(0,UserAppFormData);
+      if(_gStoreListManagement.userOfJuhaProfile.id.toString()==UserAppFormData.id.toString()){
+        _gStoreListManagement.changeInfoUserForJuhaProfile(UserAppFormData);
+      }
     }
   }
 }

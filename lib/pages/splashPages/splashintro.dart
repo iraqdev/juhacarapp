@@ -1,6 +1,7 @@
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:juhacar/MyConfigFCM/FCMTokenManager.dart';
 import 'package:juhacar/MyToFromServer/auth_service.dart';
 import 'package:juhacar/main.dart';
@@ -8,6 +9,8 @@ import 'package:juhacar/model/userapp.dart';
 import 'package:juhacar/pages/aaaMapPage/HomeScreen/HomeScreenPage.dart';
 import 'package:juhacar/provider/GSpecialLocalData_Provider.dart';
 import 'package:juhacar/provider/MyUsersApp_Provider.dart';
+import 'package:juhacar/ramiwork/app_constants/image_links_constant.dart';
+import 'package:lottie/lottie.dart';
 import 'package:provider/provider.dart';
 import 'dart:async';
 import 'dart:math' as Mathc;
@@ -142,111 +145,26 @@ class _SplashIntroState extends State<SplashIntro>  with SingleTickerProviderSta
             height: screenHeight,
             clipBehavior: Clip.antiAlias,
             decoration: ShapeDecoration(
-              color: Colors.black,
+              color: Colors.white,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(18 * scaleFactor), // Scale border radius
               ),
             ),
-            child: Stack(
+            child:  Column(
               children: [
-
-
-
-
-                Positioned(
-                  left: strertEffectPageWidth,//screenWidth / 2 - 97 * scaleFactor, // Center the image (scaled)
-                  top: imageTop,
-                  child: Image.asset(
-                    "assets/juhacarimg/whitejuhacar.png",
-                    height: (88 * scaleFactor)+10, // Scale image height
-                    width: (194 * scaleFactor)+10, // Scale image width
-                  ),
-                ),
-                Positioned(
-                  left:strertEffectPageWidth,// screenWidth / 2 - 150 * scaleFactor, // Center the row horizontally (scaled)
-                  top: buttonRowTop,
-                  child: Container(
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        _buildButton("اقترح", buttonFontSize,scaleFactor),
-                        SizedBox(width: 8 * scaleFactor), // Scale spacing
-                        _buildButton("استشر", buttonFontSize,scaleFactor),
-                        SizedBox(width: 8 * scaleFactor), // Scale spacing
-                        _buildButton("تواصل", buttonFontSize,scaleFactor),
-                      ],
-                    ),
-                  ),
-                ),
-                Positioned(
-                  left:   strertEffectPageWidth,
-                  top: textTop,
-                  child: SizedBox(
-                    // width: screenWidth - (isMobile ? 0 : strertEffectPageWidth),
-                    child: Text(
-                      'انشئ حسابك\nو تواصل داخل التطبيق\nلتجربة استثنائية',
-                      // 'اوجد كل ما تحتاجه لسيارتك\nو من افضل المناشئ العالمية',
-                      textAlign:  TextAlign.left,//isMobile ? TextAlign.center :
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: headingFontSize,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                  ),
-                ),
-                Positioned(
-                  left:  strertEffectPageWidth,
-                  bottom: bottomTextSpacing * 3,
-                  child: SizedBox(
-                    // width: screenWidth - (isMobile ? 0 : strertEffectPageWidth),
-                    child: Directionality(
-                      textDirection: TextDirection.rtl,
-                      child: Text(
-                        'تجربة فريدة',
-                        textAlign: isMobile ? TextAlign.center : TextAlign.left,
-                        style: TextStyle(
-                          color: Color(0xFF606060),
-                          fontSize: subheadingFontSize+10,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-                StreetEffectPage(constraints, scaleFactor), // Pass constraints and scaleFactor
-
-
+                SizedBox(height: MediaQuery.of(context).size.height*0.3,),
+                SvgPicture.asset(ImageLinksConstant.Frame_3900,width: MediaQuery.of(context).size.width*0.8,height: MediaQuery.of(context).size.height*0.3,),
+                // Lottie.asset('assets/icons/animatio/juhalogo.json'),
+                Directionality(textDirection:TextDirection.rtl,child: Text('مع جحا كار... ابداً لا تحتار',style: TextStyle(fontSize: 22),)),
+                SizedBox(height: 30,),
+                Container(height: 50,width:50,child: CircularProgressIndicator(color: Colors.black,),)
               ],
-            ),
+            )
           );
         },
       ),
     );
   }
 
-// Helper function to build buttons (scaled)
-  Widget _buildButton(String text, double fontSize,double scaleFactor) {
-    return Container(
-      width: 100 * scaleFactor, // Scale button width
-      height: 32 * scaleFactor, // Scale button height
-      decoration: ShapeDecoration(
-        color: Color(0xFF1E1E1E),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4 * scaleFactor)), // Scale border radius
-      ),
-      child: Center(
-        child: Text(
-          text,
-          style: TextStyle(
-            color: Colors.white,
-            fontSize: fontSize,
-            fontWeight: FontWeight.w600,
-          ),
-        ),
-      ),
-    );
-  }
 
 }

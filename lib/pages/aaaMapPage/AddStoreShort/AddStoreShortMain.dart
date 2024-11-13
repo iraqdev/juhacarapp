@@ -28,7 +28,7 @@ import 'package:juhacar/model/userapp.dart';
  import 'package:juhacar/provider/GeneralProvider_provider.dart';
  import 'package:juhacar/provider/GlobalKeyStatusForm_Provider.dart';
  import 'package:juhacar/provider/MyUsersApp_Provider.dart';
- import 'package:juhacar/requestPermission.dart';
+ import 'package:juhacar/pages/MainPermision/requestPermission.dart';
  import 'package:juhacar/widgets/builderSchemaDetailesForm/MultiChoose.dart';
  import 'package:juhacar/widgets/builderSchemaDetailesForm/SingleChoose.dart';
  import 'package:juhacar/widgets/builderSchemaDetailesForm/bottomsheetFromAnyWhere.dart';

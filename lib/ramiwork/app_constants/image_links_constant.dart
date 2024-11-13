@@ -101,6 +101,7 @@ class ImageLinksConstant {
   static String microplanIcon = './assets/icons/microplan.svg';
   static String percplanIcon = './assets/icons/percplan.svg';
   static String storePlanIcon = './assets/icons/storePlan.svg';
+  static String Frame_3900 = './assets/icons/Frame_3900.svg';
 
   static String dateiconIcon = './assets/icons/dateicon.svg';
   static String walletIcon = './assets/icons/wallet.svg';

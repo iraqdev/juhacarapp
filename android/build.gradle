@@ -4,6 +4,7 @@ allprojects {
         mavenCentral()
     }
 
+
 //    tasks.withType(JavaCompile).configureEach {
 //        options.release.set(17) // Set to 17 to match Kotlin's jvmTarget
 //    }
@@ -16,11 +17,7 @@ allprojects {
         }
     }
 
-    tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
-        kotlinOptions {
-            jvmTarget = "1.8"
-        }
-    }
+    
 }
 
 rootProject.buildDir = "../build"
@@ -34,3 +31,4 @@ subprojects {
 tasks.register("clean", Delete) {
     delete rootProject.buildDir
 }
+
