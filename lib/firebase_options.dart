@@ -25,15 +25,9 @@ class DefaultFirebaseOptions {
       case TargetPlatform.iOS:
         return ios;
       case TargetPlatform.macOS:
-        throw UnsupportedError(
-          'DefaultFirebaseOptions have not been configured for macos - '
-          'you can reconfigure this by running the FlutterFire CLI again.',
-        );
+        return macos;
       case TargetPlatform.windows:
-        throw UnsupportedError(
-          'DefaultFirebaseOptions have not been configured for windows - '
-          'you can reconfigure this by running the FlutterFire CLI again.',
-        );
+        return windows;
       case TargetPlatform.linux:
         throw UnsupportedError(
           'DefaultFirebaseOptions have not been configured for linux - '
@@ -47,8 +41,8 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyAWmWpsAgFTHB9dok18u5K3RSlCMBo86vc',
-    appId: '1:941819315206:android:b8b11d3d5f7fb7c36c6f87',
+    apiKey: 'AIzaSyCGroQe_KZ7c3RaveXjoIqFcCnXJ5IsFQc',
+    appId: '1:941819315206:android:4f2825c14ee89a5c6c6f87',
     messagingSenderId: '941819315206',
     projectId: 'juhacarfcm',
     databaseURL: 'https://juhacarfcm-default-rtdb.firebaseio.com',
@@ -56,8 +50,8 @@ class DefaultFirebaseOptions {
   );
 
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyAg-9CGvyzupKzg1oIftmolTbf4dBiI43M',
-    appId: '1:941819315206:ios:1ae614b17d75effa6c6f87',
+    apiKey: 'AIzaSyDinoHvwyKhPkSiG05aRnpEhHJPDeaDT6c',
+    appId: '1:941819315206:ios:3dc7016431470a716c6f87',
     messagingSenderId: '941819315206',
     projectId: 'juhacarfcm',
     databaseURL: 'https://juhacarfcm-default-rtdb.firebaseio.com',
@@ -75,6 +69,28 @@ class DefaultFirebaseOptions {
     databaseURL: 'https://juhacarfcm-default-rtdb.firebaseio.com',
     storageBucket: 'juhacarfcm.appspot.com',
     measurementId: 'G-FKHQ31ZEN2',
+  );
+
+  static const FirebaseOptions macos = FirebaseOptions(
+    apiKey: 'AIzaSyDinoHvwyKhPkSiG05aRnpEhHJPDeaDT6c',
+    appId: '1:941819315206:ios:3dc7016431470a716c6f87',
+    messagingSenderId: '941819315206',
+    projectId: 'juhacarfcm',
+    databaseURL: 'https://juhacarfcm-default-rtdb.firebaseio.com',
+    storageBucket: 'juhacarfcm.appspot.com',
+    iosClientId: '941819315206-aqinlj8guec88ctn889tlkc7jvgdr9pj.apps.googleusercontent.com',
+    iosBundleId: 'com.ALLBOOKLLC.juhacars',
+  );
+
+  static const FirebaseOptions windows = FirebaseOptions(
+    apiKey: 'AIzaSyCSn2GNmZE3cF6JmdUr1c3rr9LmLxKsc3g',
+    appId: '1:941819315206:web:cceef4a489abdd536c6f87',
+    messagingSenderId: '941819315206',
+    projectId: 'juhacarfcm',
+    authDomain: 'juhacarfcm.firebaseapp.com',
+    databaseURL: 'https://juhacarfcm-default-rtdb.firebaseio.com',
+    storageBucket: 'juhacarfcm.appspot.com',
+    measurementId: 'G-6VBV67B1W3',
   );
 
 }

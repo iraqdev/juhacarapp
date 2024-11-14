@@ -1,23 +1,19 @@
+buildscript {
+    repositories {
+        google() // This must be present
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'com.android.tools.build:gradle:7.4.2' // Ensure this is compatible with your Gradle version
+        classpath 'com.google.gms:google-services:4.4.2' // Add this line
+    }
+}
 allprojects {
     repositories {
         google()
         mavenCentral()
     }
 
-
-//    tasks.withType(JavaCompile).configureEach {
-//        options.release.set(17) // Set to 17 to match Kotlin's jvmTarget
-//    }
-
-    tasks.withType(JavaCompile).configureEach {
-        sourceCompatibility = JavaVersion.VERSION_1_8
-        targetCompatibility = JavaVersion.VERSION_1_8
-        javaCompiler = javaToolchains.compilerFor {
-            languageVersion.set(JavaLanguageVersion.of(17)) // Allows dependencies to use Java 17
-        }
-    }
-
-    
 }
 
 rootProject.buildDir = "../build"
@@ -31,4 +27,3 @@ subprojects {
 tasks.register("clean", Delete) {
     delete rootProject.buildDir
 }
-

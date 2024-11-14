@@ -8,9 +8,9 @@
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:941819315206:android:b8b11d3d5f7fb7c36c6f87",
+        "mobilesdk_app_id": "1:941819315206:android:4f2825c14ee89a5c6c6f87",
         "android_client_info": {
-          "package_name": "com.ALLBOOKLLC.juhacars"
+          "package_name": "com.hayderoz.juhacarapp"
         }
       },
       "oauth_client": [
@@ -21,7 +21,7 @@
       ],
       "api_key": [
         {
-          "current_key": "AIzaSyAWmWpsAgFTHB9dok18u5K3RSlCMBo86vc"
+          "current_key": "AIzaSyCGroQe_KZ7c3RaveXjoIqFcCnXJ5IsFQc"
         }
       ],
       "services": {
