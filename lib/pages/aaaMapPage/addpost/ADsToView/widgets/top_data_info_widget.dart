@@ -119,10 +119,10 @@ class TopDataInfo extends StatelessWidget {
                 width: MediaQuery.of(context).size.width * 0.50,
                 height: 40,
                 margin: const EdgeInsets.all(5),
-                decoration: BoxDecoration(
-                  color: ColorsConstant.blue,
-                  borderRadius: BorderRadius.circular(10),
-                ),
+                // decoration: BoxDecoration(
+                //   color: ColorsConstant.blue,
+                //   borderRadius: BorderRadius.circular(10),
+                // ),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.end,
                   crossAxisAlignment: CrossAxisAlignment.center,
@@ -136,7 +136,7 @@ class TopDataInfo extends StatelessWidget {
 
                         style: TextStyle(
                             fontWeight: FontWeight.w600,
-                            color: Colors.white,
+                            color: Colors.black,
                             fontSize: 14),
                                             ),
                       ),
@@ -144,6 +144,7 @@ class TopDataInfo extends StatelessWidget {
                       padding: const EdgeInsets.symmetric(horizontal: 6),
                       child: SvgPicture.asset(
                         ImageLinksConstant.phoneIcon,
+                        color: Colors.black,
                         fit: BoxFit.fitHeight,
                         height: 16,
                         width: 16,

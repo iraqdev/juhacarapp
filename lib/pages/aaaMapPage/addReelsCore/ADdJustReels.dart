@@ -1,6 +1,8 @@
+import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:juhacar/FunServices/CentralGetCOREWithTypeFilter.dart';
+import 'package:juhacar/FunServices/CompareTwoJson.dart';
 import 'package:juhacar/MyToFromServer/addQuery.dart';
 import 'package:juhacar/model/generateMOd/AnyListModel.dart';
 import 'package:juhacar/model/generateMOd/searchDynModel.dart';
@@ -17,6 +19,7 @@ import 'package:juhacar/pages/aaaMapPage/search/widget/categroy_search_widget.da
 import 'package:juhacar/provider/CountAllTypeProvider.dart';
 import 'package:juhacar/provider/GCoreMainProvider.dart';
 import 'package:juhacar/provider/GRefreshWidget_provider.dart';
+import 'package:juhacar/provider/GStoreListManagement.dart';
 import 'package:juhacar/ramiwork/app_constants/colorsConstant.dart';
 import 'package:juhacar/ramiwork/app_constants/image_links_constant.dart';
 
@@ -127,8 +130,14 @@ class _ADdJustReelsState extends State<ADdJustReels> {
 
     ListCategories = gSpecialLocalDataProvider.ListSettingCategoriesModel.where((Categorie) => Categorie.DepartmentId.toString().trim()==settingDepartmentModel.Department.toString()).toList();
     print(ListCategories.length);
-    String Ct = ListCategories.firstWhere((element) => element.Categories.toString()==coreMainModelFromData.CategoryId.toString(),orElse: ()=>new SettingCategoriesModel.fromMap(SettingDepartmentModel.staticToJsonID())).CategoriesAr.toString();
-    _CategoriesSelected.text =  Ct.toString();
+
+    //String Ct = ListCategories.firstWhere((element) => element.Categories.toString()==coreMainModelFromData.CategoryId.toString(),orElse: ()=>new SettingCategoriesModel.fromMap(SettingDepartmentModel.staticToJsonID())).CategoriesAr.toString();
+    String selectedCategory = ListCategories.firstWhere(
+          (element) => element.Categories == coreMainModelFromData.CategoryId,
+      orElse: () => SettingCategoriesModel.fromMap(SettingDepartmentModel.staticToJsonID()),
+    ).CategoriesAr ?? '';
+
+    _CategoriesSelected.text =  selectedCategory.toString();
 
 
 
@@ -170,16 +179,16 @@ class _ADdJustReelsState extends State<ADdJustReels> {
   }
   bool checkStatusElement(){
   /// Form Validation التحقق من القيم المختاره تتطابق مع المطلوب ، عدا ذلك لامكن الانتقال
-  int lenghtImage = coreMainModelFromData.ListMedia!.where((element) => element.ViewerType=='Image').toList().length;
-  int lenghtReels = coreMainModelFromData.ListMedia!.where((element) => element.ViewerType=='Reels').toList().length;
+  int lenghtImage = coreMainModelFromData.ListMedia?.where((element) => element.ViewerType=='Image').toList().length??0;
+  int lenghtReels = coreMainModelFromData.ListMedia?.where((element) => element.ViewerType=='Reels').toList().length??0;
   if(keyFS.currentState!.validate() && lenghtReels==1 && lenghtImage==1){// && checkField
     statusButtonColor=2;
   }else{
     statusButtonColor=1;
   }
-setState(() {
+    setState(() {
 
-});
+    });
   return statusButtonColor==2;
 }
   Future<void> setStatusElement(bool checkField)async {
@@ -204,40 +213,7 @@ setState(() {
 //
   }
 
-  Future<void> getDataMyShort(String token,) async {
-    //
-    // List<SearchDynModel>? textExpr =  [];
-    // SearchDynModel sdm1 =   addToTextExpr(
-    //   nameF: CoreMainModel.JustReelFN(),
-    //   typeF: 'bool',
-    //   haveRange: false,
-    //   opr1: '=',
-    //   valueF1: true,
-    //   opr2: '',
-    //   valueF2: '',
-    // );
-    // // bool showAction=false;
-    // String role = myUsersApp_Provider.userApp.role.toString();
-    // String idOwnerUser = role=='store'? myUsersApp_Provider.userApp.StoreID.toString():myUsersApp_Provider.userApp.id.toString();
-    // String nameF = role=='store'? CoreMainModel.StoreIdFN():CoreMainModel.UserIdFN();
-    // // String idOwnerCore = role=='store'?coreMainModel.StoreID.toString():coreMainModel.UserId.toString();
-    // // if(idOwnerCore==idOwnerUser){
-    // //   showAction=true;
-    // // }
-    // SearchDynModel sdm2 =   addToTextExpr(
-    //   nameF:nameF,
-    //   typeF: 'string',
-    //   haveRange: false,
-    //   opr1: '=',
-    //   valueF1: idOwnerUser,
-    //   opr2: '',
-    //   valueF2: '',
-    // );
-    //
-    // textExpr.removeWhere((element) => element.nameF ==  CoreMainModel.JustReelFN());
-    // textExpr.removeWhere((element) => element.nameF ==  nameF);
-    // textExpr.add(sdm1);
-    // textExpr.add(sdm2);
+  /*
     List<SearchDynModel>? textExpr = [];
     SearchDynModel sdm1 = addToTextExpr(
       nameF: CoreMainModel.JustReelFN(),
@@ -276,7 +252,56 @@ setState(() {
     textExpr.add(sdm1);
     textExpr.add(sdm2);
 
-    gRefreshWidget_providerProv.get_MylReelsInCoreMainModel(token, 0, 30,textExpr);
+    // gRefreshWidget_providerProv.get_MylReelsInCoreMainModel(token, 0, 30,textExpr);
+    List<CoreMainModel> _MyLReelsInCoreMainModel=[];
+    List<CoreMainModel> lReelsInCoreMainModelTmp =  await CentralGetCOREWithTypeFilter().getMyShortsData(token, 0, 30,textExpr);
+    print('CentralGetCOREWithTypeFilter');
+    print('${lReelsInCoreMainModelTmp.length}');
+    if(lReelsInCoreMainModelTmp.length>0){
+      _MyLReelsInCoreMainModel =   lReelsInCoreMainModelTmp.toList();
+      _MyLReelsInCoreMainModel.forEach((elementReels){
+        print('idStringOFCore');
+        print(idStringOFCore);
+        print(elementReels.id.toString());
+        elementReels.AddEditMode=2;
+        elementReels.ListMedia!.forEach((elementReelsMiedia){
+          print(elementReelsMiedia.MediaPath!.filename);
+          elementReelsMiedia.AddEditMode=2;
+        });
+      });
+    }else{
+      _MyLReelsInCoreMainModel = [];
+    }
+   */
+  Future<void> getDataMyShort(String token,String AddEditStr,String idStringOFCore) async {
+
+
+
+    if(AddEditStr=='Edit') {
+      print('InEdit');
+
+
+      final _gStoreListManagement = Provider.of<GStoreListManagement_provider>(context, listen: false);
+      if ((myUsersApp_Provider.userApp.StoreID.toString() == _gStoreListManagement.storesModelOfJuhaProfile.id.toString()) || (myUsersApp_Provider.userApp.id.toString() == _gStoreListManagement.userOfJuhaProfile.id.toString())) {
+        print('updateItem Edit');
+        gCoreMainProvider.updateItem(context, 'reelsProfile',coreMainModelFromData);
+      }
+      gRefreshWidget_providerProv.updateItemFromProfile(context,idStringOFCore, coreMainModelFromData);
+    }else if(AddEditStr=='Add'){
+
+      CoreMainModel  coreMainModelForUpdateProfileAdd  = generalProvider.coreMainModel;
+
+
+
+          final _gStoreListManagement = Provider.of<GStoreListManagement_provider>(context, listen: false);
+          if(myUsersApp_Provider.userApp.StoreID.toString() ==_gStoreListManagement.storesModelOfJuhaProfile.id.toString() || myUsersApp_Provider.userApp.id.toString() ==_gStoreListManagement.userOfJuhaProfile.id.toString()){
+            gCoreMainProvider.addItem(context, 'reelsProfile', coreMainModelForUpdateProfileAdd);
+            gRefreshWidget_providerProv.set_ItemToReelsInCoreMainModel(coreMainModelForUpdateProfileAdd);
+          }
+
+      }
+
+
 
   }
 
@@ -361,7 +386,7 @@ default:strRet='غير محدد';
       backgroundColor:Colors.white,
       appBar: AppBar(
         automaticallyImplyLeading: false,
-        backgroundColor: ColorsConstant.background,
+        backgroundColor:Colors.white,
         elevation: 0.5,
         actions: [
           const Text(
@@ -714,7 +739,7 @@ default:strRet='غير محدد';
                 children: [
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 18.0),
-                    child: Text('قم باختيار صور تكون وتجهة للريليز Cover'),
+                    child: Text('قم باختيار صور تكون واجهة للريليز '),
                   ),
                 ],
               ),
@@ -946,7 +971,7 @@ default:strRet='غير محدد';
     }
 
   }
-  MDbBasicInfoFun mDbBasicInfoFun = MDbBasicInfoFun();
+
   List<CoreMediaTable> ListMediaForRemove =[];
   List<Map<String,dynamic>>   lImageDataToSendToServer=[];
     RemoveMediaFromWidget(CoreMediaTable coreMediaTable)  {
@@ -962,8 +987,8 @@ default:strRet='غير محدد';
       if(coreMediaTable.AddEditMode==2){
           ListMediaForRemove.add(coreMediaTable);
       }
-      bool itsRemove = coreMainModelFromData.ListMedia!.remove(coreMediaTable);
-
+      // bool itsRemove = coreMainModelFromData.ListMedia!.remove(coreMediaTable);
+      coreMainModelFromData.ListMedia!.removeWhere((ImgDataC)=> coreMediaTable.MediaPath!.filename.toString() == ImgDataC.MediaPath!.filename.toString());
 
     }catch(exp){
       print(exp.toString());
@@ -977,24 +1002,34 @@ default:strRet='غير محدد';
 
   Future<void> RemoveMediaFromServer() async {
 
+      print('remove from serve');
+      bool IsRemove=false;
     ListMediaForRemove.forEach((coreMediaTableElement) async{
       List<String> lImagePath=[];
       lImagePath.add(coreMediaTableElement.MediaPath!.filename.toString());
-      bool IsRemove =await mDbBasicInfoFun.removeElementsToDocFun(CoreMainModel.staticNameCollection(), coreMainModelFromData.id.toString(),CoreMainModel.ListMediaFN(),coreMediaTableElement.toJsonID(),token,lImagePath,context,2);
-      if(IsRemove){
-        // bool IsRemoveList = coreMainModelFromData.ListMedia!.remove(coreMediaTable);
-        gCoreMainProvider.updateItem(context, pageKey,coreMainModelFromData);
-        generalProvider.setViewCoreMainModelEdit(AddEditMode, coreMainModelFromData,CoreMainModel.fromMap(coreMainModelFromData.toJsonID()));
-        checkStatusElement();
-      }
-    });
+      IsRemove =await mDbBasicInfoFun.removeElementsToDocFun(CoreMainModel.staticNameCollection(), coreMainModelFromData.id.toString(),CoreMainModel.ListMediaFN(),coreMediaTableElement.toJsonID(),token,lImagePath,context,2);
 
-    ListMediaForRemove.clear();
+    });
+// bool IsRemoveList = coreMainModelFromData.ListMedia!.remove(coreMediaTable);
+
+    if(IsRemove){
+      ListMediaForRemove.forEach((action){
+        print(action.MediaPath!.filename);
+        coreMainModelFromData.ListMedia!.removeWhere((ImgDataC)=> action.MediaPath!.filename.toString() == ImgDataC.MediaPath!.filename.toString());
+      });
+      ListMediaForRemove.clear();
+      // checkStatusElement();
+    }
+
+    // coreMainModelFromData.ListMedia.removeWhere(test)
+    // generalProvider.setViewCoreMainModelEdit(AddEditMode, coreMainModelFromData,CoreMainModel.fromMap(coreMainModelFromData.toJsonID()));
+    // ListMediaForRemove.clear();
 
   }
 
 
-  Future<void> SendNewImageToServer() async {
+  Future<void> SendNewImageToServer(String msg) async {
+      print(msg);
     try{
       setState(() {
         loaderTest=2;
@@ -1009,13 +1044,17 @@ default:strRet='غير محدد';
           IsAdded =await mDbBasicInfoFun.addElementsToDocFun(CoreMainModel.staticNameCollection(), coreMainModelFromData.id.toString(),CoreMainModel.ListMediaFN(),coreMediaTable.toJsonID(),token,[ImgData],context,2);
         if(IsAdded){
           coreMediaTable.AddEditMode=2;
+          lImageDataToSendToServer.forEach((action){
+            print(action['filename']);
+          });
           coreMainModelFromData.ListMedia!.add(coreMediaTable);
-          gCoreMainProvider.updateItem(context,pageKey, coreMainModelFromData);
-          generalProvider.setViewCoreMainModelEdit(AddEditMode, coreMainModelFromData,CoreMainModel.fromMap(coreMainModelFromData.toJsonID()));
-          print('Is add to List');
+          // gCoreMainProvider.updateItem(context,pageKey, coreMainModelFromData);
+
         }
       });
 
+      lImageDataToSendToServer.clear();
+      // generalProvider.setViewCoreMainModelEdit(AddEditMode, coreMainModelFromData,CoreMainModel.fromMap(coreMainModelFromData.toJsonID()));
 
 
 
@@ -1072,14 +1111,14 @@ default:strRet='غير محدد';
     _overlayEntry = _createOverlayEntry();
     Overlay.of(context).insert(_overlayEntry!);
   }
-
+  MDbBasicInfoFun mDbBasicInfoFun = new  MDbBasicInfoFun();
   void _removeOverlay() {
     _overlayEntry?.remove();
     _overlayEntry = null;
   }
 
   bool beginSave=false;
-  MDbBasicInfoFun basicInfo = new  MDbBasicInfoFun();
+
   Future _doRegister() async {
     if (beginSave) return; // Prevent multiple clicks
     print('beginSave $beginSave');
@@ -1116,7 +1155,7 @@ default:strRet='غير محدد';
         coreMainModelFromData.FullText =  CentralGetCOREWithTypeFilter().getValueInfoForFullText(context,'core',coreMainModelFromData, gSpecialLocalDataProvider);
         print('FullText');
         print(coreMainModelFromData.FullText);
-        Map<String,dynamic> objRet =   await basicInfo.addAnyDocWithRetObjFun(CoreMainModel.staticNameCollection(),coreMainModelFromData.toJson(),myUsersApp_Provider.userApp.token.toString(),listImage,context,2);
+        Map<String,dynamic> objRet =   await mDbBasicInfoFun.addAnyDocWithRetObjFun(CoreMainModel.staticNameCollection(),coreMainModelFromData.toJson(),myUsersApp_Provider.userApp.token.toString(),listImage,context,2);
         if (objRet['id']!=null && objRet['id'].toString().isNotEmpty){
 
           CoreMainModel coreMainModelreturn = CoreMainModel.fromMap(objRet);
@@ -1129,7 +1168,7 @@ default:strRet='غير محدد';
         Provider.of<CountAllTypeProvider>(context, listen: false).addRemoveReels(context, 1);
 
         print('end save');
-        await getDataMyShort(token);
+        await getDataMyShort(token,'Add',objRet['id']);
       }else{
 
         setState(() {
@@ -1139,15 +1178,19 @@ default:strRet='غير محدد';
 
         coreMainModelFromData.FullText =  CentralGetCOREWithTypeFilter().getValueInfoForFullText(context,'core',coreMainModelFromData, gSpecialLocalDataProvider);
 
-        await basicInfo.updateDocFun(CoreMainModel.staticNameCollection(),coreMainModelFromData.id.toString(),coreMainModelFromData.toJsonWithoutElements(),myUsersApp_Provider.userApp.token.toString() ,context);
+        await mDbBasicInfoFun.updateDocFun(CoreMainModel.staticNameCollection(),coreMainModelFromData.id.toString(),coreMainModelFromData.toJsonWithoutElements(),myUsersApp_Provider.userApp.token.toString() ,context);
 
         if(ListMediaForRemove.length>0 && lImageDataToSendToServer.length>0){
           //ListMediaForRemove
           // lImageDataToSendToServer
           await RemoveMediaFromServer();
-          await SendNewImageToServer();
-          await getDataMyShort(token);
+          await SendNewImageToServer('Send to server after delete');
+          await getDataMyShort(token,'Edit',coreMainModelFromData.id.toString());
+
+
+
         }
+
 
         setState(() {
           beginSave=false;

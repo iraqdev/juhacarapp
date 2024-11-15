@@ -114,9 +114,10 @@ class _ListuserreelsState extends State<Listuserreels>
 
      */
     return Scaffold(
+      backgroundColor: Colors.white,
       appBar: AppBar(
         automaticallyImplyLeading: false,
-        backgroundColor: ColorsConstant.background,
+        backgroundColor:  Colors.white,
         elevation: 0,
         actions: [
           const Text(

@@ -33,7 +33,7 @@ class Likewidget extends StatelessWidget {
           {
             print('listCoreReactUserModel');
             print(gCoreMainProvider.listCoreReactUserModel.length);
-            CoreReactUserModel coreReactUserModel = gCoreMainProvider.listCoreReactUserModel.firstWhere((element) => element.User_id.toString()==myUsersApp_Provider.userApp.id.toString().toString() && element.Core_id==gCoreMainProvider.coreMainModel.id.toString(),orElse: () => CoreReactUserModel.fromMap(CoreReactUserModel.staticToJsonID()));
+            CoreReactUserModel coreReactUserModel = gCoreMainProvider.listCoreReactUserModel.firstWhere((element) => element.User_id.toString()==myUsersApp_Provider.userApp.id.toString().toString() && element.Core_id==coreMainModel.id.toString(),orElse: () => CoreReactUserModel.fromMap(CoreReactUserModel.staticToJsonID()));
 
             if(gCoreMainProvider.isLoading==true){
               return
@@ -79,9 +79,9 @@ class Likewidget extends StatelessWidget {
                       print('do it');
                       print(coreReactUserModel.id.toString());
                       if(coreReactUserModel.id.toString().isEmpty){
-                        gCoreMainProvider.ActionLikeUnLikeReact( context,gCoreMainProvider.coreMainModel.id.toString(),1,coreReactUserModel.id.toString(),myUsersApp_Provider.userApp.id.toString());
+                        gCoreMainProvider.ActionLikeUnLikeReact( context,coreMainModel.id.toString(),1,coreReactUserModel.id.toString(),myUsersApp_Provider.userApp.id.toString());
                       }else{
-                        gCoreMainProvider.ActionLikeUnLikeReact( context,gCoreMainProvider.coreMainModel.id.toString(),2,coreReactUserModel.id.toString(),myUsersApp_Provider.userApp.id.toString());
+                        gCoreMainProvider.ActionLikeUnLikeReact( context,coreMainModel.id.toString(),2,coreReactUserModel.id.toString(),myUsersApp_Provider.userApp.id.toString());
                       }
 
 
@@ -113,12 +113,12 @@ class Likewidget extends StatelessWidget {
                       height: 40,
                       margin: const EdgeInsets.all(5),
                       decoration: BoxDecoration(
-                        border: Border.all(color:coreReactUserModel.id.toString().isEmpty? Colors.white:Colors.redAccent),
+                        border: Border.all(color:coreReactUserModel.Core_id.toString() == coreMainModel.id.toString()? Colors.white:Colors.redAccent),
                         borderRadius: BorderRadius.circular(10),
                       ),
                       child:   Icon(
-                        coreReactUserModel.id.toString().isEmpty? CupertinoIcons.heart: CupertinoIcons.heart_fill,
-                        color:coreReactUserModel.id.toString().isEmpty? Colors.white:Colors.redAccent,
+                        coreReactUserModel.Core_id.toString() == coreMainModel.id.toString()? CupertinoIcons.heart: CupertinoIcons.heart_fill,
+                        color:coreReactUserModel.Core_id.toString() == coreMainModel.id.toString()? Colors.white:Colors.redAccent,
                         size: 30,
                       ),
                     ),

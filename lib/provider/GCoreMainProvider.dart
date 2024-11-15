@@ -534,16 +534,28 @@ class GCoreMainProvider extends ChangeNotifier {
   }
 
   Future<void> addItem(BuildContext context, String pageKey, CoreMainModel coreMainModel) async {
+    print('try insert');
+    print(_localDataPerPage[pageKey]!.length);
     _localDataPerPage[pageKey]?.insert(0, coreMainModel);
     notifyListeners();
   }
 
   Future<void> updateItem(BuildContext context, String pageKey, CoreMainModel coreMainModel) async {
-    int index = _localDataPerPage[pageKey]?.indexWhere((element) => element.id.toString() == coreMainModel.id.toString()) ?? -1;
-    if (index >= 0) {
-      _localDataPerPage[pageKey]![index] = CoreMainModel.fromMap(coreMainModel.toJsonID());
-      notifyListeners();
-    }
+   try{
+
+     int index = _localDataPerPage[pageKey]!.indexWhere((element) => element.id.toString() == coreMainModel.id.toString()) ;
+
+     if (index >= 0) {
+       _localDataPerPage[pageKey]![index] =coreMainModel;
+       notifyListeners();
+     }
+   }catch(exp){
+     print('exp '+exp.toString());
+   }
+    // }else{
+    //   addItem(context,  pageKey,  coreMainModel);
+    // }
+
   }
 
   Future<void> clearList(String pageKey) async {

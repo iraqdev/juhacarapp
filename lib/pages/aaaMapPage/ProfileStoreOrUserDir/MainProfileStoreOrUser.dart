@@ -1891,9 +1891,22 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
                   //         listen: false);
                   // gRefreshWidget_providerProv.removeItem(context, true, dataIndex);
 
-                  GCoreMainProvider gcProvider =   Provider.of<GCoreMainProvider>(context,listen: false);
-                  gcProvider.removeItem(context, pageKey, true, dataIndex);
+                  // if (pageKey=='reelsProfile') {
+                  //   GRefreshWidget_provider gRefreshWidget_providerProv =   Provider.of<GRefreshWidget_provider>(context,listen: false);
+                  //   gRefreshWidget_providerProv.removeItem(context,true,   dataIndex);
+                  //
+                  // }else{
+                    GCoreMainProvider gcProvider =   Provider.of<GCoreMainProvider>(context,listen: false);
+                    String idCoreForRem = gcProvider.getLocalDataCoreMainModel(pageKey).toList()[dataIndex].id.toString();
+
+                  // }
+                  //
+                  //
+                  // Provider.of<CountAllTypeProvider>(context, listen: false).addRemoveReels(context, -1);
+                  GRefreshWidget_provider gRefreshWidget_providerProv = Provider.of<GRefreshWidget_provider>(context, listen: false);
+                  gRefreshWidget_providerProv.removeItemFromProfile(context,  idCoreForRem);
                   Provider.of<CountAllTypeProvider>(context, listen: false).addRemoveReels(context, -1);
+                    gcProvider.removeItem(context, pageKey, true, dataIndex);
                 },
                 child: Text('حذف', style: TextStyle(color: Colors.redAccent)),
               ),

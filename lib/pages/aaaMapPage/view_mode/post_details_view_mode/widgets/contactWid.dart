@@ -20,8 +20,8 @@ import 'package:shimmer/shimmer.dart';
 import 'package:timeago/timeago.dart' as timeago;
 class ContactWid extends StatelessWidget {
   final CoreMainModel coreMainModel;
-  final  double parentWidth  ;
-  const ContactWid({Key? key, required this.coreMainModel, required this.parentWidth}) : super(key: key);
+  final  double? parentWidth  ;
+  const ContactWid({Key? key, required this.coreMainModel, this.parentWidth }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -64,7 +64,7 @@ whatsappnew
                           filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
                           child: Container(
                             decoration: BoxDecoration(
-                              color: Colors.white.withOpacity(0.1),
+                              color: Colors.black.withOpacity(0.1),
                             ),
                           ),
                         ),
@@ -77,7 +77,7 @@ whatsappnew
 
 
                   Row(
-                        mainAxisAlignment: MainAxisAlignment.start,
+                        mainAxisAlignment: MainAxisAlignment.end,
                         children: [
 
 
@@ -92,7 +92,7 @@ whatsappnew
                                 height: 40,
                                 // margin: const EdgeInsets.all(5),
                                 decoration: BoxDecoration(
-                                  border: Border.all(color:coreReactUserModel.id.toString().isEmpty? Colors.white:Colors.redAccent),
+                                  border: Border.all(color:coreReactUserModel.id.toString().isEmpty? Colors.green:Colors.redAccent),
                                   borderRadius: BorderRadius.circular(10),
                                 ),
                                 child: Padding(
@@ -119,7 +119,7 @@ whatsappnew
                                 height: 40,
                                 // margin: const EdgeInsets.all(5),
                                 decoration: BoxDecoration(
-                                  border: Border.all(color:coreReactUserModel.id.toString().isEmpty? Colors.white:Colors.redAccent),
+                                  border: Border.all(color:coreReactUserModel.id.toString().isEmpty? Colors.blue:Colors.redAccent),
                                   borderRadius: BorderRadius.circular(10),
                                 ),
                                 child: Padding(

@@ -171,7 +171,7 @@ Future<void>thenreloadWid()async{
           ),
 
           Positioned(
-            top: MediaQuery.of(context).size.height/2,
+            top: MediaQuery.of(context).size.height/3,
             left: 0,
             right: 0,
             child: Padding(

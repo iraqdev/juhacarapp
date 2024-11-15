@@ -44,26 +44,29 @@ class AdsOwner extends StatelessWidget {
       children: [
         //contact and title
         Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          mainAxisAlignment: MainAxisAlignment.end,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            // Padding(
+            //   padding: const EdgeInsets.only(left: 8.0,bottom: 8),
+            //   child: ContactWid(parentWidth:parentWidth,coreMainModel: coreMainModel,),
+            // ),
+
             Padding(
-              padding: const EdgeInsets.only(left: 8.0),
-              child: ContactWid(parentWidth:parentWidth,coreMainModel: coreMainModel,),
-            ),
+              padding: const EdgeInsets.symmetric(vertical: 8.0,horizontal: 8),
+              child: Container(
 
-            Container(
-
-              margin: const EdgeInsets.only(left: 15,right: 15,top: 10),
-              alignment: Alignment.centerRight,
-              child: Text(
-                "صاحب الاعلان",
-                textDirection: TextDirection.rtl,
-                style: TextStyle(
-                    height: 1.0,
-                    color: ColorsConstant.eerieBlack,
-                    fontSize: 18,
-                    fontWeight: FontWeight.w500),
+                // margin: const EdgeInsets.only(left: 15,right: 15,top: 10),
+                alignment: Alignment.centerRight,
+                child: Text(
+                  "صاحب الاعلان",
+                  textDirection: TextDirection.rtl,
+                  style: TextStyle(
+                      height: 1.0,
+                      color: ColorsConstant.eerieBlack,
+                      fontSize: 18,
+                      fontWeight: FontWeight.w500),
+                ),
               ),
             ),
 
@@ -113,51 +116,51 @@ class AdsOwner extends StatelessWidget {
                             fontSize: 18,
                             fontWeight: FontWeight.bold),
                       ),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        crossAxisAlignment: CrossAxisAlignment.center
-                        ,children: [
-                        Text(
-                          "(41)",
-                          textDirection: TextDirection.rtl,
-                          style: TextStyle(
+                      // Row(
+                      //   mainAxisAlignment: MainAxisAlignment.center,
+                      //   crossAxisAlignment: CrossAxisAlignment.center
+                      //   ,children: [
+                      //   Text(
+                      //     "(41)",
+                      //     textDirection: TextDirection.rtl,
+                      //     style: TextStyle(
+                      //
+                      //         color: ColorsConstant.eerieBlack,
+                      //         fontSize: 18,
+                      //         fontWeight: FontWeight.bold),
+                      //   ),
+                      //   const SizedBox(width: 5,),
+                      //   RatingBar.builder(
+                      //     initialRating: 3.4,
+                      //     minRating: 1,
+                      //     direction: Axis.horizontal,
+                      //     allowHalfRating: true,
+                      //     itemCount: 5,
+                      //     itemSize: 24,
+                      //     itemPadding: const EdgeInsets.symmetric(horizontal: 1.0),
+                      //
+                      //
+                      //     unratedColor: ColorsConstant.appOpacityOrange,
+                      //     ignoreGestures: true,
+                      //     itemBuilder: (context, _) => SvgPicture.asset(ImageLinksConstant.starIcon
+                      //
+                      //     ),
+                      //     onRatingUpdate: (rating) {
+                      //
+                      //     },
+                      //   ),
+                      // ],),
 
-                              color: ColorsConstant.eerieBlack,
-                              fontSize: 18,
-                              fontWeight: FontWeight.bold),
-                        ),
-                        const SizedBox(width: 5,),
-                        RatingBar.builder(
-                          initialRating: 3.4,
-                          minRating: 1,
-                          direction: Axis.horizontal,
-                          allowHalfRating: true,
-                          itemCount: 5,
-                          itemSize: 24,
-                          itemPadding: const EdgeInsets.symmetric(horizontal: 1.0),
-
-
-                          unratedColor: ColorsConstant.appOpacityOrange,
-                          ignoreGestures: true,
-                          itemBuilder: (context, _) => SvgPicture.asset(ImageLinksConstant.starIcon
-
-                          ),
-                          onRatingUpdate: (rating) {
-
-                          },
-                        ),
-                      ],),
-
-                      Text(
-                        NameOwner.toString(),
-                        textDirection: TextDirection.rtl,
-                        style: TextStyle(
-                            height: 1.0,
-                            letterSpacing: 1.2,
-                            color: ColorsConstant.graniteGray,
-                            fontSize: 14,
-                            fontWeight: FontWeight.bold),
-                      ),
+                      // Text(
+                      //   NameOwner.toString(),
+                      //   textDirection: TextDirection.rtl,
+                      //   style: TextStyle(
+                      //       height: 1.0,
+                      //       letterSpacing: 1.2,
+                      //       color: ColorsConstant.graniteGray,
+                      //       fontSize: 14,
+                      //       fontWeight: FontWeight.bold),
+                      // ),
 
                     ],),
                     const SizedBox(width: 10,),

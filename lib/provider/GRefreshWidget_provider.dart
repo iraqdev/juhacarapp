@@ -160,6 +160,22 @@ class GRefreshWidget_provider extends ChangeNotifier {
     //   notifyListeners();
     // // });
   }
+  set_ItemToReelsInCoreMainModel(CoreMainModel lReelsInCoreMainModelTmp)  {
+    _MyLReelsInCoreMainModel.insert(0,lReelsInCoreMainModelTmp);
+    _lReelsInCoreMainModel.insert(0,lReelsInCoreMainModelTmp);
+    notifyListeners();
+  }
+  updateItemFromProfile(BuildContext context,  String idCore,coreMainModelForUpdateProfileEdit) async {
+
+    try{
+      _lReelsInCoreMainModel[_lReelsInCoreMainModel.indexWhere((test)=>test.id.toString()==idCore.toString())]=coreMainModelForUpdateProfileEdit;
+      _MyLReelsInCoreMainModel[_lReelsInCoreMainModel.indexWhere((test)=>test.id.toString()==idCore.toString())]=coreMainModelForUpdateProfileEdit;
+    }catch(exp){
+      print(exp.toString());
+    }
+
+    notifyListeners();
+  }
 
   Future<void> AcceptRejectPending(BuildContext context,   String id,String token,String ActionBackOffice,String ActionBOMessage) async {
     _isLoading = true;
@@ -225,6 +241,20 @@ class GRefreshWidget_provider extends ChangeNotifier {
       String IdRmObj = _MyLReelsInCoreMainModel[index].id.toString();
       _lReelsInCoreMainModel.removeWhere((test) => test.id.toString() == IdRmObj.toString());
       _MyLReelsInCoreMainModel.removeAt(index);
+    }catch(exp){
+      print(exp.toString());
+    }
+
+    notifyListeners();
+  }
+
+  Future<void> removeItemFromProfile(BuildContext context,  String idCore) async {
+
+    try{
+
+
+      _lReelsInCoreMainModel.removeWhere((test) => test.id.toString() == idCore.toString());
+      _MyLReelsInCoreMainModel..removeWhere((test) => test.id.toString() == idCore.toString());
     }catch(exp){
       print(exp.toString());
     }

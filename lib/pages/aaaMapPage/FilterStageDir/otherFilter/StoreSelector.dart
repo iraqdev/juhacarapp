@@ -183,246 +183,262 @@ class _StoreSelectorState extends State<StoreSelector> {
   Widget build(BuildContext context) {
     return
       SafeArea(
-        child: Column(
-        mainAxisSize: MainAxisSize.min,  // Adjust size to content
-        children: [
-          // Custom Header Instead of AppBar
-          SizedBox(height: 70,),
-          Container(
-            padding: EdgeInsets.symmetric(horizontal: 16.0, vertical: 10.0),
-            decoration: BoxDecoration(
-              color: Colors.blueAccent,
-              borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-            ),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  'Select Store',
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-                IconButton(
-                  icon: Icon(Icons.clear, color: Colors.white),
-                  onPressed: () {
-                    Navigator.pop(context);
-                  },
-                ),
-              ],
-            ),
-          ),
-          Autocomplete<StoresModel>(
-            optionsBuilder: (TextEditingValue value) {
-              if (value.text.isEmpty) {
-                return const Iterable<StoresModel>.empty();
-              } else {
-                _fetchStores(value.text);
-                return _storesList.where((store) =>
-                    store.TitleStore!.toLowerCase().contains(value.text.toLowerCase()));
-              }
-            },
-            fieldViewBuilder: (context, controller, focusNode, onEditingComplete) {
-              return TextField(
-                controller: controller,
-                focusNode: focusNode,
-                decoration: InputDecoration(
-                  labelText: 'Search Store',
-                  suffixIcon: _isLoading
-                      ? Padding(
-                    padding: const EdgeInsets.all(8.0),
-                    child: CircularProgressIndicator(),
-                  )
-                      : Icon(Icons.search),
-                ),
-              );
-            },
-            optionsViewBuilder: (context, onSelected, options) {
-              return Align(
-                alignment: Alignment.topLeft,
-                child: Material(
-                  elevation: 4.0,
-                  child: Container(
-                    width: widget.widthParent-60, // Specify custom width here
-                    color: Colors.white,
-                    child: ListView.builder(
-                      padding: EdgeInsets.all(8.0),
-                      itemCount: options.length,
-                      itemBuilder: (BuildContext context, int index) {
-                        final StoresModel store = options.elementAt(index);
-                        return GestureDetector(
-                          onTap: () {
-                            onSelected(store);
-                          },
-                          child: Container(
-                            padding: EdgeInsets.all(8.0),
-                            decoration: BoxDecoration(
-                              border: Border(bottom: BorderSide(color: Colors.grey)),
-                            ),
-                            child: Row(
-                              children: [
-
-                                CircleAvatar(
-                                  backgroundColor: Colors.black,
-                                  backgroundImage:
-                                  store.StroeLogoImg != null?
-                                  Image.network(
-                                    // '$imageload${'thumbnail'}${coreMainModel.UserOrStore=='store'?coreMainModel.StoreImgLogo!.filename.toString():coreMainModel.UserImg!.filename.toString()}',
-                                    '$imageload${'thumbnail'}${store.StroeLogoImg!.filename.toString()}',
-                                    loadingBuilder:
-                                        (BuildContext context,
-                                        Widget child,
-                                        ImageChunkEvent?
-                                        loadingProgress) {
-                                      if (loadingProgress ==
-                                          null) {
-                                        return child;
-                                      }
-                                      return Center(
-                                        child:
-                                        CircularProgressIndicator(
-                                          value: loadingProgress
-                                              .expectedTotalBytes !=
-                                              null
-                                              ? loadingProgress
-                                              .cumulativeBytesLoaded /
-                                              loadingProgress
-                                                  .expectedTotalBytes!
-                                              : null,
-                                        ),
-                                      );
-                                    },
-                                    // fit: BoxFit.contain,
-                                    errorBuilder: (context,
-                                        exception,
-                                        stackTrack) =>
-                                        Icon(
-                                          Icons.error,
-                                          size: 32,
-                                        ),
-                                    // height: 114,
-                                    // width: 114,
-                                    // loadingBuilder: (context, exception, stackTrack) => CircularProgressIndicator(),
-                                    headers: {
-                                      'Content-Type':
-                                      'application/json; charset=UTF-8',
-                                      'x-auth-token':
-                                      myUsersApp_Provider
-                                          .userApp.token
-                                          .toString(),
-                                    },
-                                  ).image
-                                  : AssetImage('assets/juhacarimg/icon128.png') as ImageProvider,
-                                  radius: 40,
-                                )
-                                ,
-                                SizedBox(width: 10),
-                                // Store name
-                                Expanded(
-                                  child: Text(
-                                    store.TitleStore!,
-                                    style: TextStyle(
-                                      fontSize: 16,
-                                      color: Colors.black, // Adjust text color
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        );
-                      },
+        child: Directionality(
+          textDirection: TextDirection.rtl,
+          child: Column(
+          mainAxisSize: MainAxisSize.min,  // Adjust size to content
+          children: [
+            // Custom Header Instead of AppBar
+            SizedBox(height: 70,),
+            Container(
+              padding: EdgeInsets.symmetric(horizontal: 16.0, vertical: 10.0),
+              decoration: BoxDecoration(
+                color: Colors.blueAccent,
+                borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+              ),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    'اختر المتجر',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
                     ),
                   ),
-                ),
-              );
-            },
-            onSelected: (StoresModel store) {
-              setState(() {
-                _selectedStore = store.TitleStore!;
-              });
-              _onStoreSelected(store);
-            },
-          ),
-
-          SizedBox(height: 20),
-          if (_selectedStore.isNotEmpty)
-            Padding(
-              padding: const EdgeInsets.all(8.0),
-              child: Text(
-                'Selected Store: $_selectedStore',
-                style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                  IconButton(
+                    icon: Icon(Icons.clear, color: Colors.white),
+                    onPressed: () {
+                      Navigator.pop(context);
+                    },
+                  ),
+                ],
               ),
             ),
-          Expanded(
-            child: ListView.builder(
-              itemCount: _storesList.length,
-              itemBuilder: (context, index) {
-                final store = _storesList[index];
-                return ListTile(
-                  leading: CircleAvatar(
-                    backgroundColor: Colors.black,
-                    backgroundImage:
-                    Image.network(
-                      // '$imageload${'thumbnail'}${coreMainModel.UserOrStore=='store'?coreMainModel.StoreImgLogo!.filename.toString():coreMainModel.UserImg!.filename.toString()}',
-                      '$imageload${'thumbnail'}${store.StroeLogoImg!.filename.toString()}',
-                      loadingBuilder:
-                          (BuildContext context,
-                          Widget child,
-                          ImageChunkEvent?
-                          loadingProgress) {
-                        if (loadingProgress ==
-                            null) {
-                          return child;
-                        }
-                        return Center(
-                          child:
-                          CircularProgressIndicator(
-                            value: loadingProgress
-                                .expectedTotalBytes !=
-                                null
-                                ? loadingProgress
-                                .cumulativeBytesLoaded /
-                                loadingProgress
-                                    .expectedTotalBytes!
-                                : null,
-                          ),
-                        );
-                      },
-                      // fit: BoxFit.contain,
-                      errorBuilder: (context,
-                          exception,
-                          stackTrack) =>
-                          Icon(
-                            Icons.error,
-                            size: 32,
-                          ),
-                      // height: 114,
-                      // width: 114,
-                      // loadingBuilder: (context, exception, stackTrack) => CircularProgressIndicator(),
-                      headers: {
-                        'Content-Type':
-                        'application/json; charset=UTF-8',
-                        'x-auth-token':
-                        myUsersApp_Provider
-                            .userApp.token
-                            .toString(),
-                      },
-                    ).image,
-                    radius: 40,
+            Autocomplete<StoresModel>(
+              optionsBuilder: (TextEditingValue value) {
+                if (value.text.isEmpty) {
+                  return const Iterable<StoresModel>.empty();
+                } else {
+                  _fetchStores(value.text);
+                  return _storesList.where((store) =>
+                      store.TitleStore!.toLowerCase().contains(value.text.toLowerCase()));
+                }
+              },
+              fieldViewBuilder: (context, controller, focusNode, onEditingComplete) {
+                return TextField(
+
+                  controller: controller,
+                  focusNode: focusNode,
+                  decoration: InputDecoration(
+                    labelText: ' اكتب اسم المتجر ',
+                    suffixIcon: _isLoading
+                        ? Padding(
+                      padding: const EdgeInsets.all(8.0),
+                      child: CircularProgressIndicator(),
+                    )
+                        : Icon(Icons.search),
+                    filled: true, // Enables the filled property to apply the color
+                    fillColor: Colors.white, // Set the background color inside the input field
+
                   ),
-                  title: Text(store.TitleStore.toString()+'list' ?? ''),
-                  onTap: () {
-                    _onStoreSelected(store);
-                  },
                 );
               },
+              optionsViewBuilder: (context, onSelected, options) {
+                return Align(
+                  alignment: Alignment.topCenter,
+                  child: Material(
+                    elevation: 4.0,
+                    child: Container(
+                      width: widget.widthParent, // Specify custom width here
+                      color: Colors.white,
+                      child: ListView.builder(
+                        padding: EdgeInsets.all(8.0),
+                        itemCount: options.length,
+                        itemBuilder: (BuildContext context, int index) {
+                          final StoresModel store = options.elementAt(index);
+                          return GestureDetector(
+                            onTap: () {
+                              onSelected(store);
+                            },
+                            child: Container(
+                              padding: EdgeInsets.all(8.0),
+                              decoration: BoxDecoration(
+                                border: Border(bottom: BorderSide(color: Colors.grey)),
+                              ),
+                              child: Row(
+                                children: [
+
+                                  CircleAvatar(
+                                    backgroundColor: Colors.black,
+                                    backgroundImage:
+                                    store.StroeLogoImg != null?
+                                    Image.network(
+                                      // '$imageload${'thumbnail'}${coreMainModel.UserOrStore=='store'?coreMainModel.StoreImgLogo!.filename.toString():coreMainModel.UserImg!.filename.toString()}',
+                                      '$imageload${'thumbnail'}${store.StroeLogoImg!.filename.toString()}',
+                                      loadingBuilder:
+                                          (BuildContext context,
+                                          Widget child,
+                                          ImageChunkEvent?
+                                          loadingProgress) {
+                                        if (loadingProgress ==
+                                            null) {
+                                          return child;
+                                        }
+                                        return Center(
+                                          child:
+                                          CircularProgressIndicator(
+                                            value: loadingProgress
+                                                .expectedTotalBytes !=
+                                                null
+                                                ? loadingProgress
+                                                .cumulativeBytesLoaded /
+                                                loadingProgress
+                                                    .expectedTotalBytes!
+                                                : null,
+                                          ),
+                                        );
+                                      },
+                                      // fit: BoxFit.contain,
+                                      errorBuilder: (context,
+                                          exception,
+                                          stackTrack) =>
+                                          Icon(
+                                            Icons.error,
+                                            size: 32,
+                                          ),
+                                      // height: 114,
+                                      // width: 114,
+                                      // loadingBuilder: (context, exception, stackTrack) => CircularProgressIndicator(),
+                                      headers: {
+                                        'Content-Type':
+                                        'application/json; charset=UTF-8',
+                                        'x-auth-token':
+                                        myUsersApp_Provider
+                                            .userApp.token
+                                            .toString(),
+                                      },
+                                    ).image
+                                    : AssetImage('assets/juhacarimg/icon128.png') as ImageProvider,
+                                    radius: 40,
+                                  )
+                                  ,
+                                  SizedBox(width: 10),
+                                  // Store name
+                                  Expanded(
+                                    child: Text(
+                                     '${ store.TitleStore!}\n${ store.DepartmentActive!}\n${ store.StoreGovernorate!}',
+                                      style: TextStyle(
+                                        fontSize: 16,
+                                        color: Colors.black, // Adjust text color
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          );
+                        },
+                      ),
+                    ),
+                  ),
+                );
+              },
+              onSelected: (StoresModel store) {
+                setState(() {
+                  _selectedStore = store.TitleStore!;
+                });
+                _onStoreSelected(store);
+              },
             ),
-          ),
-        ],
+
+            SizedBox(height: 20),
+            if (_selectedStore.isNotEmpty)
+              Padding(
+                padding: const EdgeInsets.all(8.0),
+                child: Text(
+                  'Selected Store: $_selectedStore',
+                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                 ),
+              ),
+            Expanded(
+              child: Container(
+                color: Colors.white,
+                child: ListView.builder(
+
+                  itemCount: _storesList.length,
+                  itemBuilder: (context, index) {
+                    final store = _storesList[index];
+                    return Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 8.0),
+                      child:
+                      ListTile(
+
+                        leading: CircleAvatar(
+                          backgroundColor: Colors.black,
+                          backgroundImage:
+                          Image.network(
+                            // '$imageload${'thumbnail'}${coreMainModel.UserOrStore=='store'?coreMainModel.StoreImgLogo!.filename.toString():coreMainModel.UserImg!.filename.toString()}',
+                            '$imageload${'thumbnail'}${store.StroeLogoImg!.filename.toString()}',
+                            loadingBuilder:
+                                (BuildContext context,
+                                Widget child,
+                                ImageChunkEvent?
+                                loadingProgress) {
+                              if (loadingProgress ==
+                                  null) {
+                                return child;
+                              }
+                              return Center(
+                                child:
+                                CircularProgressIndicator(
+                                  value: loadingProgress
+                                      .expectedTotalBytes !=
+                                      null
+                                      ? loadingProgress
+                                      .cumulativeBytesLoaded /
+                                      loadingProgress
+                                          .expectedTotalBytes!
+                                      : null,
+                                ),
+                              );
+                            },
+                            // fit: BoxFit.contain,
+                            errorBuilder: (context,
+                                exception,
+                                stackTrack) =>
+                                Icon(
+                                  Icons.error,
+                                  size: 32,
+                                ),
+                            // height: 114,
+                            // width: 114,
+                            // loadingBuilder: (context, exception, stackTrack) => CircularProgressIndicator(),
+                            headers: {
+                              'Content-Type':
+                              'application/json; charset=UTF-8',
+                              'x-auth-token':
+                              myUsersApp_Provider
+                                  .userApp.token
+                                  .toString(),
+                            },
+                          ).image,
+                          radius: 40,
+                        ),
+                        title: Text( '${ store.TitleStore!}\n${ store.DepartmentActive!}\n${ store.StoreGovernorate!}'),
+                        onTap: () {
+                          _onStoreSelected(store);
+                        },
+                      ),
+                    );
+                  },
+                ),
+              ),
+            ),
+          ],
+                  ),
+        ),
       );
 
   }

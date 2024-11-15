@@ -18,9 +18,13 @@ import 'package:shimmer/shimmer.dart';
 import 'package:intl/intl.dart' as intlF;
 import 'package:timeago/timeago.dart' as timeago;
 
+import 'contactWid.dart';
+import 'descriptionText_widget.dart';
+
 class TopDataInfo extends StatelessWidget {
   final CoreMainModel coreMainModel;
-  const TopDataInfo({Key? key, required this.coreMainModel}) : super(key: key);
+  final  double parentWidth  ;
+  const TopDataInfo({Key? key, required this.coreMainModel, required this.parentWidth}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -70,6 +74,7 @@ class TopDataInfo extends StatelessWidget {
           return
 
             Column(
+              crossAxisAlignment: CrossAxisAlignment.end,
                     children: [
                       Container(
                         margin: const EdgeInsets.symmetric(horizontal: 10),
@@ -156,6 +161,15 @@ class TopDataInfo extends StatelessWidget {
                           ),
                         ),
                       ),
+                      coreMainModel.Description.toString().trim().isEmpty
+                          ? SizedBox.shrink()
+                          : DescriptionText(
+                        coreMainModel: coreMainModel,
+                      ),
+                      // Padding(
+                      //   padding: const EdgeInsets.only(left: 8.0,bottom: 8),
+                      //   child: ContactWid(parentWidth:parentWidth,coreMainModel: coreMainModel,),
+                      // ),
 
                     ],
               );

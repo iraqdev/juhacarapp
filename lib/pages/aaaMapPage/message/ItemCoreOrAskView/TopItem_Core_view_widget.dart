@@ -6,6 +6,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:juhacar/FunServices/CentralGetCOREWithTypeFilter.dart';
 import 'package:juhacar/FunServices/callphone.dart';
 import 'package:juhacar/constants/global_variables.dart';
+import 'package:juhacar/model/juhacarModels/CoreMainModel.dart';
 import 'package:juhacar/model/juhacarModels/CoreMediaTable.dart';
 import 'package:juhacar/model/juhacarModels/CoreReactUserModel.dart';
 import 'package:juhacar/pages/aaaMapPage/addpost/MediaOfCore/Vertical_Viewer_Media.dart';
@@ -16,7 +17,7 @@ import 'package:juhacar/ramiwork/app_constants/image_links_constant.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
 class TopItemCoreViewWidget extends StatelessWidget {
-
+  final CoreMainModel coreMainModel;
   final GSpecialLocalDataProvider gSpecialLocalDataProvider;
   final String token;
   final String userID;
@@ -24,7 +25,7 @@ class TopItemCoreViewWidget extends StatelessWidget {
     Key? key,
     required this.gSpecialLocalDataProvider,
     required this.token,
-    required this.userID
+    required this.userID, required this.coreMainModel,  
   }) : super(key: key);
 
 
@@ -37,7 +38,7 @@ class TopItemCoreViewWidget extends StatelessWidget {
     {
       print('listCoreReactUserModel');
       print(gCoreMainProvider.listCoreReactUserModel.length);
-      CoreReactUserModel coreReactUserModel = gCoreMainProvider.listCoreReactUserModel.firstWhere((element) => element.User_id.toString()==userID.toString() && element.Core_id==gCoreMainProvider.coreMainModel.id.toString(),orElse: () => CoreReactUserModel.fromMap(CoreReactUserModel.staticToJsonID()));
+      CoreReactUserModel coreReactUserModel = gCoreMainProvider.listCoreReactUserModel.firstWhere((element) => element.User_id.toString()==userID.toString() && element.Core_id==coreMainModel.id.toString(),orElse: () => CoreReactUserModel.fromMap(CoreReactUserModel.staticToJsonID()));
 
       if(gCoreMainProvider.isLoading==true){
         return
@@ -260,12 +261,12 @@ class TopItemCoreViewWidget extends StatelessWidget {
                       height: 40,
                       margin: const EdgeInsets.all(5),
                       decoration: BoxDecoration(
-                        border: Border.all(color:coreReactUserModel.id.toString().isEmpty? Colors.grey:Colors.redAccent),
+                        border: Border.all(color:coreReactUserModel.Core_id.toString() ==  coreMainModel.id.toString()? Colors.grey:Colors.redAccent),
                         borderRadius: BorderRadius.circular(10),
                       ),
                       child:   Icon(
-                        coreReactUserModel.id.toString().isEmpty? CupertinoIcons.heart: CupertinoIcons.heart_fill,
-                        color:coreReactUserModel.id.toString().isEmpty? Colors.grey:Colors.redAccent,
+                        coreReactUserModel.Core_id.toString() ==  coreMainModel.id.toString()? CupertinoIcons.heart: CupertinoIcons.heart_fill,
+                        color:coreReactUserModel.Core_id.toString() ==  coreMainModel.id.toString()? Colors.grey:Colors.redAccent,
                         size: 30,
                       ),
                     ),

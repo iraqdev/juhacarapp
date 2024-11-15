@@ -13,6 +13,7 @@ import 'package:provider/provider.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
 import 'LikeWidget.dart';
+import 'contactWid.dart';
 
 
 
@@ -107,32 +108,35 @@ class _ImagesSliderReviewerState extends State<ImagesSliderReviewer> {
 
           //Navigator to => Vertical_Viewer_Media
           Positioned(
-              bottom:10,
-              right:10,
+              bottom:0,
+              right:0,
               child:  GestureDetector(
                 onTap: (){
                   Navigator.of(context).push(MaterialPageRoute(builder: (context)=>  Vertical_Viewer_Media(itsComeFromDetails:true,coreMainModel:  coreMainModelFormData, startIndex: _current,)));
                 },
                 child:   Container(
+                  width: 50,height: 50,
                   margin: const EdgeInsets.all(10),
                   decoration: BoxDecoration(
-                      color: Colors.black.withOpacity(0.4),
-                      shape: BoxShape.circle
+                    color: Colors.black.withOpacity(0.4),
+                    borderRadius: BorderRadius.circular(12), // Rounded corners with radius 12
                   ),
                   child:  const Icon(Icons.zoom_out_map_sharp,color: Colors.white,),
                 ),
               )),
-          //Anamation
+          // //Anamation
           Positioned(
-            bottom: 20.0,
-            left: 0,
-            right: 0,
-            child: Row(
+            top: 45.0,
+            left: 10,
+
+            child:
+            Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Container(
+                  height: 40,
                   padding:
-                  const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                  const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
                   decoration: BoxDecoration(
                       borderRadius: const BorderRadius.all(Radius.circular(40)),
                       color: Colors.black.withOpacity(0.3)),
@@ -161,7 +165,7 @@ class _ImagesSliderReviewerState extends State<ImagesSliderReviewer> {
           ),
           //back
           Positioned(
-            top: 40,
+            top: 45,
             right: 0,
             child:
             GestureDetector(
@@ -170,7 +174,7 @@ class _ImagesSliderReviewerState extends State<ImagesSliderReviewer> {
                 Navigator.of(context).pop();
               },
               child: Padding(
-                padding: const EdgeInsets.all(8.0),
+                padding:    const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
                 child: Row(
                   mainAxisAlignment:
                   MainAxisAlignment.spaceBetween,
@@ -204,7 +208,13 @@ class _ImagesSliderReviewerState extends State<ImagesSliderReviewer> {
           Positioned(
               bottom: 10,
               left: 10,
-              child:Likewidget(coreMainModel: coreMainModelFormData,)
+              child:Row(
+                children: [
+                  Likewidget(coreMainModel: coreMainModelFormData,),
+                  ContactWid( coreMainModel: coreMainModelFormData,),
+
+                ],
+              )
           ),
 
           

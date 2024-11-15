@@ -91,8 +91,9 @@ class _ReviewPostDetailsScreenState extends State<ReviewPostDetailsScreen> {
   Widget build(BuildContext context) {
 
     return   Scaffold(
-      key: scaffoldKey,
 
+      key: scaffoldKey,
+backgroundColor: Colors.white,
       body:
       SingleChildScrollView(
         child:  Column(

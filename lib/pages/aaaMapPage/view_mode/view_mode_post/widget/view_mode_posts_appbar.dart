@@ -336,67 +336,242 @@ _showgovernoratesBottomSheet
       ),
     );
   }
-
   void _showSearchDialog(BuildContext context) {
     showDialog(
       context: context,
       builder: (BuildContext context) {
         TextEditingController searchController = TextEditingController();
 
-        return AlertDialog(
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.all(Radius.circular(20.0)),
-          ),
-          title: Text(
-            'بحث نصي',
-            style: TextStyle(
-              fontWeight: FontWeight.bold,
-              fontSize: 20,
-              color: Colors.blueAccent,
-            ),
-          ),
-          content: TextField(
-            controller: searchController,
-            decoration: InputDecoration(
-              hintText: 'ما الذي تبحث عنه ؟',
-              hintStyle: TextStyle(color: Colors.grey),
-              enabledBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.all(Radius.circular(10.0)),
-                borderSide: BorderSide(color: Colors.blueAccent, width: 2),
+        return Stack(
+          children: [
+            Positioned(
+              top: MediaQuery.of(context).padding.top + 10, // Start just below the status bar
+              left: 0,
+              right: 0,
+              child: Dialog(
+                insetPadding: EdgeInsets.zero,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.vertical(
+                    bottom: Radius.circular(20.0),
+                  ),
+                ),
+                child: Directionality(
+                  textDirection: TextDirection.rtl, // Set the layout to RTL
+                  child: Container(
+                    width: MediaQuery.of(context).size.width,
+                    padding: EdgeInsets.all(20.0),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'بحث نصي',
+                          style: TextStyle(
+                            fontWeight: FontWeight.bold,
+                            fontSize: 20,
+                            color: Colors.blueAccent,
+                          ),
+                        ),
+                        SizedBox(height: 20),
+                        TextField(
+                          controller: searchController,
+                          decoration: InputDecoration(
+                            hintText: 'ما الذي تبحث عنه ؟',
+                            hintStyle: TextStyle(color: Colors.grey),
+                            enabledBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.all(Radius.circular(10.0)),
+                              borderSide: BorderSide(color: Colors.blueAccent, width: 2),
+                            ),
+                            focusedBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.all(Radius.circular(10.0)),
+                              borderSide: BorderSide(color: Colors.blueAccent, width: 2),
+                            ),
+                            prefixIcon: Icon(Icons.search, color: Colors.blueAccent),
+                          ),
+                        ),
+                        SizedBox(height: 20),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            TextButton(
+                              child: Text(
+                                'الغاء',
+                                style: TextStyle(color: Colors.redAccent),
+                              ),
+                              onPressed: () {
+                                Navigator.of(context).pop();
+                              },
+                            ),
+                            TextButton(
+                              child: Text(
+                                'بحث',
+                                style: TextStyle(color: Colors.blueAccent),
+                              ),
+                              onPressed: () {
+                                String searchTerm = searchController.text;
+                                Navigator.of(context).pop();
+                                SearchCore(searchTerm, context);
+                              },
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
               ),
-              focusedBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.all(Radius.circular(10.0)),
-                borderSide: BorderSide(color: Colors.blueAccent, width: 2),
-              ),
-              prefixIcon: Icon(Icons.search, color: Colors.blueAccent),
-            ),
-          ),
-          actions: <Widget>[
-            TextButton(
-              child: Text(
-                'الغاء',
-                style: TextStyle(color: Colors.redAccent),
-              ),
-              onPressed: () {
-                Navigator.of(context).pop();
-              },
-            ),
-            TextButton(
-              child: Text(
-                'بحث',
-                style: TextStyle(color: Colors.blueAccent),
-              ),
-              onPressed: () {
-                String searchTerm = searchController.text;
-                Navigator.of(context).pop();
-                SearchCore(searchTerm, context);
-              },
             ),
           ],
         );
       },
     );
   }
+
+  // void _showSearchDialog(BuildContext context) {
+  //   showDialog(
+  //     context: context,
+  //     builder: (BuildContext context) {
+  //       TextEditingController searchController = TextEditingController();
+  //
+  //       return Dialog(
+  //         insetPadding: EdgeInsets.zero,
+  //         shape: RoundedRectangleBorder(
+  //           borderRadius: BorderRadius.vertical(
+  //             bottom: Radius.circular(20.0),
+  //           ),
+  //         ),
+  //         child: Directionality(
+  //           textDirection: TextDirection.rtl, // Set the layout to RTL
+  //           child: Container(
+  //             width: MediaQuery.of(context).size.width,
+  //             constraints: BoxConstraints(
+  //               maxHeight: MediaQuery.of(context).size.height * 0.3,
+  //             ),
+  //             padding: EdgeInsets.all(20.0),
+  //             child: Column(
+  //               mainAxisSize: MainAxisSize.min,
+  //               crossAxisAlignment: CrossAxisAlignment.start,
+  //               children: [
+  //                 Text(
+  //                   'بحث نصي',
+  //                   style: TextStyle(
+  //                     fontWeight: FontWeight.bold,
+  //                     fontSize: 20,
+  //                     color: Colors.blueAccent,
+  //                   ),
+  //                 ),
+  //                 SizedBox(height: 20),
+  //                 TextField(
+  //                   controller: searchController,
+  //                   decoration: InputDecoration(
+  //                     hintText: 'ما الذي تبحث عنه ؟',
+  //                     hintStyle: TextStyle(color: Colors.grey),
+  //                     enabledBorder: OutlineInputBorder(
+  //                       borderRadius: BorderRadius.all(Radius.circular(10.0)),
+  //                       borderSide: BorderSide(color: Colors.blueAccent, width: 2),
+  //                     ),
+  //                     focusedBorder: OutlineInputBorder(
+  //                       borderRadius: BorderRadius.all(Radius.circular(10.0)),
+  //                       borderSide: BorderSide(color: Colors.blueAccent, width: 2),
+  //                     ),
+  //                     prefixIcon: Icon(Icons.search, color: Colors.blueAccent),
+  //                   ),
+  //                 ),
+  //                 SizedBox(height: 20),
+  //                 Row(
+  //                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
+  //                   children: [
+  //                     TextButton(
+  //                       child: Text(
+  //                         'الغاء',
+  //                         style: TextStyle(color: Colors.redAccent),
+  //                       ),
+  //                       onPressed: () {
+  //                         Navigator.of(context).pop();
+  //                       },
+  //                     ),
+  //                     TextButton(
+  //                       child: Text(
+  //                         'بحث',
+  //                         style: TextStyle(color: Colors.blueAccent),
+  //                       ),
+  //                       onPressed: () {
+  //                         String searchTerm = searchController.text;
+  //                         Navigator.of(context).pop();
+  //                         SearchCore(searchTerm, context);
+  //                       },
+  //                     ),
+  //                   ],
+  //                 ),
+  //               ],
+  //             ),
+  //           ),
+  //         ),
+  //       );
+  //     },
+  //   );
+  // }
+
+  // void _showSearchDialog(BuildContext context) {
+  //   showDialog(
+  //     context: context,
+  //     builder: (BuildContext context) {
+  //       TextEditingController searchController = TextEditingController();
+  //
+  //       return AlertDialog(
+  //         shape: RoundedRectangleBorder(
+  //           borderRadius: BorderRadius.all(Radius.circular(20.0)),
+  //         ),
+  //         title: Text(
+  //           'بحث نصي',
+  //           style: TextStyle(
+  //             fontWeight: FontWeight.bold,
+  //             fontSize: 20,
+  //             color: Colors.blueAccent,
+  //           ),
+  //         ),
+  //         content: TextField(
+  //           controller: searchController,
+  //           decoration: InputDecoration(
+  //             hintText: 'ما الذي تبحث عنه ؟',
+  //             hintStyle: TextStyle(color: Colors.grey),
+  //             enabledBorder: OutlineInputBorder(
+  //               borderRadius: BorderRadius.all(Radius.circular(10.0)),
+  //               borderSide: BorderSide(color: Colors.blueAccent, width: 2),
+  //             ),
+  //             focusedBorder: OutlineInputBorder(
+  //               borderRadius: BorderRadius.all(Radius.circular(10.0)),
+  //               borderSide: BorderSide(color: Colors.blueAccent, width: 2),
+  //             ),
+  //             prefixIcon: Icon(Icons.search, color: Colors.blueAccent),
+  //           ),
+  //         ),
+  //         actions: <Widget>[
+  //           TextButton(
+  //             child: Text(
+  //               'الغاء',
+  //               style: TextStyle(color: Colors.redAccent),
+  //             ),
+  //             onPressed: () {
+  //               Navigator.of(context).pop();
+  //             },
+  //           ),
+  //           TextButton(
+  //             child: Text(
+  //               'بحث',
+  //               style: TextStyle(color: Colors.blueAccent),
+  //             ),
+  //             onPressed: () {
+  //               String searchTerm = searchController.text;
+  //               Navigator.of(context).pop();
+  //               SearchCore(searchTerm, context);
+  //             },
+  //           ),
+  //         ],
+  //       );
+  //     },
+  //   );
+  // }
 
   void SearchCore(String searchTerm, BuildContext context) {
     List<String> words = [];

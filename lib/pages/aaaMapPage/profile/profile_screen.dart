@@ -258,7 +258,7 @@ class _ProfileScreenState extends State<ProfileScreen> with WidgetsBindingObserv
 
                 //Image.asset("assets/toolsbi/exitbutton.png",height: 16,)
                 NotiButton(
-                  title: "إعدادات الإشعارات",
+                  title: "صلاحيات الإشعارات",
                   notificationsEnabledMsg:notificationsEnabledMsg,
                   color: Colors.green,
                   icon: ImageLinksConstant.bell,
@@ -271,25 +271,32 @@ class _ProfileScreenState extends State<ProfileScreen> with WidgetsBindingObserv
                     }
                   },
                 ),
-                NotiButton(
-                  title: "اعدادات الصور",
-                  notificationsEnabledMsg:'test 1',
+                ImageButton(
+                  title: "صلاحيات الصور",
                   color: Colors.green,
-                  icon: ImageLinksConstant.galleryIcon,
-                  notificationsEnabled: notificationsEnabled, // Pass the state here
+                  icon: ImageLinksConstant.galleryIcon, // Pass the state here
                   onPress: () async {
 
                     Navigator.of(context).push(MaterialPageRoute(builder: (context)=>  MediaPermissionHandlerPage()));
 
 
-                  },
+                  }, mediaStatusEnable: false, mediaStatus: '',
                 ),
-                NotiButton(
-                  title: "جميع الاعدادات",
-                  notificationsEnabledMsg:'test 1',
+                // CameraButton(
+                //   title: "اعدادات الصور",
+                //   color: Colors.green,
+                //   icon: ImageLinksConstant.galleryIcon, // Pass the state here
+                //   onPress: () async {
+                //
+                //     Navigator.of(context).push(MaterialPageRoute(builder: (context)=>  MediaPermissionHandlerPage()));
+                //
+                //
+                //   }, cameraStatusEnable: false, cameraStatusMsg: '',
+                // ),
+                OtherPermmisioButton(
+                  title: "الصلاحيات الاخرى",
                   color: Colors.green,
-                  icon: ImageLinksConstant.bell,
-                  notificationsEnabled: notificationsEnabled, // Pass the state here
+                  icon: ImageLinksConstant.bell,  // Pass the state here
                   onPress: () async {
 
                     Navigator.of(context).push(MaterialPageRoute(builder: (context)=>  PermissionsSettingsPage()));
@@ -794,7 +801,7 @@ class ImageButton extends StatelessWidget {
                       : Icon(Icons.warning, color: Colors.red),
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 8.0),
-                    child: Text(mediaStatus,style: TextStyle(fontSize: 12),),
+                    child: Text('اطلع على الصلاحيات',style: TextStyle(fontSize: 12),),
                   )
                 ],
               ),
@@ -809,8 +816,66 @@ class ImageButton extends StatelessWidget {
               radius: 15,
               backgroundColor: mediaStatusEnable ? Colors.green : color,
               child: mediaStatusEnable
-                  ? Icon(Icons.medication_liquid_rounded, color: Colors.white) // Show active notification icon
-                  : Icon(Icons.media_bluetooth_off, color: Colors.white), // Show disabled notification icon
+                  ? Icon(Icons.image, color: Colors.white) // Show active notification icon
+                  : Icon(Icons.image_not_supported, color: Colors.white), // Show disabled notification icon
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class OtherPermmisioButton extends StatelessWidget {
+  final String? title;
+  final String? icon;
+  final Color? color;
+  final VoidCallback onPress;
+
+  OtherPermmisioButton({
+    Key? key,
+    this.title,
+    this.color = Colors.black,
+    required this.onPress,
+    this.icon,
+  }) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onPress,
+      child: Container(
+        margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+        padding: const EdgeInsets.symmetric(horizontal: 10),
+        height: 35,
+        decoration: BoxDecoration(
+          color: ColorsConstant.whiteWithGray,
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.end,
+          children: [
+            Expanded(
+              child: Row(
+                children: [
+                    Icon(Icons.warning, color: Colors.red),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                    child: Text('اطلع على الصلاحيات',style: TextStyle(fontSize: 12),),
+                  )
+                ],
+              ),
+            ), // Show warning if disabled
+
+            Text(
+              title.toString(),
+              style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
+            ),
+            const SizedBox(width: 10,),
+            CircleAvatar(
+              radius: 15,
+              backgroundColor:  Colors.orange ,
+              child:  Icon(Icons.pan_tool_sharp, color: Colors.white)  , // Show disabled notification icon
             ),
           ],
         ),
@@ -875,7 +940,7 @@ class CameraButton extends StatelessWidget {
               backgroundColor: cameraStatusEnable ? Colors.green : color,
               child: cameraStatusEnable
                   ? Icon(Icons.camera_alt, color: Colors.white) // Show active notification icon
-                  : Icon(Icons.camera_alt_outlined, color: Colors.white), // Show disabled notification icon
+                  : Icon(Icons.linked_camera_rounded, color: Colors.white), // Show disabled notification icon
             ),
           ],
         ),
@@ -948,6 +1013,8 @@ class GPSButton extends StatelessWidget {
     );
   }
 }
+
+
 class DarkLightButton extends StatelessWidget {
   final String? title;
   final String? icon;

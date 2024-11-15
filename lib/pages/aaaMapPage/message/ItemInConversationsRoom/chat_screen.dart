@@ -566,6 +566,7 @@ class _ChatScreenJuhaState extends State<ChatScreenJuha> with WidgetsBindingObse
           coreMainModel.CoreOrAsk.toString()=='core'?
 
           TopItemCoreViewWidget(
+            coreMainModel:coreMainModel ,
             userID: myUsersApp_Provider.userApp.id.toString(),
             token: myUsersApp_Provider.userApp.token.toString(),
             gSpecialLocalDataProvider: gSpecialLocalDataProvider,)

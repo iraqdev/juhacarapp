@@ -52,6 +52,7 @@ void  AddASKFunServicesG(BuildContext context, int AddEditMode,CoreMainModel cor
      coreMainModel.Phone_Contact=myUsersApp_Provider.userApp.role.toString()=='store'?storeModel.StoreMob1WhatsApp.toString():myUsersApp_Provider.userApp.MobileUser.toString();
    }
     generalProvider.setViewCoreMainModelAddEdit(AddEditMode, coreMainModel);
+
     Navigator.of(context).pushNamed('/AskJJuhaAddQuestionScreen');
   }else {
     CoreMainModel coreMainModelForFix = CoreMainModel.fromMap(coreMainModel.toJsonID());

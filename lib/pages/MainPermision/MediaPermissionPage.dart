@@ -33,6 +33,8 @@ class _MediaPermissionHandlerPageState extends State<MediaPermissionHandlerPage>
   Future<void> _requestPermissions() async {
     if (Platform.isIOS) {
       _photoPermissionStatus = await Permission.photos.request();
+      // Force a refresh of the permission status
+      _photoPermissionStatus = await Permission.photos.status;
     } else {
       _photoPermissionStatus = await Permission.photos.request();
       _videoPermissionStatus = await Permission.videos.request(); // Request video permission on Android
@@ -76,7 +78,7 @@ class _MediaPermissionHandlerPageState extends State<MediaPermissionHandlerPage>
       textDirection: isEnglish ? TextDirection.ltr : TextDirection.rtl,
       child: Scaffold(
         appBar: AppBar(
-          title: Text(isEnglish ? 'Photo & Video Permissions' : 'أذونات الصور والفيديو',style: TextStyle(fontSize: 12),),
+          title: Text(isEnglish ? 'Photo & Video Permissions' : 'أذونات الصور والفيديو',style: TextStyle(fontSize: 16),),
           actions: [
             IconButton(
               icon: Icon(Icons.language),

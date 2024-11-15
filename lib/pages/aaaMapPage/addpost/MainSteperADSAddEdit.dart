@@ -9,6 +9,7 @@ import 'package:juhacar/model/juhacarModels/CoreMainModel.dart';
 import 'package:juhacar/provider/CountAllTypeProvider.dart';
 import 'package:juhacar/provider/GCoreMainProvider.dart';
 import 'package:juhacar/provider/GSpecialLocalData_Provider.dart';
+import 'package:juhacar/provider/GStoreListManagement.dart';
 import 'package:juhacar/provider/GeneralProvider_provider.dart';
 import 'package:juhacar/provider/GlobalKeyStatusForm_Provider.dart';
 import 'package:juhacar/provider/MyUsersApp_Provider.dart';
@@ -600,10 +601,29 @@ class _PageViewExampleState extends State<PageViewExample>
             coreMainModelreturn.ListMedia![j].AddEditMode=2;
           }
           gCoreMainProvider.addItem(context,pageKey,  coreMainModelreturn);
-        }
-        Provider.of<CountAllTypeProvider>(context, listen: false).addRemoveCore(context, 1);
 
-         print('end save');
+          if(myUsersApp_Provider.userApp.role.toString()=='store'){
+            final _gStoreListManagement = Provider.of<GStoreListManagement_provider>(context, listen: false);
+            if(myUsersApp_Provider.userApp.StoreID.toString() ==_gStoreListManagement.storesModelOfJuhaProfile.id.toString()){
+              gCoreMainProvider.addItem(context, 'coreProfile', coreMainModelFromData);
+            }
+          }else{
+            final _gStoreListManagement = Provider.of<GStoreListManagement_provider>(context, listen: false);
+            if(myUsersApp_Provider.userApp.id.toString() ==_gStoreListManagement.userOfJuhaProfile.id.toString()){
+              gCoreMainProvider.addItem(context, 'coreProfile', coreMainModelFromData);
+            }
+          }
+          Provider.of<CountAllTypeProvider>(context, listen: false).addRemoveCore(context, 1);
+        }
+
+
+
+
+
+
+
+
+      print('end save');
 
       }
 

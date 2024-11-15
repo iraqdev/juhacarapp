@@ -152,12 +152,14 @@ class _AddMediaForCoreADSAllTypeState extends State<AddMediaForCoreADSAllType> {
 
                      await   RemoveMediaFrom(coreMediaTable);
           }),
+       if(AddEditMode==2)
           InkWell(onTap:(){
             // coreMediaTable.MediaType = MediaType;//'Video';//Image,Video
             // coreMediaTable.ViewerType =ViewerType;// 'Video';//Image,Video,Reels,panorama_viewer
             if(coreMainModelFormData.ListMedia!.where((element) => element.ViewerType=='Video').toList().length==0)
             MypickImage(context,'Video','Video');
           },child: AddVideoButtons(lengthType: coreMainModelFormData.ListMedia!.where((element) => element.ViewerType=='Video').toList().length,)),
+          if(AddEditMode==2)
           InkWell(onTap:(){
             if(coreMainModelFormData.ListMedia!.where((element) => element.ViewerType=='Reels').toList().length==0)
             MypickImage(context,'Video','Reels');
@@ -174,7 +176,6 @@ class _AddMediaForCoreADSAllTypeState extends State<AddMediaForCoreADSAllType> {
             if(coreMainModelFormData.ListMedia!.where((element) => element.ViewerType=='Panorama').toList().length==0)
             MypickImage(context,'Image','Panorama');
           },child: AddPanoramaButtons(lengthType: coreMainModelFormData.ListMedia!.where((element) => element.ViewerType=='Panorama').toList().length,)),
-          // InkWell(onTap:(){},child: AddArchiveMediaButtons()),
 
           const SizedBox(
             height: 150,
@@ -449,7 +450,7 @@ class AddVideoButtons extends StatelessWidget {
           width: double.infinity,
           height: 48,
           padding: const EdgeInsets.symmetric(horizontal: 12),
-          margin: const EdgeInsets.symmetric(horizontal: 10),
+          margin: const EdgeInsets.symmetric(horizontal: 16),
           decoration: ShapeDecoration(
             gradient: LinearGradient(
               begin: Alignment(0.00, -1.00),
@@ -515,7 +516,7 @@ class AddReelsButtons extends StatelessWidget {
           width: double.infinity,
           height: 48,
           padding: const EdgeInsets.symmetric(horizontal: 12),
-          margin: const EdgeInsets.symmetric(horizontal: 10,vertical: 10),
+          margin: const EdgeInsets.symmetric(horizontal: 16,vertical: 10),
           decoration: ShapeDecoration(
             gradient: LinearGradient(
               end: Alignment(-0.99, -0.11),
@@ -600,9 +601,9 @@ class AddImageButtons extends StatelessWidget {
             width: double.infinity,
             height: 48,
             padding: const EdgeInsets.symmetric(horizontal: 12),
-            margin: const EdgeInsets.symmetric(horizontal: 10),
+            margin: const EdgeInsets.symmetric(horizontal: 16),
           decoration: ShapeDecoration(
-            color: Colors.white,
+            color: Colors.black,
             shape: RoundedRectangleBorder(
               side: BorderSide(width: 1, color: Color(0xFFB9BCBE)),
               borderRadius: BorderRadius.circular(8),
@@ -649,7 +650,7 @@ class AddImageButtons extends StatelessWidget {
                 '${lengthType} صور ',
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  color: Colors.black54,
+                  color: Colors.white,
                   fontSize: 16,
                   fontFamily: 'Cairo',
                   fontWeight: FontWeight.w600,
@@ -695,9 +696,9 @@ class AddPanoramaButtons extends StatelessWidget {
           width: double.infinity,
           height: 48,
           padding: const EdgeInsets.symmetric(horizontal: 12),
-          margin: const EdgeInsets.symmetric(horizontal: 10),
+          margin: const EdgeInsets.symmetric(horizontal: 16),
           decoration: ShapeDecoration(
-            color: Colors.white,
+            color: Colors.black,
             shape: RoundedRectangleBorder(
               side: BorderSide(width: 1, color: Color(0xFFB9BCBE)),
               borderRadius: BorderRadius.circular(8),
@@ -744,7 +745,7 @@ class AddPanoramaButtons extends StatelessWidget {
                 ' ${lengthType} بانوراما ',
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  color: Colors.black54,
+                  color: Colors.white,
                   fontSize: 16,
                   fontFamily: 'Cairo',
                   fontWeight: FontWeight.w600,

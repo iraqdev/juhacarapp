@@ -10,7 +10,8 @@ class SuccessfulAddPostScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
         backgroundColor: Colors.white,
-        body: Stack(
+        body:
+        Stack(
           children: [
             Center(
               child: Container(
@@ -18,7 +19,8 @@ class SuccessfulAddPostScreen extends StatelessWidget {
                 width: 350,
                 height: 272,
                 decoration:
-                BoxDecoration(color: const Color(0xFFF7F7F7), boxShadow: [
+                BoxDecoration(color: const Color(0xFFF7F7F7),
+                    boxShadow: [
                   BoxShadow(
                       color: Colors.black.withOpacity(0.1),
                       blurRadius: 24,
@@ -91,6 +93,7 @@ class SuccessfulAddPostScreen extends StatelessWidget {
               ),
             )
           ],
-        ));
+        )
+    );
   }
 }

@@ -241,7 +241,7 @@ class _AllViewResultFromSearchState extends State<AllViewResultFromSearch> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: ColorsConstant.background,
+      backgroundColor: Colors.white,
       body:
       CustomScrollView(
         controller: _scrollController,
