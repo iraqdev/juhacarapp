@@ -33,6 +33,7 @@ import 'package:juhacar/pages/MainPermision/requestPermission.dart';
 import 'package:juhacar/widgets/builderSchemaDetailesForm/MultiChoose.dart';
 import 'package:juhacar/widgets/builderSchemaDetailesForm/SingleChoose.dart';
 import 'package:juhacar/widgets/builderSchemaDetailesForm/bottomsheetFromAnyWhere.dart';
+import 'package:juhacar/widgets/sourceImageGalaryOrCamera/SourceGalaryOrCamera.dart';
 import 'package:provider/provider.dart';
 
 
@@ -50,6 +51,7 @@ import 'package:uuid/uuid.dart';
 
 
 class Add_Juha_ASK_AI extends StatefulWidget {
+  // final String comeStageOrProfile;
   const Add_Juha_ASK_AI({Key? key}) : super(key: key);
 
   @override
@@ -84,6 +86,7 @@ class _Add_Juha_ASK_AIState extends State<Add_Juha_ASK_AI> {
   void initState() {
     super.initState();
     print('.initState()');
+
     myUsersApp_Provider = Provider.of<MyUsersApp_Provider>(context, listen: false);
     token = myUsersApp_Provider.userApp.token.toString();
     generalProvider = Provider.of<GeneralProvider_provider>(context, listen: false);
@@ -1028,31 +1031,7 @@ globalKeyStatusForm_Provider.setKeyFormStateGK(keyFS.currentState!.validate());
 
 
 
-  Future<String?> showImageSourceDialog(BuildContext context) async {
-    return showDialog<String>(
-      context: context,
-      builder: (BuildContext context) {
-        return AlertDialog(
-          title: Text('Select Image Source'),
-          content: Text('Would you like to pick an image from the camera or the gallery?'),
-          actions: [
-            TextButton(
-              onPressed: () {
-                Navigator.of(context).pop('camera');
-              },
-              child: Text('Camera'),
-            ),
-            TextButton(
-              onPressed: () {
-                Navigator.of(context).pop('gallery');
-              },
-              child: Text('Gallery'),
-            ),
-          ],
-        );
-      },
-    );
-  }
+
   Future<void> MypickImage(BuildContext context, String MediaType, String ViewerType, String imageSource) async {
     final ImagePicker picker = ImagePicker();
     setState(() {
@@ -1644,11 +1623,14 @@ globalKeyStatusForm_Provider.setKeyFormStateGK(keyFS.currentState!.validate());
             final _gStoreListManagement = Provider.of<GStoreListManagement_provider>(context, listen: false);
             if(myUsersApp_Provider.userApp.StoreID.toString() ==_gStoreListManagement.storesModelOfJuhaProfile.id.toString()){
               gCoreMainProvider.addItem(context, 'askProfile', coreMainModelFromData);
+              gCoreMainProvider.addItem(context, pageKey, coreMainModelFromData);
+
             }
           }else{
             final _gStoreListManagement = Provider.of<GStoreListManagement_provider>(context, listen: false);
             if(myUsersApp_Provider.userApp.id.toString() ==_gStoreListManagement.userOfJuhaProfile.id.toString()){
               gCoreMainProvider.addItem(context, 'askProfile', coreMainModelFromData);
+              gCoreMainProvider.addItem(context, pageKey, coreMainModelFromData);
             }
           }
           Provider.of<CountAllTypeProvider>(context, listen: false).addRemoveAsk(context, 1);
@@ -1674,11 +1656,14 @@ globalKeyStatusForm_Provider.setKeyFormStateGK(keyFS.currentState!.validate());
           final _gStoreListManagement = Provider.of<GStoreListManagement_provider>(context, listen: false);
           if(myUsersApp_Provider.userApp.StoreID.toString() ==_gStoreListManagement.storesModelOfJuhaProfile.id.toString()){
             gCoreMainProvider.updateItem(context, 'askProfile', coreMainModelFromData);
+            gCoreMainProvider.updateItem(context, pageKey, coreMainModelFromData);
+
           }
         }else{
           final _gStoreListManagement = Provider.of<GStoreListManagement_provider>(context, listen: false);
           if(myUsersApp_Provider.userApp.id.toString() ==_gStoreListManagement.userOfJuhaProfile.id.toString()){
             gCoreMainProvider.updateItem(context, 'askProfile', coreMainModelFromData);
+            gCoreMainProvider.updateItem(context, pageKey, coreMainModelFromData);
           }
         }
 

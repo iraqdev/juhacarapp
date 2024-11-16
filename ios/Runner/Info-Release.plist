@@ -2,12 +2,6 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<key>BGTaskSchedulerPermittedIdentifiers</key>
-	<array>
-		<string>com.ALLBOOKLLC.juhacars</string>
-	</array>
-	<key>CADisableMinimumFrameDurationOnPhone</key>
-	<true/>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
@@ -31,7 +25,7 @@
 	<key>FIREBASE_ANALYTICS_COLLECTION_ENABLED</key>
 	<true/>
 	<key>FirebaseAppDelegateProxyEnabled</key>
-	<true/>
+	<false/>
 	<key>FirebaseAutomaticScreenReportingEnabled</key>
 	<false/>
 	<key>LSApplicationQueriesSchemes</key>
@@ -39,37 +33,12 @@
 		<string>sms</string>
 		<string>tel</string>
 	</array>
-	<key>NSAppTransportSecurity</key>
-	<dict>
-		<key>NSAllowsLocalNetworking</key>
-		<true/>
-	</dict>
-	<key>NSBonjourServices</key>
-	<array>
-		<string>_dartobservatory._tcp</string>
-	</array>
-	<key>NSCameraUsageDescription</key>
-	<string>$(PRODUCT_NAME) requires camera access to capture photos and videos.</string>
-	<key>NSLocalNetworkUsageDescription</key>
-	<string>Allow Flutter to connect local network</string>
-	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
-	<string>We use your location to provide location-based services in the app.</string>
-	<key>NSLocationAlwaysUsageDescription</key>
-	<string>This app needs access to location when in the background.</string>
-	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>This app needs access to location when open.</string>
-	<key>NSMicrophoneUsageDescription</key>
-	<string>$(PRODUCT_NAME) requires microphone access to record audio.</string>
-	<key>NSPhotoLibraryUsageDescription</key>
-	<string>$(PRODUCT_NAME) uses photos</string>
-	<key>NSSpeechRecognitionUsageDescription</key>
-	<string>We need access to speech recognition for voice commands.</string>
+
+
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
 	<key>UIBackgroundModes</key>
 	<array>
-		<string>fetch</string>
-		<string>processing</string>
 		<string>remote-notification</string>
 	</array>
 	<key>UILaunchStoryboardName</key>
@@ -93,7 +62,30 @@
 	</array>
 	<key>UIViewControllerBasedStatusBarAppearance</key>
 	<false/>
-	<key>NSCalendarsUsageDescription</key>
-    <string>This app requires access to your calendar events.</string>
+
+
+   <!-- Permissions -->
+   <key>NSCameraUsageDescription</key>
+   <string>This app requires access to the camera to take pictures and record videos.</string>
+
+   <key>NSMicrophoneUsageDescription</key>
+   <string>This app requires access to the microphone to record audio.</string>
+
+   <key>NSPhotoLibraryUsageDescription</key>
+   <string>This app requires access to your photo library to select photos and videos for use in the app.</string>
+
+   <key>NSLocationWhenInUseUsageDescription</key>
+   <string>The app requires location access to display nearby maintenance centers or stores.</string>
+
+    <!-- استخدام التعرف على الصوت -->
+    <key>NSSpeechRecognitionUsageDescription</key>
+    <string>This app does not use speech recognition directly but requires this permission due to external libraries.</string>
+
+    <!-- استخدام الموقع دائمًا وعند الاستخدام -->
+    <key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+    <string>This app needs access to location for better service delivery and functionality.</string>
+
+
+
 </dict>
 </plist>

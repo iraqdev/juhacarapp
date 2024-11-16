@@ -499,7 +499,7 @@ class _MainAskStageCreateAndListViewState extends State<MainAskStageCreateAndLis
           CoreMainModel coreMainModel = new CoreMainModel.fromMap(CoreMainModel.staticToJsonID());
           coreMainModel.CoreOrAsk='ask';
           // AddADSFunServicesG(context,1,coreMainModel,false);
-          AddASKFunServicesG(context,1,coreMainModel,false,'select','select','');
+          AddASKFunServicesG(context,1,coreMainModel,false,'select','select','','AskStage');
         },
         label: Text(
           "اسال",

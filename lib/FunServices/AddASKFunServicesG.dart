@@ -9,7 +9,7 @@ import 'package:juhacar/provider/GeneralProvider_provider.dart';
 import 'package:juhacar/provider/MyUsersApp_Provider.dart';
 import 'package:provider/provider.dart';
 import 'dart:math';
-void  AddASKFunServicesG(BuildContext context, int AddEditMode,CoreMainModel coreMainModel,bool itsCopy,String DepartmentId,String ASKGovernorate,String ASKMob1WhatsApp) {
+void  AddASKFunServicesG(BuildContext context, int AddEditMode,CoreMainModel coreMainModel,bool itsCopy,String DepartmentId,String ASKGovernorate,String ASKMob1WhatsApp,String ComeStageORPRofileValue) {
   //CoreMainModel coreMainModel = new CoreMainModel.fromMap(CoreMainModel.staticToJsonID());
   GeneralProvider_provider   generalProvider = Provider.of<GeneralProvider_provider>(context, listen: false);
   if(AddEditMode==1){
@@ -53,12 +53,21 @@ void  AddASKFunServicesG(BuildContext context, int AddEditMode,CoreMainModel cor
    }
     generalProvider.setViewCoreMainModelAddEdit(AddEditMode, coreMainModel);
 
-    Navigator.of(context).pushNamed('/AskJJuhaAddQuestionScreen');
+    // Navigator.of(context).pushNamed('/AskJJuhaAddQuestionScreen');
+    Navigator.pushNamed(
+      context,
+      '/AskJJuhaAddQuestionScreen',
+      arguments: ComeStageORPRofileValue, // Replace with the actual value
+    );
   }else {
     CoreMainModel coreMainModelForFix = CoreMainModel.fromMap(coreMainModel.toJsonID());
     coreMainModelForFix.AddEditMode=2;
     generalProvider.setViewCoreMainModelEdit(AddEditMode, coreMainModel,coreMainModelForFix);
-    Navigator.of(context).pushNamed('/AskJJuhaAddQuestionScreen');
+    Navigator.pushNamed(
+      context,
+      '/AskJJuhaAddQuestionScreen',
+      arguments: ComeStageORPRofileValue, // Replace with the actual value
+    );
   }
 
 

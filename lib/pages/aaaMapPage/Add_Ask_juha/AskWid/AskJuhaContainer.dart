@@ -15,7 +15,7 @@ class AskJuhaContainer extends StatelessWidget {
         CoreMainModel coreMainModel = new CoreMainModel.fromMap(CoreMainModel.staticToJsonID());
         coreMainModel.CoreOrAsk='ask';
         // AddADSFunServicesG(context,1,coreMainModel,false);
-        AddASKFunServicesG(context,1,coreMainModel,false,'select','select','');
+        AddASKFunServicesG(context,1,coreMainModel,false,'select','select','','AskStage');
         // Navigator.of(context).pushNamed('/AskJJuhaAddQuestionScreen');
       },
       child: Container(
@@ -79,7 +79,7 @@ class AskJuhaContainerOld extends StatelessWidget {
         CoreMainModel coreMainModel = new CoreMainModel.fromMap(CoreMainModel.staticToJsonID());
         coreMainModel.CoreOrAsk='ask';
         // AddADSFunServicesG(context,1,coreMainModel,false);
-        AddASKFunServicesG(context,1,coreMainModel,false,'select','select','');
+        AddASKFunServicesG(context,1,coreMainModel,false,'select','select','','AskStage');
         // Navigator.of(context).pushNamed('/AskJJuhaAddQuestionScreen');
       },
       child: Container(

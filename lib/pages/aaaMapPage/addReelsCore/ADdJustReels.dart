@@ -4,6 +4,8 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:juhacar/FunServices/CentralGetCOREWithTypeFilter.dart';
 import 'package:juhacar/FunServices/CompareTwoJson.dart';
 import 'package:juhacar/MyToFromServer/addQuery.dart';
+import 'package:juhacar/PermissionHelper/PermissionScreen.dart';
+import 'package:juhacar/PermissionHelper/permission_helper.dart';
 import 'package:juhacar/model/generateMOd/AnyListModel.dart';
 import 'package:juhacar/model/generateMOd/searchDynModel.dart';
 import 'package:juhacar/model/juhacarModels/ATitlePropertyForAllAppModel.dart';
@@ -714,20 +716,37 @@ default:strRet='غير محدد';
               Row(
                 children: [
 
-                  InkWell(onTap:(){
-                    int lenghtImg = coreMainModelFromData.ListMedia!.where((element) => element.ViewerType=='Image').toList().length;
-                    if(lenghtImg==0)  MypickImage(context,'Image','Image');
-                    checkStatusElement();
+                  InkWell(onTap:()async{
+
+
+                    bool granted =await PermissionHelper.requestPhotosPermission();
+                    if(granted){
+                      int lenghtImg = coreMainModelFromData.ListMedia!.where((element) => element.ViewerType=='Image').toList().length;
+                      if(lenghtImg==0)  MypickImage(context,'Image','Image');
+                      checkStatusElement();
+
+                    }else{
+                      Navigator.of(context).push(MaterialPageRoute(builder: (context)=>  PermissionAndroidPage()));
+                    }
+
                   },child: AddImageButtons(lengthType: coreMainModelFromData.ListMedia!.where((element) => element.ViewerType=='Image').toList().length,)),
 
 
-                  InkWell(onTap:(){
-                    //int lenghtImg = coreMainModelFromData.ListMedia!.where((element) => element.ViewerType=='Image').toList().length;
-                    //int lenghtImg = coreMainModelFromData.ListMedia!.where((element) => element.ViewerType=='Reels').toList().length
-                    if(coreMainModelFromData.ListMedia!.where((element) => element.ViewerType=='Reels').toList().length==0)
-                      MypickImage(context,'Video','Reels');
-                    checkStatusElement();
-                  },child: AddReelsButtons(lengthType: coreMainModelFromData.ListMedia!.where((element) => element.ViewerType=='Reels').toList().length,)),
+                  InkWell(onTap:() async {
+                    bool granted =await PermissionHelper.requestPhotosPermission();
+                     if(granted){
+                       if(coreMainModelFromData.ListMedia!.where((element) => element.ViewerType=='Reels').toList().length==0)
+                         MypickImage(context,'Video','Reels');
+                       checkStatusElement();
+
+                     }else{
+                       Navigator.of(context).push(MaterialPageRoute(builder: (context)=>  PermissionAndroidPage()));
+                     }
+
+
+
+                  },
+                      child: AddReelsButtons(lengthType: coreMainModelFromData.ListMedia!.where((element) => element.ViewerType=='Reels').toList().length,)),
 
 
                 ],

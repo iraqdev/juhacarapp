@@ -4,6 +4,8 @@ import 'package:flutter_svg/svg.dart';
 import 'package:juhacar/FunServices/AddADSFunServicesG.dart';
 import 'package:juhacar/FunServices/AddASKFunServicesG.dart';
 import 'package:juhacar/FunServices/AddRLSFunServicesG.dart';
+import 'package:juhacar/PermissionHelper/PermissionScreen.dart';
+import 'package:juhacar/PermissionHelper/permission_helper.dart';
 import 'package:juhacar/hayderWid/AskJuhaMainContainer.dart';
 import 'package:juhacar/model/juhacarModels/CoreMainModel.dart';
 import 'package:juhacar/pages/aaaMapPage/HomeScreen/home_widget/LogPage.dart';
@@ -125,9 +127,16 @@ class MyAppBar extends StatelessWidget {
               ),
               //noti
               InkWell(
-                onTap: (){
-                  Navigator.of(context).pushNamed('/notification-page');
-                },
+                onTap: ()async {
+                  bool granted =await PermissionHelper.requestNotificationPermission();
+                  if(granted){
+                    Navigator.of(context).pushNamed('/notification-page');
+
+                  }else{
+                    Navigator.of(context).push(MaterialPageRoute(builder: (context)=>  PermissionAndroidPage()));
+                  }
+
+                  },
                 child:
                 Consumer<GSpecialLocalDataProvider>(
                     builder: (context, gSpecialLocalDataProvider, child)

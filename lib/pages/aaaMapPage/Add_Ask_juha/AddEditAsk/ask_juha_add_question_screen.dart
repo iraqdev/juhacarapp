@@ -29,6 +29,7 @@ import 'package:juhacar/pages/MainPermision/requestPermission.dart';
 import 'package:juhacar/widgets/builderSchemaDetailesForm/MultiChoose.dart';
 import 'package:juhacar/widgets/builderSchemaDetailesForm/SingleChoose.dart';
 import 'package:juhacar/widgets/builderSchemaDetailesForm/bottomsheetFromAnyWhere.dart';
+import 'package:juhacar/widgets/sourceImageGalaryOrCamera/SourceGalaryOrCamera.dart';
 import 'package:provider/provider.dart';
 
 
@@ -1022,31 +1023,6 @@ bool checkStatusElement(){
 
 
 
-  Future<String?> showImageSourceDialog(BuildContext context) async {
-    return showDialog<String>(
-      context: context,
-      builder: (BuildContext context) {
-        return AlertDialog(
-          title: Text('Select Image Source'),
-          content: Text('Would you like to pick an image from the camera or the gallery?'),
-          actions: [
-            TextButton(
-              onPressed: () {
-                Navigator.of(context).pop('camera');
-              },
-              child: Text('Camera'),
-            ),
-            TextButton(
-              onPressed: () {
-                Navigator.of(context).pop('gallery');
-              },
-              child: Text('Gallery'),
-            ),
-          ],
-        );
-      },
-    );
-  }
   Future<void> MypickImage(BuildContext context, String MediaType, String ViewerType, String imageSource) async {
     final ImagePicker picker = ImagePicker();
     setState(() {

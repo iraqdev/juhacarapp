@@ -2,6 +2,8 @@
 import 'dart:async';
 import 'dart:ui';
 import 'package:flutter/material.dart';
+import 'package:juhacar/PermissionHelper/PermissionScreen.dart';
+import 'package:juhacar/PermissionHelper/permission_helper.dart';
 import 'package:juhacar/constants/global_variables.dart';
 import 'package:juhacar/constants/utils.dart';
 import 'package:juhacar/model/juhacarModels/MetaDataModel.dart';
@@ -64,11 +66,19 @@ class _ButtonChangeImageGeneraleProfileState extends State<ButtonChangeImageGene
       onTap:widget.yourOwner==true?
 
 
-          () {
+          () async{
         if(widget.yourOwner==true){
-          editInfo == true
-              ? showSnackBar(context, 'توجد عملية تحديث غير منتهية')
-              : MypickImage(context);
+
+          bool granted =await PermissionHelper.requestPhotosPermission();
+          if(granted){
+            editInfo == true
+                ? showSnackBar(context, 'توجد عملية تحديث غير منتهية')
+                : MypickImage(context);
+          }else{
+            Navigator.of(context).push(MaterialPageRoute(builder: (context)=>  PermissionAndroidPage()));
+          }
+
+
         }
 
       }

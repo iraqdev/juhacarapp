@@ -5,6 +5,8 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:juhacar/FunServices/ImageVideoSelectServices.dart';
 import 'package:juhacar/MyToFromServer/MDbBasicInfo.dart';
+import 'package:juhacar/PermissionHelper/PermissionScreen.dart';
+import 'package:juhacar/PermissionHelper/permission_helper.dart';
 import 'package:juhacar/model/juhacarModels/CoreMainModel.dart';
 import 'package:juhacar/model/juhacarModels/CoreMediaTable.dart';
 import 'package:juhacar/model/juhacarModels/MetaDataModel.dart';
@@ -153,28 +155,62 @@ class _AddMediaForCoreADSAllTypeState extends State<AddMediaForCoreADSAllType> {
                      await   RemoveMediaFrom(coreMediaTable);
           }),
        if(AddEditMode==2)
-          InkWell(onTap:(){
-            // coreMediaTable.MediaType = MediaType;//'Video';//Image,Video
-            // coreMediaTable.ViewerType =ViewerType;// 'Video';//Image,Video,Reels,panorama_viewer
-            if(coreMainModelFormData.ListMedia!.where((element) => element.ViewerType=='Video').toList().length==0)
-            MypickImage(context,'Video','Video');
+          InkWell(onTap:()async{
+
+
+            bool granted =await PermissionHelper.requestPhotosPermission();
+            if(granted){
+              if(coreMainModelFormData.ListMedia!.where((element) => element.ViewerType=='Video').toList().length==0)
+                MypickImage(context,'Video','Video');
+
+            }else{
+              Navigator.of(context).push(MaterialPageRoute(builder: (context)=>  PermissionAndroidPage()));
+            }
           },child: AddVideoButtons(lengthType: coreMainModelFormData.ListMedia!.where((element) => element.ViewerType=='Video').toList().length,)),
+
+
           if(AddEditMode==2)
-          InkWell(onTap:(){
-            if(coreMainModelFormData.ListMedia!.where((element) => element.ViewerType=='Reels').toList().length==0)
-            MypickImage(context,'Video','Reels');
+          InkWell(onTap:()async{
+
+            bool granted =await PermissionHelper.requestPhotosPermission();
+            if(granted){
+              if(coreMainModelFormData.ListMedia!.where((element) => element.ViewerType=='Reels').toList().length==0)
+                MypickImage(context,'Video','Reels');
+
+
+            }else{
+              Navigator.of(context).push(MaterialPageRoute(builder: (context)=>  PermissionAndroidPage()));
+            }
+
           },child: AddReelsButtons(lengthType: coreMainModelFormData.ListMedia!.where((element) => element.ViewerType=='Reels').toList().length,)),
 
-          // InkWell(onTap:(){
-          //   // MypickImage(context,'Video','Reels');
-          // },child: SwitchContainerWithText()),
-          InkWell(onTap:(){
-            if(coreMainModelFormData.ListMedia!.where((element) => element.ViewerType=='Image').toList().length<5)
-            MypickImage(context,'Image','Image');
+
+          InkWell(onTap:()async{
+
+            bool granted =await PermissionHelper.requestPhotosPermission();
+            if(granted){
+              if(coreMainModelFormData.ListMedia!.where((element) => element.ViewerType=='Image').toList().length<5)
+                MypickImage(context,'Image','Image');
+
+
+            }else{
+              Navigator.of(context).push(MaterialPageRoute(builder: (context)=>  PermissionAndroidPage()));
+            }
           },child: AddImageButtons(lengthType: coreMainModelFormData.ListMedia!.where((element) => element.ViewerType=='Image').toList().length,)),
-          InkWell(onTap:(){
-            if(coreMainModelFormData.ListMedia!.where((element) => element.ViewerType=='Panorama').toList().length==0)
-            MypickImage(context,'Image','Panorama');
+
+
+          InkWell(onTap:()async{
+
+
+            bool granted =await PermissionHelper.requestPhotosPermission();
+            if(granted){
+              if(coreMainModelFormData.ListMedia!.where((element) => element.ViewerType=='Panorama').toList().length==0)
+                MypickImage(context,'Image','Panorama');
+
+            }else{
+              Navigator.of(context).push(MaterialPageRoute(builder: (context)=>  PermissionAndroidPage()));
+            }
+
           },child: AddPanoramaButtons(lengthType: coreMainModelFormData.ListMedia!.where((element) => element.ViewerType=='Panorama').toList().length,)),
 
           const SizedBox(

@@ -491,7 +491,7 @@ class Item_Ask_View extends StatelessWidget {
           ));
         } else if (value == 'Edit') {
           // AddADSFunServicesG(context, 2, coreMainModel, false);
-          AddASKFunServicesG(context,2,coreMainModel,false,coreMainModel.DepartmentId.toString(),coreMainModel.Governorate.toString(),coreMainModel.Phone_Contact.toString());
+          AddASKFunServicesG(context,2,coreMainModel,false,coreMainModel.DepartmentId.toString(),coreMainModel.Governorate.toString(),coreMainModel.Phone_Contact.toString(),'AskStage');
         } else if (value == 'Delete') {
           _showDeleteDialog(context);
         }

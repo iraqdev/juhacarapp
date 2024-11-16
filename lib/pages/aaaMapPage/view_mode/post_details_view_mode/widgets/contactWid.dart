@@ -1,4 +1,5 @@
 
+import 'dart:io';
 import 'dart:ui';
 
 import 'package:flutter/cupertino.dart';
@@ -6,6 +7,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:juhacar/FunServices/callphone.dart';
 import 'package:juhacar/FunServices/sendWhatsAppMessage.dart';
+import 'package:juhacar/PermissionHelper/PermissionScreen.dart';
+import 'package:juhacar/PermissionHelper/permission_helper.dart';
 import 'package:juhacar/model/juhacarModels/CoreMainModel.dart';
 import 'package:intl/intl.dart' as intlF;
 import 'package:juhacar/model/juhacarModels/CoreMediaTable.dart';
@@ -109,8 +112,22 @@ whatsappnew
                             ),
                           ),
                           GestureDetector(
-                            onTap: (){
-                              makePhoneCall(gCoreMainProvider.coreMainModel.Phone_Contact.toString());
+                            onTap: ()async {
+
+
+
+                              if(Platform.isAndroid){
+                                bool granted =await PermissionHelper.requestCallPermission();
+                                if(granted){
+                                  makePhoneCall( coreMainModel.Phone_Contact.toString());
+                                }else{
+                                  Navigator.of(context).push(MaterialPageRoute(builder: (context)=>  PermissionAndroidPage()));
+                                }
+                              }else{
+                                makePhoneCall( gCoreMainProvider.coreMainModel.Phone_Contact.toString());
+
+                              }
+
                             },
                             child: Padding(
                               padding: const EdgeInsets.symmetric(horizontal: 8.0),

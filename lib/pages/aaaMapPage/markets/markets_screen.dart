@@ -474,65 +474,72 @@ class ItemGroupListView extends StatelessWidget {
                         ),
                         const SizedBox(height: 5),
                         Text(
-                          "${storesList[index].DepartmentActive.toString()} . ${storesList[index].StoreGovernorate.toString()}",
+                          "${storesList[index].DepartmentActive.toString()}",
                           style: TextStyle(
                             fontSize: 14,
                             color: Colors.grey[600],
                           ),
                         ),
                         const SizedBox(height: 5),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          children: [
-                            Text(
-                              "(234)",
-                              textDirection: TextDirection.rtl,
-                              style: TextStyle(
-                                color: ColorsConstant.graniteGray2,
-                                fontSize: 14,
-                                fontWeight: FontWeight.w500,
-                              ),
-                            ),
-                            const SizedBox(width: 5),
-                            RatingBar.builder(
-                              initialRating: 4.5,
-                              minRating: 1,
-                              direction: Axis.horizontal,
-                              allowHalfRating: true,
-                              itemCount: 5,
-                              itemSize: 20,
-                              itemPadding: const EdgeInsets.symmetric(horizontal: 1.0),
-                              unratedColor: ColorsConstant.graniteGray3,
-                              ignoreGestures: true,
-                              itemBuilder: (context, _) => Icon(
-                                Icons.star,
-                                color: ColorsConstant.yellow,
-                              ),
-                              onRatingUpdate: (rating) {},
-                            ),
-                            const SizedBox(width: 5),
-
-
-
-                          ],
+                        Text(
+                          "${storesList[index].StoreGovernorate.toString()}",
+                          style: TextStyle(
+                            fontSize: 14,
+                            color: Colors.grey[600],
+                          ),
                         ),
-                        // const SizedBox(height: 5),
-                        // Text(
-                        //   "${storesList[index].StoreGovernorate.toString()} . الاعلانات (200)",
-                        //   style: TextStyle(
-                        //     fontSize: 14,
-                        //     color: Colors.grey[600],
-                        //   ),
+                        // Row(
+                        //   mainAxisAlignment: MainAxisAlignment.start,
+                        //   crossAxisAlignment: CrossAxisAlignment.center,
+                        //   children: [
+                        //     Text(
+                        //       "(234)",
+                        //       textDirection: TextDirection.rtl,
+                        //       style: TextStyle(
+                        //         color: ColorsConstant.graniteGray2,
+                        //         fontSize: 14,
+                        //         fontWeight: FontWeight.w500,
+                        //       ),
+                        //     ),
+                        //     const SizedBox(width: 5),
+                        //     RatingBar.builder(
+                        //       initialRating: 4.5,
+                        //       minRating: 1,
+                        //       direction: Axis.horizontal,
+                        //       allowHalfRating: true,
+                        //       itemCount: 5,
+                        //       itemSize: 20,
+                        //       itemPadding: const EdgeInsets.symmetric(horizontal: 1.0),
+                        //       unratedColor: ColorsConstant.graniteGray3,
+                        //       ignoreGestures: true,
+                        //       itemBuilder: (context, _) => Icon(
+                        //         Icons.star,
+                        //         color: ColorsConstant.yellow,
+                        //       ),
+                        //       onRatingUpdate: (rating) {},
+                        //     ),
+                        //     const SizedBox(width: 5),
+                        //
+                        //
+                        //
+                        //   ],
                         // ),
-                        // const SizedBox(height: 2),
-                        // Text(
-                        //   "الأعضاء (1.060)",
-                        //   style: TextStyle(
-                        //     fontSize: 14,
-                        //     color: Colors.grey[600],
-                        //   ),
-                        // ),
+                        // // const SizedBox(height: 5),
+                        // // Text(
+                        // //   "${storesList[index].StoreGovernorate.toString()} . الاعلانات (200)",
+                        // //   style: TextStyle(
+                        // //     fontSize: 14,
+                        // //     color: Colors.grey[600],
+                        // //   ),
+                        // // ),
+                        // // const SizedBox(height: 2),
+                        // // Text(
+                        // //   "الأعضاء (1.060)",
+                        // //   style: TextStyle(
+                        // //     fontSize: 14,
+                        // //     color: Colors.grey[600],
+                        // //   ),
+                        // // ),
                       ],
                     ),
 

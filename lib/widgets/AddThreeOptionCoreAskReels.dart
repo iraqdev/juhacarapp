@@ -7,6 +7,7 @@ import 'package:juhacar/FunServices/AddRLSFunServicesG.dart';
 import 'package:juhacar/model/juhacarModels/CoreMainModel.dart';
 import 'package:juhacar/model/juhacarModels/StoresModel.dart';
 import 'package:juhacar/provider/GStoreListManagement.dart';
+import 'package:juhacar/provider/MyUsersApp_Provider.dart';
 import 'package:juhacar/ramiwork/app_constants/image_links_constant.dart';
 import 'package:provider/provider.dart';
 
@@ -58,7 +59,7 @@ void ShowBottomSheetAddedThreeOption(BuildContext context) {
                   CoreMainModel coreMainModel = new CoreMainModel.fromMap(CoreMainModel.staticToJsonID());
                   coreMainModel.CoreOrAsk='ask';
                   // AddADSFunServicesG(context,1,coreMainModel,false);
-                  AddASKFunServicesG(context,1,coreMainModel,false,'select','select','');
+                  AddASKFunServicesG(context,1,coreMainModel,false,'select','select','','AskStage');
                 },
               ),
               _buildOption(
@@ -79,6 +80,8 @@ void ShowBottomSheetAddedThreeOption(BuildContext context) {
   );
 }
 void ShowBottomSheetsettingThreeOption(BuildContext context) {
+  MyUsersApp_Provider   myUsersApp_Provider =
+  Provider.of<MyUsersApp_Provider>(context, listen: false);
   showModalBottomSheet(
     context: context,
     shape: RoundedRectangleBorder(
@@ -92,6 +95,7 @@ void ShowBottomSheetsettingThreeOption(BuildContext context) {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
+              if(myUsersApp_Provider.userApp.role.toString()=='store')
               _buildOption(
                 context: context,
                 title: 'ادارة المنشورات',

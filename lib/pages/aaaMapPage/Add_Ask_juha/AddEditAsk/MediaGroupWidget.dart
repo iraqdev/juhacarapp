@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:juhacar/PermissionHelper/PermissionScreen.dart';
+import 'package:juhacar/PermissionHelper/permission_helper.dart';
 import 'package:juhacar/model/juhacarModels/CoreMainModel.dart';
 import 'package:juhacar/model/juhacarModels/CoreMediaTable.dart';
 import 'package:juhacar/pages/aaaMapPage/addpost/MediaOfCore/ListViewMedia.dart';
@@ -120,7 +122,10 @@ class MediaGroupWidget extends StatelessWidget {
         else
         // Empty media container with tap action to open bottom sheet
           GestureDetector(
-            onTap: () => _showAddMediaOptions(context),
+            onTap: ()=>
+        _showAddMediaOptions(context)
+
+             ,
             child: Container(
               height: 200,
               width: double.infinity,

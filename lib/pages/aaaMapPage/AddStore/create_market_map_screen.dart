@@ -65,6 +65,7 @@ class _CreateMarketMapScreenState extends State<CreateMarketMapScreen> {
 
     AddEditMode = generalProvider.viewStoresModelAddEdit;
     checkStatus();
+
   }
 
   Future<void> checkStatus()async {

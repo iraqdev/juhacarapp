@@ -12,6 +12,8 @@ import 'package:juhacar/FunServices/AddRLSFunServicesG.dart';
 import 'package:juhacar/FunServices/CentralGetCOREWithTypeFilter.dart';
 import 'package:juhacar/FunServices/checkOwnerData.dart';
 import 'package:juhacar/MyToFromServer/addQuery.dart';
+import 'package:juhacar/PermissionHelper/PermissionScreen.dart';
+import 'package:juhacar/PermissionHelper/permission_helper.dart';
 import 'package:juhacar/constants/global_variables.dart';
 import 'package:juhacar/model/generateMOd/searchDynModel.dart';
 import 'package:juhacar/model/juhacarModels/CoreMainModel.dart';
@@ -1392,19 +1394,19 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
                           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                           children: [
                             YourOwnerOnThisData == true
-                                ? _buildProfileButton('تعديل المعلومات', () {
+                                ? _buildProfileButton('تعديل المعلومات', ()async {
                                     if (RoleOfYou == 'store') {
-                                      StoresModel storeModel =
-                                          StoresModel.fromMap(
-                                              gSpecialLocalDataProvider
-                                                  .storesModel
-                                                  .toJsonID());
-                                      generalProvider.setViewStoresModelAddEdit(
-                                          2, storeModel);
-                                      Navigator.of(context).push(
-                                          MaterialPageRoute(
-                                              builder: (context) =>
-                                                  MainCreateMarket()));
+
+                                      bool granted =await PermissionHelper.requestLocationPermission();
+                                      if(granted){
+                                        StoresModel storeModel =
+                                        StoresModel.fromMap(gSpecialLocalDataProvider.storesModel.toJsonID());
+                                        generalProvider.setViewStoresModelAddEdit(2, storeModel);
+                                        Navigator.of(context).push(MaterialPageRoute(builder: (context) => MainCreateMarket()));
+                                      }else{
+                                        Navigator.of(context).push(MaterialPageRoute(builder: (context)=>  PermissionAndroidPage()));
+                                      }
+
 
                                       //
                                     } else {
@@ -1529,38 +1531,36 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
                       ),
                     if (YourOwnerOnThisData == true && RoleOfYou == 'user')
                       GestureDetector(
-                        onTap: () {
-                          if (YourOwnerOnThisData == true &&
-                              RoleOfYou == 'user') {
-                            MyUsersApp_Provider myUsersApp_Provider =
-                                Provider.of<MyUsersApp_Provider>(context,
-                                    listen: false);
-                            GeneralProvider_provider generalProvider =
-                                Provider.of<GeneralProvider_provider>(context,
-                                    listen: false);
-                            GSpecialLocalDataProvider
-                                gSpecialLocalDataProvider =
-                                Provider.of<GSpecialLocalDataProvider>(context,
-                                    listen: false);
+                        onTap: () async {
+                          if (YourOwnerOnThisData == true && RoleOfYou == 'user') {
+                            MyUsersApp_Provider myUsersApp_Provider = Provider.of<MyUsersApp_Provider>(context, listen: false);
+                            GeneralProvider_provider generalProvider = Provider.of<GeneralProvider_provider>(context, listen: false);
+                            GSpecialLocalDataProvider gSpecialLocalDataProvider = Provider.of<GSpecialLocalDataProvider>(context, listen: false);
                             if (myUsersApp_Provider.userApp.role == 'user') {
-                              StoresModel storeModel = StoresModel.fromMap(
-                                  StoresModel.staticToJsonID());
-                              storeModel.UserId =
-                                  myUsersApp_Provider.userApp.id;
-                              generalProvider.setViewStoresModelAddEdit(
-                                  1, storeModel);
-                              Navigator.of(context).push(MaterialPageRoute(
-                                  builder: (context) => Add_Store_Short()));
-                            } else if (myUsersApp_Provider.userApp.role ==
-                                'store') {
-                              StoresModel storeModel = StoresModel.fromMap(
-                                  gSpecialLocalDataProvider.storesModel
-                                      .toJsonID());
 
-                              generalProvider.setViewStoresModelAddEdit(
-                                  2, storeModel);
-                              Navigator.of(context).push(MaterialPageRoute(
-                                  builder: (context) => MainCreateMarket()));
+                              bool granted =await PermissionHelper.requestLocationPermission();
+                              if(granted){
+                                StoresModel storeModel = StoresModel.fromMap(StoresModel.staticToJsonID());
+                                storeModel.UserId = myUsersApp_Provider.userApp.id;
+                                generalProvider.setViewStoresModelAddEdit(1, storeModel);
+                                Navigator.of(context).push(MaterialPageRoute(builder: (context) => Add_Store_Short()));
+
+                              }else{
+                                Navigator.of(context).push(MaterialPageRoute(builder: (context)=>  PermissionAndroidPage()));
+                              }
+
+
+
+
+                            } else if (myUsersApp_Provider.userApp.role == 'store') {
+                              StoresModel storeModel = StoresModel.fromMap(gSpecialLocalDataProvider.storesModel.toJsonID());
+
+                              generalProvider.setViewStoresModelAddEdit(2, storeModel);
+                              Navigator.of(context).push(MaterialPageRoute(builder: (context) => MainCreateMarket()));
+
+
+
+
                             }
                           }
                         },

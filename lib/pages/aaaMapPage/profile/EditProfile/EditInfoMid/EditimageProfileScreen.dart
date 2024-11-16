@@ -4,7 +4,9 @@ import 'package:image_picker/image_picker.dart';
 import 'dart:io';
 import 'dart:typed_data';
 import 'package:juhacar/MyToFromServer/MDbBasicInfo.dart';
-import 'package:juhacar/MyToFromServer/uploadservices/uint8listToBase64.dart'; 
+import 'package:juhacar/MyToFromServer/uploadservices/uint8listToBase64.dart';
+import 'package:juhacar/PermissionHelper/PermissionScreen.dart';
+import 'package:juhacar/PermissionHelper/permission_helper.dart';
 import 'package:juhacar/constants/utils.dart';
 import 'package:juhacar/model/juhacarModels/MetaDataModel.dart';
 import 'package:juhacar/model/juhacarModels/StoresModel.dart';
@@ -39,12 +41,16 @@ class _EditimageProfileScreenState extends State<EditimageProfileScreen> {
   Widget imageProfileChange( ) {
     return GestureDetector(
       onTap: () async {
-        editInfo==true?
-        showSnackBar(context, 'توجد عملية تحديث غير منتهية')
-            :
-        MypickImage(context);
-        // if (events.isEmpty) return;
-        // accessFile(events.first);
+        bool granted =await PermissionHelper.requestPhotosPermission();
+        if(granted){
+          editInfo==true?
+          showSnackBar(context, 'توجد عملية تحديث غير منتهية')
+              :
+          MypickImage(context);
+        }else{
+          Navigator.of(context).push(MaterialPageRoute(builder: (context)=>  PermissionAndroidPage()));
+        }
+
       },
       child:
       Container(

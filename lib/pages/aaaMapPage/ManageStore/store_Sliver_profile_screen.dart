@@ -6,6 +6,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:juhacar/FunServices/AddADSFunServicesG.dart';
 import 'package:juhacar/FunServices/CentralGetCOREWithTypeFilter.dart';
+import 'package:juhacar/PermissionHelper/PermissionScreen.dart';
+import 'package:juhacar/PermissionHelper/permission_helper.dart';
 import 'package:juhacar/constants/global_variables.dart';
 import 'package:juhacar/constants/utils.dart';
 import 'package:juhacar/model/juhacarModels/CoreMainModel.dart';
@@ -186,10 +188,19 @@ import GoogleMaps
                       ),
                       child: IconButton(
                         icon: Icon(Icons.edit, color: Colors.white, size: 22),
-                        onPressed: () {
-                          StoresModel storeModel = StoresModel.fromMap(gSpecialLocalDataProvider.storesModel.toJsonID());
-                          generalProvider.setViewStoresModelAddEdit(2, storeModel);
-                          Navigator.of(context).push(MaterialPageRoute(builder: (context) => MainCreateMarket()));
+                        onPressed: () async {
+
+                          bool granted =await PermissionHelper.requestLocationPermission();
+                          if(granted){
+                            StoresModel storeModel = StoresModel.fromMap(gSpecialLocalDataProvider.storesModel.toJsonID());
+                            generalProvider.setViewStoresModelAddEdit(2, storeModel);
+                            Navigator.of(context).push(MaterialPageRoute(builder: (context) => MainCreateMarket()));
+                          }else{
+                            Navigator.of(context).push(MaterialPageRoute(builder: (context)=>  PermissionAndroidPage()));
+                          }
+
+
+
                         },
                       ),
                     ),
@@ -832,10 +843,17 @@ class _ButtonChangeImageStoreState extends State<ButtonChangeImageStore> {
   @override
   Widget build(BuildContext context) {
     return InkWell(
-      onTap: () {
-        editInfo == true
-            ? showSnackBar(context, 'توجد عملية تحديث غير منتهية')
-            : MypickImage(context);
+      onTap: () async{
+
+
+        bool granted =await PermissionHelper.requestPhotosPermission();
+        if(granted){
+          editInfo == true
+              ? showSnackBar(context, 'توجد عملية تحديث غير منتهية')
+              : MypickImage(context);
+        }else{
+          Navigator.of(context).push(MaterialPageRoute(builder: (context)=>  PermissionAndroidPage()));
+        }
       },
       child: Container(
         child: CircleAvatar(

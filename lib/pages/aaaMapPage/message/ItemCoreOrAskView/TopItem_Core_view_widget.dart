@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'dart:ui';
 
 import 'package:flutter/cupertino.dart';
@@ -5,6 +6,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:juhacar/FunServices/CentralGetCOREWithTypeFilter.dart';
 import 'package:juhacar/FunServices/callphone.dart';
+import 'package:juhacar/PermissionHelper/PermissionScreen.dart';
+import 'package:juhacar/PermissionHelper/permission_helper.dart';
 import 'package:juhacar/constants/global_variables.dart';
 import 'package:juhacar/model/juhacarModels/CoreMainModel.dart';
 import 'package:juhacar/model/juhacarModels/CoreMediaTable.dart';
@@ -273,8 +276,21 @@ class TopItemCoreViewWidget extends StatelessWidget {
                   ),
                   gCoreMainProvider.coreMainModel.Phone_Contact!.isNotEmpty?
                   InkWell(
-                    onTap: (){
-                      makePhoneCall(gCoreMainProvider.coreMainModel.Phone_Contact.toString());
+                    onTap: ()async {
+
+                      if(Platform.isAndroid){
+                        bool granted =await PermissionHelper.requestCallPermission();
+                        if(granted){
+                          makePhoneCall( gCoreMainProvider.coreMainModel.Phone_Contact.toString());
+
+                        }else{
+                          Navigator.of(context).push(MaterialPageRoute(builder: (context)=>  PermissionAndroidPage()));
+                        }
+                      }else{
+                        makePhoneCall( gCoreMainProvider.coreMainModel.Phone_Contact.toString());
+
+                      }
+
                     },
                     child: Container(
                         width: MediaQuery.of(context).size.width * 0.35,

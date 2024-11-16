@@ -21,6 +21,7 @@ import 'package:juhacar/ramiwork/app_constants/localData.dart';
 import 'package:juhacar/ramiwork/screen/reels/camera_reels_screen.dart';
 import 'package:juhacar/widgets/MyStrokeText.dart';
 import 'package:provider/provider.dart';
+import 'package:share_plus/share_plus.dart';
 // import 'package:share_plus/share_plus.dart';
 import 'package:shimmer/shimmer.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -645,27 +646,27 @@ class _Vertical_Viewer_ReelsState extends State<Vertical_Viewer_Reels> {
                         SizedBox.shrink()
                         ,
 // share btn
-//                         Padding(
-//                           padding:
-//                           const EdgeInsets.only(bottom: 15),
-//                           child: InkWell(
-//                             onTap: () {
-//
-//                               // Share.share(
-//                               //     '$imageload${ listCoreMainToReels[index].ListMedia!.firstWhere((elementM)=> elementM.ViewerType.toString()=='Reels', orElse:()=>CoreMediaTable.fromMap(CoreMediaTable.staticToJsonID())).MediaPath!.filename.toString()}'
-//                               // );
-//
-//                             },
-//                             child: SizedBox(
-//                               height: 24,
-//                               width: 24,
-//                               child: Image.asset(
-//                                   ImageLinksConstant
-//                                       .shearIcon,
-//                                   fit: BoxFit.cover),
-//                             ),
-//                           ),
-//                         ),
+                        Padding(
+                          padding:
+                          const EdgeInsets.only(bottom: 15),
+                          child: InkWell(
+                            onTap: () {
+
+                              Share.share(
+                                  '$imageload${ listCoreMainToReels[index].ListMedia!.firstWhere((elementM)=> elementM.ViewerType.toString()=='Reels', orElse:()=>CoreMediaTable.fromMap(CoreMediaTable.staticToJsonID())).MediaPath!.filename.toString()}'
+                              );
+
+                            },
+                            child: SizedBox(
+                              height: 24,
+                              width: 24,
+                              child: Image.asset(
+                                  ImageLinksConstant
+                                      .shearIcon,
+                                  fit: BoxFit.cover),
+                            ),
+                          ),
+                        ),
 // PostDetailsScreen
 
                         if(listCoreMainToReels[index].JustReel==false)

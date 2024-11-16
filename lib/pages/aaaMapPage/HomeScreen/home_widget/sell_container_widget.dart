@@ -111,18 +111,17 @@ class SellCar extends StatelessWidget {
       ),
       child: Column(
         children: [
-          Container(
-            margin: const EdgeInsets.only(left: 14, right: 14),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children:   [
-                GestureDetector(
-                  onTap: (){
-
-                    goToViewModeStage(context, Categories,CategoriesTitle);
-                  },
-                  child:   Text(
+          GestureDetector(
+            onTap: (){
+              goToViewModeStage(context, Categories,CategoriesTitle);
+            },
+            child: Container(
+              margin: const EdgeInsets.only(left: 14, right: 14),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children:   [
+                  Text(
                     "المزيد",
                     style: TextStyle(
                         decoration: TextDecoration.underline,
@@ -130,12 +129,12 @@ class SellCar extends StatelessWidget {
                         fontSize: 12,
                         fontWeight: FontWeight.bold),
                   ),
-                ),
-                  Text(
-                    CategoriesTitle,
-                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12),
-                ),
-              ],
+                    Text(
+                      CategoriesTitle,
+                    style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12),
+                  ),
+                ],
+              ),
             ),
           ),
           Directionality(
