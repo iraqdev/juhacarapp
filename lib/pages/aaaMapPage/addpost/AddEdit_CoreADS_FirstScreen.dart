@@ -33,6 +33,7 @@ class _AddEdit_CoreADS_FirstScreenState extends State<AddEdit_CoreADS_FirstScree
   final TextEditingController _CoreTitle=TextEditingController();
   final TextEditingController _CoreDescrption=TextEditingController();
   final TextEditingController _CoreShowPrice=TextEditingController();
+  final TextEditingController _CoreTypeCurrency=TextEditingController();
   final TextEditingController _CorePrice=TextEditingController();
   final TextEditingController _CoreGovernorate=TextEditingController();
 
@@ -110,16 +111,18 @@ class _AddEdit_CoreADS_FirstScreenState extends State<AddEdit_CoreADS_FirstScree
 
     _CorePrice.text = coreMainModelFormData.PriceVal.toString();
 
-    lddStatus_Show = [CompoModel('select', "select")];
+    _CoreGovernorate.text = coreMainModelFormData.Governorate.toString();
+
     lddShowPrice = [CompoModel('public', 'عام')];
     lddShowPrice.add(CompoModel('private', 'خاص'));
 
-    lddcurrencyType = [CompoModel('select', "select")];
+
     lddcurrencyType.add(CompoModel('دينار', 'دينار'));
     lddcurrencyType.add(CompoModel('دولار', 'دولار'));
 
     _CoreShowPrice.text =lddShowPrice.firstWhere((elementShowPrice) => elementShowPrice.id.toString()==coreMainModelFormData.ShowPrice.toString(),orElse: ()=>CompoModel('select','حدد طريقة العرض')).name ;
 
+    _CoreTypeCurrency.text = lddcurrencyType.firstWhere((elementCurrency) => elementCurrency.id.toString()==coreMainModelFormData.currencyType.toString(),orElse: ()=>CompoModel('select','حدد نوع العملة')).name ;
 
     checkStatus();
   }
@@ -141,7 +144,7 @@ class _AddEdit_CoreADS_FirstScreenState extends State<AddEdit_CoreADS_FirstScree
         },
         child: MyDepartmentContainer(
             text: element.name.toString(),
-            itsSelect: element.id.toString()==  storeModel.StoreGovernorate.toString(),
+            itsSelect: element.id.toString()== (myUsersApp_Provider.userApp.role=='store'? storeModel.StoreGovernorate.toString():coreMainModelFormData.Governorate.toString()),
             icon:'assets/juhacarimg/car.png'),
       );
       LWb.add(Wb);
@@ -269,6 +272,32 @@ globalKeyStatusForm_Provider.setKeyFormStateGK(keyFS.currentState!.validate());
   }
 
 
+  List<Widget> get BuildlddCurrencyWid {
+
+
+
+    List<Widget> LWb = [];
+    lddcurrencyType.forEach((element) {
+      // print(element.AssetsImg.toString());
+      Widget Wb = GestureDetector(
+        onTap: () {
+          setState(() {
+            _CoreTypeCurrency.text = element.name.toString();
+            coreMainModelFormData.currencyType = element.id;
+            Navigator.pop(context);
+          });
+        },
+        child: MyDepartmentContainer(
+            text: element.name.toString(),
+            itsSelect: element.name.toString()==_CoreTypeCurrency.text.toString(),
+            icon:'assets/juhacarimg/car.png'),
+      );
+      LWb.add(Wb);
+    });
+    return LWb;
+  }
+
+
 
 
 
@@ -288,8 +317,21 @@ globalKeyStatusForm_Provider.setKeyFormStateGK(keyFS.currentState!.validate());
             // coreMainModelFormData.CategoryId = _CategoriesSelected.text;
             coreMainModelFormData.Title = _CoreTitle.text;
             coreMainModelFormData.Description = _CoreDescrption.text;
-            // coreMainModelFormData.ShowPrice = _CoreShowPrice.text;//
-            // coreMainModelFormData.PriceVal = _CorePrice.text.toString();
+
+            coreMainModelFormData.ShowPrice = _CoreShowPrice.text;//
+            final priceText = _CorePrice.text;
+            final price = double.tryParse(priceText);
+
+            if (price == null) {
+              print("Invalid price: $priceText");
+              coreMainModelFormData.PriceVal = 0;
+            } else {
+              coreMainModelFormData.PriceVal = price;
+            }
+            coreMainModelFormData.Governorate = _CoreGovernorate.text ;
+
+
+
             /*
 
 
@@ -710,8 +752,7 @@ globalKeyStatusForm_Provider.setKeyFormStateGK(keyFS.currentState!.validate());
                                     width:
                                     MediaQuery.of(context).size.width * 0.10,
                                   ),
-                                  const Text(
-                                    "هل تريد ان يكون السعر معروض انم خاص",
+                                  const Text("هل السعر يعرض؟",
                                     style: TextStyle(
                                         fontWeight: FontWeight.bold,
                                         fontSize: 16),
@@ -746,20 +787,86 @@ globalKeyStatusForm_Provider.setKeyFormStateGK(keyFS.currentState!.validate());
                     );
 
                   }),
-              // TextFieldContainerGPT(
-              //     inputType:'String',maxLines:  1,  title: "نوع العملة",isReadOnly: false,
-              //     controller: _CoreDescrption,
-              //     label: 'نوع العملة',
-              //     onTap: (){
-              //     }),
-              coreMainModelFormData.ShowPrice != 'private'?
+              coreMainModelFormData.ShowPrice == 'public'?
+              TextFieldContainerGPT(
+                  inputType:'String',maxLines:  1,  maxLength: 80,
+                  title: "نوع العملة؟",isReadOnly: true ,
+                  controller: _CoreTypeCurrency,
+                  label: 'نوع العملة',
+                  isRequired: coreMainModelFormData.ShowPrice == 'public',
+                  onTap: (){
+                    showModalBottomSheet(
+                      isDismissible: true,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(20.0),
+                      ),
+                      context: context,
+                      builder: (context) {
+                        return FractionallySizedBox(
+                          heightFactor: 0.8,
+                          child: Wrap(
+                            alignment: WrapAlignment.center,
+                            children: [
+                              Container(
+                                margin: const EdgeInsets.symmetric(vertical: 5),
+                                width: 30,
+                                height: 5,
+                                decoration: BoxDecoration(
+                                    color: Colors.grey,
+                                    borderRadius: BorderRadius.circular(10)),
+                              ),
+                              Row(
+                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                children: [
+                                  SizedBox(
+                                    width:
+                                    MediaQuery.of(context).size.width * 0.10,
+                                  ),
+                                  const Text("نوع العملة؟",
+                                    style: TextStyle(
+                                        fontWeight: FontWeight.bold,
+                                        fontSize: 16),
+                                  ),
+                                  IconButton(
+                                      onPressed: () {
+                                        Navigator.pop(context);
+                                      },
+                                      icon:
+                                      const Icon(Icons.arrow_forward_rounded))
+                                ],
+                              ),
+                              const Divider(
+                                thickness: 1,
+                              ),
+                              const SizedBox(
+                                height: 32,
+                              ),
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.center,
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children:BuildlddCurrencyWid,
+                              ),
+                              Container(
+                                height: MediaQuery.of(context).size.height * 0.4,
+                              ),
+                            ],
+                          ),
+                        );
+                      },
+                      isScrollControlled: true,
+                    );
+
+                  })
+              :
+              SizedBox.shrink(),
+              coreMainModelFormData.ShowPrice == 'public'?
               TextFieldContainerGPT(
                   inputType:'String',maxLines:  1, maxLength: 80,
                   title: "السعر المطلوب",isReadOnly: true,
                   controller: _CorePrice,
 
                   label: 'السعر المطلوب',
-                  isRequired: false,
+                  isRequired: coreMainModelFormData.ShowPrice == 'public',
                   onTap: (){
                     showModalBottomSheet(
                       isDismissible: true,
@@ -839,10 +946,10 @@ globalKeyStatusForm_Provider.setKeyFormStateGK(keyFS.currentState!.validate());
                   }):
               SizedBox.shrink()
               ,
-              myUsersApp_Provider.userApp.role.toString()=='user'?
+              // myUsersApp_Provider.userApp.role.toString()=='user'?
                   SizedBox(height: 200,)
-                  :
-                  SizedBox.shrink()
+                  // :
+                  // SizedBox.shrink()
 
             ],
           ),

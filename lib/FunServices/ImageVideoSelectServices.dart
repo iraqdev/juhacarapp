@@ -93,6 +93,15 @@ Future<MetaDataModel> getImageMetadata(BuildContext context,imagePAth) async {
 }
 
 
+bool isReelsDimmison(int width, int height) {
+  // شرط "ريلز": الفيديو في الوضع العمودي ومدته أقل أو تساوي 60 ثانية
+  print('isReelsDimmison');
+  print(height);
+  print(width);
+
+  return height > width ;
+}
+
 
 Future<MetaDataModel> getVideoMetadata(String pathV) async {
   print('RV');
@@ -111,24 +120,40 @@ Future<MetaDataModel> getVideoMetadata(String pathV) async {
     // Get metadata
     final videoDuration = videoController.value.duration.inSeconds;
     metaDataModel.durationMedia = videoDuration;
-    final aspectRatio = videoController.value.aspectRatio; //9:16
-    metaDataModel.aspectRatio = aspectRatio;
-    print('videoSpatialritoe');
-    print(aspectRatio);
-     // final videoResolution = '${videoController.value.size.width}x${videoController.value.size.height}';//videoResolution == '1080x1920'
+    // final aspectRatio = videoController.value.aspectRatio; //9:16
+    // metaDataModel.aspectRatio = aspectRatio;
+
+
     metaDataModel.widthMedia = videoController.value.size.width.toInt();
     metaDataModel.heightMedia = videoController.value.size.height.toInt();
+    final aspectRatio =(metaDataModel.heightMedia/metaDataModel.widthMedia);
+    metaDataModel.aspectRatio = aspectRatio;
 
-    // Determine video type based on metadata
-    //Duration(minutes: 1)
-    if (videoDuration < 60 && (aspectRatio >= 0.55 && aspectRatio <= 0.57)) {
-      print('Assuming it\'s a "reel" type video.');
-      checkVideo = 2;
+    const double reelAspectRatio = 9 / 16; // 0.5625
+    const double marginOfError = 0.02; // 2% error margin
 
-    } else {
-      print('Assuming it\'s a regular video.');
-      checkVideo = 1;
+    if(videoDuration < 60 ){
+      if (isReelsDimmison(metaDataModel.widthMedia ,metaDataModel.heightMedia)){
+        print('Assuming it\'s a "reel" type video.');
+        checkVideo = 2;
+      } else {
+        print('Assuming it\'s a regular video.');
+        checkVideo = 1;
+      }
+    }else{
+      checkVideo=3;
     }
+
+
+    //old to check if reels by 9:166
+    // if (videoDuration < 60 && (aspectRatio - reelAspectRatio).abs() <= marginOfError) {
+    //   print('Assuming it\'s a "reel" type video.');
+    //   checkVideo = 2;
+    // } else {
+    //   print('Assuming it\'s a regular video.');
+    //   checkVideo = 1;
+    // }
+    //
 
     File _video = File(pathV);
     String Filename = pathF.basename(_video.path);
@@ -180,7 +205,18 @@ Future<MetaDataModel> getVideoMetadata(String pathV) async {
   }
 }
 
-
+/*
+   AspectRatio(
+       aspectRatio: 16 / 9,
+       child: ChewieListItem(
+       videoPlayerController:
+        VideoPlayerController.network(
+        links[index],
+        ),
+        looping: false,
+      ),
+   ),
+ */
 // Future<bool> isPanorama(String imagePAth) async {
 //   File _photo = File(imagePAth);
 //   Uint8List imageData = await _photo.readAsBytes();

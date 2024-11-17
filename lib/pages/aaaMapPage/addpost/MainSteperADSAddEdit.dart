@@ -59,34 +59,16 @@ class _MainSteperADSAddEditState extends State<MainSteperADSAddEdit> {
         backgroundColor: Colors.white,
         appBar: AppBar(
           automaticallyImplyLeading:false,
-          backgroundColor: ColorsConstant.background,
+          backgroundColor: Colors.white,
+          centerTitle: true,
+          title:     const Text(
+          "إضافة منشور",
+          style: TextStyle(
+              color: Colors.black, fontSize: 26, fontWeight: FontWeight.bold),
+        ),
           elevation: 0,
           actions: [
-            // PopupMenuButton<String>(
-            //   onSelected: (String value) {
-            //     print('You chose: $value');
-            //   },
-            //   itemBuilder: (BuildContext context) {
-            //     return [
-            //       PopupMenuItem(
-            //         value: 'Option 1',
-            //         child: Text('Option 1'),
-            //       ),
-            //       PopupMenuItem(
-            //         value: 'Option 2',
-            //         child: Text('Option 2'),
-            //       ),
-            //     ];
-            //   },
-            // ),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 12.0),
-              child: const Text(
-                "إضافة اعلان",
-                style: TextStyle(
-                    color: Colors.black, fontSize: 26, fontWeight: FontWeight.bold),
-              ),
-            ),
+
             IconButton(
               onPressed: () {
                 Navigator.pop(context);

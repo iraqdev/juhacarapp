@@ -44,9 +44,9 @@ class _TextFieldContainerGPTState extends State<TextFieldContainerGPT> {
               widget.title,
               textDirection: TextDirection.rtl,
               style: const TextStyle(
-                fontSize: 14,
+                fontSize: 12,
                 color: Colors.black,
-                fontWeight: FontWeight.bold,
+                fontWeight: FontWeight.normal,
               ),
             ),
           ),
