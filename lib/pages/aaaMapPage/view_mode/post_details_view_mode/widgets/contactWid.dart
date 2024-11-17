@@ -95,7 +95,7 @@ whatsappnew
                                 height: 40,
                                 // margin: const EdgeInsets.all(5),
                                 decoration: BoxDecoration(
-                                  border: Border.all(color:coreReactUserModel.id.toString().isEmpty? Colors.green:Colors.redAccent),
+                                  border: Border.all(color:Colors.green),//coreReactUserModel.id.toString().isEmpty? Colors.green:
                                   borderRadius: BorderRadius.circular(10),
                                 ),
                                 child: Padding(
@@ -136,7 +136,7 @@ whatsappnew
                                 height: 40,
                                 // margin: const EdgeInsets.all(5),
                                 decoration: BoxDecoration(
-                                  border: Border.all(color:coreReactUserModel.id.toString().isEmpty? Colors.blue:Colors.redAccent),
+                                  border: Border.all(color:Colors.blue),//coreReactUserModel.id.toString().isEmpty? Colors.blue:
                                   borderRadius: BorderRadius.circular(10),
                                 ),
                                 child: Padding(

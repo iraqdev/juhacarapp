@@ -66,7 +66,7 @@ import 'model/juhacarModels/NotificationModel.dart';
 import 'pages/WebLangingPage/tearmsandcondition/PP.dart';
 import 'pages/WebLangingPage/tearmsandcondition/TC.dart';
 import 'pages/aaaMapPage/ManageStore/store_Sliver_profile_screen.dart';
-import 'pages/aaaMapPage/addpost/MediaOfCore/AddAds_video_reels_player_screen.dart';
+import 'pages/aaaMapPage/addpost/MediaOfCore/AddAds_video_player_screen.dart';
 import 'pages/aaaMapPage/Add_Ask_juha/ask_user/ask_user_chat_screen.dart';
 import 'pages/aaaMapPage/Add_Ask_juha/ask_user/ask_user_details_screen.dart';
 import 'pages/aaaMapPage/authAIpages/EditUserInfoPage.dart';

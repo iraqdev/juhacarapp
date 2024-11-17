@@ -19,6 +19,7 @@ import 'package:juhacar/provider/MyUsersApp_Provider.dart';
 import 'package:juhacar/provider/fillter_provider.dart';
 import 'package:juhacar/ramiwork/app_constants/colorsConstant.dart';
 import 'package:juhacar/ramiwork/app_constants/image_links_constant.dart';
+import 'package:juhacar/widgets/AddThreeOptionCoreAskReels.dart';
 import 'package:provider/provider.dart';
 
 class ViewModePostsAppBar extends StatefulWidget {
@@ -69,20 +70,23 @@ class _ViewModePostsAppBarState extends State<ViewModePostsAppBar> {
             MainAxisAlignment.spaceBetween,
             children: [
               if(!(myUsersApp_Provider.userApp.role.toString()=='developer' || myUsersApp_Provider.userApp.role.toString()=='FullAdmin'))
-              IconButton(
-                  onPressed: () {
-                    if(!(myUsersApp_Provider.userApp.role.toString()=='developer' || myUsersApp_Provider.userApp.role.toString()=='FullAdmin')) {
-                      GRefreshWidget_provider gRefreshWidget_providerProv =   Provider.of<GRefreshWidget_provider>(context, listen: false);
+                IconButton(
+                    onPressed: () {
+                      if(!(myUsersApp_Provider.userApp.role.toString()=='developer' || myUsersApp_Provider.userApp.role.toString()=='FullAdmin')) {
+                        GRefreshWidget_provider gRefreshWidget_providerProv =   Provider.of<GRefreshWidget_provider>(context, listen: false);
 
-                      gRefreshWidget_providerProv.get_lReelsInCoreMainModel(myUsersApp_Provider.userApp.token.toString(), 0, 30);
-                      Navigator.pop(context);
+                        gRefreshWidget_providerProv.get_lReelsInCoreMainModel(myUsersApp_Provider.userApp.token.toString(), 0, 30);
+                        Navigator.pop(context);
                       }
                     },
-                  icon: Icon(
-                    Icons.arrow_back,
-                    color: ColorsConstant.graniteGray,
-                    size: 30,
-                  )),
+                    icon: Icon(
+                      Icons.arrow_back,
+                      color: ColorsConstant.graniteGray,
+                      size: 30,
+                    )),
+
+
+
               Row(
               // mainAxisAlignment:MainAxisAlignment.end,
                 children: [
@@ -217,6 +221,8 @@ _showgovernoratesBottomSheet
                       ),
                     ),
                   ),
+
+
                   //بحث متجري
                   GestureDetector(
                     onTap: (){
@@ -289,7 +295,7 @@ _showgovernoratesBottomSheet
                             border: Border.all(color: ColorsConstant.graniteGray2,width: 1)
                         ),
                         child:  SvgPicture.asset(ImageLinksConstant.searchFlat,
-                            fit: BoxFit.fitHeight),
+                            fit: BoxFit.fitHeight,color: Colors.black54,),
 
                       ),
                     ),

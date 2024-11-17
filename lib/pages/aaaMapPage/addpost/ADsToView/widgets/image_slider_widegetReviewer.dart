@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:juhacar/constants/global_variables.dart';
 import 'package:juhacar/model/juhacarModels/CoreMainModel.dart';
 import 'package:juhacar/model/juhacarModels/CoreMediaTable.dart';
-import 'package:juhacar/pages/aaaMapPage/addpost/MediaOfCore/AddAds_video_reels_player_screen.dart';
+import 'package:juhacar/pages/aaaMapPage/addpost/MediaOfCore/AddAds_video_player_screen.dart';
 import 'package:juhacar/pages/aaaMapPage/addpost/MediaOfCore/Vertical_Viewer_Media.dart';
 import 'package:juhacar/provider/GeneralProvider_provider.dart';
 import 'package:juhacar/provider/MyUsersApp_Provider.dart';
@@ -264,7 +264,7 @@ class _ImagesSliderReviewerState extends State<ImagesSliderReviewer> {
           width: MediaQuery.of(context).size.width-40,
           child: ClipRRect(
               borderRadius: BorderRadius.circular(10),
-              child:  AddShortsAdsPlayer(videoUrl: coreMediaTable.MediaPath!.filename.toString(), viewerType: 'Video', initStatus: 1, FilePathOrURLServer: coreMediaTable.AddEditMode,videoFile: coreMediaTable.photoF, token:myUsersApp_Provider.userApp.token.toString() , )
+              child:  VideoGeneralJuhaPlayer(videoUrl: coreMediaTable.MediaPath!.filename.toString(), viewerType: 'Video', initStatus: 1, FilePathOrURLServer: coreMediaTable.AddEditMode,videoFile: coreMediaTable.photoF, token:myUsersApp_Provider.userApp.token.toString() , )
           ),
         );
         break;
@@ -278,7 +278,7 @@ class _ImagesSliderReviewerState extends State<ImagesSliderReviewer> {
           width: 121,
           child: ClipRRect(
               borderRadius: BorderRadius.circular(10),
-              child:  AddShortsAdsPlayer(videoUrl: coreMediaTable.MediaPath!.filename.toString(), viewerType: 'Reels', initStatus: 1, FilePathOrURLServer:coreMediaTable.AddEditMode,videoFile: coreMediaTable.photoF , token:myUsersApp_Provider.userApp.token.toString())
+              child:  VideoGeneralJuhaPlayer(videoUrl: coreMediaTable.MediaPath!.filename.toString(), viewerType: 'Reels', initStatus: 1, FilePathOrURLServer:coreMediaTable.AddEditMode,videoFile: coreMediaTable.photoF , token:myUsersApp_Provider.userApp.token.toString())
           ),
         );
         break;

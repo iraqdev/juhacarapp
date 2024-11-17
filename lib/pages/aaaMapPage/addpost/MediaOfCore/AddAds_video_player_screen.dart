@@ -5,14 +5,14 @@ import 'package:juhacar/constants/global_variables.dart';
 import 'package:video_player/video_player.dart';
 // At the top level of your file, outside any class
 final RouteObserver<PageRoute> routeObserver = RouteObserver<PageRoute>();
-class AddShortsAdsPlayer extends StatefulWidget {
+class VideoGeneralJuhaPlayer extends StatefulWidget {
   final String videoUrl;
   final File? videoFile;
   final int FilePathOrURLServer;
   final String viewerType; //نوع العرض فديو ام ريلز
   final int initStatus; //حالة التشغيل الاولية مشغلة ام متوقف
   final String token;
-  const AddShortsAdsPlayer(
+  const VideoGeneralJuhaPlayer(
       {Key? key,
       required this.videoUrl,
       required this.viewerType,
@@ -22,10 +22,10 @@ class AddShortsAdsPlayer extends StatefulWidget {
       : super(key: key);
 
   @override
-  State<AddShortsAdsPlayer> createState() => _AddShortsAdsPlayerState();
+  State<VideoGeneralJuhaPlayer> createState() => _VideoGeneralJuhaPlayerState();
 }
 
-class _AddShortsAdsPlayerState extends State<AddShortsAdsPlayer> with RouteAware {
+class _VideoGeneralJuhaPlayerState extends State<VideoGeneralJuhaPlayer> with RouteAware {
   // ... (rest of your code)
 
   @override

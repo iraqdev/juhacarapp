@@ -84,7 +84,11 @@ class TopDataInfo extends StatelessWidget {
                             Container(
                               alignment: Alignment.centerRight,
                               child: Text(
-                                coreMainModel.ShowPrice.toString()=='private'?'السعر خاص':coreMainModel.PriceVal.toString(),
+                                gCoreMainProvider.coreMainModel.PriceVal != null && gCoreMainProvider.coreMainModel.PriceVal!>0?
+                                coreMainModel.ShowPrice.toString() == 'private' ? 'السعر خاص' : '${coreMainModel.PriceVal != null ?coreMainModel.PriceVal!>0? coreMainModel.PriceVal!.toInt().toString():'':''}'+' '+'${coreMainModel.currencyType.toString()}'
+                                    :
+                                'السعر خاص'
+                                ,
                                 textDirection: TextDirection.rtl,
                                 style: TextStyle(
                                     color: ColorsConstant.appRed,

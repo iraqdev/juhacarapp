@@ -144,7 +144,13 @@ class TopItemCoreViewWidget extends StatelessWidget {
                             margin: const EdgeInsets.symmetric(horizontal: 5),
                             alignment: Alignment.centerRight,
                             child: Text(
-                              gCoreMainProvider.coreMainModel.ShowPrice.toString() == 'private' ? 'السعر خاص' : gCoreMainProvider.coreMainModel.PriceVal.toString(),
+                             // gCoreMainProvider.coreMainModel.ShowPrice.toString() == 'private' ? 'السعر خاص' : gCoreMainProvider.coreMainModel.PriceVal.toString(),
+                                gCoreMainProvider.coreMainModel.PriceVal != null && gCoreMainProvider.coreMainModel.PriceVal!>0?
+                                  gCoreMainProvider.coreMainModel.ShowPrice.toString() == 'private' ? 'السعر خاص' : '${gCoreMainProvider.coreMainModel.PriceVal != null ?gCoreMainProvider.coreMainModel.PriceVal!>0? gCoreMainProvider.coreMainModel.PriceVal!.toInt().toString():'':''}'+' '+'${gCoreMainProvider.coreMainModel.currencyType.toString()}'
+                                :
+                                  'السعر خاص'
+                                 ,
+
                               textDirection: TextDirection.rtl,
                               style: TextStyle(
                                   color: ColorsConstant.appRed,
@@ -264,12 +270,12 @@ class TopItemCoreViewWidget extends StatelessWidget {
                       height: 40,
                       margin: const EdgeInsets.all(5),
                       decoration: BoxDecoration(
-                        border: Border.all(color:coreReactUserModel.Core_id.toString() ==  coreMainModel.id.toString()? Colors.grey:Colors.redAccent),
+                        border: Border.all(color:coreReactUserModel.Core_id.toString() !=  coreMainModel.id.toString()? Colors.grey:Colors.redAccent),
                         borderRadius: BorderRadius.circular(10),
                       ),
                       child:   Icon(
-                        coreReactUserModel.Core_id.toString() ==  coreMainModel.id.toString()? CupertinoIcons.heart: CupertinoIcons.heart_fill,
-                        color:coreReactUserModel.Core_id.toString() ==  coreMainModel.id.toString()? Colors.grey:Colors.redAccent,
+                        coreReactUserModel.Core_id.toString() !=  coreMainModel.id.toString()? CupertinoIcons.heart: CupertinoIcons.heart_fill,
+                        color:coreReactUserModel.Core_id.toString() !=  coreMainModel.id.toString()? Colors.grey:Colors.redAccent,
                         size: 30,
                       ),
                     ),

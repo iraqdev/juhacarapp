@@ -281,11 +281,12 @@ globalKeyStatusForm_Provider.setKeyFormStateGK(keyFS.currentState!.validate());
       // print(element.AssetsImg.toString());
       Widget Wb = GestureDetector(
         onTap: () {
-          setState(() {
+          // setState(() {
             _CoreTypeCurrency.text = element.name.toString();
             coreMainModelFormData.currencyType = element.id;
+
             Navigator.pop(context);
-          });
+          // });
         },
         child: MyDepartmentContainer(
             text: element.name.toString(),
@@ -318,19 +319,28 @@ globalKeyStatusForm_Provider.setKeyFormStateGK(keyFS.currentState!.validate());
             coreMainModelFormData.Title = _CoreTitle.text;
             coreMainModelFormData.Description = _CoreDescrption.text;
 
-            coreMainModelFormData.ShowPrice = _CoreShowPrice.text;//
-            final priceText = _CorePrice.text;
-            final price = double.tryParse(priceText);
+            coreMainModelFormData.ShowPrice = lddShowPrice.firstWhere((elementShowPrice) => elementShowPrice.name.toString()==_CoreShowPrice.text.toString() ,orElse: ()=>CompoModel('select','حدد طريقة العرض')).id.toString() ;
 
-            if (price == null) {
-              print("Invalid price: $priceText");
-              coreMainModelFormData.PriceVal = 0;
-            } else {
-              coreMainModelFormData.PriceVal = price;
+
+
+            coreMainModelFormData.Governorate = ListGovermante.firstWhere((elementCurrency) => elementCurrency.name.toString()==_CoreGovernorate.text.toString(),orElse: ()=>CompoModel('select','حدد نوع العملة')).id ;//_CoreGovernorate.text ;
+
+            coreMainModelFormData.currencyType = lddcurrencyType.firstWhere((elementCurrency) => elementCurrency.name.toString()==_CoreTypeCurrency.text.toString(),orElse: ()=>CompoModel('select','حدد نوع العملة')).id ;
+
+
+            try{
+              final priceText = _CorePrice.text;
+              final price = double.tryParse(priceText);
+
+              if (price == null) {
+                print("Invalid price: $priceText");
+                coreMainModelFormData.PriceVal = 0;
+              } else {
+                coreMainModelFormData.PriceVal = price;
+              }
+            }catch(exp){
+
             }
-            coreMainModelFormData.Governorate = _CoreGovernorate.text ;
-
-
 
             /*
 
@@ -542,91 +552,6 @@ globalKeyStatusForm_Provider.setKeyFormStateGK(keyFS.currentState!.validate());
                       focusNode.requestFocus();
                     });
                   }),
-              //المحافظة
-              //BuildGovermanteWid
-              myUsersApp_Provider.userApp.role.toString()=='user'?
-              TextFieldContainerGPT(
-                  inputType:'String',maxLines:  1,
-                  maxLength: 80,
-                  title: "المحافظة"
-                  ,isReadOnly: true,
-                  controller: _CoreGovernorate,
-                  isRequired: true,
-                  label: 'المحافظة',
-                  onTap: (){
-                    final focusNode = FocusNode();
-                    showModalBottomSheet(
-                      isDismissible: true,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(20.0),
-                      ),
-                      context: context,
-                      builder: (context) {
-                        return FractionallySizedBox(
-                          heightFactor: 0.8,
-                          child: Wrap(
-                            alignment: WrapAlignment.center,
-                            children: [
-                              Container(
-                                margin: const EdgeInsets.symmetric(vertical: 5),
-                                width: 30,
-                                height: 5,
-                                decoration: BoxDecoration(
-                                    color: Colors.grey,
-                                    borderRadius: BorderRadius.circular(10)),
-                              ),
-                              Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                children: [
-                                  SizedBox(
-                                    width:
-                                    MediaQuery.of(context).size.width * 0.10,
-                                  ),
-                                  const Text(
-                                    "مالذي ترغب بعرضه",
-                                    style: TextStyle(
-                                        fontWeight: FontWeight.bold,
-                                        fontSize: 16),
-                                  ),
-                                  IconButton(
-                                      onPressed: () {
-                                        Navigator.pop(context);
-                                      },
-                                      icon:
-                                      const Icon(Icons.arrow_forward_rounded))
-                                ],
-                              ),
-                              const Divider(
-                                thickness: 1,
-                              ),
-                              const SizedBox(
-                                height: 32,
-                              ),
-                              Column(
-                                crossAxisAlignment: CrossAxisAlignment.center,
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children:BuildGovermanteWid,
-                              ),
-                              Container(
-                                height: MediaQuery.of(context).size.height * 0.4,
-                              ),
-                            ],
-                          ),
-                        );
-                      },
-                      isScrollControlled: true,
-                    );
-
-                    // Request focus after the modal is shown
-                    Future.delayed(Duration(milliseconds: 100), () {
-                      focusNode.requestFocus();
-                    });
-                  })
-              :
-                  SizedBox.shrink()
-              ,
-
-
               //الوصف
               TextFieldContainerGPT(
                   inputType:'String',
@@ -712,11 +637,9 @@ globalKeyStatusForm_Provider.setKeyFormStateGK(keyFS.currentState!.validate());
                       isScrollControlled: true,
                     );
                   }),
-              // Column(
-              //   crossAxisAlignment: CrossAxisAlignment.center,
-              //   mainAxisAlignment: MainAxisAlignment.center,
-              //   children:BuildGovermanteWid,
-              // ),
+              //المحافظة
+              //BuildGovermanteWid
+
               //عرض السعر
               TextFieldContainerGPT(
                   inputType:'String',maxLines:  1,  maxLength: 80,
@@ -857,8 +780,11 @@ globalKeyStatusForm_Provider.setKeyFormStateGK(keyFS.currentState!.validate());
                     );
 
                   })
-              :
+                  :
               SizedBox.shrink(),
+
+
+
               coreMainModelFormData.ShowPrice == 'public'?
               TextFieldContainerGPT(
                   inputType:'String',maxLines:  1, maxLength: 80,
@@ -946,6 +872,96 @@ globalKeyStatusForm_Provider.setKeyFormStateGK(keyFS.currentState!.validate());
                   }):
               SizedBox.shrink()
               ,
+              myUsersApp_Provider.userApp.role.toString()=='user'?
+              TextFieldContainerGPT(
+                  inputType:'String',maxLines:  1,
+                  maxLength: 80,
+                  title: "المحافظة"
+                  ,isReadOnly: true,
+                  controller: _CoreGovernorate,
+                  isRequired: true,
+                  label: 'المحافظة',
+                  onTap: (){
+                    final focusNode = FocusNode();
+                    showModalBottomSheet(
+                      isDismissible: true,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(20.0),
+                      ),
+                      context: context,
+                      builder: (context) {
+                        return FractionallySizedBox(
+                          heightFactor: 0.8,
+                          child: Wrap(
+                            alignment: WrapAlignment.center,
+                            children: [
+                              Container(
+                                margin: const EdgeInsets.symmetric(vertical: 5),
+                                width: 30,
+                                height: 5,
+                                decoration: BoxDecoration(
+                                    color: Colors.grey,
+                                    borderRadius: BorderRadius.circular(10)),
+                              ),
+                              Row(
+                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                children: [
+                                  SizedBox(
+                                    width:
+                                    MediaQuery.of(context).size.width * 0.10,
+                                  ),
+                                  const Text(
+                                    "مالذي ترغب بعرضه",
+                                    style: TextStyle(
+                                        fontWeight: FontWeight.bold,
+                                        fontSize: 16),
+                                  ),
+                                  IconButton(
+                                      onPressed: () {
+                                        Navigator.pop(context);
+                                      },
+                                      icon:
+                                      const Icon(Icons.arrow_forward_rounded))
+                                ],
+                              ),
+                              const Divider(
+                                thickness: 1,
+                              ),
+                              const SizedBox(
+                                height: 32,
+                              ),
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.center,
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children:BuildGovermanteWid,
+                              ),
+                              Container(
+                                height: MediaQuery.of(context).size.height * 0.4,
+                              ),
+                            ],
+                          ),
+                        );
+                      },
+                      isScrollControlled: true,
+                    );
+
+                    // Request focus after the modal is shown
+                    Future.delayed(Duration(milliseconds: 100), () {
+                      focusNode.requestFocus();
+                    });
+                  })
+              :
+                  SizedBox.shrink()
+              ,
+
+
+
+              // Column(
+              //   crossAxisAlignment: CrossAxisAlignment.center,
+              //   mainAxisAlignment: MainAxisAlignment.center,
+              //   children:BuildGovermanteWid,
+              // ),
+
               // myUsersApp_Provider.userApp.role.toString()=='user'?
                   SizedBox(height: 200,)
                   // :

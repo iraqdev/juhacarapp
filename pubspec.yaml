@@ -41,7 +41,7 @@ dependencies:
   intl: ^0.19.0 # Add this line
   flutter_launcher_icons: ^0.14.1
   change_app_package_name: ^1.2.0
-
+#  ffmpeg_kit_flutter: ^6.0.3
 
   shared_preferences: ^2.3.3
   flutter_native_splash: ^2.4.0

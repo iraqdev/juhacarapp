@@ -36,7 +36,7 @@ import 'package:shimmer/shimmer.dart';
 
 import 'ADDADS_ImageViewer.dart';
 import 'AddADS_PanoramaViewer.dart';
-import 'AddAds_video_reels_player_screen.dart';
+import 'AddAds_video_player_screen.dart';
 
 class Vertical_Viewer_Media extends StatefulWidget {
   final CoreMainModel coreMainModel;
@@ -726,7 +726,7 @@ class _Vertical_Viewer_MediaState extends State<Vertical_Viewer_Media> {
         }
       case 'Video':
         {
-          Wid = AddShortsAdsPlayer(
+          Wid = VideoGeneralJuhaPlayer(
               videoUrl: coreMediaTable.MediaPath!.filename.toString(),
               viewerType: 'Video',
               initStatus: 0,
@@ -738,7 +738,7 @@ class _Vertical_Viewer_MediaState extends State<Vertical_Viewer_Media> {
         }
       case 'Reels':
         {
-          Wid = AddShortsAdsPlayer(
+          Wid = VideoGeneralJuhaPlayer(
             videoUrl: coreMediaTable.MediaPath!.filename.toString(),
             viewerType: 'Reels',
             initStatus: 0,

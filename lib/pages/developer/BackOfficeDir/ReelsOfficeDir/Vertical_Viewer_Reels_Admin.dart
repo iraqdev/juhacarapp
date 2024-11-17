@@ -16,7 +16,7 @@ import 'package:juhacar/model/juhacarModels/SettingCategoriesModel.dart';
 import 'package:juhacar/model/juhacarModels/SettingDepartmentModel.dart';
 import 'package:juhacar/pages/aaaMapPage/addpost/MediaOfCore/ADDADS_ImageViewer.dart';
 import 'package:juhacar/pages/aaaMapPage/addpost/MediaOfCore/AddADS_PanoramaViewer.dart';
-import 'package:juhacar/pages/aaaMapPage/addpost/MediaOfCore/AddAds_video_reels_player_screen.dart';
+import 'package:juhacar/pages/aaaMapPage/addpost/MediaOfCore/AddAds_video_player_screen.dart';
 import 'package:juhacar/pages/aaaMapPage/message/toWhere.dart';
 import 'package:juhacar/pages/aaaMapPage/view_mode/post_details_view_mode/PostDetailsScreen.dart';
 import 'package:juhacar/provider/GCoreMainProvider.dart';
@@ -838,7 +838,7 @@ class _Vertical_Viewer_Reels_AdminState extends State<Vertical_Viewer_Reels_Admi
         }
       case 'Video':
         {
-          Wid = AddShortsAdsPlayer(
+          Wid = VideoGeneralJuhaPlayer(
               videoUrl: coreMediaTable.MediaPath!.filename.toString(),
               viewerType: 'Video',
               initStatus: 0,
@@ -850,7 +850,7 @@ class _Vertical_Viewer_Reels_AdminState extends State<Vertical_Viewer_Reels_Admi
         }
       case 'Reels':
         {
-          Wid = AddShortsAdsPlayer(
+          Wid = VideoGeneralJuhaPlayer(
             videoUrl: coreMediaTable.MediaPath!.filename.toString(),
             viewerType: 'Reels',
             initStatus: 0,

@@ -28,7 +28,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import 'ADDADS_ImageViewer.dart';
 import 'AddADS_PanoramaViewer.dart';
-import 'AddAds_video_reels_player_screen.dart';
+import 'AddAds_video_player_screen.dart';
 
 class Vertical_Viewer_Reels extends StatefulWidget {
   final List<CoreMainModel> lcoreMainModel;
@@ -751,7 +751,7 @@ class _Vertical_Viewer_ReelsState extends State<Vertical_Viewer_Reels> {
         }
       case 'Video':
         {
-          Wid = AddShortsAdsPlayer(
+          Wid = VideoGeneralJuhaPlayer(
               videoUrl: coreMediaTable.MediaPath!.filename.toString(),
               viewerType: 'Video',
               initStatus: 0,
@@ -763,7 +763,7 @@ class _Vertical_Viewer_ReelsState extends State<Vertical_Viewer_Reels> {
         }
       case 'Reels':
         {
-          Wid = AddShortsAdsPlayer(
+          Wid = VideoGeneralJuhaPlayer(
               videoUrl: coreMediaTable.MediaPath!.filename.toString(),
               viewerType: 'Reels',
               initStatus: 0,

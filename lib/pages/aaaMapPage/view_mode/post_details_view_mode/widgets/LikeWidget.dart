@@ -113,12 +113,12 @@ class Likewidget extends StatelessWidget {
                       height: 40,
                       margin: const EdgeInsets.all(5),
                       decoration: BoxDecoration(
-                        border: Border.all(color:coreReactUserModel.Core_id.toString() == coreMainModel.id.toString()? Colors.white:Colors.redAccent),
+                        border: Border.all(color:coreReactUserModel.Core_id.toString() != coreMainModel.id.toString()? Colors.white:Colors.redAccent),
                         borderRadius: BorderRadius.circular(10),
                       ),
                       child:   Icon(
-                        coreReactUserModel.Core_id.toString() == coreMainModel.id.toString()? CupertinoIcons.heart: CupertinoIcons.heart_fill,
-                        color:coreReactUserModel.Core_id.toString() == coreMainModel.id.toString()? Colors.white:Colors.redAccent,
+                        coreReactUserModel.Core_id.toString() != coreMainModel.id.toString()? CupertinoIcons.heart: CupertinoIcons.heart_fill,
+                        color:coreReactUserModel.Core_id.toString() != coreMainModel.id.toString()? Colors.white:Colors.redAccent,
                         size: 30,
                       ),
                     ),

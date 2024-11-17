@@ -1,4 +1,4 @@
-
+// import 'package:ffmpeg_kit_flutter/ffprobe_kit.dart';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -93,13 +93,30 @@ Future<MetaDataModel> getImageMetadata(BuildContext context,imagePAth) async {
 }
 
 
+// Future<void> getVideoMetadataFFMMGG(String videoPath) async {
+//   await FFprobeKit.getMediaInformation(videoPath).then((info) async {
+//     final properties = await info.getMediaInformation();
+//     if (properties != null) {
+//       final size =   properties.getAllProperties();
+//       final width = size?['streams'][0]['width']??0;
+//       final height = size!['streams'][0]['height']??0;
+//       print('Original size: $size');
+//       print('Original Width: $width');
+//       print('Original Height: $height');
+//     } else {
+//       print('Failed to retrieve video properties.');
+//     }
+//   }).catchError((e) {
+//     print('Error: $e');
+//   });
+// }
 bool isReelsDimmison(int width, int height) {
   // شرط "ريلز": الفيديو في الوضع العمودي ومدته أقل أو تساوي 60 ثانية
   print('isReelsDimmison');
   print(height);
   print(width);
 
-  return height > width ;
+  return height < width ;
 }
 
 
@@ -117,6 +134,8 @@ Future<MetaDataModel> getVideoMetadata(String pathV) async {
     // Initialize the video controller
     await videoController.initialize();
 
+    // await getVideoMetadataFFMMGG(pathV);
+
     // Get metadata
     final videoDuration = videoController.value.duration.inSeconds;
     metaDataModel.durationMedia = videoDuration;
@@ -132,7 +151,7 @@ Future<MetaDataModel> getVideoMetadata(String pathV) async {
     const double reelAspectRatio = 9 / 16; // 0.5625
     const double marginOfError = 0.02; // 2% error margin
 
-    if(videoDuration < 60 ){
+    if(videoDuration < 30 ){
       if (isReelsDimmison(metaDataModel.widthMedia ,metaDataModel.heightMedia)){
         print('Assuming it\'s a "reel" type video.');
         checkVideo = 2;

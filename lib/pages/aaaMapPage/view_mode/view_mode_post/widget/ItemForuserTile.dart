@@ -9,7 +9,6 @@ import 'package:juhacar/constants/global_variables.dart';
 import 'package:juhacar/model/juhacarModels/CoreMainModel.dart';
 import 'package:juhacar/pages/aaaMapPage/Add_Ask_juha/AskJuhaItemAI/ExpandableText.dart';
 import 'package:juhacar/pages/aaaMapPage/addpost/MediaOfCore/Vertical_Viewer_Media.dart';
-import 'package:juhacar/pages/aaaMapPage/message/ItemWithListConversations/ItemWithListConversationsPage.dart';
 import 'package:juhacar/pages/aaaMapPage/message/toWhere.dart';
 import 'package:juhacar/pages/aaaMapPage/view_mode/post_details_view_mode/PostDetailsScreen.dart';
 import 'package:juhacar/pages/aaaMapPage/view_mode/post_details_view_mode/widgets/LikeWidget.dart';
@@ -17,7 +16,6 @@ import 'package:juhacar/pages/aaaMapPage/view_mode/post_details_view_mode/widget
 import 'package:juhacar/provider/GSpecialLocalData_Provider.dart';
 import 'package:juhacar/provider/GeneralProvider_provider.dart';
 import 'package:juhacar/provider/MyUsersApp_Provider.dart';
-import 'package:juhacar/provider/SelectedIndexCoreToReviweProvider.dart';
 import 'package:juhacar/ramiwork/app_constants/colorsConstant.dart';
 import 'package:juhacar/ramiwork/app_constants/image_links_constant.dart';
 import 'package:provider/provider.dart';
@@ -444,7 +442,11 @@ class ItemForuserTile extends StatelessWidget {
             margin: const EdgeInsets.symmetric(horizontal: 10),
             alignment: Alignment.centerRight,
             child: Text(
-              coreMainModel.ShowPrice.toString() == 'private' ? 'السعر خاص' : coreMainModel.PriceVal.toString(),
+              coreMainModel.PriceVal != null &&  coreMainModel.PriceVal!>0?
+              coreMainModel.ShowPrice.toString() == 'private' ? 'السعر خاص' : '${coreMainModel.PriceVal != null ?coreMainModel.PriceVal!>0? coreMainModel.PriceVal!.toInt().toString():'':''}'+' '+'${coreMainModel.currencyType.toString()}'
+                  :
+              'السعر خاص'
+              ,
               textDirection: TextDirection.rtl,
               style: TextStyle(color: ColorsConstant.appRed, fontSize: 13, fontWeight: FontWeight.normal),
             ),

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:juhacar/FunServices/AddADSFunServicesG.dart';
 import 'package:juhacar/FunServices/CentralGetCOREWithTypeFilter.dart';
 import 'package:juhacar/constants/global_variables.dart';
 import 'package:juhacar/constants/utils.dart';
@@ -19,6 +20,7 @@ import 'package:juhacar/provider/MyUsersApp_Provider.dart';
 import 'package:juhacar/provider/fillter_provider.dart';
 import 'package:juhacar/ramiwork/app_constants/colorsConstant.dart';
 import 'package:juhacar/ramiwork/app_constants/image_links_constant.dart';
+import 'package:juhacar/widgets/AddThreeOptionCoreAskReels.dart';
 import 'package:provider/provider.dart';
 import 'dart:io';
 import 'package:flutter_svg/svg.dart';
@@ -373,6 +375,55 @@ class _AllViewResultFromSearchState extends State<AllViewResultFromSearch> {
           ),
         ],
       ),
+      floatingActionButton: Builder(
+        builder: (context) {
+          return myUsersApp_Provider.userApp.role.toString() == 'developer' ||
+              myUsersApp_Provider.userApp.role.toString() == 'FullAdmin'
+              ? SizedBox.shrink() // Hide if the role is 'developer' or 'FullAdmin'
+              : GestureDetector(
+            onTap: () {
+              // ShowBottomSheetAddedThreeOption(context);
+              CoreMainModel coreMainModel = new CoreMainModel.fromMap(CoreMainModel.staticToJsonID());
+              AddADSFunServicesG(context,1,coreMainModel,false);
+            },
+            child: Container(
+              padding: const EdgeInsets.all(10),
+              decoration: BoxDecoration(
+                color: ColorsConstant.appBlue, // Replace with your color
+                borderRadius: BorderRadius.circular(50),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black26,
+                    blurRadius: 5,
+                    offset: Offset(0, 5),
+                  ),
+                ],
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    'اضافة اعلان',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 16,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  const SizedBox(width: 4),
+                  SvgPicture.asset(
+                    ImageLinksConstant.siquaradd,
+                    fit: BoxFit.cover,
+                    width: 28,
+                    color: Colors.white, // Optional: To color the icon
+                  ),
+                ],
+              ),
+            ),
+          );
+        },
+      ),
+      floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
     );
   }
 
