@@ -12,6 +12,7 @@ import 'package:juhacar/model/userapp.dart';
 import 'package:juhacar/pages/aaaMapPage/Add_Ask_juha/AskJuhaItemAI/ExpandableText.dart';
 import 'package:juhacar/pages/aaaMapPage/Add_Ask_juha/AskJuhaItemAI/MediaCarousel.dart';
 import 'package:juhacar/pages/aaaMapPage/Add_Ask_juha/DetailsAskItemPageDir/DetailsAskItemPage.dart';
+import 'package:juhacar/pages/aaaMapPage/ZStatistcs/PopupMenuGeneral.dart';
 import 'package:juhacar/pages/aaaMapPage/addpost/MediaOfCore/Vertical_Viewer_Media.dart';
 import 'package:juhacar/pages/aaaMapPage/message/ItemWithListConversations/ItemWithListConversationsPage.dart';
 import 'package:juhacar/pages/aaaMapPage/message/toWhere.dart';
@@ -87,6 +88,7 @@ final UserApp userAppMain;
         child: Padding(
           padding: const EdgeInsets.all(16.0),
           child: Column(
+
             children: [
               Container(
                 // height: coreMainModel.ListMedia!.length > 0 ? 550 : 300,
@@ -109,7 +111,11 @@ final UserApp userAppMain;
                       children: [
                         checkOwner.checkOwnerByIDForCore(userAppMain,coreMainModel)?
                         _buildPopupMenu(context)
-                            :SizedBox.shrink()
+                            :
+                        BuildPopupMenuForFeedBack(
+                          context,
+                          coreMainModel,
+                        )
                         ,
 
                         Expanded(
@@ -205,8 +211,11 @@ final UserApp userAppMain;
                       ],
                     ),
                     coreMainModel.ListMedia!.length>0?
-                    ImageCarousel(
-                        coreMainModelFormData: coreMainModel
+                    Directionality(
+                      textDirection: TextDirection.rtl,
+                      child: ImageCarousel(
+                          coreMainModelFormData: coreMainModel
+                      ),
                     )
                         :
                     SizedBox.shrink(),

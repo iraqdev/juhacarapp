@@ -478,46 +478,44 @@ class SideMenu extends StatelessWidget {
               ),
             ),
           ),
+          // SizedBox(height: 32,),
           if (Responsive.isMobile(context))
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 32),
-              child: SizedBox(
-                width: 140,
-                height: 40,
-                child: ElevatedButton(
-                    style: TextButton.styleFrom(
-                      backgroundColor: Styles.defaultLightWhiteColor,
-                      shape: RoundedRectangleBorder(
-                        side: const BorderSide(
-                            width: 0.50, color: Color(0xFFB2B2B2)),
-                        borderRadius: BorderRadius.circular(8),
-                      ),
+              padding: const EdgeInsets.symmetric(horizontal: 20.0,vertical: 20),
+              child: ElevatedButton(
+                  style: TextButton.styleFrom(
+                    backgroundColor: Styles.defaultLightWhiteColor,
+                    shape: RoundedRectangleBorder(
+                      side: const BorderSide(
+                          width: 0.50, color: Color(0xFFB2B2B2)),
+                      borderRadius: BorderRadius.circular(8),
                     ),
-                    onPressed: () {
-                      authService.logOut(context);
-                    },
-                    child: Row(
-                      children: [
-                        Image.asset(
-                          "assets/toolsbi/exitbutton.png",
-                          height: 16,
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 4.0),
-                          child: Text(
-                            'تسجيل خروج',
-                            textAlign: TextAlign.right,
-                            style: TextStyle(
-                              color: Color(0xFF7D7D7E),
-                              fontSize: 16,
-                              fontWeight: FontWeight.w700,
-                            ),
+                  ),
+                  onPressed: () {
+                    authService.logOut(context);
+                  },
+                  child: Row(
+                    children: [
+                      Image.asset(
+                        "assets/toolsbi/exitbutton.png",
+                        height: 16,
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 4.0),
+                        child: Text(
+                          'تسجيل خروج',
+                          textAlign: TextAlign.right,
+                          style: TextStyle(
+                            color: Color(0xFF7D7D7E),
+                            fontSize: 16,
+                            fontWeight: FontWeight.w700,
                           ),
-                        )
-                      ],
-                    )),
-              ),
+                        ),
+                      )
+                    ],
+                  )),
             ),
+          SizedBox(height: 16,),
         ],
       ),
     );

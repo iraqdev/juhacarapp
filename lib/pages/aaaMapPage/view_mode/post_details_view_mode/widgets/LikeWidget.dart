@@ -94,7 +94,7 @@ class Likewidget extends StatelessWidget {
                       highlightColor: Colors.grey[100]!,
                       child: Container(
                         width: MediaQuery.of(context).size.width * 0.12,
-                        height: 40,
+                        height: 50,
                         margin: const EdgeInsets.all(5),
                         decoration: BoxDecoration(
                           border: Border.all(color: Colors.grey),
@@ -110,9 +110,10 @@ class Likewidget extends StatelessWidget {
                         :
                     Container(
                       width: MediaQuery.of(context).size.width * 0.12,
-                      height: 40,
+                      height: 50,
                       margin: const EdgeInsets.all(5),
                       decoration: BoxDecoration(
+                        color: Colors.black.withOpacity(0.2),
                         border: Border.all(color:coreReactUserModel.Core_id.toString() != coreMainModel.id.toString()? Colors.white:Colors.redAccent),
                         borderRadius: BorderRadius.circular(10),
                       ),

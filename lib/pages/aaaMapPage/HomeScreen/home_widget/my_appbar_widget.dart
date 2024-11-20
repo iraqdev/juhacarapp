@@ -15,6 +15,7 @@ import 'package:juhacar/SocketServices/socket.dart';
 import 'package:juhacar/pages/aaaMapPage/ConversationCenter/MainConversationCenterPage.dart';
 
 import 'package:juhacar/provider/GSpecialLocalData_Provider.dart';
+import 'package:juhacar/provider/MyUsersApp_Provider.dart';
 import 'package:juhacar/ramiwork/app_constants/image_links_constant.dart';
 import 'package:juhacar/widgets/AddThreeOptionCoreAskReels.dart';
 import 'package:provider/provider.dart';
@@ -40,14 +41,36 @@ class MyAppBar extends StatelessWidget {
             child:
             Consumer<SocketService>(
                 builder: (context, cart, child) {
+                  if(cart.serverStatus == ServerStatus.Offline){
+                    final socketService = Provider.of<SocketService>(context, listen: false);
+                    MyUsersApp_Provider myUsersApp_Provider = Provider.of<MyUsersApp_Provider>(context, listen: false);
+                    socketService.connect('GroupJuhaUsers_${myUsersApp_Provider.userApp.id}',
+                        // "noroom",
+                        myUsersApp_Provider.userApp.token.toString(),
+                        myUsersApp_Provider.userApp.tokenFMC.toString()
+                    );
+                  }
                   return
                     cart.serverStatus == ServerStatus.Online?
                     SvgPicture.asset(ImageLinksConstant.logo, fit: BoxFit.fitWidth)
                     :
-                    Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 4.0,vertical: 4),
-                    child: Icon(Icons.circle,color:  Colors.red,),
-                  );
+                    InkWell(
+                      onTap: (){
+                        print(cart.serverStatus.toString());
+                        // final socketService = Provider.of<SocketService>(context, listen: false);
+                        // MyUsersApp_Provider myUsersApp_Provider = Provider.of<MyUsersApp_Provider>(context, listen: false);
+                        // socketService.connect('GroupJuhaUsers_${myUsersApp_Provider.userApp.id}',
+                        //     // "noroom",
+                        //     myUsersApp_Provider.userApp.token.toString(),
+                        //     myUsersApp_Provider.userApp.tokenFMC.toString()
+                        // );
+
+                      },
+                      child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 4.0,vertical: 4),
+                      child: Icon(Icons.circle,color:  Colors.red,),
+                                        ),
+                    );
                 })
             // ,
           ),

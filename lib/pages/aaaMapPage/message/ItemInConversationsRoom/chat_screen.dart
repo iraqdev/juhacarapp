@@ -16,6 +16,7 @@ import 'package:juhacar/pages/aaaMapPage/ProfileStoreOrUserDir/MainProfileStoreO
 import 'package:juhacar/pages/aaaMapPage/message/ItemCoreOrAskView/TopItem_Ask_View_widget.dart';
 import 'package:juhacar/pages/aaaMapPage/message/ItemCoreOrAskView/TopItem_Core_view_widget.dart';
 import 'package:juhacar/provider/GSpecialLocalData_Provider.dart';
+import 'package:juhacar/provider/JuhaDataProvider.dart';
 import 'package:provider/provider.dart';
 import 'package:juhacar/model/juhacarModels/ConvMessageModel.dart';
 import 'package:juhacar/provider/GCoreMainProvider.dart';
@@ -167,11 +168,18 @@ class _ChatScreenJuhaState extends State<ChatScreenJuha> with WidgetsBindingObse
 
   }
 
+  Future<void> setSeenAllNotiForThisConverstion() async{
+    int r = await JuhaDataBase.instance.updateNotificationStatusToSeenByCoreIdFN_And_Id_ConversationFN( coreMainModel.id.toString(),conversationsModel.id.toString());
+    gSpecialLocalDataProvider.getLocalNotificationModel();
+  }
   Future<void> getChatInConversations() async {
-    print('getChatInConversations load');
+    // print('getChatInConversations load');
+    // print(coreMainModel.id.toString());
+    // print(conversationsModel.id.toString());
+
     if (_isLoadingMore) return;
 
-
+    setSeenAllNotiForThisConverstion();
         _isLoadingMore = true;
 
 
@@ -214,8 +222,7 @@ class _ChatScreenJuhaState extends State<ChatScreenJuha> with WidgetsBindingObse
 
   void _onScroll() {
     // if (_scrollController.position.atEdge && _scrollController.position.pixels  <= 10) {
-    if (_scrollController.position.atEdge &&
-        _scrollController.position.pixels == _scrollController.position.maxScrollExtent) {
+    if (_scrollController.position.atEdge && _scrollController.position.pixels == _scrollController.position.maxScrollExtent) {
       getChatInConversations();
     }
   }
@@ -255,6 +262,7 @@ class _ChatScreenJuhaState extends State<ChatScreenJuha> with WidgetsBindingObse
   String OwnerIdUser ='';// coreMainModel.UserId.toString().trim();
   String OwnerIdStore ='';// coreMainModel.StoreId.toString().trim();
   String goToStoreOrUser='';
+   bool haveText=false;
   // if(coreMainModel.UserId.toString().trim()==coreMainModel.StoreId.toString().trim()){
   // URlAvataOwner = coreMainModel.UserImg!.filename.toString();
   // NameOwner     = coreMainModel.UserName.toString();
@@ -275,6 +283,7 @@ class _ChatScreenJuhaState extends State<ChatScreenJuha> with WidgetsBindingObse
     token = myUsersApp_Provider.userApp.token.toString();
     gCoreMainProvider = Provider.of<GCoreMainProvider>(context, listen: false);
     gSpecialLocalDataProvider = Provider.of<GSpecialLocalDataProvider>(context, listen: false);
+
     coreMainModel = gCoreMainProvider.coreMainModel;
     conversationsModel = gCoreMainProvider.conversationsModel;
 
@@ -297,7 +306,8 @@ class _ChatScreenJuhaState extends State<ChatScreenJuha> with WidgetsBindingObse
         goToStoreOrUser='store';
 
       }
-    }else{
+    }else
+    {
       UserApp userAppInConverstion = conversationsModel.WhoInConverstion==null ?UserApp.fromMap(UserApp.staticToJsonID()) :  conversationsModel.WhoInConverstion!.first;
       goToStoreOrUser =  userAppInConverstion.role.toString();
       OwnerIdUser =userAppInConverstion.id.toString().trim();
@@ -313,6 +323,7 @@ class _ChatScreenJuhaState extends State<ChatScreenJuha> with WidgetsBindingObse
 
 
       }
+
     }
 
 
@@ -329,18 +340,15 @@ class _ChatScreenJuhaState extends State<ChatScreenJuha> with WidgetsBindingObse
       //   }
       // });
     });
-    // keyboardVisibilityController.onChange.listen((bool visible) {
-    //   setState(() {
-    //
-    //     if (mounted) {
-    //       isKeyboardOpen = visible;
-    //     }
-    //   });
-    // });
+
 
     _scrollController.addListener(_onScroll);
     socketService = Provider.of<SocketService>(context, listen: false);
-    _currentRoomId = 'chatroom_${coreMainModel.id}';
+    // print(socketService.socket.listenersAny());
+    // _clearSocketListeners();
+    // Future.delayed(Duration(milliseconds: 500),(){});
+   // _currentRoomId = 'chatroom_${coreMainModel.id.toString()+gCoreMainProvider.conversationsModel.id.toString()}';
+    _currentRoomId = 'chatroom_${gCoreMainProvider.conversationsModel.MergedId}';
     _joinRoom(_currentRoomId);
     socketService.socket.on('new_message', _listenMessage);
     socketService.socket.on('user_joined', (userId) => print('User $userId joined room $_currentRoomId'));
@@ -381,20 +389,63 @@ class _ChatScreenJuhaState extends State<ChatScreenJuha> with WidgetsBindingObse
         });
       }
     });
+    _controllerMessage.addListener(() {
+      if(mounted){
+        setState(() {
+
+        });
+      }
+    });
     WidgetsBinding.instance.addObserver(this);
   }
-  @override
-  void dispose() {
-    // Remove the socket listeners when the widget is disposed
+  void _clearSocketListeners() {
+    socketService.socket.off('new_message', _listenMessage);
+    socketService.socket.off('user_joined');
+    socketService.socket.off('user_left');
+  }
+  void closePreviousSocket()  {
+    socketService.socket.off('new_message', _listenMessage);
+    // Remove socket listeners
     socketService.socket.off('online_status');
     socketService.socket.off('user_joined');
     socketService.socket.off('user_left');
-    socketService.socket.off('new_message', _listenMessage);
+  }
 
-    _scrollController.dispose();
-    _leaveRoom();
+  @override
+  void dispose() {
+
+    // Dispose TextEditingController
+    _controllerMessage.dispose();
+
+    // Cancel the keyboard visibility subscription
     _keyboardVisibilitySubscription.cancel();
+
+    // Remove the scroll listener
+    _scrollController.removeListener(_onScroll);
+    _scrollController.dispose();
+
+    // // Remove socket listeners
+    // socketService.socket.off('online_status');
+    // socketService.socket.off('user_joined');
+    // socketService.socket.off('user_left');
+    // socketService.socket.off('new_message', _listenMessage);
+    closePreviousSocket();
+    // Leave the room
+    _leaveRoom();
+
+    // Remove the widget observer
     WidgetsBinding.instance.removeObserver(this);
+
+    // // Remove the socket listeners when the widget is disposed
+    // socketService.socket.off('online_status');
+    // socketService.socket.off('user_joined');
+    // socketService.socket.off('user_left');
+    // socketService.socket.off('new_message', _listenMessage);
+    //
+    // _scrollController.dispose();
+    // _leaveRoom();
+    // _keyboardVisibilitySubscription.cancel();
+    // WidgetsBinding.instance.removeObserver(this);
     super.dispose();
   }
 
@@ -632,10 +683,11 @@ class _ChatScreenJuhaState extends State<ChatScreenJuha> with WidgetsBindingObse
                 hintText: 'اكتب رسالة',
                 hintStyle: TextStyle(color: ColorsConstant.graniteGray2),
                 prefixIcon: GestureDetector(
-                  onTap: sendMessage,
+                  onTap:_controllerMessage.text.isNotEmpty? sendMessage:null,
                   child: Image.asset(
                     ImageLinksConstant.sendIcon,
                     height: 10,
+                    color: _controllerMessage.text.isNotEmpty?null:Colors.grey,
                   ),
                 ),
               ),

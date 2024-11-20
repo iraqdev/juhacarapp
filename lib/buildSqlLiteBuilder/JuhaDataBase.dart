@@ -266,6 +266,19 @@ class JuhaDataBase {
       whereArgs: [CoreIdFN,Id_ConversationFN],
     );
   }
+  Future<int> updateNotificationStatusToSeenByCoreIdFN_And_Id_ConversationFN(String CoreIdFN, String Id_ConversationFN) async {
+    final db = await instance.database;
+    return await db.update(
+      NotificationModel.staticNameCollection(), // Replace with your table name
+      {
+        'status': 'seen', // Update the status field to 'seen'
+        'seen_at': DateTime.now().toUtc().toIso8601String(), // Update the seen_at field
+      },
+      where: 'idObject = ? AND titleObject = ?',
+      whereArgs: [CoreIdFN, Id_ConversationFN],
+    );
+  }
+
   Future<void> close() async {
     final db = await instance.database;
     db.close();

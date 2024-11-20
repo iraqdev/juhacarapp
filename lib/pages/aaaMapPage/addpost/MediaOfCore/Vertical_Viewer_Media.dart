@@ -8,6 +8,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:juhacar/FunServices/GradientContainer.dart';
+import 'package:juhacar/FunServices/checkOwner.dart';
 import 'package:juhacar/FunServices/sendWhatsAppMessage.dart';
 import 'package:juhacar/MyToFromServer/addQuery.dart';
 import 'package:juhacar/constants/global_variables.dart';
@@ -19,6 +20,7 @@ import 'package:juhacar/model/juhacarModels/SettingCategoriesModel.dart';
 import 'package:juhacar/model/juhacarModels/SettingDepartmentModel.dart';
 import 'package:juhacar/pages/aaaMapPage/Add_Ask_juha/AskJuhaItemAI/ExpandableText.dart';
 import 'package:juhacar/pages/aaaMapPage/ProfileStoreOrUserDir/MainProfileStoreOrUser.dart';
+import 'package:juhacar/pages/aaaMapPage/ZStatistcs/PopupMenuGeneral.dart';
 import 'package:juhacar/pages/aaaMapPage/message/toWhere.dart';
 import 'package:juhacar/pages/aaaMapPage/view_mode/post_details_view_mode/PostDetailsScreen.dart';
 import 'package:juhacar/provider/GCoreMainProvider.dart';
@@ -678,6 +680,39 @@ class _Vertical_Viewer_MediaState extends State<Vertical_Viewer_Media> {
                       ),
                     ),
 
+
+
+
+
+                    //feedback + pubble menu
+                    Positioned(
+                      top: 70,
+                      left: 10,
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                        child: Container(
+
+                          height: 50,
+                          // margin: const EdgeInsets.all(5),
+                          decoration: BoxDecoration(
+                            color: Colors.black.withOpacity(0.2),
+                            borderRadius: BorderRadius.circular(30),
+
+                          ),
+                          child:Center(
+                            child:
+                            checkOwner.checkOwnerByIDForCore(myUsersApp_Provider.userApp,widget.coreMainModel)?
+                            BuildPopupMenuForFeedBack(context, widget.coreMainModel)
+                                :
+                            BuildPopupMenuForFeedBack(
+                                context,
+                                widget.coreMainModel,
+                                colorP: Colors.white
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
 
 
                   ],

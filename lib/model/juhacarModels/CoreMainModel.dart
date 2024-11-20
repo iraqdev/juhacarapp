@@ -98,8 +98,8 @@ class CoreMainModel {
   String? Phone_Contact;
   String? CoreOrAsk;
   String? UserOrStore;
-  String? ActionBackOffice;
-  String? ActionBOMessage;
+  String? ActionBackOffice;//حالة موافقة الادمن وتاخذ accept reject pending
+  String? ActionBOMessage;// رسالة حالة قرار الادمن
   File? photoF;
   Uint8List? datatoUpload;
   Uint8List? thumbaleDatatoUpload;

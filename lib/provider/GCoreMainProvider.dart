@@ -201,8 +201,7 @@ class GCoreMainProvider extends ChangeNotifier {
 
    addMessageTochats( BuildContext context,ConvMessageModel convMessageModelPar) async {
      // Find the correct insertion point based on the Index
-     int insertionIndex = _listConvMessageModel.indexWhere((existingMessage) =>
-     existingMessage.Index! < convMessageModelPar.Index!);
+     int insertionIndex = _listConvMessageModel.indexWhere((existingMessage) => existingMessage.Index! < convMessageModelPar.Index!);
 
      if (insertionIndex == -1) {
        // If no earlier message is found, add to the end

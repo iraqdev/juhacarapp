@@ -76,9 +76,9 @@ class SocketService with ChangeNotifier {
         }
       });
     }
-    if (socket.connected ?? false) { // Corrected condition
+    if (socket.connected ?? false) {
       print('Already connected, no need to reconnect');
-      return; // Already connected, no need to reconnect
+      return;
     }
     socket.connect();
 

@@ -88,13 +88,15 @@ whatsappnew
                             onTap: (){
                               ToWhereListOrRoomFromIneerOurOuter(coreMainModel.id.toString());
                             },
-                            child: Padding(
+                            child:
+                            Padding(
                               padding: const EdgeInsets.symmetric(horizontal: 8.0),
                               child: Container(
                                 width: MediaQuery.of(context).size.width * 0.12,
-                                height: 40,
+                                height: 50,
                                 // margin: const EdgeInsets.all(5),
                                 decoration: BoxDecoration(
+                                  color: Colors.black.withOpacity(0.2),
                                   border: Border.all(color:Colors.green),//coreReactUserModel.id.toString().isEmpty? Colors.green:
                                   borderRadius: BorderRadius.circular(10),
                                 ),
@@ -133,9 +135,10 @@ whatsappnew
                               padding: const EdgeInsets.symmetric(horizontal: 8.0),
                               child: Container(
                                 width: MediaQuery.of(context).size.width * 0.12,
-                                height: 40,
+                                height: 50,
                                 // margin: const EdgeInsets.all(5),
                                 decoration: BoxDecoration(
+                                  color: Colors.black.withOpacity(0.2),
                                   border: Border.all(color:Colors.blue),//coreReactUserModel.id.toString().isEmpty? Colors.blue:
                                   borderRadius: BorderRadius.circular(10),
                                 ),

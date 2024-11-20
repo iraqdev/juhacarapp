@@ -12,6 +12,7 @@ import 'package:juhacar/provider/GRefreshWidget_provider.dart';
 import 'package:juhacar/provider/GSpecialLocalData_Provider.dart';
 import 'package:juhacar/provider/MyUsersApp_Provider.dart';
 import 'package:juhacar/ramiwork/app_constants/image_links_constant.dart';
+import 'package:juhacar/responsive.dart';
 import 'package:provider/provider.dart';
 
 class MyNavBar extends StatefulWidget {
@@ -42,8 +43,8 @@ class _MyNavBarState extends State<MyNavBar> {
 
     return Container(
       width: screenWidth,
-      height: navBarHeight,
-      padding: EdgeInsets.only(left: sidePadding, right: sidePadding, bottom: bottomPadding),
+      height:Responsive.isTablet(context)? navBarHeight+7:navBarHeight,
+      padding: EdgeInsets.only(left: sidePadding, right: sidePadding, bottom: Responsive.isTablet(context)? bottomPadding-7:bottomPadding),
       decoration: ShapeDecoration(
         color: Colors.white,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
@@ -78,7 +79,7 @@ class _MyNavBarState extends State<MyNavBar> {
                   builder: (context, userProviderC, child) {
                     return CircleAvatar(
                       backgroundColor: Colors.grey,
-                      radius: 14,
+                      radius: Responsive.isTablet(context)?24:14,
                       child: CachedNetworkImage(
                         imageUrl: userProviderC.userApp.role == 'store'
                             ? "$imageload${userProviderC.userApp.StoreUrlLogo!['filename']}"
@@ -102,7 +103,7 @@ class _MyNavBarState extends State<MyNavBar> {
 
                 const SizedBox(height: 8),
                 Text(
-                  userProvider.userApp.role == 'store'? 'متجرك':'معرضك',//userProvider.userApp.role == 'store' ? 'متجرك' : 'المتاجر',
+                  userProvider.userApp.role == 'store'? 'متجرك':'صفحتك',//userProvider.userApp.role == 'store' ? 'متجرك' : 'المتاجر',
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     color: Colors.grey,

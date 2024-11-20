@@ -46,32 +46,70 @@ class _SellContainerState extends State<SellContainer> {
     gRefreshWidget_providerProv.get_CartCatagurySellConainer(context,gSpecialLocalDataProvider.ListSettingCategoriesModel.toList());
   }
 
+  List<Widget> BuildCategoryHaveCore(Map<String, List<CoreMainModel>> maplistCoreMain) {
+    List<Widget> lWidgetTmp = [];
 
-  List<Widget>   BuildCategoryHaveCore( Map<String,List<CoreMainModel>> maplistCoreMain){
+    // Convert map entries to a list and sort by the length of the list in descending order
+    List<MapEntry<String, List<CoreMainModel>>> sortedEntries = maplistCoreMain.entries.toList()
+      ..sort((a, b) => b.value.length.compareTo(a.value.length));
 
-    List<Widget> lWidgetTmp=[];
-    maplistCoreMain.forEach((key, value) {
-      // print('Key: $key');
-      // value.forEach((coreMainModel) {
-      //   // Process each CoreMainModel in the list
-      //   print(coreMainModel);
-      // });
-      List<CoreMainModel>? listCoreMainTmp =[];
-      listCoreMainTmp = maplistCoreMain[key];
-      if(listCoreMainTmp != null && listCoreMainTmp.length>0){
-        SettingCategoriesModel elementCategories = gSpecialLocalDataProvider.ListSettingCategoriesModel.toList().firstWhere((test)=>test.Categories.toString().trim()==key.toString(),orElse:()=> SettingCategoriesModel.fromMap(SettingCategoriesModel.staticToJsonID()));
-          lWidgetTmp.add(Padding(
-          padding: const EdgeInsets.symmetric(vertical: 8.0),
-          child: SellCar( CategoriesTitle: elementCategories.CategoriesAr.toString(), lCoreMainModel: listCoreMainTmp, token: token, Categories: elementCategories.Categories.toString(),DepartmentId:elementCategories.DepartmentId.toString()),
-          ));
+    // Iterate through the sorted entries
+    for (var entry in sortedEntries) {
+      String key = entry.key;
+      List<CoreMainModel> listCoreMainTmp = entry.value;
+
+      if (listCoreMainTmp.isNotEmpty) {
+        SettingCategoriesModel elementCategories = gSpecialLocalDataProvider.ListSettingCategoriesModel
+            .toList()
+            .firstWhere(
+              (test) => test.Categories.toString().trim() == key.toString(),
+          orElse: () => SettingCategoriesModel.fromMap(SettingCategoriesModel.staticToJsonID()),
+        );
+
+        lWidgetTmp.add(
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 8.0),
+            child: SellCar(
+              CategoriesTitle: elementCategories.CategoriesAr.toString(),
+              lCoreMainModel: listCoreMainTmp,
+              token: token,
+              Categories: elementCategories.Categories.toString(),
+              DepartmentId: elementCategories.DepartmentId.toString(),
+            ),
+          ),
+        );
       }
-
-    });
-
+    }
 
     return lWidgetTmp;
-
   }
+
+  // List<Widget>   BuildCategoryHaveCore( Map<String,List<CoreMainModel>> maplistCoreMain){
+  //
+  //
+  //   List<Widget> lWidgetTmp=[];
+  //   maplistCoreMain.forEach((key, value) {
+  //     // print('Key: $key');
+  //     // value.forEach((coreMainModel) {
+  //     //   // Process each CoreMainModel in the list
+  //     //   print(coreMainModel);
+  //     // });
+  //     List<CoreMainModel>? listCoreMainTmp =[];
+  //     listCoreMainTmp = maplistCoreMain[key];
+  //     if(listCoreMainTmp != null && listCoreMainTmp.length>0){
+  //       SettingCategoriesModel elementCategories = gSpecialLocalDataProvider.ListSettingCategoriesModel.toList().firstWhere((test)=>test.Categories.toString().trim()==key.toString(),orElse:()=> SettingCategoriesModel.fromMap(SettingCategoriesModel.staticToJsonID()));
+  //         lWidgetTmp.add(Padding(
+  //         padding: const EdgeInsets.symmetric(vertical: 8.0),
+  //         child: SellCar( CategoriesTitle: elementCategories.CategoriesAr.toString(), lCoreMainModel: listCoreMainTmp, token: token, Categories: elementCategories.Categories.toString(),DepartmentId:elementCategories.DepartmentId.toString()),
+  //         ));
+  //     }
+  //
+  //   });
+  //
+  //
+  //   return lWidgetTmp;
+  //
+  // }
 // List<Widget> lWidget = [];
   @override
   Widget build(BuildContext context) {

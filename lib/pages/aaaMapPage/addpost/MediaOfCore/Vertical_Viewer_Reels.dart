@@ -3,6 +3,8 @@ import 'package:camera/camera.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:juhacar/FunServices/GradientContainer.dart';
+import 'package:juhacar/FunServices/checkOwner.dart';
 import 'package:juhacar/FunServices/sendWhatsAppMessage.dart';
 import 'package:juhacar/constants/global_variables.dart';
 import 'package:juhacar/model/juhacarModels/CoreMainModel.dart';
@@ -11,6 +13,8 @@ import 'package:juhacar/model/juhacarModels/CoreReactUserModel.dart';
 import 'package:juhacar/model/juhacarModels/SettingCategoriesModel.dart';
 import 'package:juhacar/model/juhacarModels/SettingDepartmentModel.dart';
 import 'package:juhacar/pages/aaaMapPage/ProfileStoreOrUserDir/MainProfileStoreOrUser.dart';
+import 'package:juhacar/pages/aaaMapPage/ZStatistcs/PopupMenuGeneral.dart';
+import 'package:juhacar/pages/aaaMapPage/addpost/MediaOfCore/Vertical_Viewer_Media.dart';
 import 'package:juhacar/pages/aaaMapPage/message/toWhere.dart';
 import 'package:juhacar/pages/aaaMapPage/view_mode/post_details_view_mode/PostDetailsScreen.dart';
 import 'package:juhacar/provider/GCoreMainProvider.dart';
@@ -230,78 +234,88 @@ class _Vertical_Viewer_ReelsState extends State<Vertical_Viewer_Reels> {
                     ? const SizedBox()
                     : ViewerWidget(listCoreMainToReels[index].ListMedia!.firstWhere((elementM)=> elementM.ViewerType.toString()=='Reels', orElse:()=>CoreMediaTable.fromMap(CoreMediaTable.staticToJsonID())), index),
 
-//upper options row
+
+                //upper options row
                 Positioned(
                   top: 70,
                   right: 10,
                   child:// back-arrow + shorts-heading row
                   GestureDetector(
                     onTap: () async {
-// LocalData.cameras =  await availableCameras();
-// Future.delayed(   const Duration(milliseconds: 200), () {
-//   //your code goes here
-//   setState(() {
-//     isPauseVideo = true;
-//   });
-// }).then((value) => {
-//   if (mounted)
-//     {
-//       Navigator.of(context)
-//           .push(MaterialPageRoute(
-//         builder: (context) =>
-//         const CameraReelsScreen(),
-//       ))
-//           .then((value) => {
-//         setState(() {
-//           isPauseVideo = false;
-//         })
-//       })
-//     }
-// });
+                      // LocalData.cameras =  await availableCameras();
+                      // Future.delayed(   const Duration(milliseconds: 200), () {
+                      //   //your code goes here
+                      //   setState(() {
+                      //     isPauseVideo = true;
+                      //   });
+                      // }).then((value) => {
+                      //   if (mounted)
+                      //     {
+                      //       Navigator.of(context)
+                      //           .push(MaterialPageRoute(
+                      //         builder: (context) =>
+                      //         const CameraReelsScreen(),
+                      //       ))
+                      //           .then((value) => {
+                      //         setState(() {
+                      //           isPauseVideo = false;
+                      //         })
+                      //       })
+                      //     }
+                      // });
                       setState(() {
                         isPauseVideo = true;
                       });
                       Navigator.of(context).pop();
                     },
-                    child: Padding(
-                      padding: const EdgeInsets.all(8.0),
-                      child: Row(
-                        mainAxisAlignment:
-                        MainAxisAlignment.spaceBetween,
-                        crossAxisAlignment:
-                        CrossAxisAlignment.center,
-// mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Container(
-                            alignment: Alignment.center,
-                            width: 64,
-                            height: 40,
-                            decoration: BoxDecoration(
-                                borderRadius:
-                                BorderRadius.circular(50),
-                                color: Colors.black
-                                    .withOpacity(0.4)),
-                            child: IconButton(
-                              onPressed: () {
-                                Navigator.of(context).pop();
-                              },
-                              icon: const Icon(
-                                CupertinoIcons.arrow_right,
-                                color: Colors.white,
-                                size: 22,
-                              ),
+                    child: Row(
+                      mainAxisAlignment:
+                      MainAxisAlignment.spaceBetween,
+                      crossAxisAlignment:
+                      CrossAxisAlignment.center,
+                      // mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Container(
+                          alignment: Alignment.center,
+                          width: 60,
+                          height: 60,
+                          decoration: BoxDecoration(
+                              borderRadius:
+                              BorderRadius.circular(50),
+                              color: Colors.black
+                                  .withOpacity(0.4)),
+                          child: IconButton(
+                            onPressed: () {
+                              Navigator.of(context).pop();
+                            },
+                            icon: const Icon(
+                              CupertinoIcons.arrow_right,
+                              color: Colors.white,
+                              size: 22,
                             ),
                           ),
+                        ),
 
 
-                        ],
-                      ),
+                      ],
                     ),
                   ),
                 ),
 
 
-// userprofile details
+
+                Positioned(
+                  bottom: 0,
+
+                  child: GradientContainer(
+                    child: Center(
+                      child: Text(
+                        'Your content here',
+                        style: TextStyle(color: Colors.white),
+                      ),
+                    ),
+                  ),),
+                // userprofile details
                 Positioned(
                   bottom: 70,
                   right: 10,
@@ -346,11 +360,11 @@ class _Vertical_Viewer_ReelsState extends State<Vertical_Viewer_Reels> {
                             child: Row(
                               children: [
                                 Container(
-                                    width: 50,
-                                    height: 50 ,
+                                    width: 60,
+                                    height: 60 ,
                                     decoration: BoxDecoration(
                                         shape: BoxShape.circle,
-                          // color: Colors.yellow
+                                        // color: Colors.yellow
                                         image:
                                         DecorationImage(
                                           image:
@@ -366,8 +380,7 @@ class _Vertical_Viewer_ReelsState extends State<Vertical_Viewer_Reels> {
                                     crossAxisAlignment: CrossAxisAlignment.start,
                                     children: [
                                       Padding(
-                                        padding: EdgeInsets.symmetric(
-                                            horizontal: 5),
+                                        padding: EdgeInsets.only(right: 16),
                                         child: StrokeText(
                                           text: OWnerStoreORUserName,
                                           textSize: 16,
@@ -375,49 +388,49 @@ class _Vertical_Viewer_ReelsState extends State<Vertical_Viewer_Reels> {
                                           strokeColor: Colors.black.withOpacity(0.8),
                                           strokeWidth: 2,
                                         ),
-                          // Text(
-                          //   storeModel.TitleStore.toString(), // widget.coreMainModel.StoreId.toString(),
-                          //   overflow: TextOverflow.ellipsis,
-                          //   style: TextStyle(
-                          //     color: Colors.white,
-                          //     fontSize: 16,
-                          //     fontWeight: FontWeight.bold,
-                          //   ),
-                          // ),
+                                        // Text(
+                                        //   storeModel.TitleStore.toString(), // widget.coreMainModel.StoreId.toString(),
+                                        //   overflow: TextOverflow.ellipsis,
+                                        //   style: TextStyle(
+                                        //     color: Colors.white,
+                                        //     fontSize: 16,
+                                        //     fontWeight: FontWeight.bold,
+                                        //   ),
+                                        // ),
                                       ),
-                          // InkWell(
-                          //   onTap: () {
-                          //     if (subscribeSwitch) {
-                          //       // showAlertDialog(context, index);
-                          //     } else {
-                          //       setState(() {
-                          //         subscribeText = 'Subscribed';
-                          //
-                          //         subscribeSwitch = true;
-                          //       });
-                          //     }
-                          //   },
-                          //   child: Container(
-                          //     width: 67,
-                          //     height: 24,
-                          //     alignment: Alignment.center,
-                          //     margin: const EdgeInsets.only(left: 8),
-                          //     decoration: BoxDecoration(
-                          //       color: Colors.black.withOpacity(0.4),
-                          //       border: Border.all(
-                          //           color: Colors.white, width: 1),
-                          //       borderRadius:
-                          //       BorderRadius.circular(8),
-                          //     ),
-                          //     child: const Text(
-                          //       "متابعة",
-                          //       style: TextStyle(
-                          //         color: Colors.white,
-                          //         fontSize: 14,
-                          //       ),
-                          //     ),
-                          //   ),
-                          // ),
+                                      // InkWell(
+                                      //   onTap: () {
+                                      //     if (subscribeSwitch) {
+                                      //       // showAlertDialog(context, index);
+                                      //     } else {
+                                      //       setState(() {
+                                      //         subscribeText = 'Subscribed';
+                                      //
+                                      //         subscribeSwitch = true;
+                                      //       });
+                                      //     }
+                                      //   },
+                                      //   child: Container(
+                                      //     width: 67,
+                                      //     height: 24,
+                                      //     alignment: Alignment.center,
+                                      //     margin: const EdgeInsets.only(left: 8),
+                                      //     decoration: BoxDecoration(
+                                      //       color: Colors.black.withOpacity(0.4),
+                                      //       border: Border.all(
+                                      //           color: Colors.white, width: 1),
+                                      //       borderRadius:
+                                      //       BorderRadius.circular(8),
+                                      //     ),
+                                      //     child: const Text(
+                                      //       "متابعة",
+                                      //       style: TextStyle(
+                                      //         color: Colors.white,
+                                      //         fontSize: 14,
+                                      //       ),
+                                      //     ),
+                                      //   ),
+                                      // ),
                                     ],
                                   ),
                                 ),
@@ -428,72 +441,89 @@ class _Vertical_Viewer_ReelsState extends State<Vertical_Viewer_Reels> {
 
 
                         Padding(
-                          padding: const EdgeInsets.symmetric(vertical: 2.0),
+                          padding: const EdgeInsets.only(right: 72,top: 4,bottom: 4),
                           child: Container(
-                            decoration: BoxDecoration(
-                                borderRadius:
-                                BorderRadius.circular(3),
-                                color: Colors.black.withOpacity(0.4)),
+                            // decoration: BoxDecoration(
+                            //     borderRadius:
+                            //     BorderRadius.circular(3),
+                            //     color: Colors.black.withOpacity(0.4)),
                             child: Padding(
                               padding: EdgeInsets.symmetric(horizontal: 8),
-                              child: Text(
-                                gSpecialLocalDataProvider.ListSettingDepartmentModel.firstWhere((elementDepartment) => elementDepartment.Department.toString()== listCoreMainToReels[index].DepartmentId.toString(),orElse: ()=> new SettingDepartmentModel.fromMap(SettingDepartmentModel.staticToJsonID())).DepartmentAr.toString(),
-// widget.coreMainModel.CategoryId
-//     .toString(),
-                                textDirection: TextDirection.rtl,
-                                textAlign: TextAlign.right,
-                                style: TextStyle(
-                                  color: Colors.white,
-                                  fontSize: 18,
-                                  fontWeight: FontWeight.bold,
+                              child: GestureDetector(
+                                onTap: (){
+                                  goToViewModeStageDepartment(context,listCoreMainToReels[index].DepartmentId.toString(),gSpecialLocalDataProvider.ListSettingDepartmentModel.firstWhere((elementDepartment) => elementDepartment.Department.toString()== listCoreMainToReels[index].DepartmentId.toString(),orElse: ()=> new SettingDepartmentModel.fromMap(SettingDepartmentModel.staticToJsonID())).DepartmentAr.toString());
+                                  //goToViewModeStageCategory
+                                },
+                                child: Text(
+                                  gSpecialLocalDataProvider.ListSettingDepartmentModel.firstWhere((elementDepartment) => elementDepartment.Department.toString()== listCoreMainToReels[index].DepartmentId.toString(),orElse: ()=> new SettingDepartmentModel.fromMap(SettingDepartmentModel.staticToJsonID())).DepartmentAr.toString(),
+                                  // widget.coreMainModel.CategoryId
+                                  //     .toString(),
+                                  textDirection: TextDirection.rtl,
+                                  textAlign: TextAlign.right,
+                                  style: TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.normal,
+                                  ),
                                 ),
                               ),
                             ),
                           ),
                         ),
                         Padding(
-                          padding: const EdgeInsets.symmetric(vertical: 2.0),
+                          padding: const EdgeInsets.only(right: 72,top: 4,bottom: 4),
                           child: Container(
-                            decoration: BoxDecoration(
-                                borderRadius:
-                                BorderRadius.circular(3),
-                                color: Colors.black.withOpacity(0.4)),
+                            // decoration: BoxDecoration(
+                            //     borderRadius:
+                            //     BorderRadius.circular(3),
+                            //     color: Colors.black.withOpacity(0.4)),
                             child: Padding(
                               padding: EdgeInsets.symmetric(horizontal: 8),
-                              child: Text(
-                                gSpecialLocalDataProvider.ListSettingCategoriesModel.firstWhere((elementDepartment) => elementDepartment.Categories.toString()== listCoreMainToReels[index].CategoryId.toString(),orElse: ()=> new SettingCategoriesModel.fromMap(SettingCategoriesModel.staticToJsonID())).CategoriesAr.toString(),
-// widget.coreMainModel.CategoryId
-//     .toString(),
-                                textDirection: TextDirection.rtl,
-                                textAlign: TextAlign.right,
-                                style: TextStyle(
-                                  color: Colors.white,
-                                  fontSize: 18,
-                                  fontWeight: FontWeight.bold,
+                              child: GestureDetector(
+                                onTap: (){
+                                  goToViewModeStageCategory(context,
+                                    listCoreMainToReels[index].DepartmentId.toString(),
+                                    listCoreMainToReels[index].CategoryId.toString(),
+                                    gSpecialLocalDataProvider.ListSettingCategoriesModel.firstWhere((elementDepartment) => elementDepartment.Categories.toString()== listCoreMainToReels[index].CategoryId.toString(),orElse: ()=> new SettingCategoriesModel.fromMap(SettingCategoriesModel.staticToJsonID())).CategoriesAr.toString(),
+
+                                  );
+                                  //goToViewModeStageCategory
+                                },
+                                child: Text(
+                                  gSpecialLocalDataProvider.ListSettingCategoriesModel.firstWhere((elementDepartment) => elementDepartment.Categories.toString()== listCoreMainToReels[index].CategoryId.toString(),orElse: ()=> new SettingCategoriesModel.fromMap(SettingCategoriesModel.staticToJsonID())).CategoriesAr.toString(),
+                                  // widget.coreMainModel.CategoryId
+                                  //     .toString(),
+                                  textDirection: TextDirection.rtl,
+                                  textAlign: TextAlign.right,
+                                  style: TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.normal,
+                                  ),
                                 ),
                               ),
                             ),
                           ),
                         ),
                         Padding(
-                          padding: const EdgeInsets.symmetric(vertical: 2.0),
+                          padding: const EdgeInsets.only(right: 72,top: 4,bottom: 4),
                           child: Container(
-                            decoration: BoxDecoration(
-                                borderRadius:
-                                BorderRadius.circular(3),
-                                color: Colors.black.withOpacity(0.4)),
+                            // decoration: BoxDecoration(
+                            //     borderRadius:
+                            //     BorderRadius.circular(3),
+                            //     color: Colors.black.withOpacity(0.4)),
                             child: Padding(
                               padding: EdgeInsets.symmetric(horizontal: 8),
                               child: Text(
                                 listCoreMainToReels[index].Title.toString(),
-// widget.coreMainModel.CategoryId
-//     .toString(),
+                                // widget.coreMainModel.CategoryId
+                                //     .toString(),
                                 textDirection: TextDirection.rtl,
                                 textAlign: TextAlign.right,
                                 style: TextStyle(
                                   color: Colors.white,
-                                  fontSize: 18,
-                                  fontWeight: FontWeight.bold,
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.normal,
                                 ),
                               ),
                             ),
@@ -506,19 +536,19 @@ class _Vertical_Viewer_ReelsState extends State<Vertical_Viewer_Reels> {
 
                 //like + dislike + comments + share options
                 Positioned(
-                  bottom: 70,
-                  left: 10,
+                  bottom: 260,
+                  right: 10,
                   child:
 
                   Container(
                     width: 60,
                     decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(9),
+                        borderRadius: BorderRadius.circular(30),
                         color: Colors.black.withOpacity(0.4)),
                     child:
                     Column(
                       children: [
-//like btn
+                        //like btn
                         Consumer<GCoreMainProvider>(
                             builder: (context, gCoreMainProvider, child)
                             {
@@ -543,8 +573,8 @@ class _Vertical_Viewer_ReelsState extends State<Vertical_Viewer_Reels> {
                                     baseColor: Colors.grey[300]!,
                                     highlightColor: Colors.grey[100]!,
                                     child: Container(
-                                      height: 28,
-                                      width: 28,
+                                      height: 36,
+                                      width: 36,
                                       decoration: BoxDecoration(
                                           borderRadius: BorderRadius.circular(9),
                                           color: Colors.black.withOpacity(0.4)),
@@ -553,8 +583,8 @@ class _Vertical_Viewer_ReelsState extends State<Vertical_Viewer_Reels> {
                                   )
                                       :
                                   SizedBox(
-                                    height: 28,
-                                    width: 28,
+                                    height: 36,
+                                    width: 36,
                                     child: SvgPicture.asset(
 
                                         coreReactUserModel.id.toString().isEmpty? ImageLinksConstant.likeIcon:  ImageLinksConstant.likeredIcon,
@@ -565,7 +595,7 @@ class _Vertical_Viewer_ReelsState extends State<Vertical_Viewer_Reels> {
                             }
                         ),
 
-//comment btn
+                        //comment btn
                         Consumer<GCoreMainProvider>(
                             builder: (context, gCoreMainProvider, child)
                             {
@@ -579,8 +609,8 @@ class _Vertical_Viewer_ReelsState extends State<Vertical_Viewer_Reels> {
                                   baseColor: Colors.grey[300]!,
                                   highlightColor: Colors.grey[100]!,
                                   child: Container(
-                                    height: 28,
-                                    width: 28,
+                                    height: 36,
+                                    width: 36,
                                     decoration: BoxDecoration(
                                         borderRadius: BorderRadius.circular(9),
                                         color: Colors.black.withOpacity(0.4)),
@@ -591,11 +621,13 @@ class _Vertical_Viewer_ReelsState extends State<Vertical_Viewer_Reels> {
                                 InkWell(
                                   onTap: (){
 
+                                    print(listCoreMainToReels[index].id.toString());
                                     ToWhereListOrRoomFromIneerOurOuter(listCoreMainToReels[index].id.toString());
+
                                   },
                                   child: SizedBox(
-                                    height: 28,
-                                    width: 28,
+                                    height: 36,
+                                    width: 36,
                                     child: SvgPicture.asset(
                                         ImageLinksConstant
                                             .commentsIcon,
@@ -605,15 +637,16 @@ class _Vertical_Viewer_ReelsState extends State<Vertical_Viewer_Reels> {
                               );
                             }
                         ),
-// Whatsapp btn
+
+                        // Whatsapp btn
                         listCoreMainToReels[index].AddEditMode==2 && listCoreMainToReels[index].Phone_Contact!.isNotEmpty?
                         Padding(
                           padding:
                           const EdgeInsets.only(bottom: 15),
                           child: InkWell(
                             onTap: () async {
-                              if(listCoreMainToReels[index].AddEditMode ==2){
 
+                              if(listCoreMainToReels[index].AddEditMode==2){
                                 String title = listCoreMainToReels[index].Title.toString();
                                 String description = listCoreMainToReels[index].Title.toString() ;
                                 String mediaUrl = listCoreMainToReels[index].ListMedia!.firstWhere(
@@ -635,17 +668,18 @@ class _Vertical_Viewer_ReelsState extends State<Vertical_Viewer_Reels> {
                                 }
                               }
 
+
                             },
                             child: SizedBox(
-                              height: 26,
-                              width: 26,
+                              height: 36,
+                              width: 36,
                               child: Image.asset( 'assets/images/w3.png', fit: BoxFit.cover),
                             ),
                           ),
                         ):
-                        SizedBox.shrink()
-                        ,
-// share btn
+                        SizedBox.shrink(),
+
+                        // // share btn
                         Padding(
                           padding:
                           const EdgeInsets.only(bottom: 15),
@@ -655,11 +689,12 @@ class _Vertical_Viewer_ReelsState extends State<Vertical_Viewer_Reels> {
                               Share.share(
                                   '$imageload${ listCoreMainToReels[index].ListMedia!.firstWhere((elementM)=> elementM.ViewerType.toString()=='Reels', orElse:()=>CoreMediaTable.fromMap(CoreMediaTable.staticToJsonID())).MediaPath!.filename.toString()}'
                               );
+                              //   .ListMedia!.firstWhere((elementM)=> elementM.ViewerType.toString()=='Reels', orElse:()=>CoreMediaTable.fromMap(CoreMediaTable.staticToJsonID())), index)
 
                             },
                             child: SizedBox(
-                              height: 24,
-                              width: 24,
+                              height: 36,
+                              width: 36,
                               child: Image.asset(
                                   ImageLinksConstant
                                       .shearIcon,
@@ -667,7 +702,7 @@ class _Vertical_Viewer_ReelsState extends State<Vertical_Viewer_Reels> {
                             ),
                           ),
                         ),
-// PostDetailsScreen
+                        // PostDetailsScreen
 
                         if(listCoreMainToReels[index].JustReel==false)
                           Padding(
@@ -675,31 +710,67 @@ class _Vertical_Viewer_ReelsState extends State<Vertical_Viewer_Reels> {
                             const EdgeInsets.only(bottom: 15),
                             child: InkWell(
                               onTap: () {
+                                print('hello');
                                 Navigator.of(context).push(MaterialPageRoute(
                                   builder: (context) => PostDetailsScreen(CoreId: listCoreMainToReels[index].id.toString(),),
                                 ));
                               },
                               child: SizedBox(
-                                height: 24,
-                                width: 24,
-                                child: SvgPicture.asset(ImageLinksConstant.adsgreen, fit: BoxFit.cover),
+                                  height: 36,
+                                  width: 36,
+                                  child: Icon(Icons.info_outline,size: 36,color: Colors.white,)
+                                //SvgPicture.asset(ImageLinksConstant.adsgreen, fit: BoxFit.cover),
                               ),
                             ),
                           ),
-// // more btn
-// Padding(
-//   padding:
-//   const EdgeInsets.only(bottom: 15),
-//   child: InkWell(
-//     onTap: () {},
-//     child: const Icon(
-//       Icons.more_vert,
-//       color: Colors.white,
-//       size: 26,
-//     ),
-//   ),
-// ),
+                        // // more btn
+                        // Padding(
+                        //   padding:
+                        //   const EdgeInsets.only(bottom: 15),
+                        //   child: InkWell(
+                        //     onTap: () {},
+                        //     child: const Icon(
+                        //       Icons.more_vert,
+                        //       color: Colors.white,
+                        //       size: 26,
+                        //     ),
+                        //   ),
+                        // ),
                       ],
+                    ),
+                  ),
+                ),
+
+
+
+
+
+                //feedback + pubble menu
+                Positioned(
+                  top: 70,
+                  left: 10,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                    child: Container(
+
+                      height: 50,
+                      // margin: const EdgeInsets.all(5),
+                      decoration: BoxDecoration(
+                        color: Colors.black.withOpacity(0.2),
+                        borderRadius: BorderRadius.circular(30),
+
+                      ),
+                      child:Center(
+                        child:
+                        checkOwner.checkOwnerByIDForCore(myUsersApp_Provider.userApp,listCoreMainToReels[index])?
+                        BuildPopupMenuForFeedBack(context, listCoreMainToReels[index])
+                            :
+                        BuildPopupMenuForFeedBack(
+                            context,
+                            listCoreMainToReels[index],
+                            colorP: Colors.white
+                        ),
+                      ),
                     ),
                   ),
                 ),

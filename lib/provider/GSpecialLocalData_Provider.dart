@@ -116,6 +116,16 @@ class GSpecialLocalDataProvider extends ChangeNotifier {
     });
     notifyListeners();
   }
+   ConvMessageModel  _OnceLocalConvMessageModel = new ConvMessageModel.fromMap(ConvMessageModel.staticToJsonID());
+   ConvMessageModel  get OnceLocalConvMessageModel => _OnceLocalConvMessageModel;
+  int _updateCounter = 0;
+
+  int get updateCounter => _updateCounter;
+  Future<void> setOnceLocalMessageModel(ConvMessageModel  onceLocalConvMessageModelPar) async {
+    _OnceLocalConvMessageModel = new ConvMessageModel.fromMap(onceLocalConvMessageModelPar.toJsonID());
+    _updateCounter++;
+    notifyListeners();
+  }
 
 
 
@@ -249,24 +259,7 @@ class GSpecialLocalDataProvider extends ChangeNotifier {
 
 
   Future<void> replaceMessageIfCoreAndConversationMatch(ConvMessageModel newMessage) async {
-
-    // deleteByCoreIdFN_And_Id_ConversationFN
     int countDel = await _juhaDataProvider.deleteByCoreIdFN_And_Id_ConversationFN(newMessage.CoreId.toString(),newMessage.Id_Conversation.toString());
-    //print('countDel $countDel');
-    // final existingMessages = await getMessagesByIdCore(newMessage.CoreId!);
-    //
-    // for (var existingMessage in existingMessages) {
-    //   //print(existingMessage.msg_Content.toString());
-    //   if (existingMessage.Id_Conversation == newMessage.Id_Conversation) {
-    //     // Delete the existing message
-    //     int countDel = await _juhaDataProvider.delete(existingMessage.id.toString());
-    //     //print('countDel $countDel');
-    //     break; // Stop searching after deletion
-    //   }
-    // }
-
-    // Insert the new message
-    //print('After insert id= ${newMessage.id.toString()}');
     await insertLocalMessageModel(newMessage);
   }
 
@@ -311,6 +304,7 @@ class GSpecialLocalDataProvider extends ChangeNotifier {
     }
 
   }
+
   Future<void> updateLocalNotificationModel(NotificationModel Notification) async {
     await _juhaDataProvider.updateNotificationModel(  Notification);
     await getLocalNotificationModel(); // Refresh the list after update

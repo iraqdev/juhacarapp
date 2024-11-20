@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:juhacar/FunServices/AddADSFunServicesG.dart';
@@ -15,6 +16,7 @@ import 'package:juhacar/provider/GSpecialLocalData_Provider.dart';
 import 'package:juhacar/provider/GeneralProvider_provider.dart';
 import 'package:juhacar/provider/MyUsersApp_Provider.dart';
 import 'package:juhacar/ramiwork/app_constants/colorsConstant.dart';
+import 'package:juhacar/responsive.dart';
 import 'package:provider/provider.dart';
 import 'home_widget/Department_widget.dart';
 import 'home_widget/my_appbar_widget.dart';
@@ -36,7 +38,7 @@ class MainHomeScreen extends StatefulWidget {
 }
 
 class _MainHomeScreenState extends State<MainHomeScreen> with WidgetsBindingObserver{
-
+  static const Key homeScreenKey = Key('MainHomeScreenKey');
 
   late  MyUsersApp_Provider myUsersApp_Provider ;
   late  GSpecialLocalDataProvider  gSpecialLocalDataProvider;
@@ -46,6 +48,9 @@ class _MainHomeScreenState extends State<MainHomeScreen> with WidgetsBindingObse
   @override
   void initState() {
     super.initState();
+    Random random = Random();
+    int randomNumber = random.nextInt(100); // Generates a number between 0 and 99
+    print('home screen number${randomNumber}');
     myUsersApp_Provider = Provider.of<MyUsersApp_Provider>(context, listen: false);
     gSpecialLocalDataProvider = Provider.of<GSpecialLocalDataProvider>(context, listen: false);
     generalProvider = Provider.of<GeneralProvider_provider>(context, listen: false);
@@ -76,9 +81,11 @@ class _MainHomeScreenState extends State<MainHomeScreen> with WidgetsBindingObse
 
     // Socket initialization
     final socketService = Provider.of<SocketService>(context, listen: false);
-    socketService.connect('GroupJuhaUsers${myUsersApp_Provider.userApp.id}',
+    socketService.connect('GroupJuhaUsers_${myUsersApp_Provider.userApp.id}',
+        // "noroom",
         myUsersApp_Provider.userApp.token.toString(),
-        myUsersApp_Provider.userApp.tokenFMC.toString());
+        myUsersApp_Provider.userApp.tokenFMC.toString()
+    );
     WidgetsBinding.instance.addObserver(this);
   }
   // @override
@@ -172,6 +179,7 @@ class _MainHomeScreenState extends State<MainHomeScreen> with WidgetsBindingObse
       Navigator.of(context).pushNamed('/ASKStage');
     }
     return Scaffold(
+      key: homeScreenKey,
       backgroundColor: ColorsConstant.background,
       floatingActionButton:
       // userProvider.userApp.role=='store'?
@@ -252,7 +260,7 @@ class AskJuhaFloatButton extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        height: redContainerSize + 60, // Space for the label below the red container
+        height: redContainerSize + ( Responsive.isTablet(context)?67:60), // Space for the label below the red container
         width: redContainerSize, // Red container width
         child: Column(
           mainAxisAlignment: MainAxisAlignment.end,

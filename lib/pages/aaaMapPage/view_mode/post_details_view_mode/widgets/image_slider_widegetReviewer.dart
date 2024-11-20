@@ -1,9 +1,11 @@
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:juhacar/FunServices/checkOwner.dart';
 import 'package:juhacar/constants/global_variables.dart';
 import 'package:juhacar/model/juhacarModels/CoreMainModel.dart';
 import 'package:juhacar/model/juhacarModels/CoreMediaTable.dart';
+import 'package:juhacar/pages/aaaMapPage/ZStatistcs/PopupMenuGeneral.dart';
 import 'package:juhacar/pages/aaaMapPage/addpost/MediaOfCore/AddAds_video_player_screen.dart';
 import 'package:juhacar/pages/aaaMapPage/addpost/MediaOfCore/Vertical_Viewer_Media.dart';
 import 'package:juhacar/provider/MyUsersApp_Provider.dart';
@@ -106,39 +108,21 @@ class _ImagesSliderReviewerState extends State<ImagesSliderReviewer> {
             },
           ),
 
-          //Navigator to => Vertical_Viewer_Media
-          Positioned(
-              bottom:0,
-              right:0,
-              child:  GestureDetector(
-                onTap: (){
-                  Navigator.of(context).push(MaterialPageRoute(builder: (context)=>  Vertical_Viewer_Media(itsComeFromDetails:true,coreMainModel:  coreMainModelFormData, startIndex: _current,)));
-                },
-                child:   Container(
-                  width: 50,height: 50,
-                  margin: const EdgeInsets.all(10),
-                  decoration: BoxDecoration(
-                    color: Colors.black.withOpacity(0.4),
-                    borderRadius: BorderRadius.circular(12), // Rounded corners with radius 12
-                  ),
-                  child:  const Icon(Icons.zoom_out_map_sharp,color: Colors.white,),
-                ),
-              )),
-          // //Anamation
-          Positioned(
-            top: 45.0,
-            left: 10,
 
-            child:
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
+          //SLider doter + Navigator to => Vertical_Viewer_Media
+          Positioned(
+            bottom: 0.0,
+            right: 0, // Align to the left
+            // Align to the right
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.start,
               children: [
                 Container(
-                  height: 40,
+                  height: 50,
                   padding:
-                  const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+                  const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
                   decoration: BoxDecoration(
-                      borderRadius: const BorderRadius.all(Radius.circular(40)),
+                      borderRadius: const BorderRadius.all(Radius.circular(12)),
                       color: Colors.black.withOpacity(0.3)),
                   child: AnimatedSmoothIndicator(
                     activeIndex: _current,
@@ -159,10 +143,25 @@ class _ImagesSliderReviewerState extends State<ImagesSliderReviewer> {
                       );
                     },
                   ),
+                ),
+                GestureDetector(
+                  onTap: (){
+                    Navigator.of(context).push(MaterialPageRoute(builder: (context)=>  Vertical_Viewer_Media(itsComeFromDetails:true,coreMainModel:  coreMainModelFormData, startIndex: _current,)));
+                  },
+                  child:   Container(
+                    width: 50,height: 50,
+                    margin: const EdgeInsets.all(10),
+                    decoration: BoxDecoration(
+                      color: Colors.black.withOpacity(0.4),
+                      borderRadius: BorderRadius.circular(12), // Rounded corners with radius 12
+                    ),
+                    child:  const Icon(Icons.zoom_out_map_sharp,color: Colors.white,),
+                  ),
                 )
               ],
             ),
           ),
+
           //back
           Positioned(
             top: 45,
@@ -216,7 +215,44 @@ class _ImagesSliderReviewerState extends State<ImagesSliderReviewer> {
                 ],
               )
           ),
+          //feedback PubMenu
+          Positioned(
+              top: 45,
+              left: 10,
+              child:
+              !checkOwner.checkOwnerByIDForCore(myUsersApp_Provider.userApp,coreMainModelFormData)?
+              Row(
+                children: [
 
+
+
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                      child: Container(
+                        width: MediaQuery.of(context).size.width * 0.12,
+                        height: 50,
+                        // margin: const EdgeInsets.all(5),
+                        decoration: BoxDecoration(
+                          color: Colors.black.withOpacity(0.2),
+                          // border: Border.all(color:Colors.green),//coreReactUserModel.id.toString().isEmpty? Colors.green:
+                          // borderRadius: BorderRadius.circular(10),
+                        ),
+                        child:Center(
+                          child: BuildPopupMenuForFeedBack(
+                            context,
+                            coreMainModelFormData,
+                            colorP: Colors.white
+                          ),
+                        ),
+                      ),
+                    ),
+
+                ],
+              )
+                  :
+                  SizedBox.shrink()
+
+          ),
           
         ],
             ),

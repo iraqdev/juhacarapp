@@ -8,6 +8,8 @@ import 'package:juhacar/SocketServices/socket.dart';
 import 'package:juhacar/constants/global_variables.dart';
 import 'package:juhacar/model/juhacarModels/CoreMainModel.dart';
 import 'package:juhacar/pages/aaaMapPage/Add_Ask_juha/AskJuhaItemAI/ExpandableText.dart';
+import 'package:juhacar/pages/aaaMapPage/ZStatistcs/PopupMenuGeneral.dart';
+import 'package:juhacar/pages/aaaMapPage/ZStatistcs/StatisticsPage.dart';
 import 'package:juhacar/pages/aaaMapPage/addpost/MediaOfCore/Vertical_Viewer_Media.dart';
 import 'package:juhacar/pages/aaaMapPage/message/toWhere.dart';
 import 'package:juhacar/pages/aaaMapPage/view_mode/post_details_view_mode/PostDetailsScreen.dart';
@@ -131,14 +133,18 @@ class ItemForuserTile extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.end,
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          checkOwner.checkOwnerByIDForCore(myUsersApp_Provider.userApp,coreMainModel)?
+
           Expanded(child: Row(
             mainAxisAlignment: MainAxisAlignment.start,
             children: [
-              _buildPopupMenu(context),
+              checkOwner.checkOwnerByIDForCore(myUsersApp_Provider.userApp,coreMainModel)?
+              _buildPopupMenu(context)
+              :
+              BuildPopupMenuForFeedBack(context, coreMainModel)
+              ,
             ],
           ))
-              :SizedBox.shrink()
+
           ,//ShowAction
 
           Padding(
@@ -226,12 +232,21 @@ class ItemForuserTile extends StatelessWidget {
           AddADSFunServicesG(context, 2, coreMainModel, false);
         } else if (value == 'Delete') {
           _showDeleteDialog(context);
+        } else if (value == 'report') {
+
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => CoreMainReportPage(coreMainModel: coreMainModel),
+            ),
+          );
         }
       },
       itemBuilder: (BuildContext context) {
         return [
           _buildPopupMenuItem('Edit', Icons.edit, 'تعديل'),
           _buildPopupMenuItem('Delete', Icons.remove, 'حذف'),
+          _buildPopupMenuItem('report', Icons.report_problem_outlined, 'تقرير'),
         ];
       },
     );

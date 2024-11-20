@@ -28,8 +28,7 @@ class _NotificationMainScreenState extends State<NotificationMainScreen>
     super.initState();
     _tabController = TabController(length: 2, initialIndex: 0, vsync: this);
     _tabController.addListener(_handleTabSelection);
-    MgSpecialLocalDataProvider =
-        Provider.of<GSpecialLocalDataProvider>(context, listen: false);
+    MgSpecialLocalDataProvider = Provider.of<GSpecialLocalDataProvider>(context, listen: false);
     MgSpecialLocalDataProvider.getLocalNotificationModel();
     myUsersApp_Provider =
         Provider.of<MyUsersApp_Provider>(context, listen: false);

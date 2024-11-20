@@ -389,7 +389,7 @@ class _AllViewResultFromSearchState extends State<AllViewResultFromSearch> {
             child: Container(
               padding: const EdgeInsets.all(10),
               decoration: BoxDecoration(
-                color: ColorsConstant.appBlue, // Replace with your color
+                color: Colors.red, // Replace with your color
                 borderRadius: BorderRadius.circular(50),
                 boxShadow: [
                   BoxShadow(

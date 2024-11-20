@@ -6,8 +6,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_keyboard_visibility/flutter_keyboard_visibility.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:juhacar/FunServices/AddADSFunServicesG.dart';
-import 'package:juhacar/FunServices/AddASKFunServicesG.dart';
 import 'package:juhacar/FunServices/AddRLSFunServicesG.dart';
 import 'package:juhacar/FunServices/CentralGetCOREWithTypeFilter.dart';
 import 'package:juhacar/FunServices/checkOwnerData.dart';
@@ -26,8 +24,12 @@ import 'package:juhacar/pages/aaaMapPage/Add_Ask_juha/AskJuhaItemAI/ExpandableTe
 import 'package:juhacar/pages/aaaMapPage/Add_Ask_juha/AskJuhaItemAI/QuestionCard.dart';
 import 'package:juhacar/pages/aaaMapPage/Add_Ask_juha/AskWid/EmptyListASK.dart';
 import 'package:juhacar/pages/aaaMapPage/Add_Ask_juha/itemAskInSearchResultViwe/Item_Ask_View_widget.dart';
+import 'package:juhacar/pages/aaaMapPage/ZStatistcs/FeadBackPage.dart';
+import 'package:juhacar/pages/aaaMapPage/ZStatistcs/PopupMenuGeneral.dart';
+import 'package:juhacar/pages/aaaMapPage/ZStatistcs/StatisticsPage.dart';
 import 'package:juhacar/pages/aaaMapPage/addpost/AddWidCore/EmptyListCore.dart';
 import 'package:juhacar/pages/aaaMapPage/addpost/MediaOfCore/Vertical_Viewer_Reels.dart';
+import 'package:juhacar/pages/aaaMapPage/message/toWhere.dart';
 import 'package:juhacar/pages/aaaMapPage/profile/EditProfile/EditProfileScreen.dart';
 import 'package:juhacar/pages/aaaMapPage/profile/RegistrationDir/RegistrationPage.dart';
 import 'package:juhacar/pages/aaaMapPage/view_mode/view_mode_post/widget/ItemForuserTile.dart';
@@ -38,7 +40,6 @@ import 'package:juhacar/provider/GSpecialLocalData_Provider.dart';
 import 'package:juhacar/provider/GStoreListManagement.dart';
 import 'package:juhacar/provider/GeneralProvider_provider.dart';
 import 'package:juhacar/provider/MyUsersApp_Provider.dart';
-import 'package:juhacar/provider/dataBaseProvider.dart';
 import 'package:juhacar/provider/fillter_provider.dart';
 import 'package:juhacar/ramiwork/app_constants/colorsConstant.dart';
 import 'package:juhacar/ramiwork/app_constants/image_links_constant.dart';
@@ -47,7 +48,6 @@ import 'package:juhacar/widgets/AddThreeOptionCoreAskReels.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
 import 'package:url_launcher/url_launcher.dart';
-
 import 'ButtonChangeImageGeneraleProfile.dart';
 
 class JuhaProfilePage extends StatefulWidget {
@@ -1118,50 +1118,71 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
                                                   ),
                                                 ),
                                               ),
+
+
+                                              // report
+                                              if (!YourOwnerOnThisData)
+                                                Positioned(
+                                                  top: 0, // 2% of screen height from top
+                                                  left: 0,
+                                                  child:
+                                                  Container(
+                                                    width: responsiveWidth / 3,
+                                                    height: 20,
+                                                    child: Container(
+                                                        decoration: BoxDecoration(
+                                                          color:  Colors.white.withOpacity(0.6),
+                                                          borderRadius: BorderRadius.circular(3),
+                                                        ),
+                                                        child: BuildPopupMenuForFeedBack(context, gcProvider.getLocalDataCoreMainModel(pageKey)[dataIndex])
+                                                    ),
+                                                  ),
+                                                ),
+
                                               // Status label
-                                              if (YourOwnerOnThisData == true)
+                                              if (YourOwnerOnThisData)
                                                 Positioned(
                                                   top: MediaQuery.of(context)
-                                                          .size
-                                                          .height *
+                                                      .size
+                                                      .height *
                                                       0.016, // 2% of screen height from top
-                                                  left: -MediaQuery.of(context)
-                                                          .size
-                                                          .width *
+                                                  right: -MediaQuery.of(context)
+                                                      .size
+                                                      .width *
                                                       0.01,
                                                   child: Transform.rotate(
-                                                    angle: -pi /
+                                                    angle: pi /
                                                         3, // Rotation angle
                                                     child: Container(
                                                       decoration: BoxDecoration(
                                                         color: gcProvider
-                                                                    .getLocalDataCoreMainModel(pageKey)![
-                                                                        dataIndex]
-                                                                    .ActionBackOffice ==
-                                                                'accept'
+                                                            .getLocalDataCoreMainModel(pageKey)![
+                                                        dataIndex]
+                                                            .ActionBackOffice ==
+                                                            'accept'
                                                             ? Colors.green
-                                                                .withOpacity(
-                                                                    0.6)
+                                                            .withOpacity(
+                                                            0.6)
                                                             : gcProvider
-                                                                        .getLocalDataCoreMainModel(pageKey)![
-                                                                            dataIndex]
-                                                                        .ActionBackOffice ==
-                                                                    'pending'
-                                                                ? Colors.amber
-                                                                    .withOpacity(
-                                                                        0.6)
-                                                                : Colors
-                                                                    .redAccent
-                                                                    .withOpacity(
-                                                                        0.6),
+                                                            .getLocalDataCoreMainModel(pageKey)![
+                                                        dataIndex]
+                                                            .ActionBackOffice ==
+                                                            'pending'
+                                                            ? Colors.amber
+                                                            .withOpacity(
+                                                            0.6)
+                                                            : Colors
+                                                            .redAccent
+                                                            .withOpacity(
+                                                            0.6),
                                                         borderRadius:
-                                                            BorderRadius
-                                                                .circular(5),
+                                                        BorderRadius
+                                                            .circular(5),
                                                       ),
                                                       child: Text(
                                                         gcProvider
                                                             .getLocalDataCoreMainModel(
-                                                                pageKey)![dataIndex]
+                                                            pageKey)![dataIndex]
                                                             .ActionBackOffice
                                                             .toString()
                                                             .toUpperCase(),
@@ -1169,7 +1190,7 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
                                                           color: Colors.white,
                                                           fontSize: 10,
                                                           fontWeight:
-                                                              FontWeight.bold,
+                                                          FontWeight.bold,
                                                         ),
                                                       ),
                                                     ),
@@ -1178,8 +1199,7 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
                                             ],
                                           ),
                                         ),
-                                        indexSelect == dataIndex &&
-                                                YourOwnerOnThisData == true
+                                        indexSelect == dataIndex && YourOwnerOnThisData == true
                                             ? SizedBox(
                                                 height: 20,
                                                 width: responsiveWidth,
@@ -1212,15 +1232,14 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
                                                           padding:
                                                               const EdgeInsets
                                                                   .all(0),
-                                                          child: Icon(Icons
-                                                              .remove_red_eye_outlined),
+                                                          child: Icon(Icons.remove_red_eye_outlined),
                                                         ),
                                                       ),
                                                     ),
                                                     Container(
                                                       width:
                                                           responsiveWidth / 2,
-                                                      child: _buildPopupMenuForReels(context, gcProvider.getLocalDataCoreMainModel(pageKey)[dataIndex],dataIndex),
+                                                      child: BuildPopupMenuForReels(context,pageKey, gcProvider.getLocalDataCoreMainModel(pageKey)[dataIndex],dataIndex),
                                                     ),
                                                   ],
                                                 ),
@@ -1419,7 +1438,7 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
                                 : _buildProfileButton('مشاركة الصفحة', () {}),
                             SizedBox(width: 4),
 
-                            _buildProfileButton('جهات الاتصال', () {
+                            _buildProfileButton('وسائل الاتصال', () {
                               showModalBottomSheet(
                                 context: context,
                                 builder: (BuildContext context) {
@@ -1830,92 +1849,7 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
     }
   }
 
-  // in reels
-  Widget _buildPopupMenuForReels(
-      BuildContext context, CoreMainModel coreMainModel, int dataIndex) {
-    return PopupMenuButton<String>(
-      padding: const EdgeInsets.all(0),
-      icon: Icon(Icons.more_horiz),
-      onSelected: (String value) {
-        if (value == 'Edit') {
-          AddRLSFunServicesG(context, 2, coreMainModel, false);
-        } else if (value == 'Delete') {
-          _showDeleteDialog(context, dataIndex);
-        }
-      },
-      itemBuilder: (BuildContext context) {
-        return [
-          _buildPopupMenuItem('Edit', Icons.edit, 'تعديل'),
-          _buildPopupMenuItem('Delete', Icons.remove, 'حذف'),
-        ];
-      },
-    );
-  }
 
-  PopupMenuItem<String> _buildPopupMenuItem(
-      String value, IconData icon, String text) {
-    return PopupMenuItem(
-      value: value,
-      child: Row(
-        children: [
-          Icon(icon),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 8.0),
-            child: Text(text),
-          ),
-        ],
-      ),
-    );
-  }
-
-  void _showDeleteDialog(BuildContext context, int dataIndex) {
-    showDialog(
-      context: context,
-      builder: (BuildContext context) {
-        return Directionality(
-          textDirection: TextDirection.rtl,
-          child: AlertDialog(
-            title: Text('حذف المادة'),
-            content: Text('هل انت متاكد من عملية الحذف؟'),
-            actions: [
-              TextButton(
-                onPressed: () {
-                  Navigator.of(context).pop();
-                },
-                child: Text('تراجع'),
-              ),
-              TextButton(
-                onPressed: () {
-                  // GRefreshWidget_provider gRefreshWidget_providerProv =
-                  //     Provider.of<GRefreshWidget_provider>(context,
-                  //         listen: false);
-                  // gRefreshWidget_providerProv.removeItem(context, true, dataIndex);
-
-                  // if (pageKey=='reelsProfile') {
-                  //   GRefreshWidget_provider gRefreshWidget_providerProv =   Provider.of<GRefreshWidget_provider>(context,listen: false);
-                  //   gRefreshWidget_providerProv.removeItem(context,true,   dataIndex);
-                  //
-                  // }else{
-                    GCoreMainProvider gcProvider =   Provider.of<GCoreMainProvider>(context,listen: false);
-                    String idCoreForRem = gcProvider.getLocalDataCoreMainModel(pageKey).toList()[dataIndex].id.toString();
-
-                  // }
-                  //
-                  //
-                  // Provider.of<CountAllTypeProvider>(context, listen: false).addRemoveReels(context, -1);
-                  GRefreshWidget_provider gRefreshWidget_providerProv = Provider.of<GRefreshWidget_provider>(context, listen: false);
-                  gRefreshWidget_providerProv.removeItemFromProfile(context,  idCoreForRem);
-                  Provider.of<CountAllTypeProvider>(context, listen: false).addRemoveReels(context, -1);
-                    gcProvider.removeItem(context, pageKey, true, dataIndex);
-                },
-                child: Text('حذف', style: TextStyle(color: Colors.redAccent)),
-              ),
-            ],
-          ),
-        );
-      },
-    );
-  }
 }
 
 class TypeCoreTabBar extends StatelessWidget {

@@ -318,13 +318,13 @@ import GoogleMaps
                               print('Filter selected');
                               _showFilterDialog(context);
                               break;
-                            case 'statistics':
-                              Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                  builder: (context) => StatisticsPage(),
-                                ),
-                              );
+                            // case 'statistics':
+                            //   Navigator.push(
+                            //     context,
+                            //     MaterialPageRoute(
+                            //       builder: (context) => CoreMainReportPage(coreMainModel: coreMainModel),
+                            //     ),
+                            //   );
                               break;
                             default:
                               break;
@@ -345,13 +345,13 @@ import GoogleMaps
                               title: Text('Filter'),
                             ),
                           ),
-                          PopupMenuItem<String>(
-                            value: 'statistics',
-                            child: ListTile(
-                              leading: Icon(Icons.bar_chart),
-                              title: Text('Statistics'),
-                            ),
-                          ),
+                          // PopupMenuItem<String>(
+                          //   value: 'statistics',
+                          //   child: ListTile(
+                          //     leading: Icon(Icons.bar_chart),
+                          //     title: Text('Statistics'),
+                          //   ),
+                          // ),
                         ],
                       ),
                     ),

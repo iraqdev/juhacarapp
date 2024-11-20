@@ -7,6 +7,7 @@ import 'package:juhacar/model/juhacarModels/ConvMessageModel.dart';
 import 'package:juhacar/model/juhacarModels/CoreMainModel.dart';
 import 'package:juhacar/model/userapp.dart';
 import 'package:juhacar/pages/aaaMapPage/Add_Ask_juha/DetailsAskItemPageDir/DetailsAskItemPage.dart';
+import 'package:juhacar/pages/aaaMapPage/ZStatistcs/PopupMenuGeneral.dart';
 import 'package:juhacar/pages/aaaMapPage/message/toWhere.dart';
 import 'package:juhacar/provider/GSpecialLocalData_Provider.dart';
 import 'package:juhacar/provider/LoadingProvider.dart';
@@ -208,37 +209,71 @@ class QuestionCard extends StatelessWidget {
                             checkOwner.checkOwnerByIDForCore(userAppMain,coreMainModel)?
                           _buildPopupMenu(context)
                             :
-                            InkWell(
-                              onTap: (){
-                                Navigator.of(context).push(MaterialPageRoute(
-                                  builder: (context) => DetailsAskItemPage(
-                                    key: key,
-                                    IsStore:  IsStore,
-                                    role:role,
-                                    idUSer:idUSer,
-                                    coreMainModel: coreMainModel,
-                                    index: index,
-                                    userAppMain:userAppMain,
-                                    token: token,
-                                    imagePath: imagePath,
-                                    gSpecialLocalDataProvider: gSpecialLocalDataProvider,
-                                    titleValueProperty:titleValueProperty,
-                                    titleDepartment: titleDepartment,
-                                    titleCategory: titleCategory,
-                                  ),
-                                ));
+                            BuildPopupMenuForFeedBack(
+                              context,
+                              coreMainModel,
+                              expandedAsk:  true,
+                              callback: // expandedAsk
+                                  (action, model) {
+                                if (action == 'feedback') {
+                                  print('Feedback selected for: ${model.Title}');
+                                } else if (action == 'expand') {
+
+                                    Navigator.of(context).push(MaterialPageRoute(
+                                      builder: (context) =>
+                                          DetailsAskItemPage(
+                                            key: key,
+                                            IsStore:  IsStore,
+                                            role:role,
+                                            idUSer:idUSer,
+                                            coreMainModel: coreMainModel,
+                                            index: index,
+                                            userAppMain:userAppMain,
+                                            token: token,
+                                            imagePath: imagePath,
+                                            gSpecialLocalDataProvider: gSpecialLocalDataProvider,
+                                            titleValueProperty:titleValueProperty,
+                                            titleDepartment: titleDepartment,
+                                            titleCategory: titleCategory,
+                                          ),
+                                    ));
+
+                                }
                               },
-                              child: Container(width: 50,child:  Row(
-                                mainAxisAlignment: MainAxisAlignment.end,
-                                children: [
-                                  Icon(Icons.expand),
-                                  // Padding(
-                                  //   padding: const EdgeInsets.symmetric(horizontal: 8.0),
-                                  //   child: Text('التفاصيل'),
-                                  // ),
-                                ],
-                              ),),
                             )
+                            // InkWell(
+                            //   onTap: ()
+                            //   {
+                            //     Navigator.of(context).push(MaterialPageRoute(
+                            //       builder: (context) =>
+                            //           DetailsAskItemPage(
+                            //         key: key,
+                            //         IsStore:  IsStore,
+                            //         role:role,
+                            //         idUSer:idUSer,
+                            //         coreMainModel: coreMainModel,
+                            //         index: index,
+                            //         userAppMain:userAppMain,
+                            //         token: token,
+                            //         imagePath: imagePath,
+                            //         gSpecialLocalDataProvider: gSpecialLocalDataProvider,
+                            //         titleValueProperty:titleValueProperty,
+                            //         titleDepartment: titleDepartment,
+                            //         titleCategory: titleCategory,
+                            //       ),
+                            //     ));
+                            //   },
+                            //   child: Container(width: 50,child:  Row(
+                            //     mainAxisAlignment: MainAxisAlignment.end,
+                            //     children: [
+                            //       Icon(Icons.expand),
+                            //       // Padding(
+                            //       //   padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                            //       //   child: Text('التفاصيل'),
+                            //       // ),
+                            //     ],
+                            //   ),),
+                            // )
 
                             ,
                           ],

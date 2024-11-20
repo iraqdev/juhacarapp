@@ -220,13 +220,13 @@ class _MainAskStageCreateAndListViewState extends State<MainAskStageCreateAndLis
                     print('Filter selected');
                     _showFilterDialog(context);
                     break;
-                  case 'statistics':
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => StatisticsPage(),
-                      ),
-                    );
+                  // case 'statistics':
+                  //   Navigator.push(
+                  //     context,
+                  //     MaterialPageRoute(
+                  //       builder: (context) => StatisticsPage(),
+                  //     ),
+                  //   );
                     break;
                   default:
                     break;

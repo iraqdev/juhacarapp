@@ -293,6 +293,7 @@ class TopItemCoreViewWidget extends StatelessWidget {
                           Navigator.of(context).push(MaterialPageRoute(builder: (context)=>  PermissionAndroidPage()));
                         }
                       }else{
+
                         makePhoneCall( gCoreMainProvider.coreMainModel.Phone_Contact.toString());
 
                       }

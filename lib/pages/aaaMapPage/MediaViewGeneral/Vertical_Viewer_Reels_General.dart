@@ -7,7 +7,9 @@ import 'package:camera/camera.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:juhacar/FunServices/AddRLSFunServicesG.dart';
 import 'package:juhacar/FunServices/GradientContainer.dart';
+import 'package:juhacar/FunServices/checkOwner.dart';
 import 'package:juhacar/FunServices/sendWhatsAppMessage.dart';
 import 'package:juhacar/MyToFromServer/addQuery.dart';
 import 'package:juhacar/constants/global_variables.dart';
@@ -18,6 +20,7 @@ import 'package:juhacar/model/juhacarModels/CoreReactUserModel.dart';
 import 'package:juhacar/model/juhacarModels/SettingCategoriesModel.dart';
 import 'package:juhacar/model/juhacarModels/SettingDepartmentModel.dart';
 import 'package:juhacar/pages/aaaMapPage/ProfileStoreOrUserDir/MainProfileStoreOrUser.dart';
+import 'package:juhacar/pages/aaaMapPage/ZStatistcs/PopupMenuGeneral.dart';
 import 'package:juhacar/pages/aaaMapPage/addpost/MediaOfCore/ADDADS_ImageViewer.dart';
 import 'package:juhacar/pages/aaaMapPage/addpost/MediaOfCore/AddADS_PanoramaViewer.dart';
 import 'package:juhacar/pages/aaaMapPage/addpost/MediaOfCore/AddAds_Reels_player_screen.dart';
@@ -884,6 +887,77 @@ class _Vertical_Viewer_Reels_GeneraState extends State<Vertical_Viewer_Reels_Gen
           ),
         ),
 
+
+
+
+        //Create Reels
+        Positioned(
+          top: 70,
+          left: 0,
+          right: 0,
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              InkWell(
+                onTap:(){
+                  print('add');
+                  CoreMainModel coreMainModel = new CoreMainModel.fromMap( CoreMainModel.staticToJsonID());
+                  coreMainModel.JustReel = true;
+                  AddRLSFunServicesG(context, 1, coreMainModel, false);
+                },
+                child: Container(
+
+                    height: 50,
+                    // margin: const EdgeInsets.all(5),
+                    decoration: BoxDecoration(
+                      color: Colors.black.withOpacity(0.2),
+                      borderRadius: BorderRadius.circular(30),
+
+                    ),
+                    child:
+                    Padding(
+                      padding: const EdgeInsets.all(8.0),
+                      child: Row(children: [
+                        Text('آنشاء رييلز',style: TextStyle(color: Colors.white),),
+                        SizedBox(width: 8,),
+                        SvgPicture.asset(ImageLinksConstant.reelsadd,color: Colors.white,),
+
+                      ],),
+                    )
+                ),
+              ),
+            ],
+          ),
+        ),
+
+        Positioned(
+          top: 70,
+          left: 10,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 8.0),
+            child: Container(
+
+              height: 50,
+              // margin: const EdgeInsets.all(5),
+              decoration: BoxDecoration(
+                color: Colors.black.withOpacity(0.2),
+                borderRadius: BorderRadius.circular(30),
+
+              ),
+              child:Center(
+                child:
+                checkOwner.checkOwnerByIDForCore(myUsersApp_Provider.userApp,listCoreMainToReels[index])?
+                BuildPopupMenuForFeedBack(context, listCoreMainToReels[index])
+                    :
+                BuildPopupMenuForFeedBack(
+                    context,
+                    listCoreMainToReels[index],
+                    colorP: Colors.white
+                ),
+              ),
+            ),
+          ),
+        ),
       ],
     );
   }

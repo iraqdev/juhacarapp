@@ -3,6 +3,7 @@ import 'package:juhacar/main.dart';
 import 'package:juhacar/model/juhacarModels/ConversationsModel.dart';
 import 'package:juhacar/model/juhacarModels/CoreMainModel.dart';
 import 'package:juhacar/model/userapp.dart';
+import 'package:juhacar/pages/aaaMapPage/message/FunGoToChatScreenGlobale.dart';
 import 'package:juhacar/pages/aaaMapPage/message/ItemInConversationsRoom/chat_screen.dart';
 import 'package:juhacar/provider/GCoreMainProvider.dart';
 import 'package:juhacar/provider/MyUsersApp_Provider.dart';
@@ -21,7 +22,8 @@ Future<void> ToWhereListOrRoomFromIneerOurOuter(String CoreId,[String Conversati
 
   // Fetch the data using MyApp.navigatorKey.currentContext!
   await Future.microtask(() => gCoreMainProvider.getSingleCoreById(MyApp.navigatorKey.currentContext!, CoreId.toString()));
-
+  print('whatch');
+  print(gCoreMainProvider.coreMainModel.id);
   CoreMainModel coreMainModel = gCoreMainProvider.coreMainModel;
   UserApp userApp = myUsersApp_Provider.userApp;
 
@@ -47,6 +49,7 @@ Future<void> ToWhereListOrRoomFromIneerOurOuter(String CoreId,[String Conversati
       //     ),
       //   );
       // }else{
+
         MyApp.navigatorKey.currentState!.push(
           MaterialPageRoute(
             builder: (context) => ListConversationsItemWithPage(ConversationsIDFRomFCM:ConversationsIDFRomFCM),
@@ -69,11 +72,12 @@ Future<void> ToWhereListOrRoomFromIneerOurOuter(String CoreId,[String Conversati
       gCoreMainProvider.clearAllMessageTochats();
 
       // Navigate using MyApp.navigatorKey.currentState!.push
-      MyApp.navigatorKey.currentState!.push(
-        MaterialPageRoute(
-          builder: (context) => ChatScreenJuha(),
-        ),
-      );
+      navigateToChatScreen(MyApp.navigatorKey.currentState!.context);
+      // MyApp.navigatorKey.currentState!.push(
+      //   MaterialPageRoute(
+      //     builder: (context) => ChatScreenJuha(),
+      //   ),
+      // );
       break;
 
     default:

@@ -11,6 +11,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:juhacar/MyConfigFCM/NotificationApi.dart';
 import 'package:juhacar/constants/global_variables.dart';
+import 'package:juhacar/model/juhacarModels/ConvMessageModel.dart';
 import 'package:juhacar/pages/aaaMapPage/Add_Ask_juha/AddEditAsk/Add_Juha_ASK_AI.dart';
 import 'package:juhacar/pages/aaaMapPage/Add_Ask_juha/AskJuhaItemAI/AskJuhaItemViewAII.dart';
 import 'package:juhacar/pages/aaaMapPage/HomeScreen/HomeScreenPage.dart';
@@ -62,6 +63,7 @@ import 'package:provider/provider.dart';
 import 'package:toastification/toastification.dart';
 import 'package:uuid/uuid.dart';
 import 'SocketServices/socket.dart';
+import 'buildSqlLiteBuilder/JuhaDataBase.dart';
 import 'model/juhacarModels/NotificationModel.dart';
 import 'pages/WebLangingPage/tearmsandcondition/PP.dart';
 import 'pages/WebLangingPage/tearmsandcondition/TC.dart';
@@ -146,6 +148,61 @@ class _MyAppState extends State<MyApp>   with WidgetsBindingObserver{
     FirebaseMessaging.onMessage.listen((event) async {
       print('forground NotificationApi' );
 
+      //new handling message from noti and set in sqllite local
+      try{
+        Map<String, dynamic> notiForInsertToSQL =event.data['NotiForReceiver']!=null? jsonDecode(event.data['NotiForReceiver']):NotificationModel.staticToJsonID();
+        print(notiForInsertToSQL['ActionType']);
+
+
+        if(notiForInsertToSQL['ActionType']=='message'){
+          Map<String, dynamic> msgForInsertToSQL =event.data['DataOpj']!=null? jsonDecode(event.data['DataOpj']):ConvMessageModel.staticToJsonID();
+          print(msgForInsertToSQL);
+
+          ConvMessageModel msj =   ConvMessageModel.fromMap(msgForInsertToSQL);
+          // gCoreMainProvider.addMessageTochats(context,msj);
+          JuhaDataBase.instance.deleteByCoreIdFN_And_Id_ConversationFN(msj.CoreId.toString(),msj.Id_Conversation.toString()).then((_){
+            print('deleteByCoreIdFN_And_Id_ConversationFN from light');
+            JuhaDataBase.instance.create(msj).then((onCrt){
+              print('insert to light');
+              GSpecialLocalDataProvider gSpecialLocalDataProvider = Provider.of<GSpecialLocalDataProvider>(  MyApp.navigatorKey.currentContext!, listen: false);
+
+              gSpecialLocalDataProvider.setOnceLocalMessageModel(msj);
+
+            }).catchError((errorCrt) {
+              // Handle potential database insertion errors
+              print('errorCrt inserting message: $errorCrt');
+              // You might want to display an error message to the user or log the error
+            });
+          }).catchError((errorCon) {
+            // Handle potential database insertion errors
+            print('errorCon   message: $errorCon');
+            // You might want to display an error message to the user or log the error
+          });
+          // gSpecialLocalDataProvider.replaceMessageIfCoreAndConversationMatch(msj).then((_) {
+          //   // Refresh the list in the provider after successful insertion
+          //
+          // })
+          //     .catchError((error) {
+          //   // Handle potential database insertion errors
+          //   print('Error inserting message: $error');
+          //   // You might want to display an error message to the user or log the error
+          // });
+          // if( gCoreMainProvider.listConvMessageModel.length>0){
+          //   gSpecialLocalDataProvider.replaceMessageIfCoreAndConversationMatch(gCoreMainProvider.listConvMessageModel[0]).then((_) {
+          //     print('insert to light');
+          //   }).catchError((error) {
+          //     // Handle potential database insertion errors
+          //     print('Error inserting message: $error');
+          //     // You might want to display an error message to the user or log the error
+          //   });
+          // }
+        }
+      }catch(expInser){
+
+      }
+
+
+      //end handling to SQLlite
       id++;
       await NotificationApi.pushNotification(id,event,1);
 
@@ -196,13 +253,33 @@ class _MyAppState extends State<MyApp>   with WidgetsBindingObserver{
                           }
                         case 'message':
                           {
+                            print('currentContext.widget.runtimeType: ${currentContext.widget.runtimeType}');
 
+                            if (currentContext.widget.runtimeType != MainHomeScreen) {
+                              Navigator.pushNamedAndRemoveUntil(
+                                currentContext,
+                                '/home',
+                                    (Route<dynamic> route) => false,
+                              );
+                            } else {
+                              print('You are already on the home screen.');
+                            }
                             String  CoreId =notiForReceiver['idObject']??'';
                             ToWhereListOrRoomFromIneerOurOuter(CoreId,notiForReceiver['titleObject']);
                             break;
                           }
                         case 'ask':
                           {
+                            // Instead of Navigator.popUntil, use pushNamedAndRemoveUntil
+                            if (ModalRoute.of(currentContext)?.settings.name != '/home') {
+                              Navigator.pushNamedAndRemoveUntil(
+                                currentContext,
+                                '/home',
+                                    (Route<dynamic> route) => false, // قم بإزالة كل المسارات حتى الصفحة الرئيسية
+                              );
+                            } else {
+                              print("أنت بالفعل في الصفحة الرئيسية، لا حاجة للتوجيه.");
+                            }
                             String  CoreId =notiForReceiver['idObject']??'';
                             ToWhereListOrRoomFromIneerOurOuter(CoreId);
                             break;
