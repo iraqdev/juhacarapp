@@ -18,6 +18,7 @@ class ListotherRoleJuhacar {
       OtherRoleJuhacarModel(role: 'ManageReels', status: false),
       OtherRoleJuhacarModel(role: 'ManageBanners', status: false),
       OtherRoleJuhacarModel(role: 'ManageBubbles', status: false),
+      OtherRoleJuhacarModel(role: 'FeedBack', status: false),
     ];
   }
 

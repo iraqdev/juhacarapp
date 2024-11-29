@@ -22,7 +22,8 @@ class AuthService {
     required String MobNum,
     required String password,
     required String name,
-  }) async {
+  }) async
+  {
     String idR='';
     try {
 
@@ -76,7 +77,8 @@ class AuthService {
     required String userId,
     required String uniqueString,
     required String tokencap
-  }) async {
+  }) async
+  {
     try {
 
       // print(email);
@@ -156,7 +158,8 @@ class AuthService {
     required String email,
     required String password,
     required String tokencap
-  }) async {
+  }) async
+  {
     try {
 
       // print(email);
@@ -221,7 +224,8 @@ class AuthService {
   // get user data
   Future<bool> getUserData(
     BuildContext context,
-  ) async {
+  ) async
+  {
 
     bool checkAuth=false;
     try {
@@ -282,7 +286,8 @@ class AuthService {
 
   }
 
-  Future<bool> updatePassword(String oldPassword,String newPassword,String token,String id,BuildContext context,[bool mounted = true]) async{
+  Future<bool> updatePassword(String oldPassword,String newPassword,String token,String id,BuildContext context,[bool mounted = true])
+  async{
 
 
 
@@ -453,6 +458,39 @@ class AuthService {
     return itsdel;
   }
 
+  Future<void > sendMessageByPhoneNum(BuildContext context, String token ,   String StrOPT,String number) async {
+    try{
 
+      String message = "لتاكيد عملية الحدف، استخدم الرمز \n $StrOPT";
+
+      print(message);
+
+
+      String colData = jsonEncode({'mob':number,'msg':message});
+      http.Response res = await http.post(
+        Uri.parse(MobiSender),
+        headers: {
+          'Content-Type': 'application/json; charset=UTF-8',
+          'x-auth-token':  token.toString(),
+        },
+        body: colData,
+      );
+
+
+      print(res.body);
+      httpErrorHandle(
+        response: res,
+        context: context,
+        onSuccess: () {
+          // if(showmsg==1)
+          //   showSnackBar(context, 'Doc Added Successfully!');
+
+        },
+      );
+
+    }catch(exp){
+      print('${exp.toString()}');
+    }
+  }
 
 }

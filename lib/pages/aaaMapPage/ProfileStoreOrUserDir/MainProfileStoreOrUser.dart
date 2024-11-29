@@ -225,7 +225,9 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
       );
       otherTextExpr.clear();
       otherTextExpr.add(sdm);
-    } else if (widget.typeObjectComT.toString() == 'user') {
+    } else
+      if (widget.typeObjectComT.toString() == 'user')
+      {
       SearchDynModel sdm = addToTextExpr(
         nameF: CoreMainModel
             .StoreIdFN(), //هذا شي صحيح لان كل الكورات اخزنها بقيمة ستور ايدي سواء ستور ايدي او يوزر ايدي
@@ -1413,7 +1415,8 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
                           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                           children: [
                             YourOwnerOnThisData == true
-                                ? _buildProfileButton('تعديل المعلومات', ()async {
+                                ?
+                            _buildProfileButton('تعديل المعلومات', ()async {
                                     if (RoleOfYou == 'store') {
 
                                       bool granted =await PermissionHelper.requestLocationPermission();
@@ -1435,8 +1438,10 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
                                                   EditProfileScreen()));
                                     }
                                   })
-                                : _buildProfileButton('مشاركة الصفحة', () {}),
-                            SizedBox(width: 4),
+                                :
+                            SizedBox.shrink(),
+                            //_buildProfileButton('مشاركة الصفحة', () {}),
+                            // SizedBox(width: 4),
 
                             _buildProfileButton('وسائل الاتصال', () {
                               showModalBottomSheet(

@@ -59,10 +59,9 @@ class _ListConversationsItemWithPageState  extends State<ListConversationsItemWi
 
     print('GeneralListConvMessageModel');
     print(GeneralListConvMessageModel.length);
-    print(GeneralListConvMessageModel[0].msg_Content);
-    print(GeneralListConvMessageModel[0].Id_Conversation);
-
-
+    GCoreMainProvider gCoreMainProvidertmptop = Provider.of<GCoreMainProvider>(context, listen: false);
+    print('top listConversationsModel');
+    print(gCoreMainProvidertmptop.listConversationsModel.length);
 
     if(widget.ConversationsIDFRomFCM!=null && widget.ConversationsIDFRomFCM!.isNotEmpty) {
       GCoreMainProvider gCoreMainProvidertmp = Provider.of<GCoreMainProvider>(context, listen: false);
@@ -257,7 +256,8 @@ class ChatsUsersInListRooms extends StatelessWidget {
                       :
                   SlidableAutoCloseBehavior(
 
-                  child: ListView.builder(
+                  child:
+                  ListView.builder(
                     shrinkWrap: true,
                     itemCount: gCoreMainProvider.listConversationsModel.length, // Replace with the actual item count
                     itemBuilder: (context, index) {
@@ -302,9 +302,7 @@ class _ItemUserInListRoomsState extends State<ItemUserInListRooms> {
     super.initState();
     print('widget.GeneralListConvMessageModel');
     print(widget.GeneralListConvMessageModel.length);
-    print(widget.GeneralListConvMessageModel[0].msg_Content);
-    print(widget.GeneralListConvMessageModel[0].Id_Conversation);
-    print( widget.conversationsModel.id.toString());
+
 
     convMessageModelG =widget.GeneralListConvMessageModel.firstWhere((test)=>test.Id_Conversation.toString() ==  widget.conversationsModel.id.toString(),orElse: ()=> ConvMessageModel.fromMap(ConvMessageModel.staticToJsonID())) ;  //ConvMessageModel.fromMapID(did, gCoreMainProvider.listConversationsModel[])
 

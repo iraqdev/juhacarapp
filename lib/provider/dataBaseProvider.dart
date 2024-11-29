@@ -14,6 +14,7 @@ import 'package:juhacar/model/juhacarModels/ConversationsModel.dart';
 import 'package:juhacar/model/juhacarModels/CoreMainModel.dart';
 import 'package:juhacar/model/juhacarModels/CoreReactUserModel.dart';
 import 'package:juhacar/model/juhacarModels/HierarchyPropertyModel.dart';
+import 'package:juhacar/model/juhacarModels/MainTableFeedback.dart';
 import 'package:juhacar/model/juhacarModels/MyVehicleModel.dart';
 import 'package:juhacar/model/juhacarModels/SettingActivitiesModel.dart';
 import 'package:juhacar/model/juhacarModels/SettingCategoriesModel.dart';
@@ -23,6 +24,7 @@ import 'package:juhacar/model/juhacarModels/SettingSchemaModel.dart';
 import 'package:juhacar/model/juhacarModels/StoresModel.dart';
 import 'package:juhacar/model/juhacarModels/SubLinkModel.dart';
 import 'package:juhacar/model/juhacarModels/Updatelogtable.dart';
+import 'package:juhacar/model/juhacarModels/UserFeedbackOnCore.dart';
 import 'package:juhacar/model/userapp.dart';
 import 'package:flutter/material.dart';
 
@@ -1676,6 +1678,145 @@ class dataBaseProvider extends ChangeNotifier {
     //print('ok6');
     return UpdatelogtableFuture;
   }
+
+
+
+//fetch
+//getUserFeedbackOnCoreServiceStreamerList
+//getUserFeedbackOnCoreServiceStreamerListByHisID
+//getUserFeedbackOnCoreServiceFutureList
+//getUserFeedbackOnCoreServiceFutureListByHisID
+//getUserFeedbackOnCoreServiceStreamerListByIdParent
+//getUserFeedbackOnCoreServiceFutureListByIdParent
+
+
+
+
+
+  Future<List<UserFeedbackOnCore>?> getUserFeedbackOnCoreServiceFutureList(
+      // String token
+      String token,
+      [int page = 0,
+        int limit = 20,
+        String sort = '',
+        Map<String, dynamic>? filter]) async {
+    List<UserFeedbackOnCore>? UserFeedbackOnCoreFuture =
+    await UserFeedbackOnCoreServiceFutureList()
+        .find(token, page, limit, sort, filter);
+    if (UserFeedbackOnCoreFuture == null) {
+      return null;
+    } else {
+      return UserFeedbackOnCoreFuture;
+    }
+  }
+
+  Future<UserFeedbackOnCore?> getUserFeedbackOnCoreServiceFutureOnceByHisID(
+      String token, String id) async {
+    UserFeedbackOnCore? UserFeedbackOnCoreFuture =
+    await UserFeedbackOnCoreServiceFutureOnceByHisID().find(token, id);
+    return UserFeedbackOnCoreFuture;
+  }
+
+
+
+
+
+
+  Future<Map<String, dynamic>> getUserFeedbackOnCoreServiceFutureListDynSerch(
+      String sort,
+      int page,
+      int limite,
+      String searchText,
+      List<SearchDynModel>? searchExpr,
+      String token) async {
+    Map<String, dynamic> UserFeedbackOnCoreFuture =
+    await UserFeedbackOnCoreServiceFutureListDynSerch()
+        .find(sort, page, limite, searchText, searchExpr, token);
+
+    print('ok6');
+    return UserFeedbackOnCoreFuture;
+  }
+
+  Future<Map<String, dynamic>> getUserFeedbackOnCoreServiceFutureListDynNextPrev(
+      String sort,
+      int page,
+      int limite,
+      String searchText,
+      List<SearchDynModel>? searchExpr,
+      String token) async {
+    Map<String, dynamic> UserFeedbackOnCoreFuture =
+    await UserFeedbackOnCoreServiceFutureListDynNextPrev()
+        .find(sort, page, limite, searchText, searchExpr, token);
+
+    print('ok6');
+    return UserFeedbackOnCoreFuture;
+  }
+
+
+
+
+  Future<List<MainTableFeedback>?> getMainTableFeedbackServiceFutureList(
+      // String token
+      String token,
+      [int page = 0,
+        int limit = 20,
+        String sort = '',
+        Map<String, dynamic>? filter]) async {
+    List<MainTableFeedback>? MainTableFeedbackFuture =
+    await MainTableFeedbackServiceFutureList()
+        .find(token, page, limit, sort, filter);
+    if (MainTableFeedbackFuture == null) {
+      return null;
+    } else {
+      return MainTableFeedbackFuture;
+    }
+  }
+
+  Future<MainTableFeedback?> getMainTableFeedbackServiceFutureOnceByHisID(
+      String token, String id) async {
+    MainTableFeedback? MainTableFeedbackFuture =
+    await MainTableFeedbackServiceFutureOnceByHisID().find(token, id);
+    return MainTableFeedbackFuture;
+  }
+
+
+
+
+
+
+  Future<Map<String, dynamic>> getMainTableFeedbackServiceFutureListDynSerch(
+      String sort,
+      int page,
+      int limite,
+      String searchText,
+      List<SearchDynModel>? searchExpr,
+      String token) async {
+    Map<String, dynamic> MainTableFeedbackFuture =
+    await MainTableFeedbackServiceFutureListDynSerch()
+        .find(sort, page, limite, searchText, searchExpr, token);
+
+    print('ok6');
+    return MainTableFeedbackFuture;
+  }
+
+  Future<Map<String, dynamic>> getMainTableFeedbackServiceFutureListDynNextPrev(
+       String  sort,
+      int page,
+      int limite,
+      String searchText,
+      List<SearchDynModel>? searchExpr,
+      String token,
+      List<SearchDynModel>? listElementForSearch) async {
+    Map<String, dynamic> MainTableFeedbackFuture =
+    await MainTableFeedbackServiceFutureListDynNextPrev()
+        .find(sort, page, limite, searchText, searchExpr, token);
+
+    print('ok6');
+    return MainTableFeedbackFuture;
+  }
+
+
+
 
 
 

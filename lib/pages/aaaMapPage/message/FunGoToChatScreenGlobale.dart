@@ -18,7 +18,7 @@ void navigateToChatScreen(BuildContext context) {
   // );
 
 
-  Navigator.of(context).push(
+  Navigator.of(context).pushReplacement(
     MaterialPageRoute(
       builder: (context) => ChatScreenJuha(),
     ),

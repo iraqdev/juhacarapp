@@ -93,57 +93,7 @@ class _LoginAIPageState extends State<LoginAIPage> {
             SizedBox(height: 32),
             ElevatedButton(
               onPressed: () => signupAI(context) ,
-              // {
-              //   String phoneNumber = phoneController.text;
-              //   if (selectedCountryCode == '+964' && phoneNumber.length != 10) {
-              //     ScaffoldMessenger.of(context).showSnackBar(
-              //       SnackBar(
-              //         content: Text('الرجاء إدخال رقم هاتف صالح'),
-              //       ),
-              //     );
-              //     return;
-              //   }
-              //   if (phoneNumber.startsWith('0')) {
-              //     ScaffoldMessenger.of(context).showSnackBar(
-              //       SnackBar(
-              //         content: Text('الرجاء إدخال رقم هاتف صالح'),
-              //       ),
-              //     );
-              //     return;
-              //   }
-              //   if (phoneNumber.length < 7 || phoneNumber.length > 12) {
-              //     ScaffoldMessenger.of(context).showSnackBar(
-              //       SnackBar(
-              //         content: Text('الرجاء إدخال رقم هاتف صالح'),
-              //       ),
-              //     );
-              //     return;
-              //   }
-              //   print('Phone Number: $selectedCountryCode$phoneNumber');
-              //   // Handle the next button action here
-              //   if (phoneNumber.startsWith('0')) {
-              //     ScaffoldMessenger.of(context).showSnackBar(
-              //       SnackBar(
-              //         content: Text('الرجاء إدخال رقم هاتف صالح'),
-              //       ),
-              //     );
-              //     return;
-              //   }
-              //   if (phoneNumber.length < 7 || phoneNumber.length > 12) {
-              //     ScaffoldMessenger.of(context).showSnackBar(
-              //       SnackBar(
-              //         content: Text('الرجاء إدخال رقم هاتف صالح'),
-              //       ),
-              //     );
-              //     return;
-              //   }
-              //   if (phoneNumber.length < 7 || phoneNumber.length > 12) {
-              //     print('Error: Phone number must be between 7 and 12 digits');
-              //     return;
-              //   }
-              //   print('Phone Number: $selectedCountryCode$phoneNumber');
-              //   // Handle the next button action here
-              // },
+
               style: ElevatedButton.styleFrom(
                 minimumSize: Size(double.infinity, 48),
                 backgroundColor: Colors.blue,

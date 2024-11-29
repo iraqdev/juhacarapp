@@ -46,14 +46,16 @@ class MediaGroupWidget extends StatelessWidget {
                     // if (source != null) {
                     //   await MypickImage(context, 'Image', 'Image', source);
                     // }
-                                if (coreMainModelFromData.ListMedia!
-                                    .where((element) => element.ViewerType == 'Image')
-                                    .toList()
-                                    .length <
-                                    5) {
+                                if (coreMainModelFromData.ListMedia!.where((element) => element.ViewerType == 'Image').toList().length < 5) {
                                   String? source = await showImageSourceDialog(context);
                                   if (source != null) {
-                                    await MypickImage(context, 'Image', 'Image', source);
+                                    bool granted =source == 'gallery'? await PermissionHelper.requestPhotosPermission(): await PermissionHelper.requestMediaPermissions();
+                                    if(granted){
+                                      // Call MypickImage with the user's source choice
+                                      await MypickImage(context, 'Image', 'Image', source);
+                                    }else{
+                                      Navigator.of(context).push(MaterialPageRoute(builder: (context)=>  PermissionAndroidPage()));
+                                    }
                                   }
                                 }
                                 Navigator.pop(context);
@@ -63,14 +65,18 @@ class MediaGroupWidget extends StatelessWidget {
                   leading: Container(width: 32,height: 28, child: SvgPicture.asset(ImageLinksConstant.videoRecIcon,fit: BoxFit.cover,color: Colors.black,)),
                   title: Text('اضافة فديو'),
                   onTap: () async {
-                              if (coreMainModelFromData.ListMedia!
-                                  .where((element) => element.ViewerType == 'Video')
-                                  .toList()
-                                  .isEmpty) {
+                              if (coreMainModelFromData.ListMedia!.where((element) => element.ViewerType == 'Video').toList().isEmpty) {
                                 String? source = await showImageSourceDialog(context);
                                 if (source != null) {
-                                  await MypickImage(context, 'Video', 'Video', source);
+                                  bool granted =source == 'gallery'? await PermissionHelper.requestPhotosPermission(): await PermissionHelper.requestMediaPermissions();
+                                  if(granted){
+                                    await MypickImage(context, 'Video', 'Video', source);
+                                  }else{
+                                    Navigator.of(context).push(MaterialPageRoute(builder: (context)=>  PermissionAndroidPage()));
+                                  }
                                 }
+
+
                               }
                     Navigator.pop(context);
                     // String? source = await showImageSourceDialog(context);

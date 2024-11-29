@@ -1,7 +1,9 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:juhacar/PermissionHelper/permission_helper.dart';
+import 'package:juhacar/provider/MyUsersApp_Provider.dart';
 import 'package:permission_handler/permission_handler.dart';
+import 'package:provider/provider.dart';
 
 class PermissionAndroidPage extends StatefulWidget {
   @override
@@ -15,10 +17,11 @@ class _PermissionAndroidPageState extends State<PermissionAndroidPage> with Widg
   String callStatus = "Unknown";
   String photosStatus = "Unknown";
   bool isArabic = true;
-
+  late MyUsersApp_Provider myUsersApp_Provider;
   @override
   void initState() {
     super.initState();
+    myUsersApp_Provider = Provider.of<MyUsersApp_Provider>(context, listen: false);
     WidgetsBinding.instance.addObserver(this);
     updateStatuses();
   }
@@ -156,6 +159,7 @@ class _PermissionAndroidPageState extends State<PermissionAndroidPage> with Widg
                   });
                 },
               ),
+              if (myUsersApp_Provider.userApp.role.toString()=='store')
               buildPermissionGroup(
                 title: isArabic ? "إذن الموقع" : "Location Permission",
                 status: locationStatus,
@@ -170,6 +174,8 @@ class _PermissionAndroidPageState extends State<PermissionAndroidPage> with Widg
                   });
                 },
               ),
+
+
               if (Platform.isAndroid)
                 buildPermissionGroup(
                   title: isArabic ? "إذن المكالمات الهاتفية" : "Phone Call Permission",

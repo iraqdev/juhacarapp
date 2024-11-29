@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:juhacar/FunServices/ConvertHindiFarsiToArabic.dart';
 import 'package:juhacar/model/juhacarModels/CoreMainModel.dart';
 import 'package:juhacar/model/juhacarModels/SettingCategoriesModel.dart';
 import 'package:juhacar/model/juhacarModels/SettingDepartmentModel.dart';
@@ -330,7 +331,7 @@ globalKeyStatusForm_Provider.setKeyFormStateGK(keyFS.currentState!.validate());
 
             try{
               final priceText = _CorePrice.text;
-              final price = double.tryParse(priceText);
+              final price = double.tryParse(replaceHindiToArabicNumber(priceText) );
 
               if (price == null) {
                 print("Invalid price: $priceText");

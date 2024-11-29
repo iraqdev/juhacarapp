@@ -20,9 +20,22 @@ Future<void> ToWhereListOrRoomFromIneerOurOuter(String CoreId,[String Conversati
 
   if (gCoreMainProvider.isLoading == true) return;
 
-  // Fetch the data using MyApp.navigatorKey.currentContext!
-  await Future.microtask(() => gCoreMainProvider.getSingleCoreById(MyApp.navigatorKey.currentContext!, CoreId.toString()));
-  print('whatch');
+  try{
+    // Fetch the data using MyApp.navigatorKey.currentContext!
+    await Future.microtask(() => gCoreMainProvider.getSingleCoreById(MyApp.navigatorKey.currentContext!, CoreId.toString()));
+    print('whatch');
+    if(gCoreMainProvider.coreMainModel.id!.isEmpty){
+      Navigator.pushNamedAndRemoveUntil(
+        MyApp.navigatorKey.currentContext!,
+        '/home',
+            (Route<dynamic> route) => false,
+      );
+      return ;
+    }
+  }catch(exp){
+
+  }
+
   print(gCoreMainProvider.coreMainModel.id);
   CoreMainModel coreMainModel = gCoreMainProvider.coreMainModel;
   UserApp userApp = myUsersApp_Provider.userApp;

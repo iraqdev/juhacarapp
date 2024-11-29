@@ -8,8 +8,6 @@ import 'package:juhacar/MyToFromServer/MDbBasicInfo.dart';
 import 'package:juhacar/MyToFromServer/auth_service.dart';
 import 'package:juhacar/PermissionHelper/PermissionScreen.dart';
 import 'package:juhacar/constants/global_variables.dart';
-import 'package:juhacar/pages/MainPermision/MediaPermissionPage.dart';
-import 'package:juhacar/pages/MainPermision/PermissionsSettingsPage.dart';
 import 'package:juhacar/pages/WebLangingPage/tearmsandcondition/PP.dart';
 import 'package:juhacar/pages/WebLangingPage/tearmsandcondition/TC.dart';
 import 'package:juhacar/pages/aaaMapPage/profile/EditProfile/AboutTTTCPak/AboutApp.dart';
@@ -195,7 +193,7 @@ SizedBox(height: 10,),
                 ProfileButton(title: "حذف الحساب",color: Colors.red,icon:  ImageLinksConstant.deleteAccountIcon,onPress:  (){ Navigator.of(context).push(MaterialPageRoute(builder: (context)=>const DeleteAccountScreen())); },),
                 Container(
                   margin: const EdgeInsets.only(top: 10),
-                  child: const Text("Version 1.0.2+16",style:   TextStyle(fontSize: 16,color: Colors.grey),),
+                  child: const Text("Version 1.0.2+26",style:   TextStyle(fontSize: 16,color: Colors.grey),),
                 ),
                const SizedBox(height: 100,),
               ],

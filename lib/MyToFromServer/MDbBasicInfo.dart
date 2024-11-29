@@ -68,6 +68,52 @@ deleteListImageInList
     // }
     return res.statusCode.toString();
   }
+  Future<String> addAnyDocForFeadBackFun(String collection, Map<String,dynamic> doc,String token,List<Map<String,dynamic>> listimage, BuildContext context,[int showmsg=1]) async {
+
+    //'blop':blop,'filename':filename,'mime':mime,filesize:filesize
+    String id='';
+    String colData = jsonEncode({'collection':collection,'doc':doc,'listimage':listimage});
+    http.Response res = await http.post(
+      Uri.parse(addAnyDoc),
+      headers: {
+        'Content-Type': 'application/json; charset=UTF-8',
+        'x-auth-token': token,
+      },
+      body: colData,
+    );
+
+    // httpErrorHandle(
+    //   response: res,
+    //   context: context,
+    //   onSuccess: () {
+    //     if(showmsg==1)
+    //       showSnackBar(context, 'Doc Added Successfully!');
+    //
+    //   },
+    // );
+    // if(res.statusCode==200){
+    //   final data = jsonDecode(res.body);
+    //   final  socketService = Provider.of<SocketService>(context, listen: false);
+    //   id = data['id'];
+    //   socketService.socket.emit('managedata',
+    //       //collection,doc,id,typeAct,typeOpj,sender
+    //       {
+    //         'collection': collection,
+    //         'doc': doc, // Doc Id
+    //         'id':id, // Room Id
+    //         'typeAct': 'Add',
+    //         'typeOpj': collection,
+    //         'sender':token,
+    //       }
+    //   );
+    //   return id;
+    // }else{
+    //   return '';
+    // }
+    return res.statusCode.toString();
+  }
+
+
   Future<String> addAnyDocWithRetFun(String collection, Map<String,dynamic> doc,String token,List<Map<String,dynamic>> listimage, BuildContext context,[int showmsg=1,String otherId='',Map<String,dynamic>? otherDoc=null]) async {
 
     //'blop':blop,'filename':filename,'mime':mime,filesize:filesize

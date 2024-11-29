@@ -102,7 +102,7 @@ class GSpecialLocalDataProvider extends ChangeNotifier {
     // List of models to check for tables
 
     List<BaseModel> models = [ConversationsModel(),ConvMessageModel(), Updatelogtable(),NotificationModel()];
-    await JuhaDataBase.instance..checkTable(models);
+    await JuhaDataBase.instance.checkTable(models);
   }
 
 

@@ -370,13 +370,13 @@ print(ListCategories.length.toString());
     switch(stringOfStatus)
     {
       case 'accept':
-        strRet='موافقة';
+        strRet='موافقة ';
         break;
       case 'reject':
-        strRet='رفض';
+        strRet='رفض : ';
         break;
       case 'pending':
-        strRet='انتظار';
+        strRet='انتظار : ';
         break;
 default:strRet='غير محدد';
     }
@@ -763,40 +763,52 @@ default:strRet='غير محدد';
                 ],
               ),
 
+
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 8.0,vertical: 16),
+                padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 16),
                 child: Directionality(
                   textDirection: TextDirection.rtl,
                   child: Container(
                     height: 50,
                     decoration: BoxDecoration(
-                      border: Border.all(color: Colors.blue, width: 1.2), // Optional: Adds a border color and width
-                      borderRadius: BorderRadius.circular(12), // Rounded corners with a radius of 12
-                      color: coreMainModelFromData.ActionBackOffice.toString()=='accept'? Colors.green : coreMainModelFromData.ActionBackOffice.toString()=='pending'?Colors.amber:Colors.redAccent,
+                      border: Border.all(color: Colors.blue, width: 1.2), // Adds a border
+                      borderRadius: BorderRadius.circular(12), // Rounded corners
+                      color: coreMainModelFromData.ActionBackOffice.toString() == 'accept'
+                          ? Colors.green
+                          : coreMainModelFromData.ActionBackOffice.toString() == 'pending'
+                          ? Colors.amber
+                          : Colors.redAccent,
                     ),
                     width: MediaQuery.of(context).size.width,
-                   // color: coreMainModelFromData.ActionBackOffice.toString()=='accept'? Colors.green : coreMainModelFromData.ActionBackOffice.toString()=='pending'?Colors.amber:Colors.redAccent,
                     child: Row(
                       children: [
                         Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 8.0),
                           child: Text(
-                              statusofBackOffice(coreMainModelFromData.ActionBackOffice.toString().toLowerCase())
-
+                            statusofBackOffice(coreMainModelFromData.ActionBackOffice.toString().toLowerCase()),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis, // Use ellipsis for better truncation
+                            softWrap: false,
                           ),
                         ),
-                        Text(' : '),
-                        Text(
-                            coreMainModelFromData.ActionBackOffice.toString()=='pending' ?
-                                'بانتظار موافقة ادارة التطبيق'
-                            :
-                            coreMainModelFromData.ActionBOMessage.toString()
+                        Expanded(
+                          child: Text(
+                            coreMainModelFromData.ActionBackOffice.toString() == 'pending'
+                                ? coreMainModelFromData.AddEditMode == 1
+                                ? 'سيتم نشره ومراجعته من قبل مشرف النظام'
+                                : 'بانتظار موافقة ادارة التطبيق'
+                                : coreMainModelFromData.ActionBOMessage.toString(),
+                            maxLines: 1, // Ensures the text does not exceed one line
+                            overflow: TextOverflow.ellipsis, // Use ellipsis for better truncation
+                            softWrap: false,
+                          ),
                         ),
                       ],
                     ),
                   ),
                 ),
               ),
+
               // Row(
               //   mainAxisAlignment: MainAxisAlignment.end,
               //   children: [

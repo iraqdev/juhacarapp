@@ -15,6 +15,7 @@ import 'package:juhacar/model/juhacarModels/ConversationsModel.dart';
 import 'package:juhacar/model/juhacarModels/CoreMainModel.dart';
 import 'package:juhacar/model/juhacarModels/CoreReactUserModel.dart';
 import 'package:juhacar/model/juhacarModels/HierarchyPropertyModel.dart';
+import 'package:juhacar/model/juhacarModels/MainTableFeedback.dart';
 import 'package:juhacar/model/juhacarModels/SettingActivitiesModel.dart';
 import 'package:juhacar/model/juhacarModels/SettingCategoriesModel.dart';
 import 'package:juhacar/model/juhacarModels/SettingDepartmentModel.dart';
@@ -22,6 +23,7 @@ import 'package:juhacar/model/juhacarModels/SettingOperationModel.dart';
 import 'package:juhacar/model/juhacarModels/SettingSchemaModel.dart';
 import 'package:juhacar/model/juhacarModels/StoresModel.dart';
 import 'package:juhacar/model/juhacarModels/Updatelogtable.dart';
+import 'package:juhacar/model/juhacarModels/UserFeedbackOnCore.dart';
 import 'package:juhacar/model/userapp.dart';
 import 'package:http/http.dart' as http;
 import 'package:juhacar/model/juhacarModels/TestDModel.dart';
@@ -37,6 +39,57 @@ import 'package:juhacar/model/juhacarModels/MyVehicleModel.dart';
    import 'package:juhacar/model/juhacarModels/SubLinkModel.dart';
 
 
+class UserFeedbackOnCoreServiceFutureList extends BaseServiceFutureList<UserFeedbackOnCore> {
+  UserFeedbackOnCoreServiceFutureList() : super(UserFeedbackOnCore.staticNameCollection());
+  UserFeedbackOnCore build(final Map<String, dynamic> data) => UserFeedbackOnCore.fromMap(data);
+}
+
+class UserFeedbackOnCoreServiceFutureOnceByHisID extends BaseServiceFutureOnceByHisID<UserFeedbackOnCore> {
+  UserFeedbackOnCoreServiceFutureOnceByHisID() : super(UserFeedbackOnCore.staticNameCollection());
+  UserFeedbackOnCore build(final Map<String, dynamic> data) => UserFeedbackOnCore.fromMap(data);
+}
+
+// class UserFeedbackOnCoreServiceFutureListByIdParent extends BaseServiceFutureListByIdParent<UserFeedbackOnCore> {
+//   UserFeedbackOnCoreServiceFutureListByIdParent() : super(UserFeedbackOnCore.staticNameCollection());
+//   UserFeedbackOnCore build(final Map<String, dynamic> data) => UserFeedbackOnCore.fromMap(data);
+// }
+
+class UserFeedbackOnCoreServiceFutureListDynSerch extends BaseServiceFutureListDynSerch<UserFeedbackOnCore> {
+  UserFeedbackOnCoreServiceFutureListDynSerch() : super(UserFeedbackOnCore.staticNameCollection());
+  UserFeedbackOnCore build(final Map<String, dynamic> data) => UserFeedbackOnCore.fromMap(data);
+}
+//BaseServiceFutureListDynNextPrev
+class UserFeedbackOnCoreServiceFutureListDynNextPrev extends BaseServiceFutureListDynNextPrev<UserFeedbackOnCore> {
+  UserFeedbackOnCoreServiceFutureListDynNextPrev() : super(UserFeedbackOnCore.staticNameCollection());
+  UserFeedbackOnCore build(final Map<String, dynamic> data) => UserFeedbackOnCore.fromMap(data);
+}
+
+
+
+class MainTableFeedbackServiceFutureList extends BaseServiceFutureList<MainTableFeedback> {
+  MainTableFeedbackServiceFutureList() : super(MainTableFeedback.staticNameCollection());
+  MainTableFeedback build(final Map<String, dynamic> data) => MainTableFeedback.fromMap(data);
+}
+
+class MainTableFeedbackServiceFutureOnceByHisID extends BaseServiceFutureOnceByHisID<MainTableFeedback> {
+  MainTableFeedbackServiceFutureOnceByHisID() : super(MainTableFeedback.staticNameCollection());
+  MainTableFeedback build(final Map<String, dynamic> data) => MainTableFeedback.fromMap(data);
+}
+
+// class MainTableFeedbackServiceFutureListByIdParent extends BaseServiceFutureListByIdParent<MainTableFeedback> {
+//   MainTableFeedbackServiceFutureListByIdParent() : super(MainTableFeedback.staticNameCollection());
+//   MainTableFeedback build(final Map<String, dynamic> data) => MainTableFeedback.fromMap(data);
+// }
+
+class MainTableFeedbackServiceFutureListDynSerch extends BaseServiceFutureListDynSerch<MainTableFeedback> {
+  MainTableFeedbackServiceFutureListDynSerch() : super(MainTableFeedback.staticNameCollection());
+  MainTableFeedback build(final Map<String, dynamic> data) => MainTableFeedback.fromMap(data);
+}
+//BaseServiceFutureListDynNextPrev
+class MainTableFeedbackServiceFutureListDynNextPrev extends BaseServiceFutureListDynNextPrev<MainTableFeedback> {
+  MainTableFeedbackServiceFutureListDynNextPrev() : super(MainTableFeedback.staticNameCollection());
+  MainTableFeedback build(final Map<String, dynamic> data) => MainTableFeedback.fromMap(data);
+}
 
 class UpdatelogtableServiceFutureList extends BaseServiceFutureList<Updatelogtable> {
   UpdatelogtableServiceFutureList() : super(Updatelogtable.staticNameCollection());

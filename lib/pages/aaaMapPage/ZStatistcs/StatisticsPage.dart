@@ -57,26 +57,31 @@ class CoreMainReportPage extends StatelessWidget {
                     ],
                   ),
                 ),
+              SizedBox(height: 20,),
               // الحالة النهائية
 
               // أزرار حالة الرفع
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  _buildStatusButton(context, 'expired',coreMainModel.Status_Show.toString()=='expired'?Colors.green: Colors.grey),
-                  _buildStatusButton(context, 'offline',coreMainModel.Status_Show.toString()=='offline'?Colors.green: Colors.grey),
+
+                  _buildStatusButton(context, 'expired',coreMainModel.Status_Show.toString()=='expired'?Colors.red: Colors.grey),
+                  _buildStatusButton(context, 'offline',coreMainModel.Status_Show.toString()=='offline'?Colors.yellowAccent: Colors.grey),
                   _buildStatusButton(context, 'online',coreMainModel.Status_Show.toString()=='online'?Colors.green: Colors.grey),
+                  Text('حالة العرض'),
                 ],
               ),
               const SizedBox(height: 16.0),
 
-              // أزرار حالة الرفع
+              // أزرار حالة الباك اوفس
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  _buildStatusButton(context, 'expired',coreMainModel.Status_Show.toString()=='expired'?Colors.green: Colors.grey),
-                  _buildStatusButton(context, 'offline',coreMainModel.Status_Show.toString()=='offline'?Colors.green: Colors.grey),
-                  _buildStatusButton(context, 'online',coreMainModel.Status_Show.toString()=='online'?Colors.green: Colors.grey),
+
+                  _buildStatusButton(context, 'reject',coreMainModel.ActionBackOffice.toString()=='reject'?Colors.red: Colors.grey),
+                  _buildStatusButton(context, 'pending',coreMainModel.ActionBackOffice.toString()=='pending'?Colors.orange: Colors.grey),
+                  _buildStatusButton(context, 'accept',coreMainModel.ActionBackOffice.toString()=='accept'?Colors.green: Colors.grey),
+                  Text('قرار المشرف'),
                 ],
               ),
 
@@ -84,13 +89,14 @@ class CoreMainReportPage extends StatelessWidget {
 
               // محتوى القرار
               Container(
+                width: MediaQuery.of(context).size.width,
                 padding: const EdgeInsets.all(12.0),
                 decoration: BoxDecoration(
                   border: Border.all(color: Colors.grey),
                   borderRadius: BorderRadius.circular(8.0),
                 ),
                 child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
                     const Text(
                       'محتوى القرار',
@@ -117,38 +123,40 @@ class CoreMainReportPage extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  _buildDateInfo(
-                      'مرفوع بتاريخ',
-                      coreMainModel.DateCreated != null
-                          ? _formatDate(coreMainModel.DateCreated!)
-                          : 'غير متوفر'),
+
                   _buildDateInfo(
                       'آخر تعديل بتاريخ',
                       coreMainModel.DateUpdate != null
                           ? _formatDate(coreMainModel.DateUpdate!)
                           : 'غير متوفر'),
+
+                  _buildDateInfo(
+                      'مرفوع بتاريخ',
+                      coreMainModel.DateCreated != null
+                          ? _formatDate(coreMainModel.DateCreated!)
+                          : 'غير متوفر'),
                 ],
               ),
               const SizedBox(height: 16.0),
 
-              // الإبلاغ عن المنشور
-              Container(
-                padding: const EdgeInsets.all(8.0),
-                decoration: BoxDecoration(
-                  color: Colors.green.shade200,
-                  borderRadius: BorderRadius.circular(8.0),
-                ),
-                child: const Center(
-                  child: Text(
-                    'لايوجد تبليغ على المنشور',
-                    style: TextStyle(
-                      color: Colors.green,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                ),
-              ),
-              const SizedBox(height: 16.0),
+              // // الإبلاغ عن المنشور
+              // Container(
+              //   padding: const EdgeInsets.all(8.0),
+              //   decoration: BoxDecoration(
+              //     color: Colors.green.shade200,
+              //     borderRadius: BorderRadius.circular(8.0),
+              //   ),
+              //   child: const Center(
+              //     child: Text(
+              //       'لايوجد تبليغ على المنشور',
+              //       style: TextStyle(
+              //         color: Colors.green,
+              //         fontWeight: FontWeight.bold,
+              //       ),
+              //     ),
+              //   ),
+              // ),
+              // const SizedBox(height: 16.0),
 
               // الإحصائيات
               Row(
@@ -178,14 +186,14 @@ class CoreMainReportPage extends StatelessWidget {
                 width: MediaQuery.of(context).size.width,
                 padding: const EdgeInsets.all(8.0),
                 decoration: BoxDecoration(
-                  color: _getStatusColor(coreMainModel.ActionBackOffice),
+                  color: _getStatusText(coreMainModel.ActionBackOffice,coreMainModel.Status_Show)==1?Colors.green:Colors.red ,//_getStatusColor(coreMainModel.ActionBackOffice),
                   borderRadius: BorderRadius.circular(8.0),
                 ),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Text(
-                      'الحالة النهائية (${_getStatusText(coreMainModel.ActionBackOffice)})',
+                      'الحالة النهائية (${_getStatusText(coreMainModel.ActionBackOffice,coreMainModel.Status_Show)==1?'معروض للجمهور':'غير معروض'})',
                       style: const TextStyle(color: Colors.black, fontSize: 16),
                     ),
                   ],
@@ -256,16 +264,29 @@ class CoreMainReportPage extends StatelessWidget {
   }
 
   // تنسيق الحالة النهائية
-  String _getStatusText(String? status) {
-    switch (status) {
+  int  _getStatusText(String? ActionBackOffice,String? Status_Show) {
+    switch (ActionBackOffice) {
       case 'accept':
-        return 'مقبول';
+        {
+          if(Status_Show!=null && Status_Show=='online')
+            return 1;
+          return 0;
+
+        }
       case 'reject':
-        return 'مرفوض';
+        {
+          return 0;
+
+        }
       case 'pending':
-        return 'قيد الانتظار';
+        {
+          if(Status_Show!=null && Status_Show=='online')
+            return 1;
+          return 0;
+
+        };
       default:
-        return 'غير معروف';
+        return 0;
     }
   }
 

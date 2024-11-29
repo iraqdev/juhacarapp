@@ -757,7 +757,7 @@ _showgovernoratesBottomSheet
                             }
 
                             List<SearchDynModel>? textExpr =  [];
-                              textExpr = filterProvider.otherExpr.toList();
+
                               SearchDynModel sdm =   addToTextExpr(
                                 nameF: CoreMainModel.GovernorateFN(),
                                 typeF: 'string',
@@ -774,7 +774,7 @@ _showgovernoratesBottomSheet
                               List<DeclareBasicField> listDeclareBasicField =[];
                               // listDeclareBasicField = filterProvider.listDeclareBasicField.toList();
                               listDeclareBasicField.add(new DeclareBasicField(typeProperty:CoreMainModel.GovernorateFN(),idProperty: governorates[index],titleProperty:  ' محافظة ' + '${governorates[index]}' ));
-                              filterProvider.setOtherExpr(0, textExpr,listDeclareBasicField);
+                              filterProvider.setOtherExpr(0,textExpr,listDeclareBasicField);
 
                               _searchCorBySubmit(context);
 

@@ -5,28 +5,20 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
-import 'package:juhacar/MyConfigFCM/secondScreen.dart';
-import 'package:juhacar/constants/global_variables.dart';
 
 import 'package:juhacar/main.dart';
 import 'package:juhacar/buildSqlLiteBuilder/JuhaDataBase.dart';
 import 'package:juhacar/model/juhacarModels/NotificationModel.dart';
 import 'package:juhacar/pages/aaaMapPage/message/toWhere.dart';
 import 'package:juhacar/provider/GSpecialLocalData_Provider.dart';
-import 'package:path_provider/path_provider.dart';
 import 'package:provider/provider.dart';
-
-//import timezone plugin
-import 'package:timezone/data/latest_all.dart' as timezone;
-import 'package:timezone/timezone.dart' as timezone;
-import 'package:toastification/toastification.dart';
 
 
 @pragma('vm:entry-point')
-void notificationTapBackground(NotificationResponse notificationResponse)  {
+void notificationTapBackground(NotificationResponse notificationResponse)   {
   print('notificationTapBackground api');
 
-
+  // await saveToSharedPreferences('lastNotification_main', jsonEncode(notificationResponse.payload));
 
 
 
@@ -74,25 +66,46 @@ class NotificationApi {
       });
     });
   }
+
+  // //in background RAHF fofa رهوفه
+  // اذا ضغطنا بالخلفية من خارج التطبيق
   static void _handleMessage(RemoteMessage event) {
-    // if (message.data['NotiID'] == 'NotiID') {
-    // MyApp.navigatorKey.currentState?.push(
-    //   MaterialPageRoute(
-    //     builder: (context) => SecondScreen(),
-    //   ),
-    // );
-    // }
-
     WidgetsBinding.instance.addPostFrameCallback((_) async {
-      // Future.delayed(Duration(milliseconds: 500), () {
       final currentContext = MyApp.navigatorKey.currentContext;
-
-      // final currentContext = navigatorObserver.currentContext;
 
       if(currentContext !=null){
         GSpecialLocalDataProvider gSpecialLocalDataProvider = Provider.of<GSpecialLocalDataProvider>(currentContext, listen: false);
         Map<String, dynamic> notiForReceiver =event.data['NotiForReceiver']!=null? jsonDecode(event.data['NotiForReceiver']):NotificationModel.staticToJsonID();
-
+        //   //new save noti to local
+        // try{
+        //   NotificationModel forSqlToSaveNewNotification = NotificationModel.fromMapID(event.data['NotiID']??'$id', notiForReceiver);
+        //   // forSqlToSaveNewNotification.id =uuid.v4().toString();
+        //   forSqlToSaveNewNotification.Index =id;
+        //   forSqlToSaveNewNotification.status ='new';
+        //   forSqlToSaveNewNotification.created_at =DateTime.now().toUtc();// forSqlToSaveNewNotification.created_at!.toIso8601String() : '';
+        //   forSqlToSaveNewNotification.seen_at=DateTime.now().toUtc();//!= null ? forSqlToSaveNewNotification.seen_at!.toIso8601String() : '';
+        //   forSqlToSaveNewNotification.expire_at=DateTime.now().toUtc().add(Duration(hours: 1));// != null ? forSqlToSaveNewNotification.expire_at!.toIso8601String() : '';
+        //
+        //   // تخزين الإشعار في SQLite باستخدام JuhaDataBase
+        //   JuhaDataBase.instance.create(forSqlToSaveNewNotification).then((onValue){
+        //     try{
+        //
+        //       GSpecialLocalDataProvider gSpecialLocalDataProvider = Provider.of<GSpecialLocalDataProvider>(currentContext, listen: false);
+        //       gSpecialLocalDataProvider.getLocalNotificationModel();
+        //     }catch(expReadAlNoti){
+        //       print(expReadAlNoti.toString());
+        //     }
+        //
+        //   }
+        //   );
+        //   //await logToFile("Notification stored successfully");
+        // } catch (exp, stackTrace) {
+        //   print("Error: $exp");
+        //   print("StackTrace: $stackTrace");
+        //   // logToFile("Error storing notification $id : $exp\n$stackTrace").then((ondod){});
+        // }
+        //
+        // //end save to lockal
         switch (notiForReceiver['ActionType']) {
           case 'like':
             {
@@ -120,48 +133,16 @@ class NotificationApi {
             {
               Navigator.of(currentContext).pushNamed('/notification-page');
               await gSpecialLocalDataProvider.updateLocalNotificationModelSetSeen(notiForReceiver['id']);
-              // if (notiForReceiver['ActionType'] == 'new') {
-              //   notification.status = 'seen';
-              //   notification.seen_at = DateTime.now().toUtc();
-              // }
-              //
-              // gSpecialLocalDataProvider.updateLocalNotificationModel(notification);
             }
 
         }
-//hwer
       }
-      // });
     });//WidgetsBinding
   }
 
-  //in forground
+  // //in forground
   static void  onDidReceiveLocalNotification(NotificationResponse notificationResponse) async {
-      // int id, String? title, String? body, String? payload
-    // display a dialog with the notification details, tap ok to go to another page
-    // logToFile("onDidReceiveLocalNotification ").then((ondod){});
-    // showDialog(
-    //   context: MyApp.navigatorKey.currentContext!,
-    //   builder: (BuildContext context) => CupertinoAlertDialog(
-    //     title: Text(notificationResponse.payload.toString()),
-    //     content: Text(notificationResponse.payload.toString()),
-    //     actions: [
-    //       CupertinoDialogAction(
-    //         isDefaultAction: true,
-    //         child: Text('Ok'),
-    //         onPressed: () async {
-    //           Navigator.of(context, rootNavigator: true).pop();
-    //           await Navigator.push(
-    //             context,
-    //             MaterialPageRoute(
-    //               builder: (context) => SecondScreen(),
-    //             ),
-    //           );
-    //         },
-    //       )
-    //     ],
-    //   ),
-    // );
+  //     // int id, String? title, String? body, String? payload
     WidgetsBinding.instance.addPostFrameCallback((_) async {
     final currentContext = MyApp.navigatorKey.currentContext;
 
@@ -199,18 +180,11 @@ class NotificationApi {
           {
             Navigator.of(currentContext).pushNamed('/notification-page');
             await gSpecialLocalDataProvider.updateLocalNotificationModelSetSeen(notiForReceiver['id']);
-            // if (notiForReceiver['ActionType'] == 'new') {
-            //   notification.status = 'seen';
-            //   notification.seen_at = DateTime.now().toUtc();
-            // }
-            //
-            // gSpecialLocalDataProvider.updateLocalNotificationModel(notification);
+
           }
 
       }
-//hwer
     }
-    // });
   });//WidgetsBinding
 
   }
@@ -251,47 +225,75 @@ class NotificationApi {
           platformChannelSpecifics,
           payload:message.data['NotiForReceiver']
       );
-    }
+      try {
+
+        // Decode the notification data
+        Map<String, dynamic> notiForReceiver = message.data['NotiForReceiver'] != null
+            ? jsonDecode(message.data['NotiForReceiver'])
+            : NotificationModel.staticToJsonID();
+
+        // Create NotificationModel object
+        NotificationModel forSqlToSaveNewNotification = NotificationModel.fromMapID(
+          message.data['NotiID']??'$id' , // Generate ID if not provided
+          notiForReceiver,
+        );
+
+        // Populate additional fields for the notification
+        forSqlToSaveNewNotification.Index = id++ ;
+        forSqlToSaveNewNotification.status = 'new';
+        forSqlToSaveNewNotification.created_at = DateTime.now().toUtc();
+        forSqlToSaveNewNotification.seen_at = DateTime.now().toUtc();
+        forSqlToSaveNewNotification.expire_at = DateTime.now().toUtc().add(const Duration(hours: 1));
 
 
-    try{
-      Map<String, dynamic> notiForReceiver =message.data['NotiForReceiver']!=null? jsonDecode(message.data['NotiForReceiver']):NotificationModel.staticToJsonID();
 
-      NotificationModel forSqlToSaveNewNotification = NotificationModel.fromMapID(message.data['NotiID']??'$id', notiForReceiver);
-      // forSqlToSaveNewNotification.id =uuid.v4().toString();
-      forSqlToSaveNewNotification.Index =id;
-      // forSqlToSaveNewNotification.sender_id ='';
-      // forSqlToSaveNewNotification.sender_name ='';
-      // forSqlToSaveNewNotification.sender_image ='';
-      // forSqlToSaveNewNotification.sender_type ='';
-      // forSqlToSaveNewNotification.title ='fb $fb';
-      // forSqlToSaveNewNotification.target_url ='';
-      forSqlToSaveNewNotification.status ='new';
-      forSqlToSaveNewNotification.created_at =DateTime.now().toUtc();// forSqlToSaveNewNotification.created_at!.toIso8601String() : '';
-      forSqlToSaveNewNotification.seen_at=DateTime.now().toUtc();//!= null ? forSqlToSaveNewNotification.seen_at!.toIso8601String() : '';
-      forSqlToSaveNewNotification.expire_at=DateTime.now().toUtc().add(Duration(hours: 1));// != null ? forSqlToSaveNewNotification.expire_at!.toIso8601String() : '';
-      // forSqlToSaveNewNotification.CoreOrAsk ='';
-      // forSqlToSaveNewNotification.idObject ='';
-      // forSqlToSaveNewNotification.mediaObject ='';
-      // forSqlToSaveNewNotification.typeMedia ='';
-      //
-      // forSqlToSaveNewNotification.titleObject ='';
-      // forSqlToSaveNewNotification.ActionType ='';
-      // تخزين الإشعار في SQLite باستخدام JuhaDataBase
-      JuhaDataBase.instance.create(forSqlToSaveNewNotification).then((onValue){
+        // Save the notification in SQLite
+        // await JuhaDataBase.instance.create(forSqlToSaveNewNotification);
+        // Save to SQLite
+        // List<BaseModel> models = [NotificationModel()];
+        // await JuhaDataBase.instance.database;
+        // await JuhaDataBase.instance.create(forSqlToSaveNewNotification);
+        final db = await JuhaDataBase.instance.database;
+          await db.insert(NotificationModel().nameCollection(), forSqlToSaveNewNotification.toLightJsonID());
+        print("Notification stored successfully in SQLite");
 
 
+      } catch (exp, stackTrace) {
+        // Handle errors gracefully
+        print("Error processing background notification: $exp");
+        print("StackTrace: $stackTrace");
       }
-      );
-      //await logToFile("Notification stored successfully");
-    } catch (exp, stackTrace) {
-      print("Error: $exp");
-      print("StackTrace: $stackTrace");
-      // logToFile("Error storing notification $id : $exp\n$stackTrace").then((ondod){});
-    }
-    if(fb==1){
-      // final notification = toastification.findToastificationItem('my_notification_id');
+    }else{
+      try{
+        Map<String, dynamic> notiForReceiver =message.data['NotiForReceiver']!=null? jsonDecode(message.data['NotiForReceiver']):NotificationModel.staticToJsonID();
 
+        NotificationModel forSqlToSaveNewNotification = NotificationModel.fromMapID(message.data['NotiID']??'$id', notiForReceiver);
+        // forSqlToSaveNewNotification.id =uuid.v4().toString();
+        forSqlToSaveNewNotification.Index =id;
+        forSqlToSaveNewNotification.status ='new';
+        forSqlToSaveNewNotification.created_at =DateTime.now().toUtc();// forSqlToSaveNewNotification.created_at!.toIso8601String() : '';
+        forSqlToSaveNewNotification.seen_at=DateTime.now().toUtc();//!= null ? forSqlToSaveNewNotification.seen_at!.toIso8601String() : '';
+        forSqlToSaveNewNotification.expire_at=DateTime.now().toUtc().add(Duration(hours: 1));// != null ? forSqlToSaveNewNotification.expire_at!.toIso8601String() : '';
+
+        // تخزين الإشعار في SQLite باستخدام JuhaDataBase
+        JuhaDataBase.instance.create(forSqlToSaveNewNotification).then((onValue){
+          try{
+            final currentContext = MyApp.navigatorKey.currentContext!;
+            GSpecialLocalDataProvider gSpecialLocalDataProvider = Provider.of<GSpecialLocalDataProvider>(currentContext, listen: false);
+            gSpecialLocalDataProvider.getLocalNotificationModel();
+          }catch(expReadAlNoti){
+            print(expReadAlNoti.toString());
+          }
+
+        }
+        );
+        //await logToFile("Notification stored successfully");
+      } catch (exp, stackTrace) {
+        print("Error: $exp");
+        print("StackTrace: $stackTrace");
+        // logToFile("Error storing notification $id : $exp\n$stackTrace").then((ondod){});
+      }
     }
+
   }
 }

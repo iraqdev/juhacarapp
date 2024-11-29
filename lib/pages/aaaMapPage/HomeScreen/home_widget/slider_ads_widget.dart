@@ -21,14 +21,19 @@ class _SliderWithAdsState extends State<SliderWithAds>
   mySliderAnimation() {
     _animation = Tween<double>(begin: 0.2, end: 1).animate(_animationController);
     _timer = Timer.periodic(const Duration(seconds: 3), (timer) async {
+      if (!mounted) {
+        timer.cancel(); // Cancel the timer if the widget is no longer mounted
+        return;
+      }
       if (mounted) { // Check if the widget is still mounted before calling the controller
         _animation = Tween<double>(begin: 0.2, end: 1).animate(_animationController);
         _animationController.forward();
         await Future.delayed(const Duration(seconds: 2));
 
+        if (!mounted) return;
         _animationController.animateBack(0.2, curve: Curves.decelerate);
         await Future.delayed(const Duration(milliseconds: 300));
-
+        if (!mounted) return;
         _carouselController.nextPage();
       }
     });

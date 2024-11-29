@@ -1,5 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:juhacar/MyToFromServer/MDbBasicInfo.dart';
 import 'package:juhacar/model/juhacarModels/CoreMainModel.dart';
+import 'package:juhacar/model/juhacarModels/MainTableFeedback.dart';
+import 'package:juhacar/model/juhacarModels/UserFeedbackOnCore.dart';
+import 'package:juhacar/provider/MyUsersApp_Provider.dart';
+import 'package:provider/provider.dart';
 
 class FeedBack extends StatefulWidget {
 
@@ -23,7 +28,25 @@ class _FeedBackState extends State<FeedBack> {
     "أخرى"
   ];
 
-  void sendReport() {
+  int  processIndex(int index) {
+    // Convert the number to a string
+    String indexString = index.toString();
+
+    // Get the length of the string
+    int length = indexString.length;
+
+    // Split the string into two halves
+    String secondHalf = indexString.substring(length ~/ 2);
+
+    // Convert the second half to an integer
+    int result = int.parse(secondHalf);
+
+    print(result); // Output the result
+    return result;
+  }
+  MDbBasicInfoFun basicInfo = new  MDbBasicInfoFun();
+  bool saveData = false;
+  Future<void> sendReport(BuildContext context) async {
     if (selectedReason == null && noteController.text.isEmpty) {
       // تحقق من أن المستخدم قام بتحديد سبب أو كتابة ملاحظة
       ScaffoldMessenger.of(context).showSnackBar(
@@ -35,29 +58,66 @@ class _FeedBackState extends State<FeedBack> {
       return;
     }
 
-    // إرسال البيانات
-    print("الإبلاغ عن المحتوى: ${widget.coreMainModel.Title.toString()}");
-    print("السبب: $selectedReason");
-    print("ملاحظة: ${noteController.text}");
-
-    // عرض رسالة تأكيد
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Directionality(
-            textDirection:TextDirection.rtl,
-            child: Text('تم إرسال الإبلاغ بنجاح')),
-        backgroundColor: Colors.green,
-      ),
-    );
-
-    // إعادة تعيين الحقول
     setState(() {
-      selectedReason = null;
-      noteController.clear();
+      saveData=true;
     });
+              // إرسال البيانات
+            try{
+              print("الإبلاغ عن المحتوى: ${widget.coreMainModel.Title.toString()}");
+              print("السبب: $selectedReason");
+              print("ملاحظة: ${noteController.text}");
 
-    // غلق الصفحة بعد الإبلاغ
-    Navigator.pop(context);
+              MainTableFeedback mainTableFeedback = new MainTableFeedback.fromMap(MainTableFeedback.staticToJsonID());
+
+              mainTableFeedback.ID_Core_Feeded = widget.coreMainModel.id;
+              mainTableFeedback.Index =  widget.coreMainModel.Index;
+              mainTableFeedback.TotalFeedbackCount =0;
+
+              UserFeedbackOnCore userFeedbackOnCore = new UserFeedbackOnCore.fromMap(UserFeedbackOnCore.staticToJsonID());
+
+              userFeedbackOnCore.ID_Core_Feeded = widget.coreMainModel.id;
+              userFeedbackOnCore.Index = processIndex(widget.coreMainModel.Index!);
+              userFeedbackOnCore.DateFeedback = DateTime.now();
+              userFeedbackOnCore.FeedbackText = widget.coreMainModel.id;
+
+
+
+              await basicInfo.addAnyDocForFeadBackFun(MainTableFeedback.staticNameCollection(),mainTableFeedback.toJsonID(),myUsersApp_Provider.userApp.token.toString(),[],context);
+              await basicInfo.addAnyDocFun(UserFeedbackOnCore.staticNameCollection(),userFeedbackOnCore.toJsonID(),myUsersApp_Provider.userApp.token.toString(),[],context,2);
+              // عرض رسالة تأكيد
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(
+                  content: Directionality(
+                      textDirection:TextDirection.rtl,
+                      child: Text('تم إرسال الإبلاغ بنجاح')),
+                  backgroundColor: Colors.green,
+                ),
+              );
+
+              // إعادة تعيين الحقول
+              setState(() {
+                selectedReason = null;
+                noteController.clear();
+              });
+
+
+            }catch(exp){
+
+            }finally
+            {
+              setState(() {
+                saveData=false;
+              });
+              // غلق الصفحة بعد الإبلاغ
+              Navigator.pop(context);
+            }
+  }
+
+  late MyUsersApp_Provider myUsersApp_Provider;
+  @override
+  void initState() {
+    super.initState();
+    myUsersApp_Provider = Provider.of<MyUsersApp_Provider>(context, listen: false);
   }
 
   @override
@@ -111,11 +171,15 @@ class _FeedBackState extends State<FeedBack> {
                 children: [
                   Expanded(
                     child: ElevatedButton(
-                      onPressed: sendReport,
+                      onPressed:()=> sendReport(context),
                       style: ElevatedButton.styleFrom(
                         padding: EdgeInsets.symmetric(vertical: 12), // Adjust vertical padding
                       ),
-                      child: Text(
+                      child:
+                      saveData==true?
+                          SizedBox(width: 50,child: CircularProgressIndicator(),)
+                      :
+                      Text(
                         'إرسال',
                         style: TextStyle(fontSize: 18),
                       ),

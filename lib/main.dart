@@ -60,6 +60,7 @@ import 'package:juhacar/ramiwork/provider/plan/plan_provider.dart';
 import 'package:juhacar/provider/fillter_provider.dart';
 import 'package:juhacar/provider/search_provider.dart';
 import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:toastification/toastification.dart';
 import 'package:uuid/uuid.dart';
 import 'SocketServices/socket.dart';
@@ -85,14 +86,101 @@ import 'provider/GlobalKeyStatusForm_Provider.dart';
 import 'package:intl/date_symbol_data_local.dart';
 
 var uuid = Uuid();
-int id=100;
-
+int idNoti=100;
+Future<void> saveIntToSharedPreferences(String key, int value) async {
+  SharedPreferences prefs = await SharedPreferences.getInstance();
+  await prefs.setInt(key, value); // Save the int value
+  print("Saved $key: $value to SharedPreferences");
+}
+Future<int?> readIntFromSharedPreferences(String key) async {
+  SharedPreferences prefs = await SharedPreferences.getInstance();
+  int? value = prefs.getInt(key); // Retrieve the int value
+  print("Read $key: $value from SharedPreferences");
+  return value; // Return the value (it can be null if the key does not exist)
+}
 Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
 
-  // await logToFile("Background notification: ${message.messageId}");
+  // try {
+  //   await saveToSharedPreferences('lastNotification_main', jsonEncode(message.data));
+  //   // Decode the notification data
+  //   Map<String, dynamic> notiForReceiver = message.data['NotiForReceiver'] != null
+  //       ? jsonDecode(message.data['NotiForReceiver'])
+  //       : NotificationModel.staticToJsonID();
+  //
+  //   // Create NotificationModel object
+  //   NotificationModel forSqlToSaveNewNotification = NotificationModel.fromMapID(
+  //     message.data['NotiID'] , // Generate ID if not provided
+  //     notiForReceiver,
+  //   );
+  //
+  //   // Populate additional fields for the notification
+  //   forSqlToSaveNewNotification.Index =7;//id++ ;
+  //   forSqlToSaveNewNotification.status = 'new';
+  //   forSqlToSaveNewNotification.created_at = DateTime.now().toUtc();
+  //   forSqlToSaveNewNotification.seen_at = DateTime.now().toUtc();
+  //   forSqlToSaveNewNotification.expire_at = DateTime.now().toUtc().add(const Duration(hours: 1));
+  //
+  //
+  //
+  //   // Save the notification in SQLite
+  //   // await JuhaDataBase.instance.create(forSqlToSaveNewNotification);
+  //   // Save to SQLite
+  //   // List<BaseModel> models = [NotificationModel()];
+  //   // await JuhaDataBase.instance.database;
+  //   // await JuhaDataBase.instance.create(forSqlToSaveNewNotification);
+  //   final db = await JuhaDataBase.instance.database;
+  //   final id = await db.insert(NotificationModel().nameCollection(), forSqlToSaveNewNotification.toLightJsonID());
+  //   print("Notification stored successfully in SQLite");
+  //
+  //   // Optionally show a local notification
+  //   await NotificationApi.pushNotification(id, message, 2);
+  //
+  // } catch (exp, stackTrace) {
+  //   // Handle errors gracefully
+  //   print("Error processing background notification: $exp");
+  //   print("StackTrace: $stackTrace");
+  // }
+
+
+  //
+  // // save to local
+  // try{
+  //   final currentContext = MyApp.navigatorKey.currentContext!;
+  //
+  //   // if(currentContext !=null){
+  //
+  //
+  //   GSpecialLocalDataProvider gSpecialLocalDataProvider = Provider.of<GSpecialLocalDataProvider>(currentContext, listen: false);
+  //   Map<String, dynamic> notiForReceiver =message.data['NotiForReceiver']!=null? jsonDecode(message.data['NotiForReceiver']):NotificationModel.staticToJsonID();
+  //   //new save noti to local
+  //
+  //     NotificationModel forSqlToSaveNewNotification = NotificationModel.fromMapID(message.data['NotiID']??'$id', notiForReceiver);
+  //     // forSqlToSaveNewNotification.id =uuid.v4().toString();
+  //     forSqlToSaveNewNotification.Index =id;
+  //     forSqlToSaveNewNotification.status ='new';
+  //     forSqlToSaveNewNotification.created_at =DateTime.now().toUtc();// forSqlToSaveNewNotification.created_at!.toIso8601String() : '';
+  //     forSqlToSaveNewNotification.seen_at=DateTime.now().toUtc();//!= null ? forSqlToSaveNewNotification.seen_at!.toIso8601String() : '';
+  //     forSqlToSaveNewNotification.expire_at=DateTime.now().toUtc().add(Duration(hours: 1));// != null ? forSqlToSaveNewNotification.expire_at!.toIso8601String() : '';
+  //
+  //             // تخزين الإشعار في SQLite باستخدام JuhaDataBase
+  //             JuhaDataBase.instance.create(forSqlToSaveNewNotification).then((onValue){
+  //
+  //
+  //             }
+  //             );
+  //     //await logToFile("Notification stored successfully");
+  //
+  //
+  //       }catch(exp, stackTrace) {
+  //         print("Error: $exp");
+  //         print("StackTrace: $stackTrace");
+  //         // logToFile("Error storing notification $id : $exp\n$stackTrace").then((ondod){});
+  //       }
+  //     //end save to local
   try {
-    id++;
-    await NotificationApi.pushNotification(id, message,2);
+    idNoti++;
+    await NotificationApi.pushNotification(idNoti, message,2);
+    await saveIntToSharedPreferences('idNoti', idNoti);
     // await logToFile("Notification stored successfully");
   } catch (e) {
     // await logToFile("Error: $e");
@@ -119,6 +207,13 @@ void main() async {
     }
     NotificationApi.init();
     FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
+    // Read from SharedPreferences
+    // Read the int value
+    int? userIdNoti = await readIntFromSharedPreferences('idNoti');
+    if(userIdNoti!=null){
+      idNoti = userIdNoti++;
+    }
+
   }
   runApp(MyApp());
 }
@@ -151,10 +246,12 @@ class _MyAppState extends State<MyApp>   with WidgetsBindingObserver{
       //new handling message from noti and set in sqllite local
       try{
         Map<String, dynamic> notiForInsertToSQL =event.data['NotiForReceiver']!=null? jsonDecode(event.data['NotiForReceiver']):NotificationModel.staticToJsonID();
-        print(notiForInsertToSQL['ActionType']);
+        // print(notiForInsertToSQL['ActionType']);
 
 
-        if(notiForInsertToSQL['ActionType']=='message'){
+        //تثبيت اخر سؤال في المراسلة
+        //|| notiForInsertToSQL['ActionType']=='ask'
+        if(notiForInsertToSQL['ActionType']=='message' || notiForInsertToSQL['ActionType']=='ask'){
           Map<String, dynamic> msgForInsertToSQL =event.data['DataOpj']!=null? jsonDecode(event.data['DataOpj']):ConvMessageModel.staticToJsonID();
           print(msgForInsertToSQL);
 
@@ -178,24 +275,6 @@ class _MyAppState extends State<MyApp>   with WidgetsBindingObserver{
             print('errorCon   message: $errorCon');
             // You might want to display an error message to the user or log the error
           });
-          // gSpecialLocalDataProvider.replaceMessageIfCoreAndConversationMatch(msj).then((_) {
-          //   // Refresh the list in the provider after successful insertion
-          //
-          // })
-          //     .catchError((error) {
-          //   // Handle potential database insertion errors
-          //   print('Error inserting message: $error');
-          //   // You might want to display an error message to the user or log the error
-          // });
-          // if( gCoreMainProvider.listConvMessageModel.length>0){
-          //   gSpecialLocalDataProvider.replaceMessageIfCoreAndConversationMatch(gCoreMainProvider.listConvMessageModel[0]).then((_) {
-          //     print('insert to light');
-          //   }).catchError((error) {
-          //     // Handle potential database insertion errors
-          //     print('Error inserting message: $error');
-          //     // You might want to display an error message to the user or log the error
-          //   });
-          // }
         }
       }catch(expInser){
 
@@ -203,9 +282,9 @@ class _MyAppState extends State<MyApp>   with WidgetsBindingObserver{
 
 
       //end handling to SQLlite
-      id++;
-      await NotificationApi.pushNotification(id,event,1);
-
+      idNoti++;
+      await NotificationApi.pushNotification(idNoti,event,1);
+      await saveIntToSharedPreferences('idNoti', idNoti);
 
           WidgetsBinding.instance.addPostFrameCallback((_) async {
             // Future.delayed(Duration(milliseconds: 500), () {
@@ -255,33 +334,33 @@ class _MyAppState extends State<MyApp>   with WidgetsBindingObserver{
                           {
                             print('currentContext.widget.runtimeType: ${currentContext.widget.runtimeType}');
 
-                            if (currentContext.widget.runtimeType != MainHomeScreen) {
-                              Navigator.pushNamedAndRemoveUntil(
-                                currentContext,
-                                '/home',
-                                    (Route<dynamic> route) => false,
-                              );
-                            } else {
-                              print('You are already on the home screen.');
-                            }
+                            // if (currentContext.widget.runtimeType != MainHomeScreen) {
+                            //   Navigator.pushNamedAndRemoveUntil(
+                            //     currentContext,
+                            //     '/home',
+                            //         (Route<dynamic> route) => false,
+                            //   );
+                            // } else {
+                            //   print('You are already on the home screen.');
+                            // }
                             String  CoreId =notiForReceiver['idObject']??'';
                             ToWhereListOrRoomFromIneerOurOuter(CoreId,notiForReceiver['titleObject']);
                             break;
                           }
                         case 'ask':
                           {
-                            // Instead of Navigator.popUntil, use pushNamedAndRemoveUntil
-                            if (ModalRoute.of(currentContext)?.settings.name != '/home') {
-                              Navigator.pushNamedAndRemoveUntil(
-                                currentContext,
-                                '/home',
-                                    (Route<dynamic> route) => false, // قم بإزالة كل المسارات حتى الصفحة الرئيسية
-                              );
-                            } else {
-                              print("أنت بالفعل في الصفحة الرئيسية، لا حاجة للتوجيه.");
-                            }
+                            // // Instead of Navigator.popUntil, use pushNamedAndRemoveUntil
+                            // if (ModalRoute.of(currentContext)?.settings.name != '/home') {
+                            //   Navigator.pushNamedAndRemoveUntil(
+                            //     currentContext,
+                            //     '/home',
+                            //         (Route<dynamic> route) => false, // قم بإزالة كل المسارات حتى الصفحة الرئيسية
+                            //   );
+                            // } else {
+                            //   print("أنت بالفعل في الصفحة الرئيسية، لا حاجة للتوجيه.");
+                            // }
                             String  CoreId =notiForReceiver['idObject']??'';
-                            ToWhereListOrRoomFromIneerOurOuter(CoreId);
+                            ToWhereListOrRoomFromIneerOurOuter(CoreId,notiForReceiver['titleObject']);
                             break;
                           }
                         default:
@@ -301,8 +380,8 @@ class _MyAppState extends State<MyApp>   with WidgetsBindingObserver{
                 );
               }
 
-
-
+// final currentContext = MyApp.navigatorKey.currentContext;
+// GSpecialLocalDataProvider gSpecialLocalDataProvider = Provider.of<GSpecialLocalDataProvider>(currentContext, listen: false);
                 gSpecialLocalDataProvider.getLocalNotificationModel();
 
 //hwer
@@ -362,6 +441,7 @@ class _MyAppState extends State<MyApp>   with WidgetsBindingObserver{
 
             GSpecialLocalDataProvider gSpecialLocalDataProvider = Provider.of<GSpecialLocalDataProvider>(currentContext, listen: false);
             gSpecialLocalDataProvider.getLocalNotificationModel();
+
           }
         });
         print('try clear');

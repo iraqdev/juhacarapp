@@ -120,6 +120,11 @@ class FilterProvider extends ChangeNotifier {
     _otherExpr.addAll(otherExprP);
     notifyListeners();
   }
+  // setDeclareBasicField( List<SearchDynModel> otherExprP){
+  //
+  //   _otherExpr.addAll(otherExprP);
+  //   notifyListeners();
+  // }
   removeByObject(dynamic objRem){
     if (objRem is String) {
       _words.remove(objRem);

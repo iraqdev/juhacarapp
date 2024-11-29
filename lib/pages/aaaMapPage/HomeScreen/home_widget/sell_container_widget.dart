@@ -210,7 +210,10 @@ class SellCar extends StatelessWidget {
                               fit: BoxFit.cover),
                           borderRadius: BorderRadius.circular(15)),
                       child:   Text(
-                        lCoreMainModel[index].ShowPrice==true? lCoreMainModel[index].PriceVal.toString():'السعر خاص',
+                        lCoreMainModel[index].PriceVal != null && lCoreMainModel[index].PriceVal!>0?
+                        lCoreMainModel[index].ShowPrice.toString() == 'private' ? 'السعر خاص' : '${lCoreMainModel[index].PriceVal != null ?lCoreMainModel[index].PriceVal!>0? lCoreMainModel[index].PriceVal!.toInt().toString():'':''}'+' '+'${lCoreMainModel[index].currencyType.toString()}'
+                            :
+                        'السعر خاص',
                         textDirection: TextDirection.rtl,
                         style: TextStyle(color: Colors.white),
                       ),

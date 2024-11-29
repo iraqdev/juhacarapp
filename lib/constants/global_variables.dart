@@ -14,6 +14,8 @@ String tokenIsValid= '${Environment.apiUrl}/tokenIsValid';
 String UserDataRoute = '${Environment.apiUrl}/';
 String delete_MyAccount='${Environment.apiUrl}/api/delete-myaccount';
 
+
+
 //imageload
 String imageload = '${Environment.apiUrl}/uploads/';
 
@@ -76,6 +78,8 @@ String deleteOnceImage='${Environment.apiUrl}/generic/delete-once-image';
 String deleteListImageInList='${Environment.apiUrl}/generic/delete-list-image-in-list';
 
 String MobiSender='${Environment.apiUrl}/mobiSend/sendmsg';
+//String sendOTPtoDeleteUser ='${Environment.apiUrl}/api/sendoptdeleteUser';
+
 
 class GlobalVariables {
   // COLORS

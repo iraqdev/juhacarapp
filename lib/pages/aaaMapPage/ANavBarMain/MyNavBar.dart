@@ -36,7 +36,8 @@ class _MyNavBarState extends State<MyNavBar> {
     double screenHeight = MediaQuery.of(context).size.height;
     double screenWidth = MediaQuery.of(context).size.width;
     double navBarHeight = screenHeight * 0.1; // 12% of the screen height
-    double iconSize = screenWidth * 0.08; // Icon size as a percentage of screen width
+    //Responsive.isMobile(context)? fontSize:fontSize-8,
+    double iconSize =Responsive.isMobile(context)? screenWidth * 0.08:(screenWidth * 0.08)-10; // Icon size as a percentage of screen width
     double fontSize = screenWidth * 0.030; // Font size as a percentage of screen width
     double sidePadding = screenWidth * 0.04; // 5% of the screen width
     double bottomPadding = screenHeight * 0.02; // 2.5% of the screen height

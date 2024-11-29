@@ -291,7 +291,7 @@ class AskJuhaFloatButton extends StatelessWidget {
               textAlign: TextAlign.center,
               style: TextStyle(
                 color: Color(0xFFFF4343),
-                fontSize: fontSize,
+                fontSize:Responsive.isMobile(context)? fontSize:fontSize-8,
                 fontFamily: 'Cairo',
                 fontWeight: FontWeight.w700,
                 height: 1.12,

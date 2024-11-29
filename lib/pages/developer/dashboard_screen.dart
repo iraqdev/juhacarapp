@@ -2,6 +2,7 @@
 
 import 'package:juhacar/model/otherClass/OtherRoleJuhacarModel.dart';
 import 'package:juhacar/pages/developer/ActivitiesModelDir/MainWorkStageActivitiesModelPage.dart';
+import 'package:juhacar/pages/developer/BackOfficeDir/ZFullSearchForFeedBackDir/FullSearchForFeedBackPage.dart';
 import 'package:juhacar/pages/developer/CateguraiesModelDir/MainWorkStageCateguraiesModelPage.dart';
 import 'package:juhacar/pages/developer/DepartmentModelDir/MainWorkStageDepartmentModelPage.dart';
 import 'package:juhacar/pages/developer/HierarchyProView/MainHierarchyProView.dart';
@@ -41,7 +42,9 @@ class DashboardScreen extends StatelessWidget {
     var otherRoleJuhacar = userProvider.userApp.otherRoleJuhacar;
 
     switch (ind) {
-
+      case 4: if (hasRole('developer', otherRoleJuhacar) || hasRole('BackOffice', otherRoleJuhacar) || hasRole('FeedBack', otherRoleJuhacar)) {
+        return FullSearchForFeedBackPage();
+      }
     case 10: if (hasRole('developer', otherRoleJuhacar) || hasRole('BackOffice', otherRoleJuhacar) || hasRole('DashBord', otherRoleJuhacar)) {
       return dashbordStage();
     }

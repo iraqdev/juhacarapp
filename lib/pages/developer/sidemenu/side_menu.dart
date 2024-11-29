@@ -31,7 +31,20 @@ class SideMenu extends StatelessWidget {
               textDirection: TextDirection.rtl,
               child: ListView(
                 children: [
-
+                  DrawerListTile(
+                    title: "الابلاغات",
+                    iconmenu: Icons.code,
+                    imgButtonUrl: ImageLinksConstant.mailboxIcon,
+                    imgButtonUrlInActive: "assets/banks/settingdrawInActive.png",
+                    indexMenu: 4,
+                    press: () {
+                      providerIndexMainMenu.setIndexMenu(4);
+                      if (Responsive.isMobile(context)) {
+                        context.read<MenuProController>().closeMenu();
+                      }
+                      print('menu_setting');
+                    },
+                  ),
 
                   ExpansionTile(
                     shape: RoundedRectangleBorder(

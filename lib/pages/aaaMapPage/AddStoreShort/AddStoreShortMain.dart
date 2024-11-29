@@ -2,13 +2,10 @@
 
  import 'package:flutter/material.dart';
  import 'package:flutter_svg/flutter_svg.dart';
- import 'package:juhacar/FunServices/CentralGetCOREWithTypeFilter.dart';
- import 'package:juhacar/SocketServices/socket.dart';
  import 'package:juhacar/model/generateMOd/AnyListModel.dart';
  import 'package:juhacar/model/juhacarModels/ATitlePropertyForAllAppModel.dart';
  import 'package:juhacar/model/juhacarModels/AValuePropertyForAllAppModel.dart';
  import 'package:juhacar/model/juhacarModels/CoreDetailesModel.dart';
- import 'package:juhacar/model/juhacarModels/NotificationModel.dart';
  import 'package:juhacar/model/juhacarModels/SettingSchemaDetailsModel.dart';
  import 'package:juhacar/model/juhacarModels/SettingSchemaModel.dart';
  import 'package:juhacar/model/juhacarModels/StoresModel.dart';
@@ -28,7 +25,6 @@ import 'package:juhacar/model/userapp.dart';
  import 'package:juhacar/provider/GeneralProvider_provider.dart';
  import 'package:juhacar/provider/GlobalKeyStatusForm_Provider.dart';
  import 'package:juhacar/provider/MyUsersApp_Provider.dart';
- import 'package:juhacar/pages/MainPermision/requestPermission.dart';
  import 'package:juhacar/widgets/builderSchemaDetailesForm/MultiChoose.dart';
  import 'package:juhacar/widgets/builderSchemaDetailesForm/SingleChoose.dart';
  import 'package:juhacar/widgets/builderSchemaDetailesForm/bottomsheetFromAnyWhere.dart';

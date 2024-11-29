@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:juhacar/FunServices/CentralGetCOREWithTypeFilter.dart';
+import 'package:juhacar/PermissionHelper/PermissionScreen.dart';
+import 'package:juhacar/PermissionHelper/permission_helper.dart';
 import 'package:juhacar/SocketServices/socket.dart';
 import 'package:juhacar/model/generateMOd/AnyListModel.dart';
 import 'package:juhacar/model/juhacarModels/ATitlePropertyForAllAppModel.dart';
@@ -25,7 +27,6 @@ import 'package:juhacar/provider/GSpecialLocalData_Provider.dart';
 import 'package:juhacar/provider/GeneralProvider_provider.dart';
 import 'package:juhacar/provider/GlobalKeyStatusForm_Provider.dart';
 import 'package:juhacar/provider/MyUsersApp_Provider.dart';
-import 'package:juhacar/pages/MainPermision/requestPermission.dart';
 import 'package:juhacar/widgets/builderSchemaDetailesForm/MultiChoose.dart';
 import 'package:juhacar/widgets/builderSchemaDetailesForm/SingleChoose.dart';
 import 'package:juhacar/widgets/builderSchemaDetailesForm/bottomsheetFromAnyWhere.dart';
@@ -986,9 +987,20 @@ bool checkStatusElement(){
                 if(coreMainModelFromData.ListMedia!.where((element) => element.ViewerType=='Video').toList().length==0){
                   String? source = await showImageSourceDialog(context);
                   if (source != null) {
-                    // Call MypickImage with the user's source choice
-                    await MypickImage(context, 'Video', 'Video', source);
+                    bool granted =source == 'gallery'? await PermissionHelper.requestPhotosPermission(): await PermissionHelper.requestMediaPermissions();
+                    if(granted){
+                      // Call MypickImage with the user's source choice
+                      await MypickImage(context, 'Video', 'Video', source);
+
+
+                    }else{
+                      Navigator.of(context).push(MaterialPageRoute(builder: (context)=>  PermissionAndroidPage()));
+                    }
                   }
+
+
+
+
                 }
                 // MypickImage(context,'Video','Video');
               },child: AddVideoButtons(lengthType: coreMainModelFromData.ListMedia!.where((element) => element.ViewerType=='Video').toList().length,)),
@@ -996,9 +1008,20 @@ bool checkStatusElement(){
                 if(coreMainModelFromData.ListMedia!.where((element) => element.ViewerType=='Image').toList().length<5){
                   String? source = await showImageSourceDialog(context);
                   if (source != null) {
-                    // Call MypickImage with the user's source choice
-                    await MypickImage(context, 'Image', 'Image', source);
+                    bool granted =source == 'gallery'? await PermissionHelper.requestPhotosPermission(): await PermissionHelper.requestMediaPermissions();
+                    if(granted){
+                      // Call MypickImage with the user's source choice
+                      await MypickImage(context, 'Image', 'Image', source);
+
+
+                    }else{
+                      Navigator.of(context).push(MaterialPageRoute(builder: (context)=>  PermissionAndroidPage()));
+                    }
                   }
+
+
+
+
                 }
                 // MypickImage(context,'Image','Image');
               },child: AddImageButtons(lengthType: coreMainModelFromData.ListMedia!.where((element) => element.ViewerType=='Image').toList().length,)),
@@ -1029,7 +1052,7 @@ bool checkStatusElement(){
       loaderTest = 1;
     });
 
-    await checkPermissions(context);  // Ensure permissions are checked
+    // await checkPermissions(context);  // Ensure permissions are checked
 
     XFile? pickedFile;
     List<XFile>? pickedFiles;

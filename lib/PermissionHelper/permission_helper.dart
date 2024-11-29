@@ -1,17 +1,9 @@
 import 'dart:io';
+import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 class PermissionHelper {
-
-  // /// Notify the app that permissions might have changed
-  // static void notifyPermissionChanges(BuildContext context) {
-  //   WidgetsBinding.instance.addPostFrameCallback((_) {
-  //     Navigator.of(context).maybePop(); // Close the settings screen
-  //   });
-  // }
-  //
-  // ///End the app that permissions might have changed
 
 
 
@@ -21,20 +13,7 @@ class PermissionHelper {
     return false;
   }
 
-  // /// Open app settings with a notification callback
-  // static Future<void> openAppSettingsWithCallback(BuildContext context) async {
-  //   await openAppSettings();
-  //   notifyPermissionChanges(context);
-  // }
 
-  // /// Check notification permission
-  // static Future<bool> checkNotificationPermission() async {
-  //   if (Platform.isAndroid || Platform.isIOS) {
-  //     var status = await Permission.notification.status;
-  //     return status.isGranted;
-  //   }
-  //   return false;
-  // }
 
   /// Request notification permission
   static Future<bool> requestNotificationPermission() async {
@@ -108,57 +87,101 @@ class PermissionHelper {
     return false;
   }
 
+  // /// Check Photos and Videos permission
+  // static Future<bool> checkPhotosPermission() async {
+  //   // Permission.storage,
+  //   // Permission.manageExternalStorage,
+  //   if (Platform.isAndroid) {
+  //     // Handle Android 13+ (READ_MEDIA_IMAGES/READ_MEDIA_VIDEO)
+  //     if (await Permission.photos.status.isGranted &&
+  //         await Permission.mediaLibrary.status.isGranted &&
+  //         (await Permission.videos.status.isGranted)) {
+  //       return true;
+  //     }
+  //   } else if (Platform.isIOS) {
+  //     var status = await Permission.photos.status;
+  //     if (status.isGranted || status.isLimited) {
+  //       return true;
+  //     }
+  //   }
+  //   return false;
+  // }
+  /// Helper function to determine the Android version as an integer
+  static  Future<int> _getAndroidVersion() async {
+    int sdkInt=0;
+    final deviceInfo = DeviceInfoPlugin();
+
+    if (Platform.isAndroid) {
+      AndroidDeviceInfo androidInfo = await deviceInfo.androidInfo;
+      sdkInt= androidInfo.version.sdkInt; // Get API level
+       // Android 13+
+    }
+    print('_getAndroidVersion');
+    print(sdkInt);
+    return sdkInt; // Not Android
+  }
+
   /// Check Photos and Videos permission
   static Future<bool> checkPhotosPermission() async {
     if (Platform.isAndroid) {
-      // Handle Android 13+ (READ_MEDIA_IMAGES/READ_MEDIA_VIDEO)
-      if (await Permission.photos.status.isGranted &&
-          await Permission.mediaLibrary.status.isGranted &&
-          (await Permission.videos.status.isGranted)) {
-        return true;
+      int androidVersion = await _getAndroidVersion();
+
+      print('androidVersion');
+      print(androidVersion);
+      // Android 13+ (API 33 and above)
+      if (androidVersion >= 33) {
+        bool photosGranted = await Permission.photos.isGranted ||
+            (await Permission.photos.request()).isGranted;
+        bool videosGranted = await Permission.videos.isGranted ||
+            (await Permission.videos.request()).isGranted;
+
+        if (photosGranted && videosGranted) {
+          return true;
+        }
       }
-    } else if (Platform.isIOS) {
+
+      // Android 10-12 (API 29-32) - Scoped Storage
+      if (androidVersion >= 29 && androidVersion < 33) {
+        bool storageGranted = await Permission.storage.isGranted ||
+            (await Permission.storage.request()).isGranted;
+
+        if (storageGranted) {
+          return true;
+        }
+      }
+
+      // Android <10 (API 28 and below)
+      if (androidVersion < 29) {
+        bool readStorageGranted = await Permission.storage.isGranted ||
+            (await Permission.storage.request()).isGranted;
+
+        if (readStorageGranted) {
+          return true;
+        }
+      }
+    } else  if (Platform.isIOS) {
+      // Handle iOS photos permission
       var status = await Permission.photos.status;
       if (status.isGranted || status.isLimited) {
         return true;
+      } else if ((await Permission.photos.request()).isGranted) {
+        return true;
       }
     }
+
+    // Permission not granted
     return false;
   }
-
   /// Request Photos and Videos permission
+
+
   static Future<bool> requestPhotosPermission() async {
     if (Platform.isAndroid) {
       // Request necessary permissions individually
-      var statuses = await [
-        // Permission.manageExternalStorage,
-        Permission.mediaLibrary,
-
-          // Permission.storage,
-          // Permission.manageExternalStorage,
-          Permission.photos,
-          Permission.videos,
-
-      ].request();
-
-      // Check each permission status
-      if (
-          statuses[Permission.mediaLibrary]!.isDenied ||
-          statuses[Permission.photos]!.isDenied ||
-          statuses[Permission.videos]!.isDenied
-
-      ) {
-        // Some permissions are denied. Handle accordingly (e.g., show a message or open app settings)
-        if (
-            statuses[Permission.mediaLibrary]!.isPermanentlyDenied ||
-            statuses[Permission.photos]!.isPermanentlyDenied ||
-            statuses[Permission.videos]!.isPermanentlyDenied
-
-        ) {
+      var statuses = await  checkPhotosPermission();
+      if(!statuses)
           openAppSettings();
-        }
-        return false;
-      }
+
 
       return true;
 
@@ -179,6 +202,54 @@ class PermissionHelper {
 
     return false;
   }
+  // static Future<bool> requestPhotosPermission() async {
+  //   if (Platform.isAndroid) {
+  //     // Request necessary permissions individually
+  //     var statuses = await [
+  //       // Permission.storage,
+  //       // Permission.manageExternalStorage,
+  //       Permission.mediaLibrary,
+  //         Permission.photos,
+  //         Permission.videos,
+  //     ].request();
+  //     // Check each permission status
+  //     if (
+  //         statuses[Permission.mediaLibrary]!.isDenied ||
+  //         statuses[Permission.photos]!.isDenied ||
+  //         statuses[Permission.videos]!.isDenied
+  //
+  //     ) {
+  //       // Some permissions are denied. Handle accordingly (e.g., show a message or open app settings)
+  //       if (
+  //           statuses[Permission.mediaLibrary]!.isPermanentlyDenied ||
+  //           statuses[Permission.photos]!.isPermanentlyDenied ||
+  //           statuses[Permission.videos]!.isPermanentlyDenied
+  //
+  //       ) {
+  //         openAppSettings();
+  //       }
+  //       return false;
+  //     }
+  //
+  //     return true;
+  //
+  //
+  //   } else if (Platform.isIOS) {
+  //     // Request permissions for iOS
+  //     var status = await Permission.photos.request();
+  //
+  //     if (status.isGranted || status.isLimited) {
+  //       return true;
+  //     }
+  //
+  //     // Handle permanently denied permissions for iOS
+  //     if (status.isPermanentlyDenied) {
+  //       openAppSettings();
+  //     }
+  //   }
+  //
+  //   return false;
+  // }
 
 
 }

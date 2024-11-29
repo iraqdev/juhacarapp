@@ -321,7 +321,9 @@ class _NotificationListViewState extends State<NotificationListView> {
       itemBuilder: (context, index) {
         // Get the current notification model from the list
         final notification = widget.listLocalNotificationModel[index];
-
+   print('notification.sender_image');
+   print( '$imageload${notification.sender_image.toString()}');
+        print( '${notification.sender_name}');
         return Directionality(
           textDirection: TextDirection.ltr,
           child: GestureDetector(

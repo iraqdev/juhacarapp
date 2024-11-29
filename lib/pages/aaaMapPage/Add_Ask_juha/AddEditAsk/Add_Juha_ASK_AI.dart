@@ -29,7 +29,6 @@ import 'package:juhacar/provider/GSpecialLocalData_Provider.dart';
 import 'package:juhacar/provider/GeneralProvider_provider.dart';
 import 'package:juhacar/provider/GlobalKeyStatusForm_Provider.dart';
 import 'package:juhacar/provider/MyUsersApp_Provider.dart';
-import 'package:juhacar/pages/MainPermision/requestPermission.dart';
 import 'package:juhacar/widgets/builderSchemaDetailesForm/MultiChoose.dart';
 import 'package:juhacar/widgets/builderSchemaDetailesForm/SingleChoose.dart';
 import 'package:juhacar/widgets/builderSchemaDetailesForm/bottomsheetFromAnyWhere.dart';
@@ -44,7 +43,6 @@ import 'package:juhacar/FunServices/ImageVideoSelectServices.dart';
 import 'package:juhacar/MyToFromServer/MDbBasicInfo.dart';
 import 'package:juhacar/model/juhacarModels/CoreMediaTable.dart';
 import 'package:juhacar/model/juhacarModels/MetaDataModel.dart';
-import 'package:juhacar/pages/aaaMapPage/addpost/MediaOfCore/ListViewMedia.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'dart:ui';
 import 'package:uuid/uuid.dart';
@@ -1038,7 +1036,7 @@ globalKeyStatusForm_Provider.setKeyFormStateGK(keyFS.currentState!.validate());
       loaderTest = 1;
     });
 
-    await checkPermissions(context);  // Ensure permissions are checked
+    // await checkPermissions(context);  // Ensure permissions are checked
 
     XFile? pickedFile;
     List<XFile>? pickedFiles;

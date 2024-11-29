@@ -17,7 +17,11 @@
 <!--    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />-->
 <!--    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" android:maxSdkVersion="30" />-->
 <!--    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />-->
+    <!-- للأجهزة قبل Android 10 -->
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+<!--    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="28" />-->
 
+    <!-- للأجهزة بعد Android 10 -->
     <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
     <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
 <!--    <uses-permission android:name="android.permission.READ_MEDIA_VISUAL_USER_SELECTED" />-->
@@ -26,7 +30,9 @@
         android:label="juhacar"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher"
-        android:enableOnBackInvokedCallback="true">
+        android:enableOnBackInvokedCallback="true"
+        android:requestLegacyExternalStorage="true" >  <!-- فقط للأجهزة Android 10 (API 29) -->
+
         <meta-data android:name="com.google.firebase.messaging.default_notification_channel_id" android:value="juhacars_channel_general"/>
         <meta-data android:name="com.google.android.geo.API_KEY" android:value="AIzaSyAWmWpsAgFTHB9dok18u5K3RSlCMBo86vc"/>
         <meta-data android:name="io.flutter.embedding.android.NormalTheme" android:resource="@style/NormalTheme"/>
