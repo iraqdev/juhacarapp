@@ -19,6 +19,7 @@ import 'package:juhacar/pages/aaaMapPage/addReelsCore/ADdJustReels.dart';
 import 'package:juhacar/pages/aaaMapPage/addReelsCore/ListUserReels/ListUserReels.dart';
 import 'package:juhacar/pages/aaaMapPage/addpost/MainSteperADSAddEdit.dart';
 import 'package:juhacar/pages/aaaMapPage/Add_Ask_juha/mainASKStage.dart';
+import 'package:juhacar/pages/aaaMapPage/message/ItemInConversationsRoom/chat_screen.dart';
 import 'package:juhacar/pages/aaaMapPage/message/toWhere.dart';
 import 'package:juhacar/pages/aaaMapPage/notifcation/notifcation_mainscreen.dart';
 import 'package:juhacar/pages/aaaMapPage/plan/MainWalletStage.dart';
@@ -35,6 +36,7 @@ import 'package:juhacar/provider/AskCoreBtnBar_provider.dart';
 import 'package:juhacar/provider/CountAllTypeProvider.dart';
 import 'package:juhacar/provider/DepartmentAndCategory_Provider.dart';
 import 'package:juhacar/provider/EIMSDefine_Provider.dart';
+import 'package:juhacar/provider/GAChatListenerAndRoomId.dart';
 import 'package:juhacar/provider/GSpecialLocalData_Provider.dart';
 import 'package:juhacar/provider/GStoreListManagement.dart';
 import 'package:juhacar/provider/GeneralProvider_provider.dart';
@@ -431,6 +433,8 @@ class _MyAppState extends State<MyApp>   with WidgetsBindingObserver{
   void didChangeAppLifecycleState(AppLifecycleState state) {
     super.didChangeAppLifecycleState(state);
     if(state ==AppLifecycleState.resumed){
+
+
       Future.delayed(Duration(milliseconds: 500), () {
 
 
@@ -439,8 +443,13 @@ class _MyAppState extends State<MyApp>   with WidgetsBindingObserver{
           final currentContext = MyApp.navigatorKey.currentContext;
           if(currentContext !=null){
 
+
+
             GSpecialLocalDataProvider gSpecialLocalDataProvider = Provider.of<GSpecialLocalDataProvider>(currentContext, listen: false);
-            gSpecialLocalDataProvider.getLocalNotificationModel();
+            MyUsersApp_Provider   myUsersApp_Provider = Provider.of<MyUsersApp_Provider>(currentContext, listen: false);
+            gSpecialLocalDataProvider.getNotificationModelFromServerById(myUsersApp_Provider.userApp.token.toString(),myUsersApp_Provider.userApp.id.toString());
+
+
 
           }
         });
@@ -493,6 +502,8 @@ class _MyAppState extends State<MyApp>   with WidgetsBindingObserver{
         ChangeNotifierProvider<AskCoreBtnBar_provider>(create: (_) => AskCoreBtnBar_provider()),
         ChangeNotifierProvider<EIMSDefine_Provider>(create: (_) => EIMSDefine_Provider()),
         ChangeNotifierProvider<AdminOrganization_Provider3>(create: (_) => AdminOrganization_Provider3()),
+        ChangeNotifierProvider<GAChatListenerAndRoomId>(create: (_) => GAChatListenerAndRoomId()),
+
         ChangeNotifierProxyProvider<SocketService, GeneralProvider_provider>(
           create: (_) => GeneralProvider_provider(null),
           update: (_, socketService, generalProvider) => generalProvider!..updateSocketService(socketService),
@@ -509,7 +520,7 @@ class _MyAppState extends State<MyApp>   with WidgetsBindingObserver{
       ],
       child: ToastificationWrapper(
         child: MaterialApp(
-          navigatorObservers: [routeObserver],//navigatorObserver,
+          navigatorObservers: [routeObserver,routeObserverChat],//navigatorObserver,
           // navigatorObservers: [navigatorObserver],
           debugShowCheckedModeBanner: false,
           scrollBehavior: MyCustomScrollBehavior(),
@@ -570,13 +581,15 @@ class _MyAppState extends State<MyApp>   with WidgetsBindingObserver{
               case '/ASKStage':
                  return MaterialPageRoute(builder: (context) => MainAskStageCreateAndListView());
                 // return MaterialPageRoute(builder: (context) => AskJuhaItemViewAI());
+              case '/ChatScreenJuha':
+                return MaterialPageRoute(builder: (context) => MainAskStageCreateAndListView());
+
 
               case '/AskJJuhaAddQuestionScreen':
                 return MaterialPageRoute(builder: (context) => Add_Juha_ASK_AI());
               case '/AskUserDetailsScreen':
                 return MaterialPageRoute(builder: (context) => AskUserDetailsScreen());
-              case '/AskJuhaUserChatScreen':
-                return MaterialPageRoute(builder: (context) => AskJuhaUserChatScreen());
+
               case '/AddReels':
                 return MaterialPageRoute(builder: (context) => ADdJustReels());
               case '/Listuserreels':

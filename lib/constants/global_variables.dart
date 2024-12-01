@@ -61,6 +61,10 @@ String addAnydocwithMany='${Environment.apiUrl}/generic/add-anydocwithMany';
 
 
 String deleteDoc='${Environment.apiUrl}/generic/delete-anydoc';
+//"/be/generic/delete-groupdoc"
+String delete_groupdoc='${Environment.apiUrl}/generic/delete-groupdoc';
+String deleteCondition='${Environment.apiUrl}/generic/deleteCondition';
+
 String updateDoc='${Environment.apiUrl}/generic/update-anydoc';
 
 String update_viewsCore='${Environment.apiUrl}/generic/update_views';

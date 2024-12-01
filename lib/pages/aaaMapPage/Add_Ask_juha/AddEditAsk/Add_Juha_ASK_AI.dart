@@ -1681,6 +1681,7 @@ globalKeyStatusForm_Provider.setKeyFormStateGK(keyFS.currentState!.validate());
       });
       String idtmp = uuid.v4();
       NotificationModel notificationModel = NotificationModel.fromMapID(idtmp, NotificationModel.staticToJsonID());
+      notificationModel.receiver_id='';
       notificationModel.Index=0;
       notificationModel.sender_id=myUsersApp_Provider.userApp.id;
       notificationModel.sender_name=myUsersApp_Provider.userApp.NameUser.toString();

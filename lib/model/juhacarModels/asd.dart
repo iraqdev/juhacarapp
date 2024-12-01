@@ -1,25 +1,16 @@
-//  import 'package:juhacar/model/juhacarModels/MainTableFeedback.dart';
+//  import 'package:juhacar/model/juhacarModels/NotificationModel.dart';
 
 
 //abstrac
-//MainTableFeedbackServiceStreamerList
-//MainTableFeedbackServiceStreamerOnceByHisID
-//MainTableFeedbackServiceFutureList
-//MainTableFeedbackServiceFutureListByHisID
-//MainTableFeedbackServiceStreamerListByIdParent
-//MainTableFeedbackServiceFutureListByIdParent
+//NotificationModelServiceStreamerList
+//NotificationModelServiceStreamerOnceByHisID
+//NotificationModelServiceFutureList
+//NotificationModelServiceFutureListByHisID
+//NotificationModelServiceStreamerListByIdParent
+//NotificationModelServiceFutureListByIdParent
 
 
 
-
-
-//fetch
-//getMainTableFeedbackServiceStreamerList
-//getMainTableFeedbackServiceStreamerListByHisID
-//getMainTableFeedbackServiceFutureList
-//getMainTableFeedbackServiceFutureListByHisID
-//getMainTableFeedbackServiceStreamerListByIdParent
-//getMainTableFeedbackServiceFutureListByIdParent
 
 
 

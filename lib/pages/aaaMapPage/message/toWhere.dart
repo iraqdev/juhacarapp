@@ -25,11 +25,11 @@ Future<void> ToWhereListOrRoomFromIneerOurOuter(String CoreId,[String Conversati
     await Future.microtask(() => gCoreMainProvider.getSingleCoreById(MyApp.navigatorKey.currentContext!, CoreId.toString()));
     print('whatch');
     if(gCoreMainProvider.coreMainModel.id!.isEmpty){
-      Navigator.pushNamedAndRemoveUntil(
-        MyApp.navigatorKey.currentContext!,
-        '/home',
-            (Route<dynamic> route) => false,
-      );
+      // Navigator.pushNamedAndRemoveUntil(
+      //   MyApp.navigatorKey.currentContext!,
+      //   '/home',
+      //       (Route<dynamic> route) => false,
+      // );
       return ;
     }
   }catch(exp){
@@ -48,27 +48,30 @@ Future<void> ToWhereListOrRoomFromIneerOurOuter(String CoreId,[String Conversati
     case 'goToList':
       print('goToList');
       // Navigate using MyApp.navigatorKey.currentState!.push
-      // if(ConversationsIDFRomFCM.isNotEmpty){
-      //
-      //   String  token = userApp.token.toString();
-      //   print(token);
-      //   await gCoreMainProvider.getListConversationsModelForCoreId( coreMainModel.CoreOrAsk.toString(),coreMainModel.id.toString(),token);
-      //   ConversationsModel conversationsModel = gCoreMainProvider.listConversationsModel.firstWhere((test)=>test.id.toString()==ConversationsIDFRomFCM.toString());
-      //   gCoreMainProvider.setSingleConversationsModelDirct(conversationsModel);
-      //   gCoreMainProvider.clearAllMessageTochats();
-      //   MyApp.navigatorKey.currentState!.push(
-      //     MaterialPageRoute(
-      //       builder: (context) => ChatScreenJuha(),
-      //     ),
-      //   );
-      // }else{
+
+      //شغل اليوم
+      if(ConversationsIDFRomFCM.isNotEmpty){
+        await  Future.microtask(() => gCoreMainProvider.getListConversationsModelForCoreId(MyApp.navigatorKey.currentContext!,coreMainModel.CoreOrAsk.toString(),coreMainModel.id.toString()));
+        ConversationsModel conversationsModel = gCoreMainProvider.listConversationsModel.firstWhere((test) =>
+        test.id.toString() == ConversationsIDFRomFCM.toString(), orElse: () => ConversationsModel.fromMapID('did', ConversationsModel.staticToJsonID()));
+        gCoreMainProvider.clearAllMessageTochats();
+        print('are is did');
+        print(conversationsModel.id.toString());
+        //حل لمشكلة حذف المحادثة وعدم ظهور شاشة حمراء عند الانتقال من الاشعارات الى جات رووم
+        if (conversationsModel.id.toString() != 'did'){
+          gCoreMainProvider.setSingleConversationsModelDirct(conversationsModel);
+          navigateToChatScreen( MyApp.navigatorKey.currentContext!);
+        }else{
+          return ;
+        }
+      }else{
 
         MyApp.navigatorKey.currentState!.push(
           MaterialPageRoute(
             builder: (context) => ListConversationsItemWithPage(ConversationsIDFRomFCM:ConversationsIDFRomFCM),
           ),
         );
-      // }
+      }
 
       break;
 

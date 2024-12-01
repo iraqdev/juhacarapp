@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:juhacar/constants/global_variables.dart';
+import 'package:juhacar/hayderWid/TimerAgoWid.dart';
 import 'package:juhacar/model/userapp.dart';
 import 'package:juhacar/pages/aaaMapPage/Add_Ask_juha/AskJuhaItemAI/ExpandableText.dart';
+import 'package:juhacar/pages/aaaMapPage/message/ItemWithListConversations/ItemUserInListRooms.dart';
 import 'package:juhacar/pages/aaaMapPage/message/toWhere.dart';
 import 'package:juhacar/provider/MyUsersApp_Provider.dart';
 import 'package:juhacar/ramiwork/app_constants/image_links_constant.dart';
@@ -96,6 +98,7 @@ String token='';
   // }
 
   Future<void> handleNotificationTap(ConversationsModel conversationsModel,int index) async {
+    print('handleNotificationTap');
     setState(() {
       loading = true;
       loadingIndex=index;
@@ -177,8 +180,11 @@ String token='';
     Future.microtask(() {
       Provider.of<GConversationsProvider>(context, listen: false).InitGetLocalConversationsModel(context, MyUserId);
     });
-  }
 
+  }
+  // Future<void> getDataOfConversations() async{
+  //   await  Future.microtask(() async => GeneralListConvMessageModel = await gSpecialLocalDataProvider.getMessagesByIdCore(coreMainModel.id.toString()));
+  // }
   void _deleteConversation(String id) {
     Provider.of<GConversationsProvider>(context, listen: false).deleteLocalConversationModel(id, context, MyUserId);
   }
@@ -251,135 +257,320 @@ String token='';
                       String otherRole =otherUserApp.role.toString();
                       String CoreOrAsk = conversation.FromCoreOrAsk.toString();
                       String conversationTitle = conversation.ConversationName.toString();
+                      String lastMsgContent = conversation.Last_msg_text.toString();
                       DateTime? conversationDate =conversation.DateCreated;
 
 
-                      return Dismissible(
-                        key: UniqueKey(),
-                        background:
-                        Container(
-                          color: Colors.blue,
-                          alignment: Alignment.centerRight,
-                          padding: const EdgeInsets.symmetric(horizontal: 20.0),
-                          child: Icon(
-                            Icons.push_pin,
-                            color: Colors.white,
-                          ),
-                        ),
-                        secondaryBackground:
-                        Container(
-                          color: Colors.red,
-                          alignment: Alignment.centerLeft,
-                          padding: const EdgeInsets.symmetric(horizontal: 20.0),
-                          child: Icon(
-                            Icons.delete,
-                            color: Colors.white,
-                          ),
-                        ),
-                        confirmDismiss: (direction) async {
-                          if (direction == DismissDirection.endToStart) {
-                            final bool confirm = await showDialog(
-                              context: context,
-                              builder: (context) {
-                                return AlertDialog(
-                                  title: Text('تأكيد الحذف'),
-                                  content: Text('هل تريد حقًا حذف هذه المحادثة؟'),
-                                  actions: [
-                                    TextButton(
-                                      onPressed: () => Navigator.of(context).pop(false),
-                                      child: Text('إلغاء'),
-                                    ),
-                                    TextButton(
-                                      onPressed: () => Navigator.of(context).pop(true),
-                                      child: Text('حذف'),
-                                    ),
-                                  ],
-                                );
-                              },
-                            );
-                            return confirm;
-                          } else if (direction == DismissDirection.startToEnd) {
-                            _pinConversation(conversation);
-                            return false;
-                          }
-                          return false;
-                        },
-                        onDismissed: (direction) {
-                          if (direction == DismissDirection.endToStart) {
-                            _deleteConversation(conversation.id!);
-                          }
+                      return
+                        //ItemUserInListRooms(conversationsModel: conversation,  GeneralListConvMessageModel:[],token: token, coreMainModel: coreMainModel, userApp: myUsersApp_Provider.userApp, WhoInConverstion:otherUserApp);
+                        GestureDetector(
+                        onTap: ()async {
+
+                          // Navigate to detailed conversation page or any other action
+                          await handleNotificationTap(conversation,index);
+
                         },
                         child:
-                        ListTile(
-                          contentPadding: EdgeInsets.only(right: 16,left: 16),
-                          leading: CircleAvatar(
-                            backgroundImage: NetworkImage('$imageload${otherURLAvatar["filename"]}',
-                              headers: {
-                                'Content-Type': 'application/json; charset=UTF-8',
-                                'x-auth-token': token.toString(),
-                              },
-                            ),
+                        // ListTile(
+                        //   contentPadding: EdgeInsets.only(right: 16,left: 16),
+                        //   leading: CircleAvatar(
+                        //     backgroundImage: NetworkImage('$imageload${otherURLAvatar["filename"]}',
+                        //       headers: {
+                        //         'Content-Type': 'application/json; charset=UTF-8',
+                        //         'x-auth-token': token.toString(),
+                        //       },
+                        //     ),
+                        //   ),
+                        //   title:
+                        //   loading && loadingIndex == index
+                        //       ? Center(
+                        //     child: SizedBox(
+                        //       height: 50,
+                        //       width: 50,
+                        //       child: CircularProgressIndicator(),
+                        //     ),
+                        //   )
+                        //       :
+                        //   Row(
+                        //
+                        //     children: [
+                        //       Text(otherName,style: TextStyle(fontWeight: FontWeight.bold),),
+                        //       if (conversation.pinned == true) ...[
+                        //         SizedBox(width: 8),
+                        //         Icon(
+                        //           Icons.push_pin,
+                        //           size: 16,
+                        //           color: Colors.blue,
+                        //         ),
+                        //       ],
+                        //       Padding(
+                        //         padding: const EdgeInsets.symmetric(horizontal: 4.0),
+                        //         child: buildTag(getRoleReadable(otherRole),2),
+                        //       ),
+                        //     ],
+                        //   ),
+                        //   subtitle:
+                        //   loading && loadingIndex == index
+                        //       ? SizedBox.shrink() // Hide subtitle when loading
+                        //       :
+                        //   ExpandableText(text:'${conversationTitle}\n${lastMsgContent}' ?? ''),
+                        //
+                        //   trailing:
+                        //   loading && loadingIndex == index
+                        //       ? SizedBox.shrink() // Hide trailing when loading
+                        //       :
+                        //   Column(
+                        //     mainAxisAlignment: MainAxisAlignment.end,
+                        //     crossAxisAlignment: CrossAxisAlignment.end,
+                        //     children: [
+                        //       Padding(
+                        //         padding: const EdgeInsets.only(bottom: 8.0),
+                        //         child: buildTag(getCoreOrAskReadable(CoreOrAsk),1),
+                        //       ),
+                        //       Text(
+                        //
+                        //         conversation.DateCreated != null
+                        //             ? formatDate(conversation.DateCreated!.toLocal())
+                        //             : 'منذ مدة'
+                        //         ,style: TextStyle(fontSize: 10),),
+                        //     ],
+                        //   ),
+                        //   // onTap: ()async {
+                        //   //   // Navigate to detailed conversation page or any other action
+                        //   //   await handleNotificationTap(conversation,index);
+                        //   // },
+                        // ),
+                        Container(
+                          // key: ValueKey(providerGSpecialLocalDataProvider.updateCounter),
+                          margin: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
+                          height: 80,
+                          padding: const EdgeInsets.all(4),
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(10),
+                            border: Border.all(color: Colors.grey, width: 0.5),
                           ),
-                          title:
-                          loading && loadingIndex == index
-                              ? Center(
-                            child: SizedBox(
-                              height: 50,
-                              width: 50,
-                              child: CircularProgressIndicator(),
-                            ),
-                          )
-                              :
+                          child:
+                            loading && loadingIndex == index
+                                ? Center(
+                              child: SizedBox(
+                                height: 50,
+                                width: 50,
+                                child: CircularProgressIndicator(),
+                              ),
+                            )
+                                :
                           Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children:   [
+                              Row(
+                                mainAxisAlignment: MainAxisAlignment.end,
+                                crossAxisAlignment: CrossAxisAlignment.center,
+                                children: [
+                                  CircleAvatar(
+                                    backgroundColor: Colors.grey,
+                                    radius: 28,
 
-                            children: [
-                              Text(otherName,style: TextStyle(fontWeight: FontWeight.bold),),
-                              if (conversation.pinned == true) ...[
-                                SizedBox(width: 8),
-                                Icon(
-                                  Icons.push_pin,
-                                  size: 16,
-                                  color: Colors.blue,
+
+                                    backgroundImage:
+
+                                    otherURLAvatar["filename"]!=null ?
+                                    Image.network(
+                                      //userApp.urlImageAvatar!['filename'].toString()
+                                      // '$imageload${"thumbnail"+cart.userApp.urlImageAvatar!['filename'].toString()}',
+                                      '$imageload${otherURLAvatar["filename"]}',
+                                      // '$imageload${conversation.}',
+                                      loadingBuilder: (BuildContext context, Widget child,
+                                          ImageChunkEvent? loadingProgress) {
+                                        if (loadingProgress == null) {
+                                          return child;
+                                        }
+                                        return Center(
+                                          child: CircularProgressIndicator(
+                                            value: loadingProgress.expectedTotalBytes != null
+                                                ? loadingProgress.cumulativeBytesLoaded /
+                                                loadingProgress.expectedTotalBytes!
+                                                : null,
+                                          ),
+                                        );
+                                      },
+                                      fit: BoxFit.fitHeight,
+                                      errorBuilder: (context, exception, stackTrack) => Icon(
+                                        Icons.error,
+                                        size: 32,
+                                      ),
+                                      height: 70,
+                                      width: 70,
+                                      // loadingBuilder: (context, exception, stackTrack) => CircularProgressIndicator(),
+                                      headers: {
+                                        'Content-Type': 'application/json; charset=UTF-8',
+                                        'x-auth-token':  token.toString(),
+                                      },
+
+
+
+                                    ).image
+                                        :
+                                    Image.asset("assets/icons/gallery.png").image,
+                                  ),
+                                  Column(
+                                    mainAxisAlignment: MainAxisAlignment.start,
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      Row(
+                                        mainAxisAlignment: MainAxisAlignment.start,
+                                        crossAxisAlignment: CrossAxisAlignment.center,
+                                        children: [
+                                          SizedBox(width: 10),
+                                          Text(
+                                            otherName,
+                                            textDirection: TextDirection.rtl,
+                                            style: TextStyle(color: Colors.black),
+                                          ),
+                                          SizedBox(width: 10),
+                                          Text(
+                                            getRoleReadable(otherRole),
+                                            textDirection: TextDirection.rtl,
+                                            style: TextStyle(color: Colors.orange,fontSize: 10),
+                                          ),
+
+
+                                        ],
+                                      ),
+                                      SizedBox(height: 4,),
+
+                                      //Last msg
+                                      conversation.ConversationName!.isNotEmpty?
+                                      Padding(
+                                        padding: const EdgeInsets.symmetric(horizontal: 10),
+                                        child: Container(
+                                          alignment: Alignment.centerRight,
+                                          child:   Text(
+                                            conversation.ConversationName.toString(),
+                                            textDirection: TextDirection.rtl,
+                                            style: TextStyle(color: Colors.black, fontSize: 12),
+                                          ),
+                                        ),
+                                      )
+                                          :
+                                      SizedBox.shrink(),
+                                      //Last msg
+
+                                      conversation.Last_msg_text!.isNotEmpty?
+                                      Padding(
+                                        padding: const EdgeInsets.symmetric(horizontal: 10),
+                                        child: Container(
+                                          alignment: Alignment.centerRight,
+                                          child: ExpandableText(text:'${conversation.Last_msg_text}' ?? '',fontSize: 10,),
+                                        ),
+                                      )
+                                          :
+                                      SizedBox.shrink(),
+                                    ],
+                                  ),
+                                  // SizedBox(width: 4),
+
+                                ],
+                              ),
+                              Expanded(
+                                child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.end,
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Column(
+                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                      // crossAxisAlignment: CrossAxisAlignment.end,
+                                      children: [
+                                        Row(
+
+                                          children:
+                                          [
+                                            Padding(
+                                                padding: const EdgeInsets.symmetric(horizontal: 4.0),
+                                                child:
+                                                conversation.Last_timestampe != null?
+                                                // timeago.format( convMessageModel.msg_timestampe! , locale: 'ar')
+                                                TimeAgoWidget(dateTime: conversation.Last_timestampe!)
+                                                    :
+                                                TimeAgoWidget(dateTime: conversation.DateCreated!)
+                                            ),
+                                          ],
+                                        ),
+                                        Padding(
+                                                  padding: const EdgeInsets.only(bottom: 8.0),
+                                                  child: buildTag(getCoreOrAskReadable(CoreOrAsk),1),
+                                                ),
+                                      ],
+                                    ),
+                                  ],
                                 ),
-                              ],
-                              Padding(
-                                padding: const EdgeInsets.symmetric(horizontal: 4.0),
-                                child: buildTag(getRoleReadable(otherRole),2),
                               ),
+
                             ],
                           ),
-                          subtitle:
-                          loading && loadingIndex == index
-                              ? SizedBox.shrink() // Hide subtitle when loading
-                              :
-                          ExpandableText(text:conversationTitle ?? ''),
-
-                          trailing:
-                          loading && loadingIndex == index
-                              ? SizedBox.shrink() // Hide trailing when loading
-                              :
-                          Column(
-                            mainAxisAlignment: MainAxisAlignment.end,
-                            crossAxisAlignment: CrossAxisAlignment.end,
-                            children: [
-                              Padding(
-                                padding: const EdgeInsets.only(bottom: 8.0),
-                                child: buildTag(getCoreOrAskReadable(CoreOrAsk),1),
-                              ),
-                              Text(
-
-                                  conversation.DateCreated != null
-                                  ? formatDate(conversation.DateCreated!.toLocal())
-                            : 'منذ مدة'
-                              ,style: TextStyle(fontSize: 10),),
-                            ],
-                          ),
-                          onTap: ()async {
-                            // Navigate to detailed conversation page or any other action
-                            await handleNotificationTap(conversation,index);
-                          },
-                        ),
+                        )
                       );
+
+
+
+
+                      // return Dismissible(
+                      //   key: UniqueKey(),
+                      //   background:
+                      //   Container(
+                      //     color: Colors.blue,
+                      //     alignment: Alignment.centerRight,
+                      //     padding: const EdgeInsets.symmetric(horizontal: 20.0),
+                      //     child: Icon(
+                      //       Icons.push_pin,
+                      //       color: Colors.white,
+                      //     ),
+                      //   ),
+                      //   secondaryBackground:
+                      //   Container(
+                      //     color: Colors.red,
+                      //     alignment: Alignment.centerLeft,
+                      //     padding: const EdgeInsets.symmetric(horizontal: 20.0),
+                      //     child: Icon(
+                      //       Icons.delete,
+                      //       color: Colors.white,
+                      //     ),
+                      //   ),
+                      //   confirmDismiss: (direction) async {
+                      //     if (direction == DismissDirection.endToStart) {
+                      //       final bool confirm = await showDialog(
+                      //         context: context,
+                      //         builder: (context) {
+                      //           return AlertDialog(
+                      //             title: Text('تأكيد الحذف'),
+                      //             content: Text('هل تريد حقًا حذف هذه المحادثة؟'),
+                      //             actions: [
+                      //               TextButton(
+                      //                 onPressed: () => Navigator.of(context).pop(false),
+                      //                 child: Text('إلغاء'),
+                      //               ),
+                      //               TextButton(
+                      //                 onPressed: () => Navigator.of(context).pop(true),
+                      //                 child: Text('حذف'),
+                      //               ),
+                      //             ],
+                      //           );
+                      //         },
+                      //       );
+                      //       return confirm;
+                      //     } else if (direction == DismissDirection.startToEnd) {
+                      //       _pinConversation(conversation);
+                      //       return false;
+                      //     }
+                      //     return false;
+                      //   },
+                      //   onDismissed: (direction) {
+                      //     if (direction == DismissDirection.endToStart) {
+                      //       _deleteConversation(conversation.id!);
+                      //     }
+                      //   },
+                      //   child:
+                      //
+                      // );
                     },
                   ),
                 ),

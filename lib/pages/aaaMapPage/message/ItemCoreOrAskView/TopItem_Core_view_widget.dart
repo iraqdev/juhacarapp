@@ -77,7 +77,7 @@ class TopItemCoreViewWidget extends StatelessWidget {
       return
         Container(
 
-          height:MediaQuery.of(context).size.height*0.25,
+          // height:MediaQuery.of(context).size.height*0.25,
           margin: const EdgeInsets.symmetric(vertical: 10, horizontal: 10),
           decoration: BoxDecoration(
               color: ColorsConstant.whiteWithGray,
@@ -322,7 +322,8 @@ class TopItemCoreViewWidget extends StatelessWidget {
                   ,
 
                 ],
-              )
+              ),
+              SizedBox(height: 10,)
             ],
           ),
         );

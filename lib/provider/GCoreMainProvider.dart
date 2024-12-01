@@ -148,6 +148,10 @@ class GCoreMainProvider extends ChangeNotifier {
     _conversationsModel = ConversationsModel.fromMap(conversationsModelpar.toJsonID());
     notifyListeners();
   }
+  setSinglecoreMainModelDirct(CoreMainModel coreMainModelP){
+    _coreMainModel = CoreMainModel.fromMap(coreMainModelP.toJsonID());
+    notifyListeners();
+  }
 
   //List Conversion ✍
   List<ConvMessageModel> _listConvMessageModel = [];

@@ -111,6 +111,7 @@
 import 'package:flutter/material.dart';
 import 'package:juhacar/FunServices/CentralGetCOREWithTypeFilter.dart';
 import 'package:juhacar/buildSqlLiteBuilder/JuhaDataBase.dart';
+import 'package:juhacar/model/juhacarModels/ConvMessageModel.dart';
 import 'package:juhacar/provider/JuhaDataProvider.dart';
 import 'package:juhacar/model/juhacarModels/ConversationsModel.dart';
 
@@ -157,6 +158,20 @@ class GConversationsProvider extends ChangeNotifier {
       List<ConversationsModel>? serverData = await CentralGetCOREWithTypeFilter().getAllMyConversations(context, userId, page);
       if (serverData.isNotEmpty) {
         _listLocalConversationsModel = serverData;
+        List<ConvMessageModel> lCM =  await JuhaDataBase.instance.readAll(ConvMessageModel());
+        lCM.sort((a,b){
+          return b.Index!.compareTo(a.Index!);
+        });
+        _listLocalConversationsModel.forEach((action){
+          action.Last_timestampe = action.DateCreated!;
+          ConvMessageModel convMM = lCM.firstWhere((message) => message.Id_Conversation == action.id,orElse: ()=>ConvMessageModel.fromMap(ConvMessageModel.staticToJsonID()));
+          if(convMM.id!.isNotEmpty){
+            action.Last_msg_text =convMM.msg_Content!;
+            action.Last_timestampe =convMM.msg_timestampe!;
+          }
+        });
+
+
         _sortConversations();
         await storeConversationsDataLocally(_listLocalConversationsModel);
       }
@@ -228,12 +243,24 @@ class GConversationsProvider extends ChangeNotifier {
   // Utility methods
 
   void _sortConversations() {
+    // _listLocalConversationsModel.sort((a, b) {
+    //   // Prioritize pinned items (pinned = true should appear first)
+    //   return b.pinned! ? 1 : -1;
+    // });
     _listLocalConversationsModel.sort((a, b) {
       if (a.pinned == b.pinned) {
-        return b.Index!.compareTo(a.Index!);
+        // Sort by DateCreated in descending order if pinned is equal
+        return b.Last_timestampe!.compareTo(a.Last_timestampe!);
       }
+      // Prioritize pinned items (pinned = true should appear first)
       return b.pinned! ? 1 : -1;
     });
+    // _listLocalConversationsModel.sort((a, b) {
+    //   if (a.pinned == b.pinned) {
+    //     return b.Index!.compareTo(a.Index!);
+    //   }
+    //   return b.pinned! ? 1 : -1;
+    // });
   }
 
   void _setLoading(bool value) {

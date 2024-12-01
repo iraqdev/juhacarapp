@@ -17,6 +17,7 @@ import 'package:juhacar/model/juhacarModels/CoreReactUserModel.dart';
 import 'package:juhacar/model/juhacarModels/HierarchyPropertyModel.dart';
 import 'package:juhacar/model/juhacarModels/MainTableFeedback.dart';
 import 'package:juhacar/model/juhacarModels/MyVehicleModel.dart';
+import 'package:juhacar/model/juhacarModels/NotificationModel.dart';
 import 'package:juhacar/model/juhacarModels/SettingActivitiesModel.dart';
 import 'package:juhacar/model/juhacarModels/SettingCategoriesModel.dart';
 import 'package:juhacar/model/juhacarModels/SettingDepartmentModel.dart';
@@ -2329,5 +2330,85 @@ class GeneralProvider_provider extends ChangeNotifier {
                             });
    */
 
+
+
+//  import 'package:juhacar/model/juhacarModels/NotificationModel.dart';
+
+// begin NotificationModel
+
+  int _Max_NotificationModel =1;
+  int get Max_NotificationModel => _Max_NotificationModel;
+
+  setMax_NotificationModel(int max){
+    this._Max_NotificationModel=max;
+    notifyListeners();
+  }
+
+  int _viewNotificationModelAddEdit =0;
+  int get viewNotificationModelAddEdit => _viewNotificationModelAddEdit;
+
+  int _gridListViewNotificationModel=1;
+  int get gridListViewNotificationModel => _gridListViewNotificationModel;
+
+  NotificationModel _NotificationModel = new NotificationModel.fromMapID('', NotificationModel.staticToJsonID());
+  NotificationModel get notificationModel => _NotificationModel;
+
+  setViewNotificationModelAddEdit(int v,NotificationModel notificationModel){
+    this._viewNotificationModelAddEdit=v;
+    this._NotificationModel=notificationModel;
+    notifyListeners();
+  }
+
+  setNotificationModel(NotificationModel notificationModel){
+    this._NotificationModel=notificationModel;
+    notifyListeners();
+  }
+
+  setgridListViewNotificationModel(int gridListViewNotificationModel){
+    this._gridListViewNotificationModel=gridListViewNotificationModel;
+    notifyListeners();
+  }
+
+
+
+
+  deleteNotificationModel(NotificationModel notificationModel) async{
+
+    this._NotificationModel=notificationModel;
+    this._NotificationModel.isBusyForDelete=true;
+    notifyListeners();
+
+
+    this._NotificationModel= new NotificationModel.fromMapID('', NotificationModel.staticToJsonID());
+    notifyListeners();
+  }
+
+
+
+  getNodeNotificationModel(NotificationModel notificationModel,bool isBusyForDelete) async{
+    this._NotificationModel=notificationModel;
+    this._NotificationModel.isBusyForDelete=isBusyForDelete;
+    notifyListeners();
+
+  }
+
+// end NotificationModel
+
+
+/*
+     SearchDynModel sdm =   addToTextExpr(
+                              nameF: GenerateMod.staticParintID(),
+                              typeF: 'string',
+                              haveRange: false,
+                              opr1: '=',
+                              valueF1: newValue.id.toString(),
+                              opr2: '',
+                              valueF2: '',
+                            );
+                            setState(() {
+                              textExpr!.removeWhere((element) => element.nameF == GenerateMod.staticParintID());
+                              textExpr!.add(sdm);
+                            });
+   */
 
 }

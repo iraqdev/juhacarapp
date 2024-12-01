@@ -71,7 +71,7 @@ import 'package:juhacar/model/userapp.dart';
    int ind=0;
    int AddEditMode = 0;
    String token='';
-
+   File? _photo;
    @override
    void initState() {
      super.initState();

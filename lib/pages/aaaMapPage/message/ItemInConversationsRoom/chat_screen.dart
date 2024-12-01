@@ -1,7 +1,9 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_keyboard_visibility/flutter_keyboard_visibility.dart';
+import 'package:intl/intl.dart' as intelD;
 import 'package:juhacar/FunServices/CentralGetCOREWithTypeFilter.dart';
 import 'package:juhacar/FunServices/checkOwner.dart';
 import 'package:juhacar/buildSqlLiteBuilder/JuhaDataBase.dart';
@@ -15,8 +17,8 @@ import 'package:juhacar/model/userapp.dart';
 import 'package:juhacar/pages/aaaMapPage/ProfileStoreOrUserDir/MainProfileStoreOrUser.dart';
 import 'package:juhacar/pages/aaaMapPage/message/ItemCoreOrAskView/TopItem_Ask_View_widget.dart';
 import 'package:juhacar/pages/aaaMapPage/message/ItemCoreOrAskView/TopItem_Core_view_widget.dart';
+import 'package:juhacar/provider/GAChatListenerAndRoomId.dart';
 import 'package:juhacar/provider/GSpecialLocalData_Provider.dart';
-import 'package:juhacar/provider/JuhaDataProvider.dart';
 import 'package:provider/provider.dart';
 import 'package:juhacar/model/juhacarModels/ConvMessageModel.dart';
 import 'package:juhacar/provider/GCoreMainProvider.dart';
@@ -26,27 +28,113 @@ import 'package:juhacar/ramiwork/app_constants/image_links_constant.dart';
 import 'package:uuid/uuid.dart';
 
 var uuid = Uuid();
+final RouteObserver<PageRoute> routeObserverChat = RouteObserver<PageRoute>();
 class ChatScreenJuha extends StatefulWidget {
   const ChatScreenJuha({Key? key}) : super(key: key);
-
   @override
   State<ChatScreenJuha> createState() => _ChatScreenJuhaState();
 }
 
-class _ChatScreenJuhaState extends State<ChatScreenJuha> with WidgetsBindingObserver {
+class _ChatScreenJuhaState extends State<ChatScreenJuha> with  RouteAware
+,WidgetsBindingObserver
+{
+
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    routeObserverChat.subscribe(this, ModalRoute.of(context)! as PageRoute);
+
+  }
+
+
+  @override
+  void didPushNext() {
+
+    print('didPushNext');
+    // _controllerMessage.dispose();
+
+    // Cancel the keyboard visibility subscription
+    _keyboardVisibilitySubscription.cancel();
+
+    // Remove the scroll listener
+    _scrollController.removeListener(_onScroll);
+    _scrollController.dispose();
+
+    closePreviousSocket();
+    // Leave the room
+    _leaveRoom();
+
+    // Remove the widget observer
+    WidgetsBinding.instance.removeObserver(this);
+
+  }
+
+  @override
+  void didPopNext() {
+    print('didPopNext: Returning to ChatScreenJuha.');
+    print('didPopNext');
+    // Reinitialize resources
+    _controllerMessage.addListener(() {
+      if (mounted) setState(() {});
+    });
+
+    // _scrollController.addListener(_onScroll);
+    // Reinitialize the ScrollController
+    _scrollController = ScrollController();
+    _scrollController.addListener(_onScroll);
+
+    keyboardVisibilityController = KeyboardVisibilityController();
+    _keyboardVisibilitySubscription = keyboardVisibilityController.onChange.listen((bool visible) {
+      isKeyboardOpen = visible;
+    });
+
+    socketService.socket.on('new_message', _listenMessage);
+    _joinRoom(_currentRoomId);
+
+    WidgetsBinding.instance.addObserver(this);
+
+
+
+    // Reload data if needed
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      gCoreMainProvider.clearAllMessageTochats();
+      gCoreMainProvider.setSingleConversationsModelDirct(conversationsModel);
+      gCoreMainProvider.setSinglecoreMainModelDirct(coreMainModel);
+      getChatInConversations();
+    });
+
+  }
+
+
+  // void _setupSocketListeners() {
+  //   socketService.socket.on('new_message', _listenMessage);
+  //   socketService.socket.on('user_joined', (userId) {
+  //     if (userId == OwnerIdUser) {
+  //       setState(() => _isUserOnline = true);
+  //     }
+  //   });
+  //   socketService.socket.on('user_left', (userId) {
+  //     if (userId == OwnerIdUser) {
+  //       setState(() => _isUserOnline = false);
+  //     }
+  //   });
+  // }
   bool _isUserOnline = false;
   bool isKeyboardOpen = false;
   late GCoreMainProvider gCoreMainProvider;
   late MyUsersApp_Provider myUsersApp_Provider;
+  late GAChatListenerAndRoomId gaChatListenerAndRoomId;
   final TextEditingController _controllerMessage = TextEditingController();
-  final ScrollController _scrollController = ScrollController();
+    ScrollController _scrollController = ScrollController();
   int _currentPage = 0;
   final int _pageSize = 50;
   bool _isLoadingMore = false;
   late GSpecialLocalDataProvider gSpecialLocalDataProvider;
   late UserApp myUserApp;
   late CoreMainModel coreMainModel;
-  late ConversationsModel conversationsModel;
+  late  ConversationsModel conversationsModel;
   late SocketService socketService;
   late KeyboardVisibilityController keyboardVisibilityController ;
   late StreamSubscription<bool> _keyboardVisibilitySubscription; // Declare the variable here
@@ -114,6 +202,7 @@ class _ChatScreenJuhaState extends State<ChatScreenJuha> with WidgetsBindingObse
     String idtmp = uuid.v4();
     NotificationModel notificationModel = NotificationModel.fromMapID(idtmp, NotificationModel.staticToJsonID());
     notificationModel.Index=0;
+    notificationModel.receiver_id = convMessageModelSok.ReceiverID.toString();
     notificationModel.sender_id=myUsersApp_Provider.userApp.id;
     notificationModel.sender_name=myUsersApp_Provider.userApp.NameUser.toString();
     notificationModel.sender_image=myUsersApp_Provider.userApp.urlImageAvatar!['filename'];
@@ -186,7 +275,7 @@ class _ChatScreenJuhaState extends State<ChatScreenJuha> with WidgetsBindingObse
     int lengthCurrentList = gCoreMainProvider.listConvMessageModel.length;
     await gCoreMainProvider.getListMessageForSingleConversationsId(
       context,
-      gCoreMainProvider.conversationsModel.id.toString(),
+      conversationsModel.id.toString(),
       _currentPage,
       _pageSize,
     );
@@ -234,19 +323,19 @@ class _ChatScreenJuhaState extends State<ChatScreenJuha> with WidgetsBindingObse
     convMessageModel.msg_Content = _controllerMessage.text;
     convMessageModel.SenderID =  myUserApp.id.toString();
     //userApp.role == 'store'? userApp.StoreID : userApp.id;
-    convMessageModel.CoreId = gCoreMainProvider.coreMainModel.id;
-    convMessageModel.Id_Conversation = gCoreMainProvider.conversationsModel.id;
+    convMessageModel.CoreId = coreMainModel.id;
+    convMessageModel.Id_Conversation = conversationsModel.id;
     convMessageModel.msg_timestampe = DateTime.now().toUtc();
     convMessageModel.Status_Del = 0;
-    convMessageModel.ReceiverID =myUserApp.id.toString()==gCoreMainProvider.conversationsModel.IntrestedInCoreUserId.toString()
-    ? gCoreMainProvider.conversationsModel.OwnerCoreUserId.toString()
-    : gCoreMainProvider.conversationsModel.IntrestedInCoreUserId.toString();
+    convMessageModel.ReceiverID =myUserApp.id.toString()==conversationsModel.IntrestedInCoreUserId.toString()
+    ? conversationsModel.OwnerCoreUserId.toString()
+    : conversationsModel.IntrestedInCoreUserId.toString();
 
-        //    (gCoreMainProvider.conversationsModel.FromCoreOrAsk == 'core' &&   userApp.id.toString() == gCoreMainProvider.conversationsModel.IntrestedInCoreUserId.toString())
-        // ? gCoreMainProvider.conversationsModel.OwnerCoreUserId.toString()
-        // : (gCoreMainProvider.conversationsModel.FromCoreOrAsk == 'ask' &&  userApp.role == 'store')
-        // ? gCoreMainProvider.conversationsModel.OwnerCoreUserId.toString()
-        // : gCoreMainProvider.conversationsModel.IntrestedInCoreUserId.toString();
+        //    (conversationsModel.FromCoreOrAsk == 'core' &&   userApp.id.toString() == conversationsModel.IntrestedInCoreUserId.toString())
+        // ? conversationsModel.OwnerCoreUserId.toString()
+        // : (conversationsModel.FromCoreOrAsk == 'ask' &&  userApp.role == 'store')
+        // ? conversationsModel.OwnerCoreUserId.toString()
+        // : conversationsModel.IntrestedInCoreUserId.toString();
     _sendMessageSok( convMessageModel, myUserApp);
     // gCoreMainProvider.sendMessage(context, convMessageModel, userApp);
     _controllerMessage.clear();
@@ -257,10 +346,10 @@ class _ChatScreenJuhaState extends State<ChatScreenJuha> with WidgetsBindingObse
 
   String token ='';
 
-  String URlAvataOwner = '';
-  String NameOwner = '';
-  String OwnerIdUser ='';// coreMainModel.UserId.toString().trim();
-  String OwnerIdStore ='';// coreMainModel.StoreId.toString().trim();
+  String otherURlAvataOwner = '';
+  String OtherNameOwner = '';
+  String OtherIdUser ='';// coreMainModel.UserId.toString().trim();
+  String OtherIdStore ='';// coreMainModel.StoreId.toString().trim();
   String goToStoreOrUser='';
    bool haveText=false;
   // if(coreMainModel.UserId.toString().trim()==coreMainModel.StoreId.toString().trim()){
@@ -279,6 +368,8 @@ class _ChatScreenJuhaState extends State<ChatScreenJuha> with WidgetsBindingObse
     super.initState();
 
     myUsersApp_Provider = Provider.of<MyUsersApp_Provider>(context, listen: false);
+    gaChatListenerAndRoomId = Provider.of<GAChatListenerAndRoomId>(context, listen: false);
+
     myUserApp = myUsersApp_Provider.userApp;
     token = myUsersApp_Provider.userApp.token.toString();
     gCoreMainProvider = Provider.of<GCoreMainProvider>(context, listen: false);
@@ -293,33 +384,34 @@ class _ChatScreenJuhaState extends State<ChatScreenJuha> with WidgetsBindingObse
     //   اذا لا فيكمل على نفس الشروط بالاعتماد على بيانات الكور كونها تخزن بيانات صاحبها
     // اذا نعم فيجب اخذ بيانات من يراسله من قاذمة المستخدمين الموجودين بالمحادثة
     if(!checkOwner.checkOwnerByIDForCore(myUserApp, coreMainModel)){
-        OwnerIdUser = coreMainModel.UserId.toString().trim();
-        OwnerIdStore =  coreMainModel.StoreId.toString().trim();
+
+        OtherIdUser = coreMainModel.UserId.toString().trim();
+        OtherIdStore =  coreMainModel.StoreId.toString().trim();
       if(coreMainModel.UserId.toString().trim()==coreMainModel.StoreId.toString().trim()){
-        URlAvataOwner = coreMainModel.UserImg!.filename.toString();
-        NameOwner     = coreMainModel.UserName.toString();
+        otherURlAvataOwner = coreMainModel.UserImg!.filename.toString();
+        OtherNameOwner     = coreMainModel.UserName.toString();
         goToStoreOrUser='user';
 
       }else{
-        URlAvataOwner = coreMainModel.StoreImgLogo!.filename.toString();
-        NameOwner     = coreMainModel.StoreName.toString();
+        otherURlAvataOwner = coreMainModel.StoreImgLogo!.filename.toString();
+        OtherNameOwner     = coreMainModel.StoreName.toString();
         goToStoreOrUser='store';
 
       }
     }else
     {
-      UserApp userAppInConverstion = conversationsModel.WhoInConverstion==null ?UserApp.fromMap(UserApp.staticToJsonID()) :  conversationsModel.WhoInConverstion!.first;
+      UserApp userAppInConverstion = conversationsModel.WhoInConverstion==null ?UserApp.fromMap(UserApp.staticToJsonID()) :  conversationsModel.WhoInConverstion!.firstWhere((test)=>test.id.toString()!=myUserApp.id.toString(),orElse:()=>UserApp.fromMap(UserApp.staticToJsonID()));
       goToStoreOrUser =  userAppInConverstion.role.toString();
-      OwnerIdUser =userAppInConverstion.id.toString().trim();
-      OwnerIdStore = userAppInConverstion.StoreID.toString().trim();
+      OtherIdUser =userAppInConverstion.id.toString().trim();
+      OtherIdStore = userAppInConverstion.StoreID.toString().trim();
       if(  goToStoreOrUser=='user'){
-        URlAvataOwner = userAppInConverstion.urlImageAvatar!['filename'].toString();
-        NameOwner     = userAppInConverstion.NameUser.toString();
+        otherURlAvataOwner = userAppInConverstion.urlImageAvatar!['filename'].toString();
+        OtherNameOwner     = userAppInConverstion.NameUser.toString();
       ;
 
       }else{
-        URlAvataOwner = userAppInConverstion.StoreUrlLogo!['filename'].toString();
-        NameOwner     = userAppInConverstion.StoreName.toString();
+        otherURlAvataOwner = userAppInConverstion.StoreUrlLogo!['filename'].toString();
+        OtherNameOwner     = userAppInConverstion.StoreName.toString();
 
 
       }
@@ -344,20 +436,28 @@ class _ChatScreenJuhaState extends State<ChatScreenJuha> with WidgetsBindingObse
 
     _scrollController.addListener(_onScroll);
     socketService = Provider.of<SocketService>(context, listen: false);
-    // print(socketService.socket.listenersAny());
-    // _clearSocketListeners();
-    // Future.delayed(Duration(milliseconds: 500),(){});
-   // _currentRoomId = 'chatroom_${coreMainModel.id.toString()+gCoreMainProvider.conversationsModel.id.toString()}';
-    _currentRoomId = 'chatroom_${gCoreMainProvider.conversationsModel.MergedId}';
+    _currentRoomId = 'chatroom_${conversationsModel.MergedId}';
     _joinRoom(_currentRoomId);
+    gaChatListenerAndRoomId.SetIsOpenVal(true,_currentRoomId);
     socketService.socket.on('new_message', _listenMessage);
-    socketService.socket.on('user_joined', (userId) => print('User $userId joined room $_currentRoomId'));
-    socketService.socket.on('user_left', (userId) => print('User $userId left room $_currentRoomId'));
+    // socketService.socket.on('user_joined', (userId) => print('User $userId joined room $_currentRoomId'));
+    // socketService.socket.on('user_joined', (userId) {
+    //   print('user_joined');
+    //   print(myUserApp.id);
+    //   print(userId);
+    //
+    // });
+    // socketService.socket.on('user_left', (userId) => print('User $userId left room $_currentRoomId'));
+    // socketService.socket.on('user_left', (userId){
+    //   print('user_left');
+    //   print(myUserApp.id);
+    //   print(userId);
+    // });
 
     // Emit the event with roomId and otherUserId as part of a single data object
     socketService.socket.emit('check_online_status', {
       'roomId': _currentRoomId,
-      'otherUserId': OwnerIdUser,
+      'otherUserId': OtherIdUser,
     });
     // Listen for the result of the online status check
     socketService.socket.on('online_status', (data) {
@@ -365,7 +465,7 @@ class _ChatScreenJuhaState extends State<ChatScreenJuha> with WidgetsBindingObse
       print(data);
 
       // Ensure the widget is still mounted before calling setState
-      if (mounted && data['userId'] == OwnerIdUser) {
+      if (mounted && data['userId'] == OtherIdUser) {
         setState(() {
           _isUserOnline = data['isOnline'] ?? false; // Assign false if data['isOnline'] is null
         });
@@ -375,7 +475,7 @@ class _ChatScreenJuhaState extends State<ChatScreenJuha> with WidgetsBindingObse
 
     // Listen for user_joined and user_left events
     socketService.socket.on('user_joined', (userId) {
-      if (userId == OwnerIdUser) {
+      if (userId == OtherIdUser) {
         setState(() {
           _isUserOnline = true;
         });
@@ -383,7 +483,7 @@ class _ChatScreenJuhaState extends State<ChatScreenJuha> with WidgetsBindingObse
     });
 
     socketService.socket.on('user_left', (userId) {
-      if (userId == OwnerIdUser) {
+      if (userId == OtherIdUser) {
         setState(() {
           _isUserOnline = false;
         });
@@ -398,11 +498,7 @@ class _ChatScreenJuhaState extends State<ChatScreenJuha> with WidgetsBindingObse
     });
     WidgetsBinding.instance.addObserver(this);
   }
-  void _clearSocketListeners() {
-    socketService.socket.off('new_message', _listenMessage);
-    socketService.socket.off('user_joined');
-    socketService.socket.off('user_left');
-  }
+
   void closePreviousSocket()  {
     socketService.socket.off('new_message', _listenMessage);
     // Remove socket listeners
@@ -414,27 +510,14 @@ class _ChatScreenJuhaState extends State<ChatScreenJuha> with WidgetsBindingObse
   @override
   void dispose() {
 
-    // Dispose TextEditingController
-    _controllerMessage.dispose();
 
-    // Cancel the keyboard visibility subscription
-    _keyboardVisibilitySubscription.cancel();
-
-    // Remove the scroll listener
-    _scrollController.removeListener(_onScroll);
-    _scrollController.dispose();
 
     // // Remove socket listeners
     // socketService.socket.off('online_status');
     // socketService.socket.off('user_joined');
     // socketService.socket.off('user_left');
     // socketService.socket.off('new_message', _listenMessage);
-    closePreviousSocket();
-    // Leave the room
-    _leaveRoom();
 
-    // Remove the widget observer
-    WidgetsBinding.instance.removeObserver(this);
 
     // // Remove the socket listeners when the widget is disposed
     // socketService.socket.off('online_status');
@@ -446,16 +529,38 @@ class _ChatScreenJuhaState extends State<ChatScreenJuha> with WidgetsBindingObse
     // _leaveRoom();
     // _keyboardVisibilitySubscription.cancel();
     // WidgetsBinding.instance.removeObserver(this);
+    // Dispose TextEditingController
+    _controllerMessage.dispose();
+
+    // Cancel the keyboard visibility subscription
+    _keyboardVisibilitySubscription.cancel();
+
+    // Remove the scroll listener
+    _scrollController.removeListener(_onScroll);
+    _scrollController.dispose();
+
+    closePreviousSocket();
+    // Leave the room
+    _leaveRoom();
+
+    // Remove the widget observer
+    WidgetsBinding.instance.removeObserver(this);
+
+
+    routeObserverChat.unsubscribe(this);
+    gaChatListenerAndRoomId.SetIsOpenVal(false,'');
+
     super.dispose();
   }
 
 
     // ... (handle app lifecycle events as needed, potentially reconnecting and rejoining the room)
+  // WidgetsBindingObserver   ,
     @override
     void didChangeAppLifecycleState(AppLifecycleState state) {
       super.didChangeAppLifecycleState(state);
-
-      if (state == AppLifecycleState.resumed) {
+      print('didChangeAppLifecycleState chat');
+       if (state == AppLifecycleState.resumed) {
         // App is back in the foreground
         _joinRoom(_currentRoomId); // Rejoin the room
         socketService.socket.on('new_message', _listenMessage); // Re-add the listener (if you removed it in paused state)
@@ -486,7 +591,7 @@ class _ChatScreenJuhaState extends State<ChatScreenJuha> with WidgetsBindingObse
 
               Navigator.push(
                 context,
-                MaterialPageRoute(builder: (context) => JuhaProfilePage(StoreIdOut: OwnerIdStore, UserIdOut: OwnerIdUser, typeObjectComT: goToStoreOrUser,)), // Replace YourNextPage with the page you want to navigate to
+                MaterialPageRoute(builder: (context) => JuhaProfilePage(StoreIdOut: OtherIdStore, UserIdOut: OtherIdUser, typeObjectComT: goToStoreOrUser,)), // Replace YourNextPage with the page you want to navigate to
               );
             },
             child: Container(
@@ -513,9 +618,9 @@ class _ChatScreenJuhaState extends State<ChatScreenJuha> with WidgetsBindingObse
 
                         backgroundImage:
 
-                        URlAvataOwner.isNotEmpty?
+                        otherURlAvataOwner.isNotEmpty?
                         Image.network(
-                          '$imageload${URlAvataOwner.toString()}',
+                          '$imageload${otherURlAvataOwner.toString()}',
                           loadingBuilder: (BuildContext context, Widget child,
                               ImageChunkEvent? loadingProgress) {
                             if (loadingProgress == null) {
@@ -548,7 +653,7 @@ class _ChatScreenJuhaState extends State<ChatScreenJuha> with WidgetsBindingObse
                         ).image
                             :
                         Image.asset("assets/icons/gallery.png").image ,
-                        child: URlAvataOwner.isEmpty
+                        child: otherURlAvataOwner.isEmpty
                             ? Icon(Icons.error, size: 32) // Display an icon when image URL is empty
                             : null,
                       ),
@@ -558,7 +663,7 @@ class _ChatScreenJuhaState extends State<ChatScreenJuha> with WidgetsBindingObse
                         crossAxisAlignment: CrossAxisAlignment.start
                         ,children: [
                         Text(
-                          NameOwner.toString(),
+                          OtherNameOwner.toString(),
                           textDirection: TextDirection.rtl,
                           style: TextStyle(
                               height: 1.0,
@@ -627,24 +732,24 @@ class _ChatScreenJuhaState extends State<ChatScreenJuha> with WidgetsBindingObse
           //   role: myUsersApp_Provider.userApp.role.toString(),
           //   idUSer:myUsersApp_Provider.userApp.id.toString(),
           //   token: myUsersApp_Provider.userApp.token.toString(),
-          //   coreMainModel: gCoreMainProvider.coreMainModel,
-          //   imagePath: gCoreMainProvider.coreMainModel.ListMedia!.firstWhere((element) => element.ViewerType == 'Image', orElse: () => CoreMediaTable.fromMap(CoreMediaTable.staticToJsonID())).MediaPath!.filename.toString(),
+          //   coreMainModel: coreMainModel,
+          //   imagePath: coreMainModel.ListMedia!.firstWhere((element) => element.ViewerType == 'Image', orElse: () => CoreMediaTable.fromMap(CoreMediaTable.staticToJsonID())).MediaPath!.filename.toString(),
           //   gSpecialLocalDataProvider: gSpecialLocalDataProvider,
-          //   titleValueProperty: CentralGetCOREWithTypeFilter().getValueInfoForTitle(context, 'ask', gCoreMainProvider.coreMainModel, gSpecialLocalDataProvider),
-          //   titleDepartment: CentralGetCOREWithTypeFilter().getDepartmentForTitle(context, gCoreMainProvider.coreMainModel, gSpecialLocalDataProvider),
-          //   titleCategory: CentralGetCOREWithTypeFilter().getCategoriesForTitle(context, gCoreMainProvider.coreMainModel, gSpecialLocalDataProvider),
+          //   titleValueProperty: CentralGetCOREWithTypeFilter().getValueInfoForTitle(context, 'ask', coreMainModel, gSpecialLocalDataProvider),
+          //   titleDepartment: CentralGetCOREWithTypeFilter().getDepartmentForTitle(context, coreMainModel, gSpecialLocalDataProvider),
+          //   titleCategory: CentralGetCOREWithTypeFilter().getCategoriesForTitle(context, coreMainModel, gSpecialLocalDataProvider),
           // )
           TopItem_Ask_View(
             // userAppMain: myUsersApp_Provider.userApp,
             // role: myUsersApp_Provider.userApp.role.toString(),
             // idUSer:myUsersApp_Provider.userApp.id.toString(),
             // token: myUsersApp_Provider.userApp.token.toString(),
-            // coreMainModel: gCoreMainProvider.coreMainModel,
-            // imagePath: gCoreMainProvider.coreMainModel.ListMedia!.firstWhere((element) => element.ViewerType == 'Image', orElse: () => CoreMediaTable.fromMap(CoreMediaTable.staticToJsonID())).MediaPath!.filename.toString(),
+            // coreMainModel: coreMainModel,
+            // imagePath: coreMainModel.ListMedia!.firstWhere((element) => element.ViewerType == 'Image', orElse: () => CoreMediaTable.fromMap(CoreMediaTable.staticToJsonID())).MediaPath!.filename.toString(),
             // gSpecialLocalDataProvider: gSpecialLocalDataProvider,
-            // titleValueProperty: CentralGetCOREWithTypeFilter().getValueInfoForTitle(context, 'ask', gCoreMainProvider.coreMainModel, gSpecialLocalDataProvider),
-            // titleDepartment: CentralGetCOREWithTypeFilter().getDepartmentForTitle(context, gCoreMainProvider.coreMainModel, gSpecialLocalDataProvider),
-            // titleCategory: CentralGetCOREWithTypeFilter().getCategoriesForTitle(context, gCoreMainProvider.coreMainModel, gSpecialLocalDataProvider),
+            // titleValueProperty: CentralGetCOREWithTypeFilter().getValueInfoForTitle(context, 'ask', coreMainModel, gSpecialLocalDataProvider),
+            // titleDepartment: CentralGetCOREWithTypeFilter().getDepartmentForTitle(context, coreMainModel, gSpecialLocalDataProvider),
+            // titleCategory: CentralGetCOREWithTypeFilter().getCategoriesForTitle(context, coreMainModel, gSpecialLocalDataProvider),
             key: ValueKey(coreMainModel.DateUpdate!.millisecondsSinceEpoch.toString()),//DateTime.now().millisecondsSinceEpoch),
             IsStore:  myUsersApp_Provider.userApp.StoreID.toString() ,
             role:myUsersApp_Provider.userApp.role.toString(),
@@ -722,19 +827,19 @@ class ChatList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Consumer<GCoreMainProvider>(
-      builder: (context, gCoreMainProvider, child) {
-        return gCoreMainProvider.listConvMessageModel.isEmpty
+      builder: (context, gCoreMainProviderC, child) {
+        return gCoreMainProviderC.listConvMessageModel.isEmpty
             ? const ChatEmpty()
             :
         ListView.builder(
               controller: scrollController,
               reverse: true,
-              itemCount: gCoreMainProvider.listConvMessageModel.length+1,
+              itemCount: gCoreMainProviderC.listConvMessageModel.length+1,
               shrinkWrap: true,
               padding: const EdgeInsets.only(bottom: 10),
               itemBuilder: (context, index) {
-                if(index==gCoreMainProvider.listConvMessageModel.length){
-                  return  (index==gCoreMainProvider.listConvMessageModel.length && gCoreMainProvider.isLoading)?
+                if(index==gCoreMainProviderC.listConvMessageModel.length){
+                  return  (index==gCoreMainProviderC.listConvMessageModel.length && gCoreMainProviderC.isLoading)?
 
                   Container( // Add some padding for visual separation
                     padding: const EdgeInsets.symmetric(horizontal: 10.0, vertical: 8.0), // Add vertical padding as well
@@ -746,7 +851,7 @@ class ChatList extends StatelessWidget {
                   SizedBox.shrink();
                 }
                 else{
-                  var message = gCoreMainProvider.listConvMessageModel[index];
+                  var message = gCoreMainProviderC.listConvMessageModel[index];
                   return message.SenderID.toString() == userApp.id.toString()
                   //( (userApp.role == 'user' && message.SenderID.toString() == userApp.id.toString()) || (userApp.role == 'store' && message.SenderID.toString() == userApp.StoreID.toString()))
                       ? SenderChat(convMessageModel: message)
@@ -767,36 +872,50 @@ class SenderChat extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      // width: MediaQuery.of(context).size.width,
-      margin: const EdgeInsets.symmetric(horizontal: 10),
-      padding: const EdgeInsets.all(10),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.end,
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          Flexible(
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-              decoration: BoxDecoration(
-                color: ColorsConstant.whiteWithGray,
-                borderRadius: const BorderRadius.only(
-                  topLeft: Radius.circular(24),
-                  topRight: Radius.circular(35),
-                  bottomLeft: Radius.circular(24),
+    return GestureDetector(
+      onLongPress: () {
+        _showMenu(context, convMessageModel);
+      },
+      child: Container(
+        // width: MediaQuery.of(context).size.width,
+        margin: const EdgeInsets.symmetric(horizontal: 10),
+        padding: const EdgeInsets.all(10),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.end,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Flexible(
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                decoration: BoxDecoration(
+                  color: ColorsConstant.whiteWithGray,
+                  borderRadius: const BorderRadius.only(
+                    topLeft: Radius.circular(24),
+                    topRight: Radius.circular(35),
+                    bottomLeft: Radius.circular(24),
+                  ),
+                ),
+                child: Column(
+                  children: [
+                    Text(
+                      convMessageModel.msg_Content.toString(),
+                      textDirection: TextDirection.rtl,
+                      maxLines: 10,
+                      softWrap: true,
+                      overflow: TextOverflow.visible,
+                      style: TextStyle(color: Colors.black, fontSize: 16),
+                    ),
+                    const SizedBox(height: 4), // Space between text and timestamp
+                    Text(
+                      _formatTimestamp(convMessageModel.msg_timestampe!.toLocal()),
+                      style: const TextStyle(color: Colors.grey, fontSize: 12),
+                    ),
+                  ],
                 ),
               ),
-              child: Text(
-                convMessageModel.msg_Content.toString(),
-                textDirection: TextDirection.rtl,
-                maxLines: 10,
-                softWrap: true,
-                overflow: TextOverflow.visible,
-                style: TextStyle(color: Colors.black, fontSize: 16),
-              ),
-            ),
-          )
-        ],
+            )
+          ],
+        ),
       ),
     );
   }
@@ -808,42 +927,128 @@ class ReceiverChat extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 10),
-      padding: const EdgeInsets.all(10),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.start,
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          Flexible(
-            child: Container(
-              margin: const EdgeInsets.symmetric(horizontal: 10),
-              padding: const EdgeInsets.all(10),
-              decoration: BoxDecoration(
-                color: ColorsConstant.blueAccent,
-                borderRadius: const BorderRadius.only(
-                  topLeft: Radius.circular(24),
-                  topRight: Radius.circular(35),
-                  bottomLeft: Radius.circular(0),
-                  bottomRight: Radius.circular(24),
+    return GestureDetector(
+      onLongPress: () {
+        _showMenu(context, convMessageModel);
+      },
+      child: Container(
+        margin: const EdgeInsets.symmetric(horizontal: 10),
+        padding: const EdgeInsets.all(10),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Flexible(
+              child: Container(
+                margin: const EdgeInsets.symmetric(horizontal: 10),
+                padding: const EdgeInsets.all(10),
+                decoration: BoxDecoration(
+                  color: ColorsConstant.blueAccent,
+                  borderRadius: const BorderRadius.only(
+                    topLeft: Radius.circular(24),
+                    topRight: Radius.circular(35),
+                    bottomLeft: Radius.circular(0),
+                    bottomRight: Radius.circular(24),
+                  ),
                 ),
+                child:
+                Column(
+                  children: [
+                    Text(
+                      convMessageModel.msg_Content.toString(),
+                      textDirection: TextDirection.rtl,
+                      maxLines: 10,
+                      softWrap: true,
+                      overflow: TextOverflow.visible,
+                      style: TextStyle(color: Colors.black, fontSize: 16),
+                    ),
+                    const SizedBox(height: 4), // Space between text and timestamp
+                    Text(
+                      _formatTimestamp(convMessageModel.msg_timestampe!.toLocal()),
+                      style: const TextStyle(color: Colors.grey, fontSize: 12),
+                    ),
+                  ],
+                ),
+
               ),
-              child: Text(
-                convMessageModel.msg_Content.toString(),
-                textDirection: TextDirection.rtl,
-                maxLines: 10,
-                softWrap: true,
-                overflow: TextOverflow.visible,
-                style: TextStyle(color: Colors.black, fontSize: 16),
-              ),
-            ),
-          )
-        ],
+            )
+          ],
+        ),
       ),
     );
   }
 }
 
+String _formatTimestamp(DateTime timestamp) {
+  final now = DateTime.now();
+  final today = DateTime(now.year, now.month, now.day);
+  final yesterday = today.subtract(const Duration(days:1));
+
+  if (timestamp.isAfter(today)) {
+    return intelD.DateFormat('h:mm a').format(timestamp); // Show time if today
+  } else if (timestamp.isAfter(yesterday)) {
+    return 'Yesterday';
+  } else {
+    return intelD.DateFormat('d MMM yyyy').format(timestamp); // Show date if older
+  }
+}
+
+void _showMenu(BuildContext context, ConvMessageModel message) async {
+  final result = await showMenu(
+    context: context,
+    position: RelativeRect.fromLTRB(100, 100, 0, 0), // Adjust position as needed
+    items: [
+      PopupMenuItem(
+        value: 'info',
+        child: const Text('معلومات الرسالة'),
+      ),
+      PopupMenuItem(
+        value: 'copy',
+        child: const Text('نسخ النص'),
+      ),
+    ],
+  );
+
+  switch (result) {
+    case 'info':
+      _showMessageInfoDialog(context, message);
+      break;
+    case 'copy':
+      Clipboard.setData(ClipboardData(text: message.msg_Content.toString()));
+      // Optionally show a snackbar to indicate successful copy
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+        content: Text('تم نسخ النص'),
+      ));
+      break;
+  }
+}
+
+void _showMessageInfoDialog(BuildContext context, ConvMessageModel message) {
+  showDialog(
+    context: context,
+    builder: (context) {
+      return AlertDialog(
+        title: const Text('معلومات الرسالة'),
+        content: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text('المرسل: ${message.SenderID}'),
+            Text('المستقبل: ${message.ReceiverID}'),
+            Text('الوقت: ${_formatTimestamp(message.msg_timestampe!)}'),
+            // Add more info as needed
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('حسنا'),
+          ),
+        ],
+      );
+    },
+  );
+}
 class ChatEmpty extends StatelessWidget {
   const ChatEmpty({Key? key}) : super(key: key);
 

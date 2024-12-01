@@ -16,6 +16,7 @@ import 'package:juhacar/model/juhacarModels/CoreReactUserModel.dart';
 import 'package:juhacar/model/juhacarModels/HierarchyPropertyModel.dart';
 import 'package:juhacar/model/juhacarModels/MainTableFeedback.dart';
 import 'package:juhacar/model/juhacarModels/MyVehicleModel.dart';
+import 'package:juhacar/model/juhacarModels/NotificationModel.dart';
 import 'package:juhacar/model/juhacarModels/SettingActivitiesModel.dart';
 import 'package:juhacar/model/juhacarModels/SettingCategoriesModel.dart';
 import 'package:juhacar/model/juhacarModels/SettingDepartmentModel.dart';
@@ -1814,6 +1815,80 @@ class dataBaseProvider extends ChangeNotifier {
     print('ok6');
     return MainTableFeedbackFuture;
   }
+
+
+
+//fetch
+//getNotificationModelServiceStreamerList
+//getNotificationModelServiceStreamerListByHisID
+//getNotificationModelServiceFutureList
+//getNotificationModelServiceFutureListByHisID
+//getNotificationModelServiceStreamerListByIdParent
+//getNotificationModelServiceFutureListByIdParent
+
+
+
+
+
+  Future<List<NotificationModel>?> getNotificationModelServiceFutureList(
+      // String token
+      String token,
+      [int page = 0,
+        int limit = 20,
+        String sort = '',
+        Map<String, dynamic>? filter]) async {
+    List<NotificationModel>? NotificationModelFuture =
+    await NotificationModelServiceFutureList()
+        .find(token, page, limit, sort, filter);
+    if (NotificationModelFuture == null) {
+      return null;
+    } else {
+      return NotificationModelFuture;
+    }
+  }
+
+  Future<NotificationModel?> getNotificationModelServiceFutureOnceByHisID(
+      String token, String id) async {
+    NotificationModel? NotificationModelFuture =
+    await NotificationModelServiceFutureOnceByHisID().find(token, id);
+    return NotificationModelFuture;
+  }
+
+
+
+
+
+
+  Future<Map<String, dynamic>> getNotificationModelServiceFutureListDynSerch(
+      String sort,
+      int page,
+      int limite,
+      String searchText,
+      List<SearchDynModel>? searchExpr,
+      String token) async {
+    Map<String, dynamic> NotificationModelFuture =
+    await NotificationModelServiceFutureListDynSerch()
+        .find(sort, page, limite, searchText, searchExpr, token);
+
+    print('ok6');
+    return NotificationModelFuture;
+  }
+
+  Future<Map<String, dynamic>> getNotificationModelServiceFutureListDynNextPrev(
+      String sort,
+      int page,
+      int limite,
+      String searchText,
+      List<SearchDynModel>? searchExpr,
+      String token) async {
+    Map<String, dynamic> NotificationModelFuture =
+    await NotificationModelServiceFutureListDynNextPrev()
+        .find(sort, page, limite, searchText, searchExpr, token);
+
+    print('ok6');
+    return NotificationModelFuture;
+  }
+
 
 
 

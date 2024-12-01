@@ -1,5 +1,6 @@
 //GSpecialProvider
 import 'package:flutter/material.dart';
+import 'package:juhacar/MyToFromServer/MDbBasicInfo.dart';
 import 'package:juhacar/buildSqlLiteBuilder/JuhaDataBase.dart';
 import 'package:juhacar/MyToFromServer/addQuery.dart';
 import 'package:juhacar/model/generateMOd/searchDynModel.dart';
@@ -21,6 +22,7 @@ import 'package:juhacar/model/juhacarModels/SubLinkModel.dart';
 import 'package:juhacar/model/juhacarModels/Updatelogtable.dart';
 import 'package:juhacar/provider/JuhaDataProvider.dart';
 import 'package:juhacar/provider/dataBaseProvider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'GCoreMainProvider.dart';
 
@@ -48,7 +50,7 @@ class GSpecialLocalDataProvider extends ChangeNotifier {
    await checkTableFun();
    await getLocalMessageModel();
    await getLocalUpdateLogTable(token);
-   await getLocalNotificationModel();
+   await getNotificationModelFromServerById(token,UserId);
 
    // if(_listLocalUpdatelogtable.firstWhere((test)=>test.table_name.toString()=='BannerItemModel').checkForUpdate==true)
    await getDataAllBanner(token.toString(),0,20,[]);
@@ -263,6 +265,129 @@ class GSpecialLocalDataProvider extends ChangeNotifier {
     await insertLocalMessageModel(newMessage);
   }
 
+  //new work in 30 11 2024 get noti from server to local then delete it
+  List<NotificationModel> _listNotificationModelFromServer = [];
+  List<NotificationModel> get ListNotificationModelFromServer => _listNotificationModelFromServer;
+
+  Future<void>  getNotificationModelFromServerById(String token,String UserID) async {
+
+    print('getNotificationModelFromServerById');
+    _listNotificationModelFromServer = [];
+    List<SearchDynModel> textExpr =  [];
+
+    try {
+
+      SearchDynModel sdm =   addToTextExpr(
+        nameF:   NotificationModel.receiver_idFN(),
+        typeF: 'string',
+        haveRange: false,
+        opr1: '=',
+        valueF1: UserID,
+        opr2: '',
+        valueF2: '',
+      );
+
+      // textExpr!.removeWhere((element) => element.nameF.toString().trim() == MyVehicleModel.UserIdFN().toString().trim());
+      // textExpr!.add(sdm);
+      textExpr = [sdm];
+
+      final mres = await dataBaseProvider()
+          .getNotificationModelServiceFutureListDynSerch(
+          '\"created_at\" ASC ',
+          0,
+          200,
+          '',
+          textExpr,
+          token
+//          myUsersApp_Provider.userApp.token.toString()
+      );
+      List<NotificationModel>? lNotificationModeltmp = mres["lu"];
+
+      if (lNotificationModeltmp != null) {
+        print('lNotificationModeltmp length');
+        print(lNotificationModeltmp.length);
+        lNotificationModeltmp.sort((a, b) {
+          // Check if both `created_at` values are non-null, and compare them
+          if (a.created_at != null && b.created_at != null) {
+            return b.created_at!.compareTo(a.created_at!); // Sort in descending order (latest first)
+          }
+          return 0; // If any of the values are null, treat them as equal
+        });
+        int idNoti=100000;
+        SharedPreferences prefs = await SharedPreferences.getInstance();
+        int? valueIn = prefs.getInt('idNoti'); // Retrieve the int value
+         if(valueIn!=null){
+           idNoti=valueIn;
+         }
+        lNotificationModeltmp.forEach((element) {
+          element.AddEditMode = 3;
+          idNoti++ ;
+          // Populate additional fields for the notification
+          element.Index = idNoti;
+          element.id = idNoti.toInt().toString();
+          element.status = 'new';
+
+          element.seen_at = element.created_at!.toLocal();
+          element.expire_at =element.created_at!.toLocal().add(const Duration(hours: 1));
+
+          element.created_at = element.created_at!.toLocal();
+
+          _listNotificationModelFromServer.add(element);
+        });
+        await prefs.setInt('idNoti', idNoti);
+        _listNotificationModelFromServer.sort((a, b) {
+          // Check if both `created_at` values are non-null, and compare them
+          if (a.created_at != null && b.created_at != null) {
+            return b.created_at!.compareTo(a.created_at!); // Sort in descending order (latest first)
+          }
+          return 0; // If any of the values are null, treat them as equal
+        });
+        // then add to  local
+        _listNotificationModelFromServer.forEach((elementTosaveToLight) async {
+          final db = await JuhaDataBase.instance.database;
+          await db.insert(NotificationModel().nameCollection(), elementTosaveToLight.toLightJsonID());
+        });
+
+      } else {
+        _listNotificationModelFromServer=[];
+
+
+      }
+
+
+
+
+      // then read From  local
+      _listLocalNotificationModel=[];
+      _listLocalNotificationModel = await JuhaDataBase.instance.readAll(NotificationModel());
+      _listLocalNotificationModel.sort((a, b) {
+        // Check if both `created_at` values are non-null, and compare them
+        if (a.created_at != null && b.created_at != null) {
+          return b.created_at!.compareTo(a.created_at!); // Sort in descending order (latest first)
+        }
+        return 0; // If any of the values are null, treat them as equal
+      });
+
+
+
+      //remove noti from server
+      MDbBasicInfoFun basicInfoFun = new MDbBasicInfoFun();
+      List<String> listimage = [];
+      await basicInfoFun.deleteConditionFun(NotificationModel.staticNameCollection(), UserID.toString(), token, listimage,textExpr, 0, 200, '\"created_at\" ASC ');
+
+
+    } catch (exp) {
+      _listNotificationModelFromServer = [];
+
+      // setState(() {});
+    }finally{
+
+      print('All Notifications: ${_listLocalNotificationModel.length}');
+      notifyListeners();
+    }
+  }
+
+
 
   List<NotificationModel> _listLocalNotificationModel = [];
   List<NotificationModel> get listLocalNotificationModel => _listLocalNotificationModel;
@@ -383,8 +508,7 @@ class GSpecialLocalDataProvider extends ChangeNotifier {
       //   textExpr!.add(sdm);
       // });
 
-      final mres = await dataBaseProvider()
-          .getAValuePropertyForAllAppModelServiceFutureListDynSerch(
+      final mres = await dataBaseProvider().getAValuePropertyForAllAppModelServiceFutureListDynSerch(
           '\"Index\" ASC ',
           0,
           2000,
@@ -539,68 +663,68 @@ class GSpecialLocalDataProvider extends ChangeNotifier {
     }
   }
 
-  List<MyVehicleModel> lMyVehicleModel = [];
-  List<MyVehicleModel> get LMyVehicleModel => this.lMyVehicleModel;
-
-  Future<void>  getDataListMyVehicleModel(String token,String UserID) async {
-    //print(' getDataListMyVehicleModel()');
-
-    List<SearchDynModel> textExpr =  [];
-
-
-    try {
-
-      SearchDynModel sdm =   addToTextExpr(
-        nameF:   MyVehicleModel.UserIdFN(),
-        typeF: 'string',
-        haveRange: false,
-        opr1: '=',
-        valueF1: UserID,
-        opr2: '',
-        valueF2: '',
-      );
-
-      textExpr.removeWhere((element) => element.nameF.toString().trim() == MyVehicleModel.UserIdFN().toString().trim());
-      textExpr.add(sdm);
-
-
-      final mres = await dataBaseProvider()
-          .getMyVehicleModelServiceFutureListDynSerch(
-          '\"Index\" ASC ',
-          0,
-          4,
-          '',
-          textExpr,
-          token
-//          myUsersApp_Provider.userApp.token.toString()
-      );
-      List<MyVehicleModel>? lMyVehicleModeltmp =
-      mres["lu"];
-
-      //lMyVehicleModel = (await dataBaseProvider().getMyVehicleModelServiceFutureList(myUsersApp_Provider.userApp.token.toString()))!.cast<MyVehicleModel>();
-      if (lMyVehicleModeltmp != null) {
-        //print(lMyVehicleModel.length);
-        lMyVehicleModeltmp
-            .sort((a, b) => a.Index!.compareTo(b.Index!));
-        lMyVehicleModeltmp.forEach((element) {
-          element.AddEditMode = 3;
-        });
-        lMyVehicleModel = lMyVehicleModeltmp;
-        lMyVehicleModel.sort((a, b) => a.Index!.compareTo(b.Index!));
-        notifyListeners();
-      } else {
-        lMyVehicleModel = [];
-        notifyListeners();
-      }
-
-
-
-    } catch (exp) {
-      lMyVehicleModel = [];
-      notifyListeners();
-      // setState(() {});
-    }
-  }
+//   List<MyVehicleModel> lMyVehicleModel = [];
+//   List<MyVehicleModel> get LMyVehicleModel => this.lMyVehicleModel;
+//
+//   Future<void>  getDataListMyVehicleModel(String token,String UserID) async {
+//     //print(' getDataListMyVehicleModel()');
+//
+//     List<SearchDynModel> textExpr =  [];
+//
+//
+//     try {
+//
+//       SearchDynModel sdm =   addToTextExpr(
+//         nameF:   MyVehicleModel.UserIdFN(),
+//         typeF: 'string',
+//         haveRange: false,
+//         opr1: '=',
+//         valueF1: UserID,
+//         opr2: '',
+//         valueF2: '',
+//       );
+//
+//       textExpr.removeWhere((element) => element.nameF.toString().trim() == MyVehicleModel.UserIdFN().toString().trim());
+//       textExpr.add(sdm);
+//
+//
+//       final mres = await dataBaseProvider()
+//           .getMyVehicleModelServiceFutureListDynSerch(
+//           '\"Index\" ASC ',
+//           0,
+//           4,
+//           '',
+//           textExpr,
+//           token
+// //          myUsersApp_Provider.userApp.token.toString()
+//       );
+//       List<MyVehicleModel>? lMyVehicleModeltmp =
+//       mres["lu"];
+//
+//       //lMyVehicleModel = (await dataBaseProvider().getMyVehicleModelServiceFutureList(myUsersApp_Provider.userApp.token.toString()))!.cast<MyVehicleModel>();
+//       if (lMyVehicleModeltmp != null) {
+//         //print(lMyVehicleModel.length);
+//         lMyVehicleModeltmp
+//             .sort((a, b) => a.Index!.compareTo(b.Index!));
+//         lMyVehicleModeltmp.forEach((element) {
+//           element.AddEditMode = 3;
+//         });
+//         lMyVehicleModel = lMyVehicleModeltmp;
+//         lMyVehicleModel.sort((a, b) => a.Index!.compareTo(b.Index!));
+//         notifyListeners();
+//       } else {
+//         lMyVehicleModel = [];
+//         notifyListeners();
+//       }
+//
+//
+//
+//     } catch (exp) {
+//       lMyVehicleModel = [];
+//       notifyListeners();
+//       // setState(() {});
+//     }
+//   }
 
 
 
@@ -908,7 +1032,7 @@ class GSpecialLocalDataProvider extends ChangeNotifier {
 
 
     } catch (exp) {
-      lMyVehicleModel = [];
+      // lMyVehicleModel = [];
       notifyListeners();
       // setState(() {});
     }

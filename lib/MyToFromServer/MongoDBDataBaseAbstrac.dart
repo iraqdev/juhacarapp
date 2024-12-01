@@ -16,6 +16,7 @@ import 'package:juhacar/model/juhacarModels/CoreMainModel.dart';
 import 'package:juhacar/model/juhacarModels/CoreReactUserModel.dart';
 import 'package:juhacar/model/juhacarModels/HierarchyPropertyModel.dart';
 import 'package:juhacar/model/juhacarModels/MainTableFeedback.dart';
+import 'package:juhacar/model/juhacarModels/NotificationModel.dart';
 import 'package:juhacar/model/juhacarModels/SettingActivitiesModel.dart';
 import 'package:juhacar/model/juhacarModels/SettingCategoriesModel.dart';
 import 'package:juhacar/model/juhacarModels/SettingDepartmentModel.dart';
@@ -37,6 +38,34 @@ import 'package:juhacar/model/juhacarModels/MyVehicleModel.dart';
 
 
    import 'package:juhacar/model/juhacarModels/SubLinkModel.dart';
+
+
+
+
+class NotificationModelServiceFutureList extends BaseServiceFutureList<NotificationModel> {
+  NotificationModelServiceFutureList() : super(NotificationModel.staticNameCollection());
+  NotificationModel build(final Map<String, dynamic> data) => NotificationModel.fromMap(data);
+}
+
+class NotificationModelServiceFutureOnceByHisID extends BaseServiceFutureOnceByHisID<NotificationModel> {
+  NotificationModelServiceFutureOnceByHisID() : super(NotificationModel.staticNameCollection());
+  NotificationModel build(final Map<String, dynamic> data) => NotificationModel.fromMap(data);
+}
+
+// class NotificationModelServiceFutureListByIdParent extends BaseServiceFutureListByIdParent<NotificationModel> {
+//   NotificationModelServiceFutureListByIdParent() : super(NotificationModel.staticNameCollection());
+//   NotificationModel build(final Map<String, dynamic> data) => NotificationModel.fromMap(data);
+// }
+
+class NotificationModelServiceFutureListDynSerch extends BaseServiceFutureListDynSerch<NotificationModel> {
+  NotificationModelServiceFutureListDynSerch() : super(NotificationModel.staticNameCollection());
+  NotificationModel build(final Map<String, dynamic> data) => NotificationModel.fromMap(data);
+}
+//BaseServiceFutureListDynNextPrev
+class NotificationModelServiceFutureListDynNextPrev extends BaseServiceFutureListDynNextPrev<NotificationModel> {
+  NotificationModelServiceFutureListDynNextPrev() : super(NotificationModel.staticNameCollection());
+  NotificationModel build(final Map<String, dynamic> data) => NotificationModel.fromMap(data);
+}
 
 
 class UserFeedbackOnCoreServiceFutureList extends BaseServiceFutureList<UserFeedbackOnCore> {

@@ -282,7 +282,7 @@ class TopItem_Ask_View extends StatelessWidget {
                 style: TextStyle(color: Colors.blue, fontSize: 14),
               ),
             ),
-
+            SizedBox(height: 10,)
           ],
         ),
       ),

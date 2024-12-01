@@ -11,6 +11,7 @@ class NotificationModel implements BaseModel {
   // الحقول التي سيتم التعامل معها
   List<String> headerToLight() => [
     'id',
+    'receiver_id',
     'NotiIndex',
     'sender_id',
     'sender_name',
@@ -34,6 +35,7 @@ class NotificationModel implements BaseModel {
   Map<String, dynamic> _itemtoLightJsonID(NotificationModel instance) {
     return <String, dynamic>{
       'id': instance.id ?? '',
+      'receiver_id': instance.receiver_id ?? '',
       'NotiIndex': instance.Index ?? 0,
       'sender_id': instance.sender_id ?? '',
       'sender_name': instance.sender_name ?? '',
@@ -57,6 +59,7 @@ class NotificationModel implements BaseModel {
   Map<String, dynamic> toLightJson() => _itemtoLightJson(this);
   Map<String, dynamic> _itemtoLightJson(NotificationModel instance) {
     return <String, dynamic>{
+      'receiver_id': instance.receiver_id ?? '',
       'NotiIndex': instance.Index ?? 0,
       'sender_id': instance.sender_id ?? '',
       'sender_name': instance.sender_name ?? '',
@@ -90,6 +93,7 @@ class NotificationModel implements BaseModel {
   NotificationModel(
       [
         this.id,
+        this.receiver_id,
         this.Index,
         this.sender_id,
         this.sender_name,
@@ -111,6 +115,7 @@ class NotificationModel implements BaseModel {
       ]);
 
   String? id;
+  String? receiver_id;
   int? Index;
   String? sender_id;
   String? sender_name;
@@ -128,6 +133,7 @@ class NotificationModel implements BaseModel {
   String? titleObject;
   String? ActionType;
   String? typeMedia;
+
 
   File? photoF;
   Uint8List? datatoUpload;
@@ -149,6 +155,9 @@ class NotificationModel implements BaseModel {
 
   static String  idFN () {
     return  'id' ;
+  }
+  static String  receiver_idFN () {
+    return  'receiver_id' ;
   }
   static String  IndexFN () {
     return  'Index' ;
@@ -214,6 +223,11 @@ class NotificationModel implements BaseModel {
       case 'id':
         {
           this.id = dynVal;
+          break;
+        }
+      case 'receiver_id':
+        {
+          this.receiver_id = dynVal;
           break;
         }
 
@@ -347,6 +361,10 @@ class NotificationModel implements BaseModel {
         {
           return this.id;
         }
+      case 'receiver_id':
+        {
+          return this.receiver_id;
+        }
 
 
       case 'Index':
@@ -464,6 +482,10 @@ class NotificationModel implements BaseModel {
 
 
             case 'id':
+              {
+                return '';
+              }
+            case 'receiver_id':
               {
                 return '';
               }
@@ -586,6 +608,10 @@ class NotificationModel implements BaseModel {
                 return '';
               }
 
+            case 'receiver_id':
+              {
+                return '';
+              }
 
             case 'Index':
               {
@@ -704,6 +730,10 @@ class NotificationModel implements BaseModel {
                 return '';
               }
 
+            case 'receiver_id':
+              {
+                return '';
+              }
 
             case 'Index':
               {
@@ -819,6 +849,7 @@ class NotificationModel implements BaseModel {
   static List<String> staticHeaderToCSV() {
     return [
       'id',
+      'receiver_id',
       'Index',
       'sender_id',
       'sender_name',
@@ -849,6 +880,7 @@ class NotificationModel implements BaseModel {
   static Map<String, dynamic> staticToJsonID() {
     return <String, dynamic>{
       'id': '',
+      'receiver_id': '',
       'Index': 0,
       'sender_id': '',
       'sender_name': '',
@@ -876,6 +908,7 @@ class NotificationModel implements BaseModel {
 
     return [
       instance.id ?? '',
+      instance.receiver_id ?? '',
       instance.Index ?? 0,
       instance.sender_id ?? '',
       instance.sender_name ?? '',
@@ -904,6 +937,7 @@ class NotificationModel implements BaseModel {
 
     return  <String, dynamic>{
 
+      'receiver_id':  instance.receiver_id ?? '',
       'Index':  instance.Index ?? 0,
       'sender_id':  instance.sender_id ?? '',
       'sender_name':  instance.sender_name ?? '',
@@ -931,6 +965,7 @@ class NotificationModel implements BaseModel {
 
     return  <String, dynamic>{
       'id':  instance.id ?? '',
+      'receiver_id':  instance.receiver_id ?? '',
       // 'Index':  instance.Index ?? 0,
       'sender_id':  instance.sender_id ?? '',
       'sender_name':  instance.sender_name ?? '',
@@ -958,6 +993,7 @@ class NotificationModel implements BaseModel {
 
     return  <String, dynamic>{
 
+      'receiver_id':  instance.receiver_id ?? '',
       'Index':  instance.Index ?? 0,
       'sender_id':  instance.sender_id ?? '',
       'sender_name':  instance.sender_name ?? '',
@@ -985,6 +1021,7 @@ class NotificationModel implements BaseModel {
 
     return  <String, dynamic>{
 
+      'receiver_id':  instance.receiver_id ?? '',
       'Index':  instance.Index ?? 0,
       'sender_id':  instance.sender_id ?? '',
       'sender_name':  instance.sender_name ?? '',
@@ -1010,6 +1047,7 @@ class NotificationModel implements BaseModel {
 
   NotificationModel.fromMap(Map<String, dynamic> mapData) {
     this.id = mapData['id'] ?? '';
+    this.receiver_id = mapData['receiver_id'] ?? '';
     int ind1 = int.parse(mapData['Index']!=null? mapData['Index'].toString(): "0") ;
     int ind2 = int.parse(mapData['messageIndexNotiIndex']!=null? mapData['NotiIndex'].toString(): "0") ;
     this.Index = ind1>ind2?ind1:ind2;
@@ -1034,6 +1072,7 @@ class NotificationModel implements BaseModel {
 
   NotificationModel.fromMapID(String? did, Map<String, dynamic> mapData) {
     this.id = did;
+    this.receiver_id = mapData['receiver_id'] ?? '';
     int ind1 = int.parse(mapData['Index']!=null? mapData['Index'].toString(): "0") ;
     int ind2 = int.parse(mapData['messageIndexNotiIndex']!=null? mapData['NotiIndex'].toString(): "0") ;
     this.Index = ind1>ind2?ind1:ind2;
@@ -1059,6 +1098,7 @@ class NotificationModel implements BaseModel {
   NotificationModel.fromMapFromUpload(String? did, Map<String, dynamic> mapData) {
 
     this.id = did;
+    this.receiver_id = mapData['receiver_id'] ?? '';
     int ind1 = int.parse(mapData['Index']!=null? mapData['Index'].toString(): "0") ;
     int ind2 = int.parse(mapData['messageIndexNotiIndex']!=null? mapData['NotiIndex'].toString(): "0") ;
     this.Index = ind1>ind2?ind1:ind2;
@@ -1087,6 +1127,7 @@ class NotificationModel implements BaseModel {
 
   NotificationModel.fromMapLight(Map<String, dynamic> mapData) {
     this.id = mapData['id'] ?? '';
+    this.receiver_id = mapData['receiver_id'] ?? '';
     int ind1 = int.parse(mapData['Index']!=null? mapData['Index'].toString(): "0") ;
     int ind2 = int.parse(mapData['messageIndexNotiIndex']!=null? mapData['NotiIndex'].toString(): "0") ;
     this.Index = ind1>ind2?ind1:ind2;
@@ -1111,6 +1152,7 @@ class NotificationModel implements BaseModel {
 
   NotificationModel.fromMapIDLight(String? did, Map<String, dynamic> mapData) {
     this.id = did;
+    this.receiver_id = mapData['receiver_id'] ?? '';
     int ind1 = int.parse(mapData['Index']!=null? mapData['Index'].toString(): "0") ;
     int ind2 = int.parse(mapData['messageIndexNotiIndex']!=null? mapData['NotiIndex'].toString(): "0") ;
     this.Index = ind1>ind2?ind1:ind2;

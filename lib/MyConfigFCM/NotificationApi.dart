@@ -225,44 +225,45 @@ class NotificationApi {
           platformChannelSpecifics,
           payload:message.data['NotiForReceiver']
       );
-      try {
-
-        // Decode the notification data
-        Map<String, dynamic> notiForReceiver = message.data['NotiForReceiver'] != null
-            ? jsonDecode(message.data['NotiForReceiver'])
-            : NotificationModel.staticToJsonID();
-
-        // Create NotificationModel object
-        NotificationModel forSqlToSaveNewNotification = NotificationModel.fromMapID(
-          message.data['NotiID']??'$id' , // Generate ID if not provided
-          notiForReceiver,
-        );
-
-        // Populate additional fields for the notification
-        forSqlToSaveNewNotification.Index = id++ ;
-        forSqlToSaveNewNotification.status = 'new';
-        forSqlToSaveNewNotification.created_at = DateTime.now().toUtc();
-        forSqlToSaveNewNotification.seen_at = DateTime.now().toUtc();
-        forSqlToSaveNewNotification.expire_at = DateTime.now().toUtc().add(const Duration(hours: 1));
-
-
-
-        // Save the notification in SQLite
-        // await JuhaDataBase.instance.create(forSqlToSaveNewNotification);
-        // Save to SQLite
-        // List<BaseModel> models = [NotificationModel()];
-        // await JuhaDataBase.instance.database;
-        // await JuhaDataBase.instance.create(forSqlToSaveNewNotification);
-        final db = await JuhaDataBase.instance.database;
-          await db.insert(NotificationModel().nameCollection(), forSqlToSaveNewNotification.toLightJsonID());
-        print("Notification stored successfully in SQLite");
-
-
-      } catch (exp, stackTrace) {
-        // Handle errors gracefully
-        print("Error processing background notification: $exp");
-        print("StackTrace: $stackTrace");
-      }
+      //تبين ان هذه هي التي تحفظ في الباكروند بروسس background process to save noti
+      // try {
+      //
+      //   // Decode the notification data
+      //   Map<String, dynamic> notiForReceiver = message.data['NotiForReceiver'] != null
+      //       ? jsonDecode(message.data['NotiForReceiver'])
+      //       : NotificationModel.staticToJsonID();
+      //
+      //   // Create NotificationModel object
+      //   NotificationModel forSqlToSaveNewNotification = NotificationModel.fromMapID(
+      //     message.data['NotiID']??'$id' , // Generate ID if not provided
+      //     notiForReceiver,
+      //   );
+      //
+      //   // Populate additional fields for the notification
+      //   forSqlToSaveNewNotification.Index = id++ ;
+      //   forSqlToSaveNewNotification.status = 'new';
+      //   forSqlToSaveNewNotification.created_at = DateTime.now().toUtc();
+      //   forSqlToSaveNewNotification.seen_at = DateTime.now().toUtc();
+      //   forSqlToSaveNewNotification.expire_at = DateTime.now().toUtc().add(const Duration(hours: 1));
+      //
+      //
+      //
+      //   // Save the notification in SQLite
+      //   // await JuhaDataBase.instance.create(forSqlToSaveNewNotification);
+      //   // Save to SQLite
+      //   // List<BaseModel> models = [NotificationModel()];
+      //   // await JuhaDataBase.instance.database;
+      //   // await JuhaDataBase.instance.create(forSqlToSaveNewNotification);
+      //   final db = await JuhaDataBase.instance.database;
+      //     await db.insert(NotificationModel().nameCollection(), forSqlToSaveNewNotification.toLightJsonID());
+      //   print("Notification stored successfully in SQLite");
+      //
+      //
+      // } catch (exp, stackTrace) {
+      //   // Handle errors gracefully
+      //   print("Error processing background notification: $exp");
+      //   print("StackTrace: $stackTrace");
+      // }
     }else{
       try{
         Map<String, dynamic> notiForReceiver =message.data['NotiForReceiver']!=null? jsonDecode(message.data['NotiForReceiver']):NotificationModel.staticToJsonID();

@@ -47,7 +47,7 @@ class JuhaDataBase {
     final path = join(databasePath, 'juhacarssqllite.db');
     return await openDatabase(
       path,
-      version: 6, // Incremented version for new changes
+      version: 7, // Incremented version for new changes
       onCreate: _createDatabase,
       onUpgrade: _upgradeDatabase,
     );
@@ -55,19 +55,40 @@ class JuhaDataBase {
 
   // Handle database upgrades
   Future<void> _upgradeDatabase(Database db, int oldVersion, int newVersion) async {
-    if (oldVersion < 6) {
+    // if (oldVersion < 2) {
+    //   // Add the new column
+    //   await db.execute('ALTER TABLE YourTableName ADD COLUMN receiver_id TEXT');
+    // }
+    if (oldVersion < 7) {
       // Drop the old ConversationsModel table if it exists
-      await db.execute('DROP TABLE IF EXISTS ConversationsModel');
+      await db.execute('DROP TABLE IF EXISTS NotificationModel');
 
       // Recreate ConversationsModel table
       try {
-        await createTableForModel(db, ConversationsModel());
-        print("ConversationsModel table recreated successfully");
+        await createTableForModel(db, NotificationModel());
+        print("NotificationModel table recreated successfully");
       } catch (e) {
-        print("Error creating ConversationsModel: $e");
+        print("Error creating NotificationModel: $e");
       }
     }
   }
+
+
+  // // Handle database upgrades
+  // Future<void> _upgradeDatabaseUnder6(Database db, int oldVersion, int newVersion) async {
+  //   if (oldVersion < 6) {
+  //     // Drop the old ConversationsModel table if it exists
+  //     await db.execute('DROP TABLE IF EXISTS ConversationsModel');
+  //
+  //     // Recreate ConversationsModel table
+  //     try {
+  //       await createTableForModel(db, ConversationsModel());
+  //       print("ConversationsModel table recreated successfully");
+  //     } catch (e) {
+  //       print("Error creating ConversationsModel: $e");
+  //     }
+  //   }
+  // }
 
   Future<void> _createDatabase(Database db, int version) async {
     print('Begin creating tables');

@@ -4,6 +4,7 @@ import 'package:juhacar/constants/error_handling.dart';
 import 'package:juhacar/constants/global_variables.dart';
 import 'package:juhacar/constants/utils.dart';
 import 'package:http/http.dart' as http;
+import 'package:juhacar/model/generateMOd/searchDynModel.dart';
 import 'package:juhacar/model/juhacarModels/CoreMainModel.dart';
 import 'package:juhacar/model/juhacarModels/CoreReactUserModel.dart';
 import 'package:provider/provider.dart';
@@ -342,7 +343,7 @@ deleteListImageInList
         context: context,
         onSuccess: () {
           if(showmsg==1)
-          showSnackBar(context, 'Doc deleted Successfully!');
+            showSnackBar(context, 'Doc deleted Successfully!');
           // Navigator.pop(context);
         },
       );
@@ -376,6 +377,42 @@ deleteListImageInList
     }
     return itsdel;
   }
+  Future<bool> deleteConditionFun(String collection, String id,String token,List<String> listimage,List<SearchDynModel>  searchExpr,int page ,int limite,String sort, [int showmsg=1,String otherId='',Map<String,dynamic>? otherDoc=null]) async{
+//collection, id, listimage, searchExpr
+    bool itsdel=false;
+    try{
+      print('deleteConditionFun');
+
+      http.Response res = await http.post(
+        Uri.parse(deleteCondition),
+        headers: {
+          'Content-Type': 'application/json; charset=UTF-8',
+          'x-auth-token': token,
+        },
+        body: jsonEncode({
+          'collection':collection,
+          'id':id,
+          'listimage':listimage,
+          'searchExpr':searchExpr,
+          "page":page*limite,
+          "limit":limite,
+            "sort":sort,
+        }),
+      );
+
+      print('res.statusCode of delete condition');
+      print(res.statusCode);
+
+
+
+    }catch(exp){
+      print(exp.toString());
+      itsdel=false;
+    }
+    return itsdel;
+  }
+
+
   Future<bool> updateDocFun(collection,String  id, doc,String token,BuildContext context,[int showmsg=1]) async {
 
      try{

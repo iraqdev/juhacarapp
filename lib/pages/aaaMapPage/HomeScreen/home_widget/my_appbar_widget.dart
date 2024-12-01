@@ -41,15 +41,16 @@ class MyAppBar extends StatelessWidget {
             child:
             Consumer<SocketService>(
                 builder: (context, cart, child) {
-                  if(cart.serverStatus == ServerStatus.Offline){
-                    final socketService = Provider.of<SocketService>(context, listen: false);
-                    MyUsersApp_Provider myUsersApp_Provider = Provider.of<MyUsersApp_Provider>(context, listen: false);
-                    socketService.connect('GroupJuhaUsers_${myUsersApp_Provider.userApp.id}',
-                        // "noroom",
-                        myUsersApp_Provider.userApp.token.toString(),
-                        myUsersApp_Provider.userApp.tokenFMC.toString()
-                    );
-                  }
+                  //SocketService
+                  // if(cart.serverStatus == ServerStatus.Offline){
+                  //   final socketService = Provider.of<SocketService>(context, listen: false);
+                  //   MyUsersApp_Provider myUsersApp_Provider = Provider.of<MyUsersApp_Provider>(context, listen: false);
+                  //   socketService.connect('GroupJuhaUsers_${myUsersApp_Provider.userApp.id}',
+                  //       // "noroom",
+                  //       myUsersApp_Provider.userApp.token.toString(),
+                  //       myUsersApp_Provider.userApp.tokenFMC.toString()
+                  //   );
+                  // }
                   return
                     cart.serverStatus == ServerStatus.Online?
                     SvgPicture.asset(ImageLinksConstant.logo, fit: BoxFit.fitWidth)
