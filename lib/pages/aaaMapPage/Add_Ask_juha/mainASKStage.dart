@@ -31,13 +31,7 @@ import 'AskJuhaItemAI/QuestionCard.dart';
 import 'AskWid/AboutAskJuha.dart';
 import 'AskWid/EmptyListASK.dart';
 import 'AskWid/PinkPlusButton.dart';
-// //SQLlite
-// import 'dart:async';
-//
-// import 'package:flutter/widgets.dart';
-// import 'package:path/path.dart';
-// import 'package:sqflite/sqflite.dart';
-// //
+
 class MainAskStageCreateAndListView extends StatefulWidget {
   const MainAskStageCreateAndListView({Key? key}) : super(key: key);
 
@@ -499,7 +493,8 @@ class _MainAskStageCreateAndListViewState extends State<MainAskStageCreateAndLis
           CoreMainModel coreMainModel = new CoreMainModel.fromMap(CoreMainModel.staticToJsonID());
           coreMainModel.CoreOrAsk='ask';
           // AddADSFunServicesG(context,1,coreMainModel,false);
-          AddASKFunServicesG(context,1,coreMainModel,false,'select','select','','AskStage');
+          //  String pageKey = 'AskStage';
+          AddASKFunServicesG(context,1,coreMainModel,false,'select','select','',pageKey);
         },
         label: Text(
           "اسال",

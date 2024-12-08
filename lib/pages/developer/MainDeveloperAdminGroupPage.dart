@@ -54,9 +54,7 @@ class _MainDeveloperAdminGroupPageState extends State<MainDeveloperAdminGroupPag
     WidgetsBinding.instance.addObserver(this);
     final myUsersApp_Provider = Provider.of<MyUsersApp_Provider>(context, listen: false);
     final   socketService = Provider.of<SocketService>(context, listen: false);
-    socketService.connect('GroupDeveloperJuha${myUsersApp_Provider.userApp.id}',
-        // "noroom",
-        myUsersApp_Provider.userApp.token.toString(),
+    socketService.connect( myUsersApp_Provider.userApp.token.toString(),
         myUsersApp_Provider.userApp.tokenFMC.toString());
 
   }
@@ -85,9 +83,7 @@ class _MainDeveloperAdminGroupPageState extends State<MainDeveloperAdminGroupPag
       print('GroupDeveloperJuha resumed');
       final myUsersApp_Provider = Provider.of<MyUsersApp_Provider>(context, listen: false);
       final   socketService = Provider.of<SocketService>(context, listen: false);
-      socketService.connect('GroupDeveloperJuha${myUsersApp_Provider.userApp.id}',
-          // "noroom",
-          myUsersApp_Provider.userApp.token.toString(),
+      socketService.connect( myUsersApp_Provider.userApp.token.toString(),
           myUsersApp_Provider.userApp.tokenFMC.toString()
       );
     }else{

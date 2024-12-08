@@ -54,10 +54,7 @@ class _MainDeveloperAdminGroupPageState extends State<MainDeveloperAdminGroupPag
     final myUsersApp_Provider = Provider.of<MyUsersApp_Provider>(context, listen: false);
     print('check uid');
     print(myUsersApp_Provider.userApp.token.toString());
-    socketService.connect('GroupFullAdmin${myUsersApp_Provider.userApp.id}',
-        // "noroom",
-        myUsersApp_Provider.userApp.token.toString(),
-        myUsersApp_Provider.userApp.tokenFMC.toString()
+    socketService.connect(myUsersApp_Provider.userApp.token.toString(), myUsersApp_Provider.userApp.tokenFMC.toString()
     );
   }
 

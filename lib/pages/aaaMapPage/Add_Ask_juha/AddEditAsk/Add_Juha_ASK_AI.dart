@@ -1621,16 +1621,21 @@ globalKeyStatusForm_Provider.setKeyFormStateGK(keyFS.currentState!.validate());
             final _gStoreListManagement = Provider.of<GStoreListManagement_provider>(context, listen: false);
             if(myUsersApp_Provider.userApp.StoreID.toString() ==_gStoreListManagement.storesModelOfJuhaProfile.id.toString()){
               gCoreMainProvider.addItem(context, 'askProfile', coreMainModelFromData);
-              gCoreMainProvider.addItem(context, pageKey, coreMainModelFromData);
+
 
             }
           }else{
             final _gStoreListManagement = Provider.of<GStoreListManagement_provider>(context, listen: false);
             if(myUsersApp_Provider.userApp.id.toString() ==_gStoreListManagement.userOfJuhaProfile.id.toString()){
               gCoreMainProvider.addItem(context, 'askProfile', coreMainModelFromData);
-              gCoreMainProvider.addItem(context, pageKey, coreMainModelFromData);
+              // Future.delayed(Duration(milliseconds: 300) ,(){
+              //   gCoreMainProvider.addItem(context, pageKey, coreMainModelFromData);
+              // });
             }
           }
+          Future.delayed(Duration(milliseconds: 300) ,(){
+            gCoreMainProvider.addItem(context, pageKey, coreMainModelFromData);
+          });
           Provider.of<CountAllTypeProvider>(context, listen: false).addRemoveAsk(context, 1);
         }
 
@@ -1654,17 +1659,19 @@ globalKeyStatusForm_Provider.setKeyFormStateGK(keyFS.currentState!.validate());
           final _gStoreListManagement = Provider.of<GStoreListManagement_provider>(context, listen: false);
           if(myUsersApp_Provider.userApp.StoreID.toString() ==_gStoreListManagement.storesModelOfJuhaProfile.id.toString()){
             gCoreMainProvider.updateItem(context, 'askProfile', coreMainModelFromData);
-            gCoreMainProvider.updateItem(context, pageKey, coreMainModelFromData);
+
 
           }
         }else{
           final _gStoreListManagement = Provider.of<GStoreListManagement_provider>(context, listen: false);
           if(myUsersApp_Provider.userApp.id.toString() ==_gStoreListManagement.userOfJuhaProfile.id.toString()){
             gCoreMainProvider.updateItem(context, 'askProfile', coreMainModelFromData);
-            gCoreMainProvider.updateItem(context, pageKey, coreMainModelFromData);
+
           }
         }
-
+        Future.delayed(Duration(milliseconds: 300) ,(){
+          gCoreMainProvider.updateItem(context, pageKey, coreMainModelFromData);
+        });
 
 
         setState(() {
@@ -1684,8 +1691,8 @@ globalKeyStatusForm_Provider.setKeyFormStateGK(keyFS.currentState!.validate());
       notificationModel.receiver_id='';
       notificationModel.Index=0;
       notificationModel.sender_id=myUsersApp_Provider.userApp.id;
-      notificationModel.sender_name=myUsersApp_Provider.userApp.NameUser.toString();
-      notificationModel.sender_image=myUsersApp_Provider.userApp.urlImageAvatar!['filename'];
+      notificationModel.sender_name=myUsersApp_Provider.userApp.role.toString()=='store'? myUsersApp_Provider.userApp.StoreName.toString(): myUsersApp_Provider.userApp.NameUser.toString();
+      notificationModel.sender_image=myUsersApp_Provider.userApp.role.toString()=='store'?  myUsersApp_Provider.userApp.StoreUrlLogo!['filename']: myUsersApp_Provider.userApp.urlImageAvatar!['filename'];
       notificationModel.sender_type=myUsersApp_Provider.userApp.role;
       notificationModel.title=coreMainModelFromData.Title.toString();
       notificationModel.target_url='askjuha';

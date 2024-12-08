@@ -136,6 +136,7 @@ print('are is did');
         children:   [
           coreMainModel.CoreOrAsk.toString()=='core'?
           TopItemCoreViewWidget(
+            userAppMain: myUsersApp_Provider.userApp,
             coreMainModel: coreMainModel,
             userID: myUsersApp_Provider.userApp.id.toString(),
             token: myUsersApp_Provider.userApp.token.toString(),

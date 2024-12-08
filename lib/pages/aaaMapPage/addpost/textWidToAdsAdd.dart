@@ -11,6 +11,7 @@ class TextFieldContainerGPT extends StatefulWidget {
   final TextEditingController? controller;
   final bool isReadOnly;
   final bool isRequired;
+  final bool? itsNotVaild; // Made optional
 
   const TextFieldContainerGPT({
     Key? key,
@@ -23,6 +24,7 @@ class TextFieldContainerGPT extends StatefulWidget {
     required this.maxLength,
     required this.inputType,
     required this.isRequired,
+    this.itsNotVaild,
   }) : super(key: key);
 
   @override
@@ -40,15 +42,30 @@ class _TextFieldContainerGPTState extends State<TextFieldContainerGPT> {
           Container(
             alignment: Alignment.bottomRight,
             margin: const EdgeInsets.symmetric(horizontal: 20),
-            child: Text(
-              widget.title,
-              textDirection: TextDirection.rtl,
-              style: const TextStyle(
-                fontSize: 12,
-                color: Colors.black,
-                fontWeight: FontWeight.normal,
+            child: RichText(
+              text: TextSpan(
+                children: [
+                  TextSpan(
+                    text: widget.title,
+                    style: const TextStyle(
+                      fontSize: 12,
+                      color: Colors.black,
+                      fontWeight: FontWeight.normal,
+                    ),
+                  ),
+                  if (widget.itsNotVaild != null && widget.itsNotVaild == true)
+                    TextSpan(
+                      text: '*',
+                      style: const TextStyle(
+                        fontSize: 14,
+                        color: Colors.red,
+                        fontWeight: FontWeight.normal,
+                      ),
+                    ),
+                ],
               ),
-            ),
+              textDirection: TextDirection.rtl,
+            )
           ),
         Container(
           height: (widget.label.isEmpty?46:56)

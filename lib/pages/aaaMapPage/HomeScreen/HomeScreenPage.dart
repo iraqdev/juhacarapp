@@ -42,11 +42,13 @@ class MainHomeScreen extends StatefulWidget {
 class _MainHomeScreenState extends State<MainHomeScreen> with WidgetsBindingObserver{
   static const Key homeScreenKey = Key('MainHomeScreenKey');
 
-  late  SocketService socketService;
+
   late  MyUsersApp_Provider myUsersApp_Provider ;
   late  GSpecialLocalDataProvider  gSpecialLocalDataProvider;
   late  StoresModel storeModel;
   late GeneralProvider_provider   generalProvider;// = Provider.of<GeneralProvider_provider>(context, listen: false);
+  // Socket initialization
+  late SocketService socketServiceInt = Provider.of<SocketService>(context, listen: false);
   // AppLifecycleState? _appLifecycleState;
   @override
   void initState() {
@@ -78,17 +80,12 @@ class _MainHomeScreenState extends State<MainHomeScreen> with WidgetsBindingObse
       }
 
       if (itsMostEditInfo) {
-        Navigator.of(context).push(MaterialPageRoute(builder: (context) => EditProfileScreen()));
+        Navigator.of(context).push(MaterialPageRoute(builder: (context) => EditProfileScreen(itsMostEditInfo: true,NameUser:nameUser.toString() ,FileName: '',)));
       }
     });
 
-    // Socket initialization
-    socketService = Provider.of<SocketService>(context, listen: false);
-    socketService.connect('GroupJuhaUsers_${myUsersApp_Provider.userApp.id}',
-        // "noroom",
-        myUsersApp_Provider.userApp.token.toString(),
-        myUsersApp_Provider.userApp.tokenFMC.toString()
-    );
+    socketServiceInt = Provider.of<SocketService>(context, listen: false);
+    socketServiceInt.connect( myUsersApp_Provider.userApp.token.toString(), myUsersApp_Provider.userApp.tokenFMC.toString());
     WidgetsBinding.instance.addObserver(this);
   }
   // @override
@@ -138,40 +135,76 @@ class _MainHomeScreenState extends State<MainHomeScreen> with WidgetsBindingObse
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
-    //new in 1 /12 / 2024
-    socketService.disconnect();
-    socketService.dispose();
+    print('socketServiceInt.dispose');
+    // socketServiceInt.dispose();
     super.dispose();
+  }
+  AppLifecycleState? _lastState;
+  void handleAppPaused() {
+    print('App is paused. Disconnecting socket...');
+    disconnectSocket();
+  }
+
+  void handleAppResumed() {
+    print('App is resumed. Reconnecting socket...');
+    connectSocket();
+  }
+  void disconnectSocket() {
+    // Add your socket disconnection logic here
+    print('Socket disconnected.');
+    print('GroupJuhaUsers disconnect else');
+    final SocketService socketService = Provider.of<SocketService>(context, listen: false);
+    GAChatListenerAndRoomId gaChatListenerAndRoomId = Provider.of<GAChatListenerAndRoomId>(context, listen: false);
+    if(gaChatListenerAndRoomId.roomIdChat.isNotEmpty){
+      print('not empty disconnect from chat room');
+      socketService.socket.off('online_status');
+      socketService.socket.emit('leave_room', gaChatListenerAndRoomId.roomIdChat);
+    }
+    Future.delayed(Duration(milliseconds: 500),(){
+    socketService.disconnect();
+    });
+  }
+
+  void connectSocket() {
+    // Add your socket reconnection logic here
+    print('Socket connected.');
+    // Future.delayed(Duration(milliseconds: 500),(){
+    final myUsersApp_Provider = Provider.of<MyUsersApp_Provider>(context, listen: false);
+    final SocketService socketService = Provider.of<SocketService>(context, listen: false);
+    socketService.connect( myUsersApp_Provider.userApp.token.toString(),
+        myUsersApp_Provider.userApp.tokenFMC.toString()
+    );
+    GAChatListenerAndRoomId gaChatListenerAndRoomId = Provider.of<GAChatListenerAndRoomId>(context, listen: false);
+    if(gaChatListenerAndRoomId.roomIdChat.isNotEmpty){
+      print('not empty  connect to chat room');
+
+
+      socketService.socket.emit('join_room', gaChatListenerAndRoomId.roomIdChat);
+
+    }
   }
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     super.didChangeAppLifecycleState(state);
 
+    if (_lastState == state) return; // Prevent duplicate execution
 
-
-    if(state ==AppLifecycleState.resumed){
-      print('GroupJuhaUsers resumed');
-      final myUsersApp_Provider = Provider.of<MyUsersApp_Provider>(context, listen: false);
-      socketService.connect('GroupJuhaUsers_${myUsersApp_Provider.userApp.id}',
-          // "noroom",
-          myUsersApp_Provider.userApp.token.toString(),
-          myUsersApp_Provider.userApp.tokenFMC.toString()
-      );
-      GAChatListenerAndRoomId gaChatListenerAndRoomId = Provider.of<GAChatListenerAndRoomId>(context, listen: false);
-      if(gaChatListenerAndRoomId.roomIdChat.isNotEmpty){
-        print('not empty  connect to chat room');
-        socketService.socket.emit('join_room', gaChatListenerAndRoomId.roomIdChat);
-      }
-    }else{
-      print('GroupJuhaUsers disconnect else');
-      GAChatListenerAndRoomId gaChatListenerAndRoomId = Provider.of<GAChatListenerAndRoomId>(context, listen: false);
-      if(gaChatListenerAndRoomId.roomIdChat.isNotEmpty){
-        print('not empty disconnect from chat room');
-        socketService.socket.off('online_status');
-        socketService.socket.emit('leave_room', gaChatListenerAndRoomId.roomIdChat);
-      }
-      socketService.disconnect();
+    switch (state) {
+      case AppLifecycleState.paused:
+        handleAppPaused();
+        break;
+      case AppLifecycleState.resumed:
+        handleAppResumed();
+        break;
+      default:
+        break; // Handle other states only if necessary
     }
+
+    _lastState = state;
+
+    print('state state');
+    print(state);
+
 
 
   }
@@ -216,7 +249,7 @@ class _MainHomeScreenState extends State<MainHomeScreen> with WidgetsBindingObse
                       // SearchBarJuha(),
 
                       ShortVideos(DepartmentId: '',CategoryId: '',),
-                      // SliderWithAds(),
+                      SliderWithAds(),
                       // AskJuhaButton(),
 
                       // Padding(

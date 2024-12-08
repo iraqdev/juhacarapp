@@ -27,57 +27,61 @@ class SocketService with ChangeNotifier {
   Stream<Map<String, dynamic>> get updateCoreStream => _updateCoreController.stream;
 
 
-  void connect(String room,String tokenn,String tokenFCM) async {
-    //check connection
-
-    // if (socket != null && socket!.connected) {
-    //   return; // Already connected, no need to reconnect
-    // }
-
-    //obtengo el token del storage
+  void connect( String tokenn,String tokenFCM) async {
     final token =   tokenn;
 
     if (kIsWeb) {
-      print('Conectant al socket... token = ${token}');
-      print('Conectant al room... room = ${room}');
-      print('Conectant al room... tokenFCM = ${tokenFCM}');
-
-      socket = IO.io(Environment.socketUrl, <String, dynamic>{
-        'transports': ['polling'],
-        'autoConnect': false,
-        'forceNew': true,
-        'x-auth-token': token,
-        'room': room,
-        'tokenFCM':tokenFCM,
-        'extraHeaders': {
-          'x-auth-token': token,
-          'room': room,
-          'tokenFCM':tokenFCM,
-        }
-      });
+      print('connect to web');
+      socket = IO.io(
+          Environment.socketUrl,
+          IO.OptionBuilder()
+              .setTransports(['polling'])
+              .setExtraHeaders({ 'x-auth-token': token, 'tokenFCM':tokenFCM})
+              .disableAutoConnect()
+              .enableReconnection()
+              .build());
+      // socket = IO.io(Environment.socketUrl, <String, dynamic>{
+      //   'transports': ['polling'],
+      //   'autoConnect': false,
+      //   'forceNew': true,
+      //   'x-auth-token': token,
+      //   'tokenFCM':tokenFCM,
+      //   'extraHeaders': {
+      //     'x-auth-token': token,
+      //     'tokenFCM':tokenFCM,
+      //   }
+      // });
     } else {
-      print('Conectant al socket... token = ${token}');
-      print('Conectant al room... room = ${room}');
-      print('Conectant al room... tokenFCM = ${tokenFCM}');
-      // for No Web => run with ".setTransports"...
-      socket = IO.io(Environment.socketUrl, <String, dynamic>{
-        'transports': ['websocket'],
-        'autoConnect': false,
-        'forceNew': true,
-        // 'reconnectionAttempts': 5, // Try reconnecting 5 times
-        // 'reconnectionDelay': 2000, // Wait 2 seconds before reconnecting
-        // 'x-auth-token': token,
-        // 'room': room,
-        // 'tokenFCM':tokenFCM,
-        'extraHeaders': {
-          'x-auth-token': token,
-          'room': room,
-          'tokenFCM':tokenFCM,
-        }
-      });
+      // print('Conectant al socket... token = ${token}');
+      // print('Conectant al room... tokenFCM = ${tokenFCM}');
+      // // for No Web => run with ".setTransports"...
+      // socket = IO.io(Environment.socketUrl, <String, dynamic>{
+      //   'transports': ['websocket'],
+      //   'autoConnect': false,
+      //   'forceNew': true,
+      //   // 'reconnectionAttempts': 5, // Try reconnecting 5 times
+      //   // 'reconnectionDelay': 2000, // Wait 2 seconds before reconnecting
+      //   // 'x-auth-token': token,
+      //   // 'room': room,
+      //   // 'tokenFCM':tokenFCM,
+      //   'extraHeaders': {
+      //     'x-auth-token': token,
+      //     'tokenFCM':tokenFCM,
+      //   }
+      // });
+      print('connect to all platform not web');
+      socket = IO.io(
+          Environment.socketUrl,
+          IO.OptionBuilder()
+              .setTransports(['websocket'])
+              .setExtraHeaders({ 'x-auth-token': token, 'tokenFCM':tokenFCM})
+              .disableAutoConnect()
+              .enableReconnection()
+              .build());
     }
-    if (socket.connected ?? false) {
+    if (_serverStatus == ServerStatus.Online ) {
       print('Already connected, no need to reconnect');
+      notifyListeners();
       return;
     }
     socket.connect();
@@ -85,15 +89,15 @@ class SocketService with ChangeNotifier {
     // Connect to websocket
     //socket.connect();
     socket.onConnect((data) => {
-          print('Connected to socket server'),
+          print('Connected to socket server top'),
           _serverStatus = ServerStatus.Online,
+          print(_serverStatus),
           notifyListeners(),
         });
 
     socket.onDisconnect((data) => {
           print('Disconnected from socket server'),
           _serverStatus = ServerStatus.Offline,
-           // socket.disconnect(),
           notifyListeners(),
         });
 
@@ -125,8 +129,8 @@ class SocketService with ChangeNotifier {
 
   }
 
+
   void disconnect() {
-    print('121222 Reconnecting socket...');
     socket.disconnect();
     print('211222121 Disconnected socket...');
   }

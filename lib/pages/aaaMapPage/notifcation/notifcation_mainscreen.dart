@@ -21,14 +21,14 @@ class _NotificationMainScreenState extends State<NotificationMainScreen>
     with TickerProviderStateMixin {
   late TabController _tabController;
   late MyUsersApp_Provider myUsersApp_Provider;
-  late GSpecialLocalDataProvider MgSpecialLocalDataProvider;
+  late GSpecialLocalDataProvider MgSpecialLocalDataProvider;//deleteLocalNotificationModel
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
     _tabController = TabController(length: 2, initialIndex: 0, vsync: this);
     _tabController.addListener(_handleTabSelection);
-    MgSpecialLocalDataProvider = Provider.of<GSpecialLocalDataProvider>(context, listen: false);
+    MgSpecialLocalDataProvider = Provider.of<GSpecialLocalDataProvider>(context, listen: false);//GSpecialLocalDataProvider MgSpecialLocalDataProvider;//deleteLocalNotificationModel
     MgSpecialLocalDataProvider.getLocalNotificationModel();
     myUsersApp_Provider =
         Provider.of<MyUsersApp_Provider>(context, listen: false);
@@ -90,19 +90,49 @@ class _NotificationMainScreenState extends State<NotificationMainScreen>
                           ),
                         ),
                       ),
-                      IconButton(
+                      ElevatedButton.icon(
                         onPressed: () async {
-                          // Call your function to clear all notifications
-                          MgSpecialLocalDataProvider
-                              .deleteAllLocalNotificationModel();
+                          // Show confirmation dialog
+                          final shouldDelete = await showDialog<bool>(
+                            context: context,
+                            builder: (BuildContext context) {
+                              return AlertDialog(
+                                title: Text('تأكيد الحذف'),
+                                content: Text('هل تريد بالتأكيد حذف جميع الإشعارات؟'),
+                                actions: [
+                                  TextButton(
+                                    onPressed: () {
+                                      Navigator.of(context).pop(false); // Cancel deletion
+                                    },
+                                    child: Text('لا'),
+                                  ),
+                                  TextButton(
+                                    onPressed: () {
+                                      Navigator.of(context).pop(true); // Confirm deletion
+                                    },
+                                    child: Text('نعم'),
+                                  ),
+                                ],
+                              );
+                            },
+                          );
+
+                          // If user confirmed, delete all notifications
+                          if (shouldDelete == true) {
+                            MgSpecialLocalDataProvider.deleteAllLocalNotificationModel();
+                          }
                         },
-                        icon: const Icon(
-                          Icons
-                              .delete_forever, // Use an appropriate icon for clearing notifications
-                          size: 30,
+                        icon: Icon(
+                          Icons.delete_forever, // Icon for deletion
+                          size: 24,
                         ),
-                        color: Colors.red, // Color to indicate deletion
-                      ),
+                        label: Text('حذف الكل'),
+                        style: ElevatedButton.styleFrom(
+                          foregroundColor: Colors.white, backgroundColor: Colors.red, // Text and icon color
+
+                        ),
+                      )
+
 
 
                     ],
@@ -312,6 +342,10 @@ class _NotificationListViewState extends State<NotificationListView> {
       });
     }
   }
+  void DeleteOnceNotificationTap(NotificationModel notification,int index) async {
+    GSpecialLocalDataProvider MgSpecialLocalDataProvider = Provider.of<GSpecialLocalDataProvider>(context, listen: false);//GSpecialLocalDataProvider MgSpecialLocalDataProvider;//deleteLocalNotificationModel
+    MgSpecialLocalDataProvider.deleteLocalNotificationModel(notification.id.toString());
+  }
 
 
   @override
@@ -326,44 +360,14 @@ class _NotificationListViewState extends State<NotificationListView> {
         print( '${notification.sender_name}');
         return Directionality(
           textDirection: TextDirection.ltr,
-          child: GestureDetector(
-            onTap: () => handleNotificationTap(notification,index),
-            // onTap: () {
-            //   switch (notification.ActionType) {
-            //     case 'like':
-            //       {
-            //         break;
-            //       }
-            //     case 'view':
-            //       {
-            //         break;
-            //       }
-            //     case 'message':
-            //       {
-            //
-            //         String  CoreId =notification.idObject.toString();
-            //         ToWhereListOrRoomFromIneerOurOuter(CoreId, notification.titleObject.toString());
-            //         widget. MgSpecialLocalDataProvider.updateLocalNotificationModelSetSeen(notification.id.toString());
-            //         break;
-            //       }
-            //     case 'ask':
-            //       {
-            //         String  CoreId =notification.idObject.toString();
-            //         ToWhereListOrRoomFromIneerOurOuter(CoreId);
-            //         widget. MgSpecialLocalDataProvider.updateLocalNotificationModelSetSeen(notification.id.toString());
-            //         break;
-            //       }
-            //     default:
-            //       {
-            //        widget. MgSpecialLocalDataProvider.updateLocalNotificationModelSetSeen(notification.id.toString());
-            //       }
-            //
-            //   }
-            // },
-            child: Stack(
-              children: [
-                Container(
+          child:
+          Stack(
+            children: [
+              GestureDetector(
+                onTap: () => handleNotificationTap(notification,index),
+                child: Container(
                   height: 88,
+                  width: MediaQuery.of(context).size.width,
                   padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
                   decoration: BoxDecoration(
                     color: notification.status.toString() == 'new'
@@ -373,60 +377,101 @@ class _NotificationListViewState extends State<NotificationListView> {
                             : const Color(0xFFD7A27D),
                   ),
                   child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    mainAxisAlignment: MainAxisAlignment.end,
                     children: [
-                      Container(
-                        margin: const EdgeInsets.only(bottom: 50),
-                        child: const Icon(CupertinoIcons.ellipsis),
-                      ),
-                      Container(
-                        alignment: Alignment.centerRight,
-                        margin: const EdgeInsets.only(top: 10),
-                        width: MediaQuery.of(context).size.width * 0.72,
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          crossAxisAlignment: CrossAxisAlignment.end,
-                          children: [
-                            ExpandableText(
-                              text:notification.title
-                                  .toString(), // Use the notification's title
-                              numberLine: 1,
-                              textDirection: TextDirection.rtl,
-                            ),
-                            Text(
-                              showDate(
-                                  notification), // Use the notification's timestamp
-                              textDirection: TextDirection.rtl,
-                            ),
-                          ],
+                      GestureDetector(
+                        onTap: () async {
+                          // Show confirmation dialog
+                          final shouldDelete = await showDialog<bool>(
+                            context: context,
+                            builder: (BuildContext context) {
+                              return AlertDialog(
+                                title: Text('تأكيد الحذف'),
+                                content: Text('هل تريد بالتأكيد حذف هذا الإشعار؟'),
+                                actions: [
+                                  TextButton(
+                                    onPressed: () {
+                                      Navigator.of(context).pop(false); // Cancel deletion
+                                    },
+                                    child: Text('لا'),
+                                  ),
+                                  TextButton(
+                                    onPressed: () {
+                                      Navigator.of(context).pop(true); // Confirm deletion
+                                    },
+                                    child: Text('نعم'),
+                                  ),
+                                ],
+                              );
+                            },
+                          );
+
+                          // If user confirmed, delete the notification
+                          if (shouldDelete == true) {
+                            DeleteOnceNotificationTap(notification, index);
+                          }
+                        },
+                        child: Container(
+                          height: 32,
+                          width: 32,
+                          margin: const EdgeInsets.only(bottom: 50),
+                          child: const Icon(CupertinoIcons.ellipsis),
                         ),
                       ),
-                      CircleAvatar(
-                        backgroundColor: Colors.black,
-                        backgroundImage: NetworkImage(
-                          '$imageload${notification.sender_image.toString()}', // Ensure 'url' or relevant property is used correctly here.
-                          headers: {
-                            'Content-Type': 'application/json; charset=UTF-8',
-                            'x-auth-token': widget.token.toString(),
-                          },
+
+                      Expanded(
+                        child: Container(
+                          alignment: Alignment.centerRight,
+                          margin: const EdgeInsets.only(top: 10),
+                          // width: MediaQuery.of(context).size.width * 0.72,
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.start,
+                            crossAxisAlignment: CrossAxisAlignment.end,
+                            children: [
+                              ExpandableText(
+                                text:notification.title
+                                    .toString(), // Use the notification's title
+                                numberLine: 1,
+                                textDirection: TextDirection.rtl,
+                              ),
+                              Text(
+                                showDate(
+                                    notification), // Use the notification's timestamp
+                                textDirection: TextDirection.rtl,
+                              ),
+                            ],
+                          ),
                         ),
-                        radius: 28,
+                      ),
+                      Container(
+                        width: 64,
+                        child: CircleAvatar(
+                          backgroundColor: Colors.black,
+                          backgroundImage: NetworkImage(
+                            '$imageload${notification.sender_image.toString()}', // Ensure 'url' or relevant property is used correctly here.
+                            headers: {
+                              'Content-Type': 'application/json; charset=UTF-8',
+                              'x-auth-token': widget.token.toString(),
+                            },
+                          ),
+                          radius: 28,
+                        ),
                       ),
 
                     ],
                   ),
                 ),
-                if (loading && index==loadingIndex)
-                  Positioned(
-                    top: 0,
-                    bottom: 0,
-                    left: 0,
-                    right: 0,
-                    child: Center(
-                    child: CircularProgressIndicator(), // Show loader while loading is true
-                  ),)
-              ],
-            ),
+              ),
+              if (loading && index==loadingIndex)
+                Positioned(
+                  top: 0,
+                  bottom: 0,
+                  left: 0,
+                  right: 0,
+                  child: Center(
+                  child: CircularProgressIndicator(), // Show loader while loading is true
+                ),)
+            ],
           ),
         );
       },

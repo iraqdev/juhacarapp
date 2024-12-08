@@ -5,6 +5,7 @@
 
 
 import 'package:juhacar/MyToFromServer/MDbBasicInfo.dart';
+import 'package:juhacar/constants/utils.dart';
 import 'package:juhacar/model/userapp.dart';
 import 'package:juhacar/provider/GStoreListManagement.dart';
 import 'package:juhacar/provider/MyUsersApp_Provider.dart';
@@ -14,15 +15,21 @@ import 'package:provider/provider.dart';
 
 import 'EditInfoMid/EditimageProfileScreen.dart';
 class EditProfileScreen extends StatefulWidget {
-  const EditProfileScreen({Key? key}) : super(key: key);
+  final bool itsMostEditInfo; // Added optional parameter
+  final String NameUser; //NameUser//urlImageAvatar
+  final String FileName;
+  const   EditProfileScreen({Key? key,
+    this.itsMostEditInfo = false, // Use const here
+    this.NameUser = '',
+    this.FileName = ''
+   }) : super(key: key);
 
   @override
-  State<EditProfileScreen> createState() =>
-      _EditProfileScreenState();
+  State<EditProfileScreen> createState() => _EditProfileScreenState();
 }
 
 class _EditProfileScreenState extends State<EditProfileScreen> {
-  bool itsMostEditInfo = false; // Track if user needs to edit info
+  // bool itsMostEditInfo = false; // Track if user needs to edit info
 
   TextEditingController nameControl = TextEditingController();
   FocusNode governorateFocusNode = FocusNode();
@@ -83,7 +90,24 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                 color: Colors.black, fontWeight: FontWeight.bold, fontSize: 28),
           ),
           leading:
-            IconButton(onPressed: (){Navigator.of(context).pop();}, icon: Icon(Icons.arrow_back_rounded))
+            IconButton(onPressed: (){
+              if(widget.itsMostEditInfo==true){
+                MyUsersApp_Provider  myUsersApp_ProviderForTest = Provider.of<MyUsersApp_Provider>(context, listen: false);
+                Map<String, dynamic>? urlImageAvatar = myUsersApp_ProviderForTest.userApp.urlImageAvatar;
+                if((myUsersApp_ProviderForTest.userApp.NameUser.toString().isEmpty ||myUsersApp_ProviderForTest.userApp.NameUser.toString()==widget.NameUser.toString()) || (urlImageAvatar == null || urlImageAvatar['filename'].toString().isEmpty)){
+                  showSnackBar(context, 'يجب تحديث معلوماتك اسمك وصورة الشخصية');
+                }else{
+                  Navigator.of(context).pop();
+                }
+
+
+              }else{
+                Navigator.of(context).pop();
+              }
+
+
+
+              }, icon: Icon(Icons.arrow_back_rounded))
           ,
         ),
         body: SingleChildScrollView(

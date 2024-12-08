@@ -7,6 +7,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:juhacar/MyToFromServer/MDbBasicInfo.dart';
 import 'package:juhacar/MyToFromServer/auth_service.dart';
 import 'package:juhacar/PermissionHelper/PermissionScreen.dart';
+import 'package:juhacar/SocketServices/socket.dart';
 import 'package:juhacar/constants/global_variables.dart';
 import 'package:juhacar/pages/WebLangingPage/tearmsandcondition/PP.dart';
 import 'package:juhacar/pages/WebLangingPage/tearmsandcondition/TC.dart';
@@ -187,7 +188,17 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     Navigator.of(context).push(MaterialPageRoute(builder: (context)=>  EmailSender()));
                   },),
                 ExitButton(title: "تسجيل خروج",color: Colors.white54, onPress:  (){
-                  authService.logOut(context);
+                  final SocketService socketService = Provider.of<SocketService>(context, listen: false);
+                  if(socketService.serverStatus == ServerStatus.Online){
+                    socketService.disconnect();
+                    Future.delayed(Duration(milliseconds: 300),(){
+                      authService.logOut(context);
+                    });
+                  }else{
+                    authService.logOut(context);
+                  }
+
+
                 },),
 SizedBox(height: 10,),
                 ProfileButton(title: "حذف الحساب",color: Colors.red,icon:  ImageLinksConstant.deleteAccountIcon,onPress:  (){ Navigator.of(context).push(MaterialPageRoute(builder: (context)=>const DeleteAccountScreen())); },),
@@ -288,7 +299,12 @@ class ProfileImageWithName extends StatelessWidget {
         builder: (context, cart, child) {
     return Text(cart.userApp.NameUser.toString(),style: TextStyle(fontSize: 20,fontWeight: FontWeight.bold,),);
     }) ,
-        SizedBox(height: 6,),
+
+
+        Consumer<MyUsersApp_Provider>(
+            builder: (context, cart, child) {
+              return Text(cart.userApp.StoreName.toString(),style: TextStyle(fontSize: 20,fontWeight: FontWeight.bold,),);
+            }) ,
 
         Consumer<MyUsersApp_Provider>(
             builder: (context, cart, child) {

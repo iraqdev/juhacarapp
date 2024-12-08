@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
@@ -20,7 +21,7 @@ class Updatelogtable implements BaseModel {
   // }
   @override
   List<String> headerToLight() => [
-    'id', 'logTabIndex', 'table_name', 'last_updated'
+    'id', 'logTabIndex', 'table_name', 'last_updated',  'table_content'
 
   ]; // Fields
 
@@ -34,6 +35,7 @@ class Updatelogtable implements BaseModel {
       'logTabIndex':  instance.Index ?? 0,
       'table_name':  instance.table_name ?? '',
       'last_updated': instance.last_updated != null ? instance.last_updated!.toIso8601String() : '',
+      'table_content': instance.table_content != null ? jsonEncode(instance.table_content) : null,
 
       //without id
     };
@@ -63,6 +65,7 @@ class Updatelogtable implements BaseModel {
       'logTabIndex':  instance.Index ?? 0,
       'table_name':  instance.table_name ?? '',
       'last_updated': instance.last_updated != null ? instance.last_updated!.toIso8601String() : '',
+      'table_content': instance.table_content != null ? jsonEncode(instance.table_content) : null,
 
       //without id
     };
@@ -93,13 +96,14 @@ class Updatelogtable implements BaseModel {
         this.Index,
         this.table_name,
         this.last_updated,
+        this.table_content,
       ]);
 
   String? id;
   int? Index;
   String? table_name;
   DateTime? last_updated;
-
+  Map<String, dynamic>? table_content;
   File? photoF;
   Uint8List? datatoUpload;
   Uint8List? thumbaleDatatoUpload;
@@ -129,6 +133,9 @@ class Updatelogtable implements BaseModel {
   }
   static String  last_updatedFN () {
     return  'last_updated' ;
+  }
+  static String  table_contentFN () {
+    return  'table_content' ;
   }
 
 
@@ -317,6 +324,7 @@ class Updatelogtable implements BaseModel {
       'Index',
       'table_name',
       'last_updated',
+      'table_content'
 
     ];
   }
@@ -333,6 +341,7 @@ class Updatelogtable implements BaseModel {
       'Index': 0,
       'table_name': '',
       'last_updated': DateTime.now().toIso8601String(),
+      'table_content':{}
 
     };
   }
@@ -346,6 +355,7 @@ class Updatelogtable implements BaseModel {
       instance.Index ?? 0,
       instance.table_name ?? '',
       instance.last_updated != null ? instance.last_updated!.toIso8601String() : '',
+      instance.table_content != null ? instance.table_content:{}
 
 
     ];
@@ -360,7 +370,7 @@ class Updatelogtable implements BaseModel {
       'Index':  instance.Index ?? 0,
       'table_name':  instance.table_name ?? '',
       'last_updated': instance.last_updated != null ? instance.last_updated!.toIso8601String() : '',
-
+      'table_content': instance.table_content != null ? instance.table_content:{}
       //without id
     };
   }
@@ -373,7 +383,7 @@ class Updatelogtable implements BaseModel {
       'Index':  instance.Index ?? 0,
       'table_name':  instance.table_name ?? '',
       'last_updated': instance.last_updated != null ? instance.last_updated!.toIso8601String() : '',
-
+      'table_content': instance.table_content != null ? instance.table_content:{}
       //all
     };
   }
@@ -386,7 +396,7 @@ class Updatelogtable implements BaseModel {
       'Index':  instance.Index ?? 0,
       'table_name':  instance.table_name ?? '',
       'last_updated': instance.last_updated != null ? instance.last_updated!.toIso8601String() : '',
-
+      'table_content': instance.table_content != null ? instance.table_content:{}
       //without upload_fields and id
     };
   }
@@ -399,7 +409,7 @@ class Updatelogtable implements BaseModel {
       'Index':  instance.Index ?? 0,
       'table_name':  instance.table_name ?? '',
       'last_updated': instance.last_updated != null ? instance.last_updated!.toIso8601String() : '',
-
+      'table_content': instance.table_content != null ? instance.table_content:{},
 
       'isBusyForDelete'  : instance.isBusyForDelete ??  false ,
     };
@@ -412,7 +422,9 @@ class Updatelogtable implements BaseModel {
     this.Index = ind1>ind2?ind1:ind2;
     this.table_name = mapData['table_name'] ?? '';
     this.last_updated = mapData['last_updated'] == null ? null : DateTime.parse(mapData['last_updated']);
-
+    this.table_content = (mapData['table_content'] != null && mapData['table_content'] !='')
+        ? jsonDecode(mapData['table_content'])
+        : {};
   }
 
   Updatelogtable.fromMapID(String? did, Map<String, dynamic> mapData) {
@@ -422,23 +434,12 @@ class Updatelogtable implements BaseModel {
     this.Index = ind1>ind2?ind1:ind2;
     this.table_name = mapData['table_name'] ?? '';
     this.last_updated = mapData['last_updated'] == null ? null : DateTime.parse(mapData['last_updated']);
-
+    this.table_content = (mapData['table_content'] != null && mapData['table_content'] !='')
+        ? jsonDecode(mapData['table_content'])
+        : {};
   }
 
-  Updatelogtable.fromMapFromUpload(String? did, Map<String, dynamic> mapData) {
 
-    this.id = did;
-    int ind1 = int.parse(mapData['Index']!=null? mapData['Index'].toString(): "0") ;
-    int ind2 = int.parse(mapData['logTabIndex']!=null? mapData['logTabIndex'].toString(): "0") ;
-    this.Index = ind1>ind2?ind1:ind2;
-    this.table_name = mapData['table_name'] ?? '';
-    this.last_updated = mapData['last_updated'] == null ? null : DateTime.parse(mapData['last_updated']);
-
-    this.datatoUpload  = mapData['datatoUpload'] ;
-    this.thumbaleDatatoUpload  = mapData['thumbaleDatatoUpload'] ;
-
-
-  }
 
 
   Updatelogtable.fromMapLight(Map<String, dynamic> mapData) {
@@ -448,6 +449,9 @@ class Updatelogtable implements BaseModel {
     this.Index = ind1>ind2?ind1:ind2;
     this.table_name = mapData['table_name'] ?? '';
     this.last_updated = mapData['last_updated'] == null ? null : DateTime.parse(mapData['last_updated']);
+    this.table_content = (mapData['table_content'] != null && mapData['table_content'] !='')
+        ? jsonDecode(mapData['table_content'])
+        : {};
 
   }
 
@@ -458,7 +462,9 @@ class Updatelogtable implements BaseModel {
     this.Index = ind1>ind2?ind1:ind2;
     this.table_name = mapData['table_name'] ?? '';
     this.last_updated = mapData['last_updated'] == null ? null : DateTime.parse(mapData['last_updated']);
-
+    this.table_content = (mapData['table_content'] != null && mapData['table_content'] !='')
+        ? jsonDecode(mapData['table_content'])
+        : {};
   }
 
 

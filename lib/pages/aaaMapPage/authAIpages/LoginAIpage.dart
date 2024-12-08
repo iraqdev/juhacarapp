@@ -92,13 +92,17 @@ class _LoginAIPageState extends State<LoginAIPage> {
             ),
             SizedBox(height: 32),
             ElevatedButton(
-              onPressed: () => signupAI(context) ,
+              onPressed: () =>beginReg==false? signupAI(context):null ,
 
               style: ElevatedButton.styleFrom(
                 minimumSize: Size(double.infinity, 48),
                 backgroundColor: Colors.blue,
               ),
-              child: Text(
+              child:
+              beginReg==true?
+                  CircularProgressIndicator()
+              :
+              Text(
                 'التالي',
                 style: TextStyle(
                   fontSize: 18,
@@ -112,7 +116,11 @@ class _LoginAIPageState extends State<LoginAIPage> {
     );
   }
 
+  bool beginReg = false;
   Future<void> signupAI(BuildContext context) async {
+    setState(() {
+      beginReg=true;
+    });
     String phoneNumbertmp = phoneController.text;
     String phoneNumber = replaceHindiToArabicNumber(phoneNumbertmp);
       if (phoneNumber.startsWith('0')) {
@@ -121,6 +129,9 @@ class _LoginAIPageState extends State<LoginAIPage> {
             content: Text('لا يبدا بصفر'),
           ),
         );
+        setState(() {
+          beginReg=false;
+        });
         return;
       }
     if (selectedCountryCode == '+964' && phoneNumber.length != 10) {
@@ -129,6 +140,9 @@ class _LoginAIPageState extends State<LoginAIPage> {
           content: Text('الرجاء إدخال رقم هاتف صالح'),
         ),
       );
+      setState(() {
+        beginReg=false;
+      });
       return;
     }
 
@@ -139,6 +153,9 @@ class _LoginAIPageState extends State<LoginAIPage> {
 
     if (phoneNumber.length < 7 || phoneNumber.length > 12) {
       print('Error: Phone number must be between 7 and 12 digits');
+      setState(() {
+        beginReg=false;
+      });
       return;
     }
     print('Phone Number: $selectedCountryCode$phoneNumber');
@@ -155,6 +172,9 @@ class _LoginAIPageState extends State<LoginAIPage> {
         password: num,
       );
       if (idR.isNotEmpty) {
+        setState(() {
+          beginReg=false;
+        });
         Navigator.of(context).push(MaterialPageRoute(
           builder: (context) => OptAIWithBlackCard(MobNum: num, id: idR),
         ));

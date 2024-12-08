@@ -304,6 +304,8 @@ globalKeyStatusForm_Provider.setKeyFormStateGK(keyFS.currentState!.validate());
 
 
 
+bool itsNotVaildTC=false;
+bool itsNotVaildPV=false;
 
 
 
@@ -314,7 +316,7 @@ globalKeyStatusForm_Provider.setKeyFormStateGK(keyFS.currentState!.validate());
         onChanged: () {
           setState(() {
             print('from form ${keyFS.currentState!.validate()}');
-            globalKeyStatusForm_Provider.setKeyFormStateGK(keyFS.currentState!.validate());
+
             // coreMainModelFormData.DepartmentId = storeModel.DepartmentActive.toString();
             // coreMainModelFormData.CategoryId = _CategoriesSelected.text;
             coreMainModelFormData.Title = _CoreTitle.text;
@@ -330,6 +332,7 @@ globalKeyStatusForm_Provider.setKeyFormStateGK(keyFS.currentState!.validate());
 
 
             try{
+
               final priceText = _CorePrice.text;
               final price = double.tryParse(replaceHindiToArabicNumber(priceText) );
 
@@ -342,7 +345,28 @@ globalKeyStatusForm_Provider.setKeyFormStateGK(keyFS.currentState!.validate());
             }catch(exp){
 
             }
+            if(coreMainModelFormData.ShowPrice == 'public'){
+              if(coreMainModelFormData.currencyType == 'select'){
+                itsNotVaildTC=true;
 
+              }else{
+                itsNotVaildTC=false;
+              }
+              if(coreMainModelFormData.PriceVal == 0){
+                itsNotVaildPV=true;
+              }else{
+                itsNotVaildPV=false;
+              }
+              if(itsNotVaildPV==true|| itsNotVaildTC==true){
+                globalKeyStatusForm_Provider.setKeyFormStateGK(false);
+              }else{
+                globalKeyStatusForm_Provider.setKeyFormStateGK(keyFS.currentState!.validate());
+              }
+
+
+            }else{
+              globalKeyStatusForm_Provider.setKeyFormStateGK(keyFS.currentState!.validate());
+            }
             /*
 
 
@@ -717,7 +741,8 @@ globalKeyStatusForm_Provider.setKeyFormStateGK(keyFS.currentState!.validate());
                   title: "نوع العملة؟",isReadOnly: true ,
                   controller: _CoreTypeCurrency,
                   label: 'نوع العملة',
-                  isRequired: coreMainModelFormData.ShowPrice == 'public',
+                  isRequired: true,
+                  itsNotVaild:itsNotVaildTC ,
                   onTap: (){
                     showModalBottomSheet(
                       isDismissible: true,
@@ -789,11 +814,13 @@ globalKeyStatusForm_Provider.setKeyFormStateGK(keyFS.currentState!.validate());
               coreMainModelFormData.ShowPrice == 'public'?
               TextFieldContainerGPT(
                   inputType:'String',maxLines:  1, maxLength: 80,
-                  title: "السعر المطلوب",isReadOnly: true,
+                  title: "السعر المطلوب",
+                  isReadOnly: true,
                   controller: _CorePrice,
 
                   label: 'السعر المطلوب',
-                  isRequired: coreMainModelFormData.ShowPrice == 'public',
+                  isRequired: true,
+                  itsNotVaild: itsNotVaildPV,
                   onTap: (){
                     showModalBottomSheet(
                       isDismissible: true,

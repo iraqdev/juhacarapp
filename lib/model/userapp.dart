@@ -682,7 +682,7 @@ class UserApp {
       //CivilIdentityNumber
       'role': '',
       'urlImageAvatar': {},
-      'StoreUrlLogo': {},
+      'StoreUrlLogo': {},//NameUser//urlImageAvatar
       'countryCode': '',
       'created': DateTime.now()
           .toIso8601String(), //instance.lastchangesession==null  ?  DateTime.now().toIso8601String(): instance.lastchangesession!.toIso8601String(),

@@ -6,12 +6,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:juhacar/FunServices/CentralGetCOREWithTypeFilter.dart';
 import 'package:juhacar/FunServices/callphone.dart';
+import 'package:juhacar/FunServices/checkOwner.dart';
+import 'package:juhacar/FunServices/sendWhatsAppMessage.dart';
 import 'package:juhacar/PermissionHelper/PermissionScreen.dart';
 import 'package:juhacar/PermissionHelper/permission_helper.dart';
 import 'package:juhacar/constants/global_variables.dart';
 import 'package:juhacar/model/juhacarModels/CoreMainModel.dart';
 import 'package:juhacar/model/juhacarModels/CoreMediaTable.dart';
 import 'package:juhacar/model/juhacarModels/CoreReactUserModel.dart';
+import 'package:juhacar/model/userapp.dart';
 import 'package:juhacar/pages/aaaMapPage/addpost/MediaOfCore/Vertical_Viewer_Media.dart';
 import 'package:juhacar/provider/GCoreMainProvider.dart';
 import 'package:juhacar/provider/GSpecialLocalData_Provider.dart';
@@ -23,12 +26,13 @@ class TopItemCoreViewWidget extends StatelessWidget {
   final CoreMainModel coreMainModel;
   final GSpecialLocalDataProvider gSpecialLocalDataProvider;
   final String token;
+  final UserApp userAppMain;
   final String userID;
   const TopItemCoreViewWidget({
     Key? key,
     required this.gSpecialLocalDataProvider,
     required this.token,
-    required this.userID, required this.coreMainModel,  
+    required this.userID, required this.coreMainModel, required this.userAppMain,
   }) : super(key: key);
 
 
@@ -135,32 +139,47 @@ class TopItemCoreViewWidget extends StatelessWidget {
                               fontWeight: FontWeight.normal),
                         ),
                       ),
+
+
                       if( gCoreMainProvider.coreMainModel.JustReel==false)
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.end,
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        children: [
-                          Container(
-                            margin: const EdgeInsets.symmetric(horizontal: 5),
-                            alignment: Alignment.centerRight,
-                            child: Text(
-                             // gCoreMainProvider.coreMainModel.ShowPrice.toString() == 'private' ? 'السعر خاص' : gCoreMainProvider.coreMainModel.PriceVal.toString(),
-                                gCoreMainProvider.coreMainModel.PriceVal != null && gCoreMainProvider.coreMainModel.PriceVal!>0?
+                        Directionality(
+                          textDirection: TextDirection.rtl,
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.start,
+                            crossAxisAlignment: CrossAxisAlignment.center,
+                            children: [
+                              Padding(
+                                padding: const EdgeInsets.only(right: 8.0),
+                                child: Text('السعر : ',
+                                  style: TextStyle(
+                                    color: ColorsConstant.appRed,
+                                    fontSize: 14, ),),
+                              ),
+                              Container(
+                                margin: const EdgeInsets.symmetric(horizontal: 5),
+                                alignment: Alignment.centerRight,
+                                child: Text(
+                                  // gCoreMainProvider.coreMainModel.ShowPrice.toString() == 'private' ? 'السعر خاص' : gCoreMainProvider.coreMainModel.PriceVal.toString(),
+                                  gCoreMainProvider.coreMainModel.PriceVal != null && gCoreMainProvider.coreMainModel.PriceVal!>0?
                                   gCoreMainProvider.coreMainModel.ShowPrice.toString() == 'private' ? 'السعر خاص' : '${gCoreMainProvider.coreMainModel.PriceVal != null ?gCoreMainProvider.coreMainModel.PriceVal!>0? gCoreMainProvider.coreMainModel.PriceVal!.toInt().toString():'':''}'+' '+'${gCoreMainProvider.coreMainModel.currencyType.toString()}'
-                                :
+                                      :
                                   'السعر خاص'
-                                 ,
+                                  ,
 
-                              textDirection: TextDirection.rtl,
-                              style: TextStyle(
-                                  color: ColorsConstant.appRed,
-                                  fontSize: 24,
-                                  fontWeight: FontWeight.normal),
-                            ),
+                                  textDirection: TextDirection.rtl,
+                                  style: TextStyle(
+                                      color: ColorsConstant.appRed,
+                                      fontSize: 14,
+                                      fontWeight: FontWeight.normal),
+                                ),
+                              ),
+
+
+
+                            ],
                           ),
+                        ),
 
-                        ],
-                      ),
                     ],
                   ),),
                   Stack(
@@ -228,101 +247,233 @@ class TopItemCoreViewWidget extends StatelessWidget {
                   ),
                 ],
               ),
+
+
+
+              !checkOwner.checkOwnerByIDForCore(userAppMain, coreMainModel)?
               Row(
-                mainAxisAlignment: MainAxisAlignment.end,
-                crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  InkWell(
-                    onTap: (){
-                      //dot it
-                      if(coreReactUserModel.id.toString().isEmpty){
-                        gCoreMainProvider.ActionLikeUnLikeReact( context,gCoreMainProvider.coreMainModel.id.toString(),1,coreReactUserModel.id.toString(),userID);
-                      }else{
-                        gCoreMainProvider.ActionLikeUnLikeReact( context,gCoreMainProvider.coreMainModel.id.toString(),2,coreReactUserModel.id.toString(),userID);
-                      }
-
-
-                    },
-                    child:
-                        gCoreMainProvider.isLoadingReact
-                        ?
-                        Shimmer.fromColors(
-                      baseColor: Colors.grey[300]!,
-                      highlightColor: Colors.grey[100]!,
-                      child: Container(
-                        width: MediaQuery.of(context).size.width * 0.12,
-                        height: 40,
-                        margin: const EdgeInsets.all(5),
-                        decoration: BoxDecoration(
-                          border: Border.all(color: Colors.grey),
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                        child: Icon(
-                          CupertinoIcons.heart,
-                          color: Colors.grey,
-                          size: 30,
-                        ),
-                      ),
-                    )
-                        :
-                    Container(
-                      width: MediaQuery.of(context).size.width * 0.12,
-                      height: 40,
-                      margin: const EdgeInsets.all(5),
-                      decoration: BoxDecoration(
-                        border: Border.all(color:coreReactUserModel.Core_id.toString() !=  coreMainModel.id.toString()? Colors.grey:Colors.redAccent),
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                      child:   Icon(
-                        coreReactUserModel.Core_id.toString() !=  coreMainModel.id.toString()? CupertinoIcons.heart: CupertinoIcons.heart_fill,
-                        color:coreReactUserModel.Core_id.toString() !=  coreMainModel.id.toString()? Colors.grey:Colors.redAccent,
-                        size: 30,
-                      ),
-                    ),
-                  ),
-                  gCoreMainProvider.coreMainModel.Phone_Contact!.isNotEmpty?
+                  //call
+                  coreMainModel.Phone_Contact!.isNotEmpty?
                   InkWell(
                     onTap: ()async {
 
                       if(Platform.isAndroid){
                         bool granted =await PermissionHelper.requestCallPermission();
                         if(granted){
-                          makePhoneCall( gCoreMainProvider.coreMainModel.Phone_Contact.toString());
+                          makePhoneCall(  coreMainModel.Phone_Contact.toString());
 
                         }else{
                           Navigator.of(context).push(MaterialPageRoute(builder: (context)=>  PermissionAndroidPage()));
                         }
                       }else{
 
-                        makePhoneCall( gCoreMainProvider.coreMainModel.Phone_Contact.toString());
+                        makePhoneCall( coreMainModel.Phone_Contact.toString());
 
                       }
 
                     },
                     child: Container(
-                        width: MediaQuery.of(context).size.width * 0.35,
+                        width: (MediaQuery.of(context).size.width/2) -20 ,//* 0.35,
+                        height: 40,
+                        margin: const EdgeInsets.all(5),
+                        decoration: BoxDecoration(
+                          color: ColorsConstant.appBlue,
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Text('اتصال مباشر', style: TextStyle(color: Colors.white,fontSize: 14,fontWeight: FontWeight.bold),),
+                            Padding(
+                              padding: const EdgeInsets.symmetric(vertical: 4,horizontal: 8),
+                              child: SvgPicture.asset(
+                                ImageLinksConstant.phoneIcon,
+                                fit: BoxFit.fitHeight,
+                                height: 16,
+                                width: 16,
+                              ),
+                            ),
+                          ],
+                        )),
+                  )
+                      :
+                  SizedBox.shrink()
+                  ,
+
+
+                  //whatsapp
+                  coreMainModel.Phone_Contact!.isNotEmpty?
+                  InkWell(
+                    onTap: ()async {
+
+                      if(coreMainModel.AddEditMode==2){
+                        String title = coreMainModel.Title.toString();
+                        String description = coreMainModel.Title.toString() ;
+                        String mediaUrl = coreMainModel.ListMedia!.firstWhere(
+                                (element) => element.ViewerType == 'Image',
+                            orElse: () => CoreMediaTable.fromMap(CoreMediaTable.staticToJsonID())
+                        ).MediaPath!.filename.toString() ;
+                        const typeMedia = "image";
+                        String phoneNumber = coreMainModel.Phone_Contact.toString();
+                        // Check if phoneNumber is not empty or null
+                        if (phoneNumber.isEmpty || phoneNumber == "null") {
+                          // If there's no phone number, show a notification (for example, using a SnackBar)
+                          ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(content: Text('You don\'t have a number'))
+                          );
+                        } else {
+                          // If phoneNumber exists, proceed to send the WhatsApp message
+                          sendWhatsAppMessage(phoneNumber, title,description,mediaUrl,typeMedia);
+
+                        }
+                      }
+
+                      // Share.share(
+                      //     '$imageload${coreMainModel.ListMedia!.firstWhere((elementM)=> elementM.ViewerType.toString()=='Image', orElse:()=>CoreMediaTable.fromMap(CoreMediaTable.staticToJsonID())).MediaPath!.filename.toString()}'
+                      // );
+                      // if(Platform.isAndroid){
+                      //   bool granted =await PermissionHelper.requestCallPermission();
+                      //   if(granted){
+                      //     makePhoneCall(  coreMainModel.Phone_Contact.toString());
+                      //
+                      //   }else{
+                      //     Navigator.of(context).push(MaterialPageRoute(builder: (context)=>  PermissionAndroidPage()));
+                      //   }
+                      // }else{
+                      //
+                      //   makePhoneCall( coreMainModel.Phone_Contact.toString());
+                      //
+                      // }
+
+                    },
+                    child: Container(
+                        width: (MediaQuery.of(context).size.width/2) -20 ,//* 0.35,
                         height: 40,
                         margin: const EdgeInsets.all(5),
                         decoration: BoxDecoration(
                           color: ColorsConstant.appGreen,
                           borderRadius: BorderRadius.circular(10),
                         ),
-                        child: Padding(
-                          padding: const EdgeInsets.all(4),
-                          child: SvgPicture.asset(
-                            ImageLinksConstant.phoneIcon,
-                            fit: BoxFit.fitHeight,
-                            height: 16,
-                            width: 16,
-                          ),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Text('مراسلة مباشرة', style: TextStyle(color: Colors.white,fontSize: 14,fontWeight: FontWeight.bold),),
+                            Padding(
+                              padding: const EdgeInsets.symmetric(vertical: 4,horizontal: 8),
+                              child: SvgPicture.asset(
+                                ImageLinksConstant.whatsappnew,
+                                color: Colors.white,
+                                fit: BoxFit.fitHeight,
+                                height: 16,
+                                width: 16,
+                              ),
+                            ),
+                          ],
                         )),
                   )
-                  :
-                  SizedBox.shrink()
-                  ,
-
+                      :
+                  SizedBox.shrink(),
                 ],
-              ),
+              )
+                  :
+              SizedBox.shrink()
+              ,
+              // Row(
+              //   mainAxisAlignment: MainAxisAlignment.end,
+              //   crossAxisAlignment: CrossAxisAlignment.center,
+              //   children: [
+              //     InkWell(
+              //       onTap: (){
+              //         //dot it
+              //         if(coreReactUserModel.id.toString().isEmpty){
+              //           gCoreMainProvider.ActionLikeUnLikeReact( context,gCoreMainProvider.coreMainModel.id.toString(),1,coreReactUserModel.id.toString(),userID);
+              //         }else{
+              //           gCoreMainProvider.ActionLikeUnLikeReact( context,gCoreMainProvider.coreMainModel.id.toString(),2,coreReactUserModel.id.toString(),userID);
+              //         }
+              //
+              //
+              //       },
+              //       child:
+              //           gCoreMainProvider.isLoadingReact
+              //           ?
+              //           Shimmer.fromColors(
+              //         baseColor: Colors.grey[300]!,
+              //         highlightColor: Colors.grey[100]!,
+              //         child: Container(
+              //           width: MediaQuery.of(context).size.width * 0.12,
+              //           height: 40,
+              //           margin: const EdgeInsets.all(5),
+              //           decoration: BoxDecoration(
+              //             border: Border.all(color: Colors.grey),
+              //             borderRadius: BorderRadius.circular(10),
+              //           ),
+              //           child: Icon(
+              //             CupertinoIcons.heart,
+              //             color: Colors.grey,
+              //             size: 30,
+              //           ),
+              //         ),
+              //       )
+              //           :
+              //       Container(
+              //         width: MediaQuery.of(context).size.width * 0.12,
+              //         height: 40,
+              //         margin: const EdgeInsets.all(5),
+              //         decoration: BoxDecoration(
+              //           border: Border.all(color:coreReactUserModel.Core_id.toString() !=  coreMainModel.id.toString()? Colors.grey:Colors.redAccent),
+              //           borderRadius: BorderRadius.circular(10),
+              //         ),
+              //         child:   Icon(
+              //           coreReactUserModel.Core_id.toString() !=  coreMainModel.id.toString()? CupertinoIcons.heart: CupertinoIcons.heart_fill,
+              //           color:coreReactUserModel.Core_id.toString() !=  coreMainModel.id.toString()? Colors.grey:Colors.redAccent,
+              //           size: 30,
+              //         ),
+              //       ),
+              //     ),
+              //     gCoreMainProvider.coreMainModel.Phone_Contact!.isNotEmpty?
+              //     InkWell(
+              //       onTap: ()async {
+              //
+              //         if(Platform.isAndroid){
+              //           bool granted =await PermissionHelper.requestCallPermission();
+              //           if(granted){
+              //             makePhoneCall( gCoreMainProvider.coreMainModel.Phone_Contact.toString());
+              //
+              //           }else{
+              //             Navigator.of(context).push(MaterialPageRoute(builder: (context)=>  PermissionAndroidPage()));
+              //           }
+              //         }else{
+              //
+              //           makePhoneCall( gCoreMainProvider.coreMainModel.Phone_Contact.toString());
+              //
+              //         }
+              //
+              //       },
+              //       child: Container(
+              //           width: MediaQuery.of(context).size.width * 0.35,
+              //           height: 40,
+              //           margin: const EdgeInsets.all(5),
+              //           decoration: BoxDecoration(
+              //             color: ColorsConstant.appGreen,
+              //             borderRadius: BorderRadius.circular(10),
+              //           ),
+              //           child: Padding(
+              //             padding: const EdgeInsets.all(4),
+              //             child: SvgPicture.asset(
+              //               ImageLinksConstant.phoneIcon,
+              //               fit: BoxFit.fitHeight,
+              //               height: 16,
+              //               width: 16,
+              //             ),
+              //           )),
+              //     )
+              //     :
+              //     SizedBox.shrink()
+              //     ,
+              //
+              //   ],
+              // ),
               SizedBox(height: 10,)
             ],
           ),

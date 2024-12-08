@@ -2103,46 +2103,45 @@ class GeneralProvider_provider extends ChangeNotifier {
 
   int get gridListViewUpdatelogtable => _gridListViewUpdatelogtable;
 
-  Updatelogtable _Updatelogtable = new Updatelogtable.fromMapID(
-      '', Updatelogtable.staticToJsonID());
-
-  Updatelogtable get updatelogtable => _Updatelogtable;
-
-  setViewUpdatelogtableAddEdit(int v, Updatelogtable updatelogtable) {
-    this._viewUpdatelogtableAddEdit = v;
-    this._Updatelogtable = updatelogtable;
-    notifyListeners();
-  }
-
-  setUpdatelogtable(Updatelogtable updatelogtable) {
-    this._Updatelogtable = updatelogtable;
-    notifyListeners();
-  }
-
-  setgridListViewUpdatelogtable(int gridListViewUpdatelogtable) {
-    this._gridListViewUpdatelogtable = gridListViewUpdatelogtable;
-    notifyListeners();
-  }
-
-
-  deleteUpdatelogtable(Updatelogtable updatelogtable) async {
-    this._Updatelogtable = updatelogtable;
-    this._Updatelogtable.isBusyForDelete = true;
-    notifyListeners();
-
-
-    this._Updatelogtable =
-    new Updatelogtable.fromMapID('', Updatelogtable.staticToJsonID());
-    notifyListeners();
-  }
-
-
-  getNodeUpdatelogtable(Updatelogtable updatelogtable,
-      bool isBusyForDelete) async {
-    this._Updatelogtable = updatelogtable;
-    this._Updatelogtable.isBusyForDelete = isBusyForDelete;
-    notifyListeners();
-  }
+  // Updatelogtable _Updatelogtable = new Updatelogtable.fromMapID('', Updatelogtable.staticToJsonID());
+  //
+  // Updatelogtable get updatelogtable => _Updatelogtable;
+  //
+  // setViewUpdatelogtableAddEdit(int v, Updatelogtable updatelogtable) {
+  //   this._viewUpdatelogtableAddEdit = v;
+  //   this._Updatelogtable = updatelogtable;
+  //   notifyListeners();
+  // }
+  //
+  // setUpdatelogtable(Updatelogtable updatelogtable) {
+  //   this._Updatelogtable = updatelogtable;
+  //   notifyListeners();
+  // }
+  //
+  // setgridListViewUpdatelogtable(int gridListViewUpdatelogtable) {
+  //   this._gridListViewUpdatelogtable = gridListViewUpdatelogtable;
+  //   notifyListeners();
+  // }
+  //
+  //
+  // deleteUpdatelogtable(Updatelogtable updatelogtable) async {
+  //   this._Updatelogtable = updatelogtable;
+  //   this._Updatelogtable.isBusyForDelete = true;
+  //   notifyListeners();
+  //
+  //
+  //   this._Updatelogtable =
+  //   new Updatelogtable.fromMapID('', Updatelogtable.staticToJsonID());
+  //   notifyListeners();
+  // }
+  //
+  //
+  // getNodeUpdatelogtable(Updatelogtable updatelogtable,
+  //     bool isBusyForDelete) async {
+  //   this._Updatelogtable = updatelogtable;
+  //   this._Updatelogtable.isBusyForDelete = isBusyForDelete;
+  //   notifyListeners();
+  // }
 
 // end Updatelogtable
 

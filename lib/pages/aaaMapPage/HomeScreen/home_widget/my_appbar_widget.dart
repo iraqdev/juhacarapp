@@ -43,13 +43,14 @@ class MyAppBar extends StatelessWidget {
                 builder: (context, cart, child) {
                   //SocketService
                   // if(cart.serverStatus == ServerStatus.Offline){
-                  //   final socketService = Provider.of<SocketService>(context, listen: false);
-                  //   MyUsersApp_Provider myUsersApp_Provider = Provider.of<MyUsersApp_Provider>(context, listen: false);
-                  //   socketService.connect('GroupJuhaUsers_${myUsersApp_Provider.userApp.id}',
-                  //       // "noroom",
-                  //       myUsersApp_Provider.userApp.token.toString(),
-                  //       myUsersApp_Provider.userApp.tokenFMC.toString()
-                  //   );
+                  //   Future.delayed(Duration(milliseconds: 500),(){
+                  //     final socketService = Provider.of<SocketService>(context, listen: false);
+                  //     MyUsersApp_Provider myUsersApp_Provider = Provider.of<MyUsersApp_Provider>(context, listen: false);
+                  //     socketService.connect( myUsersApp_Provider.userApp.token.toString(),
+                  //         myUsersApp_Provider.userApp.tokenFMC.toString()
+                  //     );
+                  //   });
+                  //
                   // }
                   return
                     cart.serverStatus == ServerStatus.Online?

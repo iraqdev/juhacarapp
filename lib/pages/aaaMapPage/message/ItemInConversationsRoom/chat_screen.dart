@@ -204,8 +204,8 @@ class _ChatScreenJuhaState extends State<ChatScreenJuha> with  RouteAware
     notificationModel.Index=0;
     notificationModel.receiver_id = convMessageModelSok.ReceiverID.toString();
     notificationModel.sender_id=myUsersApp_Provider.userApp.id;
-    notificationModel.sender_name=myUsersApp_Provider.userApp.NameUser.toString();
-    notificationModel.sender_image=myUsersApp_Provider.userApp.urlImageAvatar!['filename'];
+    notificationModel.sender_name=myUsersApp_Provider.userApp.role.toString()=='store'? myUsersApp_Provider.userApp.StoreName.toString(): myUsersApp_Provider.userApp.NameUser.toString();
+    notificationModel.sender_image=myUsersApp_Provider.userApp.role.toString()=='store'?  myUsersApp_Provider.userApp.StoreUrlLogo!['filename']: myUsersApp_Provider.userApp.urlImageAvatar!['filename'];
     notificationModel.sender_type=myUsersApp_Provider.userApp.role;
     notificationModel.title=convMessageModelSok.msg_Content.toString();
     notificationModel.target_url='chatroom';
@@ -237,8 +237,8 @@ class _ChatScreenJuhaState extends State<ChatScreenJuha> with  RouteAware
               'typeAct': 'Add',
               'typeOpj':ConvMessageModel.staticNameCollection(),
               'SenderId':  convMessageModelSok.SenderID,
-              'SenderName':  myUsersApp_Provider.userApp.NameUser.toString(),
-              'SenderImageUrl':  myUsersApp_Provider.userApp.urlImageAvatar!['filename'],
+              'SenderName':  myUsersApp_Provider.userApp.role.toString()=='store'? myUsersApp_Provider.userApp.StoreName.toString(): myUsersApp_Provider.userApp.NameUser.toString(),
+              'SenderImageUrl':  myUsersApp_Provider.userApp.role.toString()=='store'?  myUsersApp_Provider.userApp.StoreUrlLogo!['filename']: myUsersApp_Provider.userApp.urlImageAvatar!['filename'],
               'ReceiverID':convMessageModelSok.ReceiverID,
               'NotiID':idtmp,
               'NotiForReceiver':notificationModel.toJsonID()
@@ -383,23 +383,25 @@ class _ChatScreenJuhaState extends State<ChatScreenJuha> with  RouteAware
     //يتحقق هل هو صاحب الكور
     //   اذا لا فيكمل على نفس الشروط بالاعتماد على بيانات الكور كونها تخزن بيانات صاحبها
     // اذا نعم فيجب اخذ بيانات من يراسله من قاذمة المستخدمين الموجودين بالمحادثة
-    if(!checkOwner.checkOwnerByIDForCore(myUserApp, coreMainModel)){
-
-        OtherIdUser = coreMainModel.UserId.toString().trim();
-        OtherIdStore =  coreMainModel.StoreId.toString().trim();
-      if(coreMainModel.UserId.toString().trim()==coreMainModel.StoreId.toString().trim()){
-        otherURlAvataOwner = coreMainModel.UserImg!.filename.toString();
-        OtherNameOwner     = coreMainModel.UserName.toString();
-        goToStoreOrUser='user';
-
-      }else{
-        otherURlAvataOwner = coreMainModel.StoreImgLogo!.filename.toString();
-        OtherNameOwner     = coreMainModel.StoreName.toString();
-        goToStoreOrUser='store';
-
-      }
-    }else
-    {
+    // if(!checkOwner.checkOwnerByIDForCore(myUserApp, coreMainModel)){
+    //
+    //     OtherIdUser = coreMainModel.UserId.toString().trim();
+    //     OtherIdStore =  coreMainModel.StoreId.toString().trim();
+    //   if(coreMainModel.UserId.toString().trim()==coreMainModel.StoreId.toString().trim()){
+    //     otherURlAvataOwner = coreMainModel.UserImg!.filename.toString();
+    //     OtherNameOwner     = coreMainModel.UserName.toString();
+    //     goToStoreOrUser='user';
+    //
+    //   }else{
+    //     otherURlAvataOwner = coreMainModel.StoreImgLogo!.filename.toString();
+    //     OtherNameOwner     = coreMainModel.StoreName.toString();
+    //     goToStoreOrUser='store';
+    //
+    //   }
+    // }else
+    // {
+    print('conversationsModel.WhoInConverstion.length');
+    print(conversationsModel.WhoInConverstion!.length);
       UserApp userAppInConverstion = conversationsModel.WhoInConverstion==null ?UserApp.fromMap(UserApp.staticToJsonID()) :  conversationsModel.WhoInConverstion!.firstWhere((test)=>test.id.toString()!=myUserApp.id.toString(),orElse:()=>UserApp.fromMap(UserApp.staticToJsonID()));
       goToStoreOrUser =  userAppInConverstion.role.toString();
       OtherIdUser =userAppInConverstion.id.toString().trim();
@@ -407,16 +409,12 @@ class _ChatScreenJuhaState extends State<ChatScreenJuha> with  RouteAware
       if(  goToStoreOrUser=='user'){
         otherURlAvataOwner = userAppInConverstion.urlImageAvatar!['filename'].toString();
         OtherNameOwner     = userAppInConverstion.NameUser.toString();
-      ;
-
       }else{
         otherURlAvataOwner = userAppInConverstion.StoreUrlLogo!['filename'].toString();
         OtherNameOwner     = userAppInConverstion.StoreName.toString();
-
-
       }
 
-    }
+    // }
 
 
 
@@ -439,7 +437,7 @@ class _ChatScreenJuhaState extends State<ChatScreenJuha> with  RouteAware
     _currentRoomId = 'chatroom_${conversationsModel.MergedId}';
     _joinRoom(_currentRoomId);
     gaChatListenerAndRoomId.SetIsOpenVal(true,_currentRoomId);
-    socketService.socket.on('new_message', _listenMessage);
+    buildconnect();
     // socketService.socket.on('user_joined', (userId) => print('User $userId joined room $_currentRoomId'));
     // socketService.socket.on('user_joined', (userId) {
     //   print('user_joined');
@@ -454,41 +452,6 @@ class _ChatScreenJuhaState extends State<ChatScreenJuha> with  RouteAware
     //   print(userId);
     // });
 
-    // Emit the event with roomId and otherUserId as part of a single data object
-    socketService.socket.emit('check_online_status', {
-      'roomId': _currentRoomId,
-      'otherUserId': OtherIdUser,
-    });
-    // Listen for the result of the online status check
-    socketService.socket.on('online_status', (data) {
-      print('online_status');
-      print(data);
-
-      // Ensure the widget is still mounted before calling setState
-      if (mounted && data['userId'] == OtherIdUser) {
-        setState(() {
-          _isUserOnline = data['isOnline'] ?? false; // Assign false if data['isOnline'] is null
-        });
-      }
-    });
-
-
-    // Listen for user_joined and user_left events
-    socketService.socket.on('user_joined', (userId) {
-      if (userId == OtherIdUser) {
-        setState(() {
-          _isUserOnline = true;
-        });
-      }
-    });
-
-    socketService.socket.on('user_left', (userId) {
-      if (userId == OtherIdUser) {
-        setState(() {
-          _isUserOnline = false;
-        });
-      }
-    });
     _controllerMessage.addListener(() {
       if(mounted){
         setState(() {
@@ -498,7 +461,47 @@ class _ChatScreenJuhaState extends State<ChatScreenJuha> with  RouteAware
     });
     WidgetsBinding.instance.addObserver(this);
   }
+  void buildconnect(){
+   Future.delayed(Duration(milliseconds: 500),(){
+     socketService.socket.on('new_message', _listenMessage);
 
+     // Emit the event with roomId and otherUserId as part of a single data object
+     socketService.socket.emit('check_online_status', {
+       'roomId': _currentRoomId,
+       'otherUserId': OtherIdUser,
+     });
+     // Listen for the result of the online status check
+     socketService.socket.on('online_status', (data) {
+       print('online_status');
+       print(data);
+
+       // Ensure the widget is still mounted before calling setState
+       if (mounted && data['userId'] == OtherIdUser) {
+         setState(() {
+           _isUserOnline = data['isOnline'] ?? false; // Assign false if data['isOnline'] is null
+         });
+       }
+     });
+
+
+     // Listen for user_joined and user_left events
+     socketService.socket.on('user_joined', (userId) {
+       if (userId == OtherIdUser) {
+         setState(() {
+           _isUserOnline = true;
+         });
+       }
+     });
+
+     socketService.socket.on('user_left', (userId) {
+       if (userId == OtherIdUser) {
+         setState(() {
+           _isUserOnline = false;
+         });
+       }
+     });
+   });
+  }
   void closePreviousSocket()  {
     socketService.socket.off('new_message', _listenMessage);
     // Remove socket listeners
@@ -561,13 +564,13 @@ class _ChatScreenJuhaState extends State<ChatScreenJuha> with  RouteAware
       super.didChangeAppLifecycleState(state);
       print('didChangeAppLifecycleState chat');
        if (state == AppLifecycleState.resumed) {
-        // App is back in the foreground
-        _joinRoom(_currentRoomId); // Rejoin the room
+        // // App is back in the foreground
+        // _joinRoom(_currentRoomId); // Rejoin the room
         socketService.socket.on('new_message', _listenMessage); // Re-add the listener (if you removed it in paused state)
       } else if (state == AppLifecycleState.paused) {
-        // App is in the background
-        // Optionally handle pausing the socket or leaving the room
-        _leaveRoom();  // Leave the room (if needed to conserve resources)
+        // // App is in the background
+        // // Optionally handle pausing the socket or leaving the room
+        // _leaveRoom();  // Leave the room (if needed to conserve resources)
         socketService.socket.off('new_message', _listenMessage); // Remove the listener (if needed)
       }
       // You can also handle other lifecycle states like inactive or detached if needed
@@ -723,6 +726,7 @@ class _ChatScreenJuhaState extends State<ChatScreenJuha> with  RouteAware
 
           TopItemCoreViewWidget(
             coreMainModel:coreMainModel ,
+            userAppMain: myUsersApp_Provider.userApp,
             userID: myUsersApp_Provider.userApp.id.toString(),
             token: myUsersApp_Provider.userApp.token.toString(),
             gSpecialLocalDataProvider: gSpecialLocalDataProvider,)
@@ -780,7 +784,12 @@ class _ChatScreenJuhaState extends State<ChatScreenJuha> with  RouteAware
             margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 30),
             decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(20),
-                color: ColorsConstant.whiteWithGray),
+                color: ColorsConstant.whiteWithGray,
+              border: Border.all(
+                color: Colors.blue,
+                width: 1.0,
+              ),
+            ),
             child: TextField(
               controller: _controllerMessage,
               decoration: InputDecoration(
