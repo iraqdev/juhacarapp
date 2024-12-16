@@ -2,13 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:juhacar/FunServices/AddASKFunServicesG.dart';
 import 'package:juhacar/FunServices/ArabicDateView.dart';
 import 'package:juhacar/FunServices/checkOwner.dart';
+import 'package:juhacar/FunServices/sendWhatsAppMessage.dart';
 import 'package:juhacar/constants/global_variables.dart';
 import 'package:juhacar/model/juhacarModels/ConvMessageModel.dart';
 import 'package:juhacar/model/juhacarModels/CoreMainModel.dart';
+import 'package:juhacar/model/juhacarModels/CoreMediaTable.dart';
 import 'package:juhacar/model/userapp.dart';
 import 'package:juhacar/pages/aaaMapPage/Add_Ask_juha/DetailsAskItemPageDir/DetailsAskItemPage.dart';
 import 'package:juhacar/pages/aaaMapPage/ZStatistcs/PopupMenuGeneral.dart';
 import 'package:juhacar/pages/aaaMapPage/message/toWhere.dart';
+import 'package:juhacar/pages/aaaMapPage/view_mode/view_mode_post/widget/buttomTwoOptinButtonTOmessage.dart';
 import 'package:juhacar/provider/GSpecialLocalData_Provider.dart';
 import 'package:juhacar/provider/LoadingProvider.dart';
 import 'package:juhacar/ramiwork/app_constants/colorsConstant.dart';
@@ -60,7 +63,29 @@ class QuestionCard extends StatelessWidget {
     loadingProvider.setLoading(index, false);
   }
 
+  void _handleWhatsAppTap(BuildContext context, CoreMainModel coreMainModel) {
+    if(coreMainModel.AddEditMode==2){
+      String title = coreMainModel.Title.toString();
+      String description = coreMainModel.Title.toString() ;
+      String mediaUrl = coreMainModel.ListMedia!.firstWhere(
+              (element) => element.ViewerType == 'Image',
+          orElse: () => CoreMediaTable.fromMap(CoreMediaTable.staticToJsonID())
+      ).MediaPath!.filename.toString() ;
+      const typeMedia = "image";
+      String phoneNumber = coreMainModel.Phone_Contact.toString();
+      // Check if phoneNumber is not empty or null
+      if (phoneNumber.isEmpty || phoneNumber == "null") {
+        // If there's no phone number, show a notification (for example, using a SnackBar)
+        ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text('You don\'t have a number'))
+        );
+      } else {
+        // If phoneNumber exists, proceed to send the WhatsApp message
+        sendWhatsAppMessage(phoneNumber, title,description,mediaUrl,typeMedia);
 
+      }
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -334,7 +359,15 @@ class QuestionCard extends StatelessWidget {
                       // ),
                         ElevatedButton(
 
-                          onPressed: isLoading ? null : () => _handleReplyPress(context),
+                          onPressed: isLoading ? null : () {
+                              //_handleReplyPress(context),
+                            showBottomSheetTBH(
+                              context,
+                              coreMainModel,
+                                  (id) => _handleReplyPress(context), // Pass the function as an argument
+                                  (model) => _handleWhatsAppTap(context, model), // Pass the function
+                            );},
+
                           // onPressed: () {
                           //   ToWhereListOrRoomFromIneerOurOuter(coreMainModel.id.toString());
                           // },

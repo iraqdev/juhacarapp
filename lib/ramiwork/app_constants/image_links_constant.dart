@@ -92,6 +92,10 @@ class ImageLinksConstant {
   static String  askJuha2Icon = './assets/icons/askJuha2.svg';
   static String  offersIcon = './assets/icons/offers.svg';
   static String  homeIcon = './assets/icons/Home.svg';
+
+  static String  homecircle = './assets/icons/homecircle.svg';
+
+  //homecircle.svg
   static String  askJuhaIcon = './assets/icons/askjuhaicon.svg';
   static String  thoughtFulManIcon = './assets/icons/thoughtfulman.png';
   static String  megaphoneIcon = './assets/icons/megaphone.svg';

@@ -116,7 +116,7 @@ bool isReelsDimmison(int width, int height) {
   print(height);
   print(width);
 
-  return height < width ;
+  return height > width ;
 }
 
 

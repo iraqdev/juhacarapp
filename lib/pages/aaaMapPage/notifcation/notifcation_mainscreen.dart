@@ -90,46 +90,49 @@ class _NotificationMainScreenState extends State<NotificationMainScreen>
                           ),
                         ),
                       ),
-                      ElevatedButton.icon(
-                        onPressed: () async {
-                          // Show confirmation dialog
-                          final shouldDelete = await showDialog<bool>(
-                            context: context,
-                            builder: (BuildContext context) {
-                              return AlertDialog(
-                                title: Text('تأكيد الحذف'),
-                                content: Text('هل تريد بالتأكيد حذف جميع الإشعارات؟'),
-                                actions: [
-                                  TextButton(
-                                    onPressed: () {
-                                      Navigator.of(context).pop(false); // Cancel deletion
-                                    },
-                                    child: Text('لا'),
-                                  ),
-                                  TextButton(
-                                    onPressed: () {
-                                      Navigator.of(context).pop(true); // Confirm deletion
-                                    },
-                                    child: Text('نعم'),
-                                  ),
-                                ],
-                              );
-                            },
-                          );
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 4.0),
+                        child: ElevatedButton.icon(
+                          onPressed: () async {
+                            // Show confirmation dialog
+                            final shouldDelete = await showDialog<bool>(
+                              context: context,
+                              builder: (BuildContext context) {
+                                return AlertDialog(
+                                  title: Text('تأكيد الحذف'),
+                                  content: Text('هل تريد بالتأكيد حذف جميع الإشعارات؟'),
+                                  actions: [
+                                    TextButton(
+                                      onPressed: () {
+                                        Navigator.of(context).pop(false); // Cancel deletion
+                                      },
+                                      child: Text('لا'),
+                                    ),
+                                    TextButton(
+                                      onPressed: () {
+                                        Navigator.of(context).pop(true); // Confirm deletion
+                                      },
+                                      child: Text('نعم'),
+                                    ),
+                                  ],
+                                );
+                              },
+                            );
 
-                          // If user confirmed, delete all notifications
-                          if (shouldDelete == true) {
-                            MgSpecialLocalDataProvider.deleteAllLocalNotificationModel();
-                          }
-                        },
-                        icon: Icon(
-                          Icons.delete_forever, // Icon for deletion
-                          size: 24,
-                        ),
-                        label: Text('حذف الكل'),
-                        style: ElevatedButton.styleFrom(
-                          foregroundColor: Colors.white, backgroundColor: Colors.red, // Text and icon color
+                            // If user confirmed, delete all notifications
+                            if (shouldDelete == true) {
+                              MgSpecialLocalDataProvider.deleteAllLocalNotificationModel();
+                            }
+                          },
+                          icon: Icon(
+                            Icons.delete_forever, // Icon for deletion
+                            size: 24,
+                          ),
+                          label: Text('حذف الكل'),
+                          style: ElevatedButton.styleFrom(
+                            foregroundColor: Colors.white, backgroundColor: Colors.red, // Text and icon color
 
+                          ),
                         ),
                       )
 

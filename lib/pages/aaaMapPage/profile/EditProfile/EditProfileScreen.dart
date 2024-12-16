@@ -10,6 +10,7 @@ import 'package:juhacar/model/userapp.dart';
 import 'package:juhacar/provider/GStoreListManagement.dart';
 import 'package:juhacar/provider/MyUsersApp_Provider.dart';
 import 'package:flutter/material.dart';
+import 'package:juhacar/ramiwork/app_constants/colorsConstant.dart';
 import 'package:provider/provider.dart';
 
 
@@ -94,7 +95,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
               if(widget.itsMostEditInfo==true){
                 MyUsersApp_Provider  myUsersApp_ProviderForTest = Provider.of<MyUsersApp_Provider>(context, listen: false);
                 Map<String, dynamic>? urlImageAvatar = myUsersApp_ProviderForTest.userApp.urlImageAvatar;
-                if((myUsersApp_ProviderForTest.userApp.NameUser.toString().isEmpty ||myUsersApp_ProviderForTest.userApp.NameUser.toString()==widget.NameUser.toString()) || (urlImageAvatar == null || urlImageAvatar['filename'].toString().isEmpty)){
+                if((myUsersApp_ProviderForTest.userApp.NameUser.toString().isEmpty ||myUsersApp_ProviderForTest.userApp.NameUser.toString().length<2) || (urlImageAvatar == null || urlImageAvatar['filename'].toString().isEmpty)){
                   showSnackBar(context, 'يجب تحديث معلوماتك اسمك وصورة الشخصية');
                 }else{
                   Navigator.of(context).pop();
@@ -118,6 +119,8 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
               children: [
                 SizedBox(height: 24),
                 EditimageProfileScreen(),
+                SizedBox(height: 4),
+                Text('اضغط على الصورة لتغيير الصورة'),
                 SizedBox(height: 32),
                 Consumer<MyUsersApp_Provider>(
                   builder: (context, cart, child) {
@@ -173,6 +176,81 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                             updateValue(context,cart.userApp);
                           },
                         ),
+                        SizedBox(height: 150,),
+                        // Text('هذه المعلومات ضرورية ليمكن التواصل معك بشكل'),
+                        /*
+
+              if(widget.itsMostEditInfo==true){
+                MyUsersApp_Provider  myUsersApp_ProviderForTest = Provider.of<MyUsersApp_Provider>(context, listen: false);
+                Map<String, dynamic>? urlImageAvatar = myUsersApp_ProviderForTest.userApp.urlImageAvatar;
+                if((myUsersApp_ProviderForTest.userApp.NameUser.toString().isEmpty ||myUsersApp_ProviderForTest.userApp.NameUser.toString().length<2) || (urlImageAvatar == null || urlImageAvatar['filename'].toString().isEmpty)){
+                         */
+                         (widget.itsMostEditInfo==true) && ((cart.userApp.NameUser.toString().isEmpty ||cart.userApp.NameUser.toString().length<2) || (cart.userApp.urlImageAvatar == null || cart.userApp.urlImageAvatar!['filename'].toString().isEmpty))?
+                          Text('يجب تحديث بيانات اسمك وتثبيت صورة شخصية',style: TextStyle(color: Colors.red),)
+                             :
+                         (widget.itsMostEditInfo==true)?
+                        Container(child: Column(
+                          children: [
+
+                            Text('معلوماتك الشخصية مكتملة يمكنك الانتقال الى الصفحة الرئيسية'),
+                            ElevatedButton(
+                              onPressed: (){
+
+                                  Navigator.of(context).pop();
+
+
+
+
+                              },
+                              child: const Text(
+                                'الانتقال الى الصفحة الرئيسية',
+                                style: TextStyle(color: Colors.white),
+                              ),
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor: ColorsConstant.appBlue,
+                              ),
+                            ),
+                          ],
+                        ))
+                             :
+                             SizedBox.shrink()
+                        // ElevatedButton(
+                        //   onPressed: (){
+                        //     if(widget.itsMostEditInfo==true){
+                        //       MyUsersApp_Provider  myUsersApp_ProviderForTest = Provider.of<MyUsersApp_Provider>(context, listen: false);
+                        //       Map<String, dynamic>? urlImageAvatar = myUsersApp_ProviderForTest.userApp.urlImageAvatar;
+                        //       if((myUsersApp_ProviderForTest.userApp.NameUser.toString().isEmpty ||myUsersApp_ProviderForTest.userApp.NameUser.toString()==widget.NameUser.toString()) || (urlImageAvatar == null || urlImageAvatar['filename'].toString().isEmpty)){
+                        //         showSnackBar(context, 'يجب تحديث معلوماتك اسمك وصورة الشخصية');
+                        //       }else{
+                        //         Navigator.of(context).pop();
+                        //       }
+                        //
+                        //
+                        //     }else{
+                        //       Navigator.of(context).pop();
+                        //     }
+                        //
+                        //
+                        //
+                        //   },
+                        //   child: Row(
+                        //     mainAxisAlignment: MainAxisAlignment.spaceBetween, // Align items with space between
+                        //     children: [
+                        //
+                        //       const Icon(
+                        //         Icons.arrow_back_rounded,
+                        //         color: Colors.white,
+                        //       ),
+                        //       const Text(
+                        //         'حفظ ورجوع',
+                        //         style: TextStyle(color: Colors.white),
+                        //       ),
+                        //     ],
+                        //   ),
+                        //   style: ElevatedButton.styleFrom(
+                        //     backgroundColor: ColorsConstant.appBlue,
+                        //   ),
+                        // ),
                       ],
                     );
                   },

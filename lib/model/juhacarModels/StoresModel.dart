@@ -1270,13 +1270,14 @@ print(exp.toString());
       'StoreGovernorate':  instance.StoreGovernorate ?? '',
       'StroeAddress':  instance.StroeAddress ?? '',
       'StroeGPSlatitude':  instance.StroeGPSlatitude ?? 0.0,
-      'ListDepartmentActive': ldListDepartmentActive,
+
       'DepartmentActive':  instance.DepartmentActive ?? '',
       'StroeGPSlongitude':  instance.StroeGPSlongitude ?? 0.0,
       'ListCategories': ldListCategories,
       'StoreStatus':  instance.StoreStatus ?? false,
       'InRecommendedStores':  instance.InRecommendedStores ?? false,
       'ListAttributes': ldListAttributes,
+      'ListDepartmentActive': ldListDepartmentActive,
 
       //without id
     };

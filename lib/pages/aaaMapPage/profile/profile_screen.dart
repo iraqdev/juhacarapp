@@ -1,5 +1,7 @@
 import 'dart:io';
-
+import 'dart:ui';
+import 'package:gradient_borders/box_borders/gradient_box_border.dart';
+import 'package:package_info_plus/package_info_plus.dart' ;
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
@@ -52,9 +54,20 @@ class _ProfileScreenState extends State<ProfileScreen> {
     myUsersApp_Provider = Provider.of<MyUsersApp_Provider>(context, listen: false);
     generalProvider = Provider.of<GeneralProvider_provider>(context, listen: false);
     gSpecialLocalDataProvider = Provider.of<GSpecialLocalDataProvider>(context, listen: false);
+    _initPackageInfo();
 
   }
 
+  String version = '';
+  String buildNumber = '';
+// This function retrieves the app version.
+  Future<void> _initPackageInfo() async {
+    final info = await PackageInfo.fromPlatform();
+    setState(() {
+      version = info.version;
+      buildNumber = info.buildNumber;
+    });
+  }
 
 
 
@@ -188,23 +201,15 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     Navigator.of(context).push(MaterialPageRoute(builder: (context)=>  EmailSender()));
                   },),
                 ExitButton(title: "تسجيل خروج",color: Colors.white54, onPress:  (){
-                  final SocketService socketService = Provider.of<SocketService>(context, listen: false);
-                  if(socketService.serverStatus == ServerStatus.Online){
-                    socketService.disconnect();
-                    Future.delayed(Duration(milliseconds: 300),(){
-                      authService.logOut(context);
-                    });
-                  }else{
-                    authService.logOut(context);
-                  }
+                  ShowDialogSignout();
 
 
                 },),
-SizedBox(height: 10,),
+                SizedBox(height: 10,),
                 ProfileButton(title: "حذف الحساب",color: Colors.red,icon:  ImageLinksConstant.deleteAccountIcon,onPress:  (){ Navigator.of(context).push(MaterialPageRoute(builder: (context)=>const DeleteAccountScreen())); },),
                 Container(
                   margin: const EdgeInsets.only(top: 10),
-                  child: const Text("Version 1.0.2+26",style:   TextStyle(fontSize: 16,color: Colors.grey),),
+                  child:   Text("Version ${version}+${buildNumber}",style:   TextStyle(fontSize: 16,color: Colors.grey),),
                 ),
                const SizedBox(height: 100,),
               ],
@@ -215,6 +220,7 @@ SizedBox(height: 10,),
       )
     );
   }
+  
 
 
 
@@ -223,7 +229,129 @@ SizedBox(height: 10,),
   String valueTextConf='';
   MDbBasicInfoFun basicInfoFun = new MDbBasicInfoFun();
 
-
+  ShowDialogSignout() {
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (BuildContext context) {
+        return Dialog(
+          elevation: 0,
+          backgroundColor: Colors.transparent,
+          shape:
+          RoundedRectangleBorder(borderRadius: BorderRadius.circular(20.0)),
+          child: BackdropFilter(
+            filter: ImageFilter.blur(sigmaX: 10.0, sigmaY: 10.0),
+            child: Container(
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(20.0),
+                border: GradientBoxBorder(
+                  gradient: LinearGradient(
+                    colors: [
+                      const Color(0xFFB2B2B2).withOpacity(0.5),
+                      const Color(0xFFBA181B),
+                    ],
+                  ),
+                  width: 1.0,
+                ),
+              ),
+              padding: const EdgeInsets.all(20),
+              child: Directionality(
+                textDirection: TextDirection.rtl,
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Text(
+                      "هل انت متاكد؟",
+                      style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 18,
+                          fontWeight: FontWeight.bold),
+                    ),
+                    const SizedBox(height: 20),
+                    const Text(
+                      "سيتم الخروج من التطبيق",
+                      textAlign: TextAlign.center,
+                      style: TextStyle(color: Colors.white70, fontSize: 14),
+                    ),
+                    const SizedBox(height: 30),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: TextButton(
+                            style: ButtonStyle(
+                              backgroundColor: WidgetStateProperty.all<Color>(
+                                  const Color(0xFF4D5154)),
+                              padding: WidgetStateProperty.all<EdgeInsets>(
+                                const EdgeInsets.symmetric(vertical: 12),
+                              ),
+                              shape: WidgetStateProperty.all<
+                                  RoundedRectangleBorder>(
+                                RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(10.0),
+                                ),
+                              ),
+                            ),
+                            onPressed: () => Navigator.pop(context),
+                            child: const Text(
+                              "الغاء",
+                              style: TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w600),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: TextButton(
+                            style: ButtonStyle(
+                              backgroundColor: WidgetStateProperty.all<Color>(
+                                  const Color(0xFFBA181B)),
+                              padding: WidgetStateProperty.all<EdgeInsets>(
+                                const EdgeInsets.symmetric(vertical: 12),
+                              ),
+                              shape: WidgetStateProperty.all<
+                                  RoundedRectangleBorder>(
+                                RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(10.0),
+                                ),
+                              ),
+                            ),
+                            onPressed: () async {
+                              final SocketService socketService = Provider.of<SocketService>(context, listen: false);
+                              if(socketService.serverStatus == ServerStatus.Online){
+                                socketService.disconnect();
+                                Future.delayed(Duration(milliseconds: 300),(){
+                                  authService.logOut(context);
+                                });
+                              }else{
+                                authService.logOut(context);
+                              }
+                              Navigator.pop(context);
+                            },
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(horizontal: 4.0),
+                              child: const Text(
+                                "نعم، تسجيل خدوج",
+                                style: TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.w600),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
 }
 
 

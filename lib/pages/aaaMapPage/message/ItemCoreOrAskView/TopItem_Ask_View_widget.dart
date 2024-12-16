@@ -396,7 +396,7 @@ class TopItem_Ask_View extends StatelessWidget {
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Text('مراسلة مباشرة', style: TextStyle(color: Colors.white,fontSize: 14,fontWeight: FontWeight.bold),),
+                          Text('واتس اب', style: TextStyle(color: Colors.white,fontSize: 14,fontWeight: FontWeight.bold),),
                           Padding(
                             padding: const EdgeInsets.symmetric(vertical: 4,horizontal: 8),
                             child: SvgPicture.asset(

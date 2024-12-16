@@ -1127,7 +1127,8 @@ globalKeyStatusForm_Provider.setKeyFormStateGK(keyFS.currentState!.validate());
          List<Map<String,dynamic>> listImage = [];
 
 
-
+         // print(storesModelFromData.toJson());
+         //
          String id = await basicInfo.addAnyDocWithRetFun(StoresModel.staticNameCollection(),storesModelFromData.toJson(),myUsersApp_Provider.userApp.token.toString(),listImage,context,2);
          UserApp userApp = myUsersApp_Provider.userApp;
          var updateVal={

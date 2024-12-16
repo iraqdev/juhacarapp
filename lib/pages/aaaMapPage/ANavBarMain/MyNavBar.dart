@@ -257,7 +257,7 @@ class _MyNavBarState extends State<MyNavBar> {
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 SvgPicture.asset(
-                  ImageLinksConstant.homeIcon,
+                  ImageLinksConstant.homecircle,
                   fit: BoxFit.contain,
                   height: iconSize,
                   width: iconSize,

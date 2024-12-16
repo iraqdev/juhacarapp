@@ -48,7 +48,7 @@ class _TextFieldContainerGPTState extends State<TextFieldContainerGPT> {
                   TextSpan(
                     text: widget.title,
                     style: const TextStyle(
-                      fontSize: 12,
+                      fontSize: 14,
                       color: Colors.black,
                       fontWeight: FontWeight.normal,
                     ),

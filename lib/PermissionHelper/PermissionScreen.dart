@@ -2,6 +2,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:juhacar/PermissionHelper/permission_helper.dart';
 import 'package:juhacar/provider/MyUsersApp_Provider.dart';
+import 'package:juhacar/ramiwork/app_constants/colorsConstant.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:provider/provider.dart';
 
@@ -110,7 +111,10 @@ class _PermissionAndroidPageState extends State<PermissionAndroidPage> with Widg
     return Directionality(
       textDirection: isArabic ? TextDirection.rtl : TextDirection.ltr,
       child: Scaffold(
+        backgroundColor: Colors.white,
         appBar: AppBar(
+          elevation: 0,
+          backgroundColor: Colors.white,
           title: Text(isArabic ? " الأذونات" : "Permissions"),
           actions: [
             IconButton(
@@ -223,6 +227,7 @@ class _PermissionAndroidPageState extends State<PermissionAndroidPage> with Widg
         : Colors.red;
 
     return Card(
+      color: Colors.white,
       elevation: 4,
       margin: const EdgeInsets.symmetric(vertical: 8.0),
       child: Padding(
@@ -252,7 +257,10 @@ class _PermissionAndroidPageState extends State<PermissionAndroidPage> with Widg
               onPressed: onRequest,
               child: Text(
                 isArabic ? "طلب الإذن" : "Request",
-                style: TextStyle(fontSize: 12),
+                style: TextStyle(fontSize: 12,color: Colors.white,fontWeight: FontWeight.bold),
+              ),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: ColorsConstant.appGreen, // Set the background color to white
               ),
             ),
           ],

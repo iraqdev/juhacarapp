@@ -724,14 +724,15 @@ globalKeyStatusForm_Provider.setKeyFormStateGK(keyFS.currentState!.validate());
         backgroundColor:Colors.white,
         elevation: 0.0,
         leading: GestureDetector(onTap:_sendMessageOnWhatsApp,child: Container(width:100,child: Icon(Icons.headset_mic))),
+        title:    const Text(
+          "اسال ",
+          style: TextStyle(
+              color: Colors.black,
+              fontSize: 26,
+              fontWeight: FontWeight.bold),
+        ),
         actions: [
-          const Text(
-            "اسال ",
-            style: TextStyle(
-                color: Colors.black,
-                fontSize: 26,
-                fontWeight: FontWeight.bold),
-          ),
+
           IconButton(
             onPressed: () {
               Navigator.of(context).pop();

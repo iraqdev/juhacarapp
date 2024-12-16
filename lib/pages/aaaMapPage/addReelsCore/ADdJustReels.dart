@@ -390,14 +390,16 @@ default:strRet='غير محدد';
         automaticallyImplyLeading: false,
         backgroundColor:Colors.white,
         elevation: 0.5,
+        title:  const
+        Text(
+          "قالب رييلز",
+          style: TextStyle(
+              color: Colors.black,
+              fontSize: 26,
+              fontWeight: FontWeight.bold),
+        ),
         actions: [
-          const Text(
-            "قالب رييلز",
-            style: TextStyle(
-                color: Colors.black,
-                fontSize: 26,
-                fontWeight: FontWeight.bold),
-          ),
+
           IconButton(
             onPressed: () {
               Navigator.of(context).pop();

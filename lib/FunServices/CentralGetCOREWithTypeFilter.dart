@@ -990,31 +990,40 @@ Future<String> ActionLikeUnLikeReact(BuildContext context,String CoreID,int AddD
     print('happen here');
     String str='';
     List<ATitlePropertyForAllAppModel> lATitlePropertyForAllAppModel= gSpecialLocalDataProvider.lATitlePropertyForAllAppModel.toList();
+
     List<AValuePropertyForAllAppModel> lAValuePropertyForAllAppModel=   gSpecialLocalDataProvider.lAValuePropertyForAllAppModel.toList();
+
     List<ItemInGroupForListViewModel> groupedData=[];
 
     try{
       int index=0;
       late SettingSchemaModel  settingSchemaModel  ;
       if(CoreOrAsk=='core'){
+
+
         settingSchemaModel = gSpecialLocalDataProvider.ListSettingSchemaModel.firstWhere((element) => (element.CategurayId == coreMainModel.CategoryId.toString() && element.OperationId == 'supply' && element.SchemaStatus=='Ready'),  orElse: () => SettingSchemaModel.fromMap(SettingSchemaModel.staticToJsonID()));
         if(settingSchemaModel.id.toString().isEmpty){
+
           settingSchemaModel            = gSpecialLocalDataProvider.ListSettingSchemaModel.firstWhere((element) => (element.DepartmentId == coreMainModel.DepartmentId.toString()   && element.SchemaStatus=='Ready'),  orElse: () => SettingSchemaModel.fromMap(SettingSchemaModel.staticToJsonID()));
+
         }
       }else{
         settingSchemaModel =gSpecialLocalDataProvider.ListSettingSchemaModel.firstWhere((element) => (element.DepartmentId == coreMainModel.DepartmentId.toString() &&   element.SchemaStatus=='Ready'),  orElse: () => SettingSchemaModel.fromMap(SettingSchemaModel.staticToJsonID()));
 
       }
 
-
+      print(coreMainModel.ListAttributes!.length);
     // print(settingSchemaModel.SchemaTitle);
       settingSchemaModel.SchemaDetails!.forEach((elementSchemaDetails) {
+        // print(elementSchemaDetails.TitleProperty);
         coreMainModel.ListAttributes!.forEach((elementCoreDetailesModel) {
+
           if(elementSchemaDetails.TitleProperty.toString().trim()==elementCoreDetailesModel.AProperty.toString().trim()){
 
 
 
             String AProperty =  lATitlePropertyForAllAppModel.firstWhere((elementATitleProperty) => elementATitleProperty.ATitlePropertyDeclareName.toString().trim()==elementCoreDetailesModel.AProperty.toString().trim(),orElse: ()=>ATitlePropertyForAllAppModel.fromMap(ATitlePropertyForAllAppModel.staticToJsonID())).ATitlePropertyValAr.toString();//ATitlePropertyValAr.toString()  // coreDetailesModel.AProperty.toString(),;
+
             String AValueId =
             elementCoreDetailesModel.AProperty.toString().trim()=='YearMake'?
             elementCoreDetailesModel.AValueId.toString()

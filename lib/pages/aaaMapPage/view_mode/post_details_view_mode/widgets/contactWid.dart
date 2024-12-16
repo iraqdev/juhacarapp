@@ -6,6 +6,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:juhacar/FunServices/callphone.dart';
+import 'package:juhacar/FunServices/checkOwner.dart';
 import 'package:juhacar/FunServices/sendWhatsAppMessage.dart';
 import 'package:juhacar/PermissionHelper/PermissionScreen.dart';
 import 'package:juhacar/PermissionHelper/permission_helper.dart';
@@ -14,6 +15,7 @@ import 'package:intl/intl.dart' as intlF;
 import 'package:juhacar/model/juhacarModels/CoreMediaTable.dart';
 import 'package:juhacar/model/juhacarModels/CoreReactUserModel.dart';
 import 'package:juhacar/pages/aaaMapPage/message/toWhere.dart';
+import 'package:juhacar/pages/aaaMapPage/view_mode/view_mode_post/widget/buttomTwoOptinButtonTOmessage.dart';
 import 'package:juhacar/provider/GCoreMainProvider.dart';
 import 'package:juhacar/provider/MyUsersApp_Provider.dart';
 import 'package:juhacar/ramiwork/app_constants/colorsConstant.dart';
@@ -28,6 +30,36 @@ class ContactWid extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    void _handleJuhaCarTap(String id) {
+                          // Action for the first button
+                    ToWhereListOrRoomFromIneerOurOuter(coreMainModel.id.toString());
+                    // Navigator.pop(context); // Close the bottom sheet Example: Call your existing function
+    }
+
+    void _handleWhatsAppTap(CoreMainModel coreMainModel) {
+                          if(coreMainModel.AddEditMode==2){
+                      String title = coreMainModel.Title.toString();
+                      String description = coreMainModel.Title.toString() ;
+                      String mediaUrl = coreMainModel.ListMedia!.firstWhere(
+                              (element) => element.ViewerType == 'Image',
+                          orElse: () => CoreMediaTable.fromMap(CoreMediaTable.staticToJsonID())
+                      ).MediaPath!.filename.toString() ;
+                      const typeMedia = "image";
+                      String phoneNumber = coreMainModel.Phone_Contact.toString();
+                      // Check if phoneNumber is not empty or null
+                      if (phoneNumber.isEmpty || phoneNumber == "null") {
+                        // If there's no phone number, show a notification (for example, using a SnackBar)
+                        ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(content: Text('You don\'t have a number'))
+                        );
+                      } else {
+                        // If phoneNumber exists, proceed to send the WhatsApp message
+                        sendWhatsAppMessage(phoneNumber, title,description,mediaUrl,typeMedia);
+
+                      }
+                    }
+    }
+
     timeago.setLocaleMessages('ar', timeago.ArMessages());
     final  myUsersApp_Provider = Provider.of<MyUsersApp_Provider>(context, listen: false);
 
@@ -86,7 +118,14 @@ whatsappnew
 
                           GestureDetector(
                             onTap: (){
-                              ToWhereListOrRoomFromIneerOurOuter(coreMainModel.id.toString());
+
+                              checkOwner.checkOwnerByIDForCore(myUsersApp_Provider.userApp,coreMainModel)?
+                                    ToWhereListOrRoomFromIneerOurOuter(coreMainModel.id.toString())
+                              :
+                                    showBottomSheetTBH(context,coreMainModel,
+                                   _handleJuhaCarTap, // Pass the JuhaCar callback
+                                  _handleWhatsAppTap)
+                              ;
                             },
                             child:
                             Padding(

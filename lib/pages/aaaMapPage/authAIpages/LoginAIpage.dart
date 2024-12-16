@@ -162,12 +162,13 @@ class _LoginAIPageState extends State<LoginAIPage> {
     String _token = 'anything';// await GRecaptchaV3.execute('submit') ?? '';
     AuthService loginStore =new AuthService();
     String num =  selectedCountryCode + phoneNumber;//replaceHindiToArabicNumber(phoneNumber);
-    print(num);
+
+    String last4Digits = num.substring(num.length - 4);
     try {
       String idR = await loginStore.signUpUser(
         context: context,
         MobNum: num,
-        name: num,
+        name: 'user_${last4Digits}',
         email: num,
         password: num,
       );

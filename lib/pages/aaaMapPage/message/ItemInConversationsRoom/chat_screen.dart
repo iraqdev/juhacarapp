@@ -801,7 +801,7 @@ class _ChatScreenJuhaState extends State<ChatScreenJuha> with  RouteAware
                   child: Image.asset(
                     ImageLinksConstant.sendIcon,
                     height: 10,
-                    color: _controllerMessage.text.isNotEmpty?null:Colors.grey,
+                    color: Colors.blue,//_controllerMessage.text.isNotEmpty?null:
                   ),
                 ),
               ),

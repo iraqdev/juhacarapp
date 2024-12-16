@@ -11,6 +11,7 @@ import 'package:juhacar/provider/GSpecialLocalData_Provider.dart';
 import 'package:juhacar/provider/MyUsersApp_Provider.dart';
 import 'package:juhacar/ramiwork/app_constants/image_links_constant.dart';
 import 'package:lottie/lottie.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:provider/provider.dart';
 import 'dart:async';
 import 'dart:math' as Mathc;
@@ -25,10 +26,20 @@ class SplashIntro extends StatefulWidget {
 
 class _SplashIntroState extends State<SplashIntro>  with SingleTickerProviderStateMixin{
 
-
+  String version = '';
+  String buildNumber = '';
+// This function retrieves the app version.
+  Future<void> _initPackageInfo() async {
+    final info = await PackageInfo.fromPlatform();
+    setState(() {
+      version = info.version;
+      buildNumber = info.buildNumber;
+    });
+  }
   @override
   void initState() {
     super.initState();
+    _initPackageInfo();
     getTokenAndCheck();
   }
 
@@ -151,13 +162,24 @@ class _SplashIntroState extends State<SplashIntro>  with SingleTickerProviderSta
               ),
             ),
             child:  Column(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                SizedBox(height: MediaQuery.of(context).size.height*0.3,),
-                SvgPicture.asset(ImageLinksConstant.Frame_3900,width: MediaQuery.of(context).size.width*0.8,height: MediaQuery.of(context).size.height*0.3,),
-                // Lottie.asset('assets/icons/animatio/juhalogo.json'),
-                Directionality(textDirection:TextDirection.rtl,child: Text('مع جحا كار... ابداً لا تحتار',style: TextStyle(fontSize: 22),)),
-                SizedBox(height: 30,),
-                Container(height: 50,width:50,child: CircularProgressIndicator(color: Colors.black,),)
+                Column(
+                  children: [
+                    SizedBox(height: MediaQuery.of(context).size.height*0.3,),
+                    SvgPicture.asset(ImageLinksConstant.Frame_3900,width: MediaQuery.of(context).size.width*0.8,height: MediaQuery.of(context).size.height*0.3,),
+                    // Lottie.asset('assets/icons/animatio/juhalogo.json'),
+                    Directionality(textDirection:TextDirection.rtl,child: Text('مع جحا كار... ابداً لا تحتار',style: TextStyle(fontSize: 22),)),
+                    SizedBox(height: 30,),
+                    Container(height: 50,width:50,child: CircularProgressIndicator(color: Colors.black,),),
+                  ],
+                ),
+                Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: Container(
+                    child:   Text("Version ${version}+${buildNumber}",style:   TextStyle(fontSize: 12,color: Colors.grey),),
+                  ),
+                ),
               ],
             )
           );
