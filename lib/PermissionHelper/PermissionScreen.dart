@@ -139,7 +139,7 @@ class _PermissionAndroidPageState extends State<PermissionAndroidPage> with Widg
                 icon: Icons.notifications,
                 onRequest: () async {
                   bool granted =
-                  await PermissionHelper.requestNotificationPermission();
+                  await PermissionHelper.requestNotificationPermission(context);
                   setState(() {
                     notificationStatus = granted
                         ? (isArabic ? "مسموح" : "Granted")
@@ -155,7 +155,7 @@ class _PermissionAndroidPageState extends State<PermissionAndroidPage> with Widg
                 icon: Icons.camera_alt_outlined,
                 onRequest: () async {
                   bool granted =
-                  await PermissionHelper.requestMediaPermissions();
+                  await PermissionHelper.requestMediaPermissions(context);
                   setState(() {
                     mediaStatus = granted
                         ? (isArabic ? "مسموح" : "Granted")
@@ -170,7 +170,7 @@ class _PermissionAndroidPageState extends State<PermissionAndroidPage> with Widg
                 icon: Icons.location_on,
                 onRequest: () async {
                   bool granted =
-                  await PermissionHelper.requestLocationPermission();
+                  await PermissionHelper.requestLocationPermission(context);
                   setState(() {
                     locationStatus = granted
                         ? (isArabic ? "مسموح" : "Granted")
@@ -187,7 +187,7 @@ class _PermissionAndroidPageState extends State<PermissionAndroidPage> with Widg
                   icon: Icons.phone,
                   onRequest: () async {
                     bool granted =
-                    await PermissionHelper.requestCallPermission();
+                    await PermissionHelper.requestCallPermission(context);
                     setState(() {
                       callStatus = granted
                           ? (isArabic ? "مسموح" : "Granted")
@@ -201,7 +201,7 @@ class _PermissionAndroidPageState extends State<PermissionAndroidPage> with Widg
                 icon: Icons.photo,
                 onRequest: () async {
                   bool granted =
-                  await PermissionHelper.requestPhotosPermission();
+                  await PermissionHelper.requestPhotosPermission(context);
                   setState(() {
                     photosStatus = granted
                         ? (isArabic ? "مسموح" : "Granted")
@@ -419,7 +419,7 @@ class _PermissionAndroidPageState extends State<PermissionAndroidPage> with Widg
 //                 icon: Icons.notifications,
 //                 onRequest: () async {
 //                   bool granted =
-//                   await PermissionHelper.requestNotificationPermission();
+//                   await PermissionHelper.requestNotificationPermission(context);
 //                   setState(() {
 //                     notificationStatus =
 //                     granted ? (isArabic ? "مسموح" : "Granted") : (isArabic ? "مرفوض" : "Denied");
@@ -431,7 +431,7 @@ class _PermissionAndroidPageState extends State<PermissionAndroidPage> with Widg
 //                 status: mediaStatus,
 //                 icon: Icons.linked_camera_outlined,
 //                 onRequest: () async {
-//                   bool granted = await PermissionHelper.requestMediaPermissions();
+//                   bool granted = await PermissionHelper.requestMediaPermissions(context);
 //                   setState(() {
 //                     mediaStatus =
 //                     granted ? (isArabic ? "مسموح" : "Granted") : (isArabic ? "مرفوض" : "Denied");
@@ -444,7 +444,7 @@ class _PermissionAndroidPageState extends State<PermissionAndroidPage> with Widg
 //                 icon: Icons.location_on,
 //                 onRequest: () async {
 //                   bool granted =
-//                   await PermissionHelper.requestLocationPermission();
+//                   await PermissionHelper.requestLocationPermission(context);
 //                   setState(() {
 //                     locationStatus =
 //                     granted ? (isArabic ? "مسموح" : "Granted") : (isArabic ? "مرفوض" : "Denied");
@@ -458,7 +458,7 @@ class _PermissionAndroidPageState extends State<PermissionAndroidPage> with Widg
 //                 status: callStatus,
 //                 icon: Icons.phone,
 //                 onRequest: () async {
-//                   bool granted = await PermissionHelper.requestCallPermission();
+//                   bool granted = await PermissionHelper.requestCallPermission(context);
 //                   setState(() {
 //                     callStatus =
 //                     granted ? (isArabic ? "مسموح" : "Granted") : (isArabic ? "مرفوض" : "Denied");
@@ -470,7 +470,7 @@ class _PermissionAndroidPageState extends State<PermissionAndroidPage> with Widg
 //                 status: photosStatus,
 //                 icon: Icons.photo,
 //                 onRequest: () async {
-//                   bool granted = await PermissionHelper.requestPhotosPermission();
+//                   bool granted = await PermissionHelper.requestPhotosPermission(context);
 //                   setState(() {
 //                     photosStatus =
 //                     granted ? (isArabic ? "مسموح" : "Granted") : (isArabic ? "مرفوض" : "Denied");

@@ -158,7 +158,7 @@ class _AddMediaForCoreADSAllTypeState extends State<AddMediaForCoreADSAllType> {
           InkWell(onTap:()async{
 
 
-            bool granted =await PermissionHelper.requestPhotosPermission();
+            bool granted =await PermissionHelper.requestPhotosPermission(context);
             if(granted){
               if(coreMainModelFormData.ListMedia!.where((element) => element.ViewerType=='Video').toList().length==0)
                 MypickImage(context,'Video','Video');
@@ -172,7 +172,7 @@ class _AddMediaForCoreADSAllTypeState extends State<AddMediaForCoreADSAllType> {
           if(AddEditMode==2)
           InkWell(onTap:()async{
 
-            bool granted =await PermissionHelper.requestPhotosPermission();
+            bool granted =await PermissionHelper.requestPhotosPermission(context);
             if(granted){
               if(coreMainModelFormData.ListMedia!.where((element) => element.ViewerType=='Reels').toList().length==0)
                 MypickImage(context,'Video','Reels');
@@ -187,7 +187,7 @@ class _AddMediaForCoreADSAllTypeState extends State<AddMediaForCoreADSAllType> {
 
           InkWell(onTap:()async{
 
-            bool granted =await PermissionHelper.requestPhotosPermission();
+            bool granted =await PermissionHelper.requestPhotosPermission(context);
             if(granted){
               if(coreMainModelFormData.ListMedia!.where((element) => element.ViewerType=='Image').toList().length<5)
                 MypickImage(context,'Image','Image');
@@ -202,7 +202,7 @@ class _AddMediaForCoreADSAllTypeState extends State<AddMediaForCoreADSAllType> {
           InkWell(onTap:()async{
 
 
-            bool granted =await PermissionHelper.requestPhotosPermission();
+            bool granted =await PermissionHelper.requestPhotosPermission(context);
             if(granted){
               if(coreMainModelFormData.ListMedia!.where((element) => element.ViewerType=='Panorama').toList().length==0)
                 MypickImage(context,'Image','Panorama');
@@ -711,8 +711,8 @@ class AddImageButtons extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.end,
           children: [
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 18.0),
-              child: Text('قم باختيار صور تبين كل جوانب السيارة'),
+              padding: const EdgeInsets.symmetric(horizontal: 18.0,vertical: 6),
+              child: Text('اربع صور كحد اعلى'),
             ),
           ],
         ),

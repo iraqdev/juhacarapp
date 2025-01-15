@@ -10,6 +10,7 @@ import 'package:juhacar/model/generateMOd/searchDynModel.dart';
 import 'package:juhacar/model/juhacarModels/CoreMainModel.dart';
 import 'package:juhacar/model/juhacarModels/CoreMediaTable.dart';
 import 'package:juhacar/model/juhacarModels/StoresModel.dart';
+import 'package:juhacar/pages/SkipSpace/GotoForLogintoGeustUser.dart';
 import 'package:juhacar/pages/aaaMapPage/FilterStageDir/FilterStagePageMain.dart';
 import 'package:juhacar/pages/aaaMapPage/Add_Ask_juha/AskWid/AskJuhaContainer.dart';
 import 'package:juhacar/pages/aaaMapPage/Add_Ask_juha/itemAskInSearchResultViwe/Item_Ask_View_widget.dart';
@@ -490,11 +491,17 @@ class _MainAskStageCreateAndListViewState extends State<MainAskStageCreateAndLis
       ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () {
-          CoreMainModel coreMainModel = new CoreMainModel.fromMap(CoreMainModel.staticToJsonID());
-          coreMainModel.CoreOrAsk='ask';
-          // AddADSFunServicesG(context,1,coreMainModel,false);
-          //  String pageKey = 'AskStage';
-          AddASKFunServicesG(context,1,coreMainModel,false,'select','select','',pageKey);
+          MyUsersApp_Provider userProviderTst = Provider.of<MyUsersApp_Provider>(context, listen: false);
+          if(userProviderTst.userApp.id.toString().isEmpty){
+            navigateGeustUserToLoginOrCreateAccount(context);
+          }else{
+            CoreMainModel coreMainModel = new CoreMainModel.fromMap(CoreMainModel.staticToJsonID());
+            coreMainModel.CoreOrAsk='ask';
+            // AddADSFunServicesG(context,1,coreMainModel,false);
+            //  String pageKey = 'AskStage';
+            AddASKFunServicesG(context,1,coreMainModel,false,'select','select','',pageKey);
+          }
+
         },
         label: Text(
           "اسال",

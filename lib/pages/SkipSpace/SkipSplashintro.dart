@@ -1,0 +1,147 @@
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:juhacar/MyConfigFCM/FCMTokenManager.dart';
+import 'package:juhacar/MyToFromServer/auth_service.dart';
+import 'package:juhacar/model/userapp.dart';
+import 'package:juhacar/provider/GSpecialLocalData_Provider.dart';
+import 'package:juhacar/provider/MyUsersApp_Provider.dart';
+import 'package:juhacar/ramiwork/app_constants/image_links_constant.dart';
+import 'package:package_info_plus/package_info_plus.dart';
+import 'package:provider/provider.dart';
+import 'dart:async';
+import 'dart:math' as Mathc;
+
+class SkipSplashIntro extends StatefulWidget {
+  const SkipSplashIntro({Key? key}) : super(key: key);
+
+  @override
+  State<SkipSplashIntro> createState() => _SkipSplashIntroState();
+}
+
+class _SkipSplashIntroState extends State<SkipSplashIntro>  with SingleTickerProviderStateMixin{
+
+  String version = '';
+  String buildNumber = '';
+// This function retrieves the app version.
+  Future<void> _initPackageInfo() async {
+    final info = await PackageInfo.fromPlatform();
+    setState(() {
+      version = info.version;
+      buildNumber = info.buildNumber;
+    });
+  }
+  @override
+  void initState() {
+    super.initState();
+    _initPackageInfo();
+    getTokenAndCheck();
+  }
+
+  Future<void> getTokenAndCheck() async{
+
+    getDataFuture();
+    // // await FirebaseApi().initNotification();
+    // print('SplashPage');
+    // AuthService authService = AuthService();
+    // bool check = await authService.getUserData(context);
+    // loginOrNotCheck(check);
+
+  }
+
+  // loginOrNotCheck(bool IsAlreadyAuthenticated){
+  //   // Provider.of<MyUsersApp_Provider>(context, listen: false)
+  //   //     .
+  //   IsAlreadyAuthenticated ==true?
+  //   getDataFuture()
+  //       :
+  //   kIsWeb == true?
+  //   Navigator.of(context).pushNamedAndRemoveUntil('/login', (route) => false)
+  //       :
+  //   Navigator.of(context).pushNamedAndRemoveUntil('/login', (route) => false);
+  //
+  // }
+
+
+  getDataFuture() async {
+
+    // _fcmService.initializeFCM(context);
+
+
+    GSpecialLocalDataProvider gSpecialLocalDataProvider = Provider.of<GSpecialLocalDataProvider>(context, listen: false);
+    await gSpecialLocalDataProvider.getDataFutureForSkip(  '');
+
+    Navigator.of(context).pushNamedAndRemoveUntil('/SkipHomeScreenPage', (route) => false);
+
+  }
+
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: LayoutBuilder(
+        builder: (context, constraints) {
+
+          double screenWidth = constraints.maxWidth;
+          double screenHeight = constraints.maxHeight;
+
+          // Calculate responsive values (using percentages for better adaptability)
+          double buttonRowTop = screenHeight * 0.55;
+          double textTop = buttonRowTop + screenHeight * 0.05;
+          double imageTop = screenHeight * 0.25;
+          double bottomTextSpacing = screenHeight * 0.03;
+
+          // Calculate a scale factor based on screen size
+          double scaleFactor = Mathc.min(screenWidth / 414, screenHeight / 896); // Assuming 414x896 is your base design size
+
+          // Responsive font sizes (scaled)
+          double headingFontSize = 32.0 * scaleFactor * MediaQuery.of(context).textScaleFactor;
+          double subheadingFontSize = 16.0 * scaleFactor * MediaQuery.of(context).textScaleFactor;
+          double buttonFontSize = 16.0 * scaleFactor * MediaQuery.of(context).textScaleFactor;
+
+          // Detect screen type
+          bool isMobile = MediaQuery.of(context).size.shortestSide < 600;
+
+          // Get the width of the strertEffectPage widget (scaled)
+          double strertEffectPageWidth = ((MediaQuery.of(context).size.width/10)+50) * scaleFactor; // Replace with the actual width, also scaled
+
+          return Container(
+            width: screenWidth,
+            height: screenHeight,
+            clipBehavior: Clip.antiAlias,
+            decoration: ShapeDecoration(
+              color: Colors.white,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(18 * scaleFactor), // Scale border radius
+              ),
+            ),
+            child:  Column(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Column(
+                  children: [
+                    SizedBox(height: MediaQuery.of(context).size.height*0.3,),
+                    SvgPicture.asset(ImageLinksConstant.Frame_3900,width: MediaQuery.of(context).size.width*0.8,height: MediaQuery.of(context).size.height*0.3,),
+                    // Lottie.asset('assets/icons/animatio/juhalogo.json'),
+                    Directionality(textDirection:TextDirection.rtl,child: Text('مع جحا كار... ابداً لا تحتار',style: TextStyle(fontSize: 22),)),
+                    SizedBox(height: 30,),
+                    Container(height: 50,width:50,child: CircularProgressIndicator(color: Colors.black,),),
+                  ],
+                ),
+                Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: Container(
+                    child:   Text("Version ${version}+${buildNumber}",style:   TextStyle(fontSize: 12,color: Colors.grey),),
+                  ),
+                ),
+              ],
+            )
+          );
+        },
+      ),
+    );
+  }
+
+
+}

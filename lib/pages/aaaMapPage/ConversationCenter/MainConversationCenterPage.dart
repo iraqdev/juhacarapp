@@ -3,6 +3,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:juhacar/constants/global_variables.dart';
 import 'package:juhacar/hayderWid/TimerAgoWid.dart';
 import 'package:juhacar/model/userapp.dart';
+import 'package:juhacar/pages/SkipSpace/GotoForLogintoGeustUser.dart';
 import 'package:juhacar/pages/aaaMapPage/Add_Ask_juha/AskJuhaItemAI/ExpandableText.dart';
 import 'package:juhacar/pages/aaaMapPage/message/ItemWithListConversations/ItemUserInListRooms.dart';
 import 'package:juhacar/pages/aaaMapPage/message/toWhere.dart';
@@ -98,18 +99,22 @@ String token='';
   // }
 
   Future<void> handleNotificationTap(ConversationsModel conversationsModel,int index) async {
+    MyUsersApp_Provider userProviderTst = Provider.of<MyUsersApp_Provider>(context, listen: false);
+    if(userProviderTst.userApp.id.toString().isEmpty){
+      navigateGeustUserToLoginOrCreateAccount(context);
+    }else{
     print('handleNotificationTap');
     setState(() {
       loading = true;
-      loadingIndex=index;
+      loadingIndex = index;
     });
 
     try {
       switch (conversationsModel.FromCoreOrAsk) {
-
         case 'core':
           String CoreId = conversationsModel.CoreId.toString();
-          await ToWhereListOrRoomFromIneerOurOuter(CoreId,conversationsModel.id.toString());
+          await ToWhereListOrRoomFromIneerOurOuter(
+              CoreId, conversationsModel.id.toString());
           // widget.MgSpecialLocalDataProvider.updateLocalNotificationModelSetSeen(notification.id.toString());
           break;
         case 'ask':
@@ -117,21 +122,21 @@ String token='';
           await ToWhereListOrRoomFromIneerOurOuter(CoreId);
           // widget.MgSpecialLocalDataProvider.updateLocalNotificationModelSetSeen(notification.id.toString());
           break;
-      default :
+        default :
           String CoreId = conversationsModel.CoreId.toString();
           await ToWhereListOrRoomFromIneerOurOuter(CoreId);
           // widget.MgSpecialLocalDataProvider.updateLocalNotificationModelSetSeen(notification.id.toString());
           break;
-
       }
     } catch (e) {
       // Handle any errors here
     } finally {
       setState(() {
         loading = false;
-        loadingIndex=-1;
+        loadingIndex = -1;
       });
     }
+  }
   }
   String getCoreOrAskReadable(String coreOrAsk) {
     switch (coreOrAsk) {

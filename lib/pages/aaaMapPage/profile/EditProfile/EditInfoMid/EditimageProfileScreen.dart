@@ -41,7 +41,7 @@ class _EditimageProfileScreenState extends State<EditimageProfileScreen> {
   Widget imageProfileChange( ) {
     return GestureDetector(
       onTap: () async {
-        bool granted =await PermissionHelper.requestPhotosPermission();
+        bool granted =await PermissionHelper.requestPhotosPermission(context);
         if(granted){
           editInfo==true?
           showSnackBar(context, 'توجد عملية تحديث غير منتهية')

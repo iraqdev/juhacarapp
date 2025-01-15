@@ -69,7 +69,7 @@ class _ButtonChangeImageGeneraleProfileState extends State<ButtonChangeImageGene
           () async{
         if(widget.yourOwner==true){
 
-          bool granted =await PermissionHelper.requestPhotosPermission();
+          bool granted =await PermissionHelper.requestPhotosPermission(context);
           if(granted){
             editInfo == true
                 ? showSnackBar(context, 'توجد عملية تحديث غير منتهية')

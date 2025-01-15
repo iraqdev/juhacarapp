@@ -15,9 +15,11 @@ import 'package:juhacar/model/juhacarModels/CoreMainModel.dart';
 import 'package:juhacar/model/juhacarModels/CoreMediaTable.dart';
 import 'package:juhacar/model/juhacarModels/CoreReactUserModel.dart';
 import 'package:juhacar/model/userapp.dart';
+import 'package:juhacar/pages/SkipSpace/GotoForLogintoGeustUser.dart';
 import 'package:juhacar/pages/aaaMapPage/addpost/MediaOfCore/Vertical_Viewer_Media.dart';
 import 'package:juhacar/provider/GCoreMainProvider.dart';
 import 'package:juhacar/provider/GSpecialLocalData_Provider.dart';
+import 'package:juhacar/provider/MyUsersApp_Provider.dart';
 import 'package:juhacar/ramiwork/app_constants/colorsConstant.dart';
 import 'package:juhacar/ramiwork/app_constants/image_links_constant.dart';
 import 'package:provider/provider.dart';
@@ -257,21 +259,22 @@ class TopItemCoreViewWidget extends StatelessWidget {
                   coreMainModel.Phone_Contact!.isNotEmpty?
                   InkWell(
                     onTap: ()async {
-
-                      if(Platform.isAndroid){
-                        bool granted =await PermissionHelper.requestCallPermission();
-                        if(granted){
-                          makePhoneCall(  coreMainModel.Phone_Contact.toString());
-
-                        }else{
-                          Navigator.of(context).push(MaterialPageRoute(builder: (context)=>  PermissionAndroidPage()));
-                        }
-                      }else{
-
-                        makePhoneCall( coreMainModel.Phone_Contact.toString());
-
-                      }
-
+        MyUsersApp_Provider userProviderTst = Provider.of<MyUsersApp_Provider>(context, listen: false);
+        if(userProviderTst.userApp.id.toString().isEmpty){
+        navigateGeustUserToLoginOrCreateAccount(context);
+        }else {
+          if (Platform.isAndroid) {
+            bool granted = await PermissionHelper.requestCallPermission(context);
+            if (granted) {
+              makePhoneCall(coreMainModel.Phone_Contact.toString());
+            } else {
+              Navigator.of(context).push(MaterialPageRoute(
+                  builder: (context) => PermissionAndroidPage()));
+            }
+          } else {
+            makePhoneCall(coreMainModel.Phone_Contact.toString());
+          }
+        }
                     },
                     child: Container(
                         width: (MediaQuery.of(context).size.width/2) -20 ,//* 0.35,
@@ -333,7 +336,7 @@ class TopItemCoreViewWidget extends StatelessWidget {
                       //     '$imageload${coreMainModel.ListMedia!.firstWhere((elementM)=> elementM.ViewerType.toString()=='Image', orElse:()=>CoreMediaTable.fromMap(CoreMediaTable.staticToJsonID())).MediaPath!.filename.toString()}'
                       // );
                       // if(Platform.isAndroid){
-                      //   bool granted =await PermissionHelper.requestCallPermission();
+                      //   bool granted =await PermissionHelper.requestCallPermission(context);
                       //   if(granted){
                       //     makePhoneCall(  coreMainModel.Phone_Contact.toString());
                       //
@@ -436,7 +439,7 @@ class TopItemCoreViewWidget extends StatelessWidget {
               //       onTap: ()async {
               //
               //         if(Platform.isAndroid){
-              //           bool granted =await PermissionHelper.requestCallPermission();
+              //           bool granted =await PermissionHelper.requestCallPermission(context);
               //           if(granted){
               //             makePhoneCall( gCoreMainProvider.coreMainModel.Phone_Contact.toString());
               //

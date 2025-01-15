@@ -7,6 +7,7 @@ import 'package:juhacar/constants/utils.dart';
 import 'package:juhacar/model/generateMOd/searchDynModel.dart';
 import 'package:juhacar/model/juhacarModels/AValuePropertyForAllAppModel.dart';
 import 'package:juhacar/model/juhacarModels/SubLinkModel.dart';
+import 'package:juhacar/pages/developer/SubLinkManagment/AddEditMainSupProperty/CheckboxListPage.dart';
 import 'package:juhacar/provider/MyUsersApp_Provider.dart';
 import 'package:juhacar/responsive.dart';
 
@@ -18,6 +19,8 @@ import 'package:provider/provider.dart';
 import 'package:juhacar/styles.dart';
 
 import 'package:juhacar/model/juhacarModels/ATitlePropertyForAllAppModel.dart';
+
+import 'SortLinkPage.dart';
 
 class AddEditMainSubLink extends StatefulWidget {
   const AddEditMainSubLink({Key? key}) : super(key: key);
@@ -50,7 +53,7 @@ class _AddEditMainSubLinkState extends State<AddEditMainSubLink> {
               .getATitlePropertyForAllAppModelServiceFutureList(
                   myUsersApp_Provider.userApp.token.toString(),
                   0,
-                  200,
+                  2000,
                   '',
                   null);
       //lATitlePropertyForAllAppModel = (await dataBaseProvider().getATitlePropertyForAllAppModelServiceFutureList(myUsersApp_Provider.userApp.token.toString()))!.cast<ATitlePropertyForAllAppModel>();
@@ -642,8 +645,7 @@ class _AddEditMainSubLinkState extends State<AddEditMainSubLink> {
 
   List<SubLinkModel> lSubLinkModel = [];
   // late SubLinkModel subLinkModel;
-  SubLinkModel subLinkModelFormData =
-      SubLinkModel.fromMapID('', SubLinkModel.staticToJsonID());
+  SubLinkModel subLinkModelFormData = SubLinkModel.fromMapID('', SubLinkModel.staticToJsonID());
   getDatalSubLinkModel(String IdParentMAinSub) async {
     print(' getDataFuture()');
     setState(() {
@@ -792,6 +794,154 @@ class _AddEditMainSubLinkState extends State<AddEditMainSubLink> {
       setState(() {});
     }
   }
+  Future<void> getDatalSubLinkModelFromPoped(String IdParentMAinSub) async {
+    print(' getDataFuture()');
+    setState(() {
+      beginLoad = true;
+      textExpr = [];
+    });
+    try {
+      final myUsersApp_Provider =
+      Provider.of<MyUsersApp_Provider>(context, listen: false);
+
+      SearchDynModel sdm = addToTextExpr(
+        nameF: 'IdParentMainSubLink',
+        typeF: 'string',
+        haveRange: false,
+        opr1: '=',
+        valueF1: IdParentMAinSub,
+        opr2: '',
+        valueF2: '',
+      );
+      setState(() {
+        textExpr!
+            .removeWhere((element) => element.nameF == 'IdParentMainSubLink');
+        textExpr!.add(sdm);
+      });
+
+      final mres = await dataBaseProvider()
+          .getSubLinkModelServiceFutureListDynSerch('\"Index\" ASC ', 0, 2000,
+          '', textExpr, myUsersApp_Provider.userApp.token.toString());
+      List<SubLinkModel>? lSubLinkModeltmp = mres["lu"];
+
+      //lSubLinkModel = (await dataBaseProvider().getSubLinkModelServiceFutureList(myUsersApp_Provider.userApp.token.toString()))!.cast<SubLinkModel>();
+      if (lSubLinkModeltmp!.length > 0) {
+        print('IdParentMainSubLink 1');
+        print(lSubLinkModel.length);
+        lSubLinkModel.clear();
+        int kdb = 0;
+        lSubLinkModeltmp.sort((a, b) => a.Index!.compareTo(b.Index!));
+        lSubLinkModeltmp.forEach((element) {
+          element.AddEditMode = 3;
+          lSubLinkModel.add(element);
+          kdb++;
+        });
+        SubListAValuePropertyForAllAppModel.forEach((element) {
+          if (element.id != 'select') {
+            bool foundF = false;
+            lSubLinkModel.forEach((elementLinker) {
+              if (element.id == elementLinker.IdSubValue) {
+                foundF = true;
+              }
+            });
+            if (foundF == false) {
+              kdb++;
+              SubLinkModel subLinkModel =
+              new SubLinkModel.fromMapID('', SubLinkModel.staticToJsonID());
+              subLinkModel.AddEditMode = 1;
+              subLinkModel.Index = kdb;
+
+              subLinkModel.ParentMasterProperty =
+                  ParentMainATitlePropertyForAllAppModel.ATitlePropertyValAr
+                      .toString();
+              subLinkModel.IdParentMasterProperty =
+                  ParentMainATitlePropertyForAllAppModel.id;
+
+              subLinkModel.ParentSubProperty =
+                  ParentSubATitlePropertyForAllAppModel.ATitlePropertyValAr
+                      .toString();
+              subLinkModel.IdParentSubProperty =
+                  ParentSubATitlePropertyForAllAppModel.id;
+
+              subLinkModel.IdParentMainSubLink =
+                  ParentMainATitlePropertyForAllAppModel.id.toString() +
+                      ParentSubATitlePropertyForAllAppModel.id.toString();
+
+              subLinkModel.IdMainValue =
+                  MainAValuePropertyForAllAppModel.id; //select by default
+              subLinkModel.MainValue = MainAValuePropertyForAllAppModel
+                  .AValueDescpAr; //select by default
+
+              subLinkModel.IdMainSubLink =
+                  MainAValuePropertyForAllAppModel.id.toString() +
+                      element.id.toString();
+
+              subLinkModel.IdSubValue = element.id;
+              subLinkModel.SubValue = element.AValueDescpAr;
+
+              subLinkModel.LCD = DateTime.now();
+
+              lSubLinkModel.add(subLinkModel);
+
+              // k++;
+            } //end if founF
+          } //end if select
+        });
+      } else {
+        print('elese');
+        lSubLinkModel.clear();
+        int k = 1;
+        SubListAValuePropertyForAllAppModel.forEach((element) {
+          if (element.id != 'select') {
+            SubLinkModel subLinkModel =
+            new SubLinkModel.fromMapID('', SubLinkModel.staticToJsonID());
+            subLinkModel.AddEditMode = 1;
+            subLinkModel.Index = k;
+
+            subLinkModel.ParentMasterProperty =
+                ParentMainATitlePropertyForAllAppModel.ATitlePropertyValAr
+                    .toString();
+            subLinkModel.IdParentMasterProperty =
+                ParentMainATitlePropertyForAllAppModel.id;
+
+            subLinkModel.ParentSubProperty =
+                ParentSubATitlePropertyForAllAppModel.ATitlePropertyValAr
+                    .toString();
+            subLinkModel.IdParentSubProperty =
+                ParentSubATitlePropertyForAllAppModel.id;
+
+            subLinkModel.IdParentMainSubLink =
+                ParentMainATitlePropertyForAllAppModel.id.toString() +
+                    ParentSubATitlePropertyForAllAppModel.id.toString();
+
+            subLinkModel.IdMainValue = MainAValuePropertyForAllAppModel.id;
+            subLinkModel.MainValue =
+                MainAValuePropertyForAllAppModel.AValueDescpAr;
+
+            subLinkModel.IdMainSubLink =
+                MainAValuePropertyForAllAppModel.id.toString() +
+                    element.id.toString();
+
+            subLinkModel.IdSubValue = element.id;
+            subLinkModel.SubValue = element.AValueDescpAr;
+
+            subLinkModel.LCD = DateTime.now();
+
+            lSubLinkModel.add(subLinkModel);
+
+            k++;
+          }
+        });
+        setState(() {});
+      }
+
+      beginLoad = false;
+      setState(() {});
+    } catch (exp) {
+      beginLoad = false;
+      setState(() {});
+    }
+  }
 
   List<SearchDynModel>? textExpr = [];
 
@@ -834,96 +984,97 @@ class _AddEditMainSubLinkState extends State<AddEditMainSubLink> {
     );
   }
 
-  Widget BuildListLinker(
-      GeneralProvider_provider providerAddEditBufferProvider) {
-    return SizedBox(
-      width: double.infinity,
-      height: 1000,
-      child: SingleChildScrollView(
-        child: DataTable(
-          border: TableBorder.all(
-              color: Colors.black,
-              width: 1,
-              style: BorderStyle.solid,
-              borderRadius: BorderRadius.all(Radius.circular(20))),
-          headingTextStyle: const TextStyle(
-              fontWeight: FontWeight.bold, color: Colors.black, fontSize: 18),
-          headingRowHeight: 65,
-          headingRowColor:
-              WidgetStateColor.resolveWith((states) => Colors.blue),
-          horizontalMargin: 10,
-          dataRowHeight: 65,
-          columnSpacing: defaultPadding,
-          columns: [
-            DataColumn(
-              label: Expanded(
-                  child: Text(
-                "Index",
-                textAlign: TextAlign.center,
-              )),
-            ),
-            DataColumn(
-              label: Expanded(
-                  child: Text(
-                "Master Title property",
-                textAlign: TextAlign.center,
-              )),
-            ),
-            DataColumn(
-              label: Expanded(
-                  child: Text(
-                "Master Value",
-                textAlign: TextAlign.center,
-              )),
-            ),
-            DataColumn(
-              label: Expanded(
-                  child: Text(
-                "Sub Value",
-                textAlign: TextAlign.center,
-              )),
-            ),
-            DataColumn(
-              label: Expanded(
-                  child: Text(
-                "Sub Title property",
-                textAlign: TextAlign.center,
-              )),
-            ),
-            // DataColumn(
-            //   label: Expanded(child:Text("Property Logo",textAlign: TextAlign.center,)),
-            // ),
+  // Widget BuildListLinker(GeneralProvider_provider providerAddEditBufferProvider) {
+  //   return SizedBox(
+  //     width: double.infinity,
+  //     height: 1000,
+  //     child: SingleChildScrollView(
+  //       child: DataTable(
+  //         border: TableBorder.all(
+  //             color: Colors.black,
+  //             width: 1,
+  //             style: BorderStyle.solid,
+  //             borderRadius: BorderRadius.all(Radius.circular(20))),
+  //         headingTextStyle: const TextStyle(
+  //             fontWeight: FontWeight.bold, color: Colors.black, fontSize: 18),
+  //         headingRowHeight: 65,
+  //         headingRowColor:
+  //             WidgetStateColor.resolveWith((states) => Colors.blue),
+  //         horizontalMargin: 10,
+  //         dataRowHeight: 65,
+  //         columnSpacing: defaultPadding,
+  //         columns: [
+  //           DataColumn(
+  //             label: Expanded(
+  //                 child: Text(
+  //               "Index",
+  //               textAlign: TextAlign.center,
+  //             )),
+  //           ),
+  //           DataColumn(
+  //             label: Expanded(
+  //                 child: Text(
+  //               "Master Title property",
+  //               textAlign: TextAlign.center,
+  //             )),
+  //           ),
+  //           DataColumn(
+  //             label: Expanded(
+  //                 child: Text(
+  //               "Master Value",
+  //               textAlign: TextAlign.center,
+  //             )),
+  //           ),
+  //           DataColumn(
+  //             label: Expanded(
+  //                 child: Text(
+  //               "Sub Value",
+  //               textAlign: TextAlign.center,
+  //             )),
+  //           ),
+  //           DataColumn(
+  //             label: Expanded(
+  //                 child: Text(
+  //               "Sub Title property",
+  //               textAlign: TextAlign.center,
+  //             )),
+  //           ),
+  //           // DataColumn(
+  //           //   label: Expanded(child:Text("Property Logo",textAlign: TextAlign.center,)),
+  //           // ),
+  //
+  //           // DataColumn(
+  //           //   label: Expanded(child:Text("Type Inpute",textAlign: TextAlign.center,)),
+  //           // ),
+  //           //
+  //
+  //           DataColumn(
+  //             label: Expanded(
+  //                 child: Text(
+  //               "Edit",
+  //               textAlign: TextAlign.center,
+  //             )),
+  //           ),
+  //           DataColumn(
+  //             label:
+  //                 Expanded(child: Text("Delete", textAlign: TextAlign.center)),
+  //           ),
+  //           // DataColumn(
+  //           //   label: Expanded(child: Text("Add list",textAlign: TextAlign.center)),
+  //           // ),
+  //         ],
+  //         rows: List.generate(
+  //           lSubLinkModel.length,
+  //           (index) => allDataRow(lSubLinkModel[index],
+  //               providerAddEditBufferProvider, context, index),
+  //         ),
+  //       ),
+  //     ),
+  //   );
+  // }
 
-            // DataColumn(
-            //   label: Expanded(child:Text("Type Inpute",textAlign: TextAlign.center,)),
-            // ),
-            //
 
-            DataColumn(
-              label: Expanded(
-                  child: Text(
-                "Edit",
-                textAlign: TextAlign.center,
-              )),
-            ),
-            DataColumn(
-              label:
-                  Expanded(child: Text("Delete", textAlign: TextAlign.center)),
-            ),
-            // DataColumn(
-            //   label: Expanded(child: Text("Add list",textAlign: TextAlign.center)),
-            // ),
-          ],
-          rows: List.generate(
-            lSubLinkModel.length,
-            (index) => allDataRow(lSubLinkModel[index],
-                providerAddEditBufferProvider, context, index),
-          ),
-        ),
-      ),
-    );
-  }
-
+  //احصائيات
   Widget BuildListForMasterValue(
     GeneralProvider_provider providerAddEditBufferProvider) {
     List<SubLinkModel> lSubLinkModelForMaster = [];
@@ -935,18 +1086,11 @@ class _AddEditMainSubLinkState extends State<AddEditMainSubLink> {
             new SubLinkModel.fromMapID('', SubLinkModel.staticToJsonID());
         subLinkModel.AddEditMode = 1;
         subLinkModel.Index = kk;
-        subLinkModel.ParentMasterProperty =
-            ParentMainATitlePropertyForAllAppModel.ATitlePropertyValAr
-                .toString();
-        subLinkModel.IdParentMasterProperty =
-            ParentMainATitlePropertyForAllAppModel.id;
-        subLinkModel.ParentSubProperty = ParentSubATitlePropertyForAllAppModel
-            .ATitlePropertyValAr.toString();
-        subLinkModel.IdParentSubProperty =
-            ParentSubATitlePropertyForAllAppModel.id;
-        subLinkModel.IdParentMainSubLink =
-            ParentMainATitlePropertyForAllAppModel.id.toString() +
-                ParentSubATitlePropertyForAllAppModel.id.toString();
+        subLinkModel.ParentMasterProperty = ParentMainATitlePropertyForAllAppModel.ATitlePropertyValAr.toString();
+        subLinkModel.IdParentMasterProperty = ParentMainATitlePropertyForAllAppModel.id;
+        subLinkModel.ParentSubProperty = ParentSubATitlePropertyForAllAppModel.ATitlePropertyValAr.toString();
+        subLinkModel.IdParentSubProperty = ParentSubATitlePropertyForAllAppModel.id;
+        subLinkModel.IdParentMainSubLink = ParentMainATitlePropertyForAllAppModel.id.toString() + ParentSubATitlePropertyForAllAppModel.id.toString();
         subLinkModel.IdMainValue = element.id;
         subLinkModel.MainValue = element.AValueDescpAr;
         //
@@ -1013,17 +1157,21 @@ class _AddEditMainSubLinkState extends State<AddEditMainSubLink> {
                                 myUsersApp_Provider.userApp.token.toString(),
                           },
                         )
-                      : Image.asset("assets/icons/gallery.png"),
+                      : SizedBox.shrink(),
                   Text("${subLinkModel.MainValue.toString()}",
                       overflow: TextOverflow.ellipsis,
                       maxLines: 2,
                       softWrap: false)
                 ],
               ))),
-          DataCell(SizedBox(width: 300 ,height: 70,child: Padding(
+          DataCell(Padding(
             padding: const EdgeInsets.symmetric(vertical: 4.0),
-            child: SingleChildScrollView(child: RowSubValue(lSubLinkModel.where((element) => element.IdMainValue == subLinkModel.IdMainValue).toList())),
-          ))),
+            child: SizedBox(width:300,child: RowSubValue(subLinkModel, lSubLinkModel.where((element) => element.IdMainValue == subLinkModel.IdMainValue).toList())),
+          )),
+          // DataCell(SizedBox(width: 300 ,height: 300,child: Padding(
+          //   padding: const EdgeInsets.symmetric(vertical: 4.0),
+          //   child: Text('sort'),
+          // ))),
           DataCell(Text("${subLinkModel.ParentSubProperty.toString()}",
               overflow: TextOverflow.ellipsis, maxLines: 2, softWrap: false)),
         ],
@@ -1051,39 +1199,41 @@ class _AddEditMainSubLinkState extends State<AddEditMainSubLink> {
           columnSpacing: defaultPadding,
           columns: [
             DataColumn(
-              label: Expanded(
-                  child: Text(
-                "Index",
-                textAlign: TextAlign.center,
-              )),
+              label: Text(
+                              "Index",
+                              textAlign: TextAlign.center,
+                            ),
             ),
             DataColumn(
-              label: Expanded(
-                  child: Text(
-                "Master Title property",
-                textAlign: TextAlign.center,
-              )),
+              label: Text(
+                              "Master Title property",
+                              textAlign: TextAlign.center,
+                            ),
             ),
             DataColumn(
-              label: Expanded(
-                  child: Text(
-                "Master Value",
-                textAlign: TextAlign.center,
-              )),
+              label: Text(
+                              "Master Value",
+                              textAlign: TextAlign.center,
+                            ),
             ),
             DataColumn(
-              label: Expanded(
-                  child: Text(
-                "Sub Value linker with it",
-                textAlign: TextAlign.center,
-              )),
+              label: Text(
+                              "Sub Value linker with it",
+                              textAlign: TextAlign.center,
+                            ),
             ),
+            // DataColumn(
+            //   label: Expanded(
+            //       child: Text(
+            //         "Sort it",
+            //         textAlign: TextAlign.center,
+            //       )),
+            // ),
             DataColumn(
-              label: Expanded(
-                  child: Text(
-                "Sub Title property",
-                textAlign: TextAlign.center,
-              )),
+              label: Text(
+                              "Sub Title property",
+                              textAlign: TextAlign.center,
+                            ),
             ),
           ],
           rows: List.generate(
@@ -1095,34 +1245,132 @@ class _AddEditMainSubLinkState extends State<AddEditMainSubLink> {
       ),
     );
   }
-  Widget RowSubValue(List<SubLinkModel> minSubAValuePropertyForAllAppModel){
+  Widget RowSubValue(SubLinkModel MainSubLinkModelTmp,List<SubLinkModel> minSubAValuePropertyForAllAppModeltmp){
 
     List<Widget> lw =[];
-    minSubAValuePropertyForAllAppModel.forEach((elementMainSub) {
+    lw.add( Padding(
+      padding: const EdgeInsets.all(2.0),
+      child: GestureDetector(
+        onTap: (){
+          print(MainSubLinkModelTmp.ParentSubProperty.toString());
+          Navigator.of(context).push(
+            MaterialPageRoute(
+              builder: (context) => CheckboxListPage(subLinkModelForInheritance: MainSubLinkModelTmp,
+                onPopCallback: () async {
+                 await  getDatalSubLinkModelFromPoped(
+                      ParentMainATitlePropertyForAllAppModel.id.toString() +
+                          ParentSubATitlePropertyForAllAppModel.id.toString());
+                 Navigator.of(context).pop();
+                },
+              ),
+            ),
+          );
+
+        },
+        child: Container(
+          decoration: BoxDecoration(
+            // color: secondaryColor,
+            color: Colors.orange.shade300,
+            borderRadius: const BorderRadius.all(Radius.circular(10)),
+          ),
+
+          child:  Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 6.0),
+            child: SizedBox(
+              width: 80,
+              child: Row(
+                children: [
+                  Text('Build'),
+                  Icon(Icons.add)
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    ));
+    minSubAValuePropertyForAllAppModeltmp.forEach((elementMainSub) {
       lw.add(
         Padding(
           padding: const EdgeInsets.all(2.0),
           child: Container(
             decoration: BoxDecoration(
               // color: secondaryColor,
-              color: Colors.red.shade300,
+              color: Colors.green.shade300,
               borderRadius: const BorderRadius.all(Radius.circular(10)),
             ),
 
-            child:  Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 6.0),
-              child: Text(elementMainSub.SubValue.toString()),
+            child:  Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 6.0,vertical: 2),
+                  child: Text(elementMainSub.SubValue.toString()),
+                ),
+              ],
             ),
           ),
         ),
 
       );
     });
+    if(lw.length>1){
+      lw.add( Padding(
+        padding: const EdgeInsets.all(2.0),
+        child: GestureDetector(
+          onTap: (){
+            print(MainSubLinkModelTmp.ParentSubProperty.toString());
+            Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (context) => SubLinkSortPage(SubLinkModelForSort: minSubAValuePropertyForAllAppModeltmp,
+                  onPopCallback: () async {
+                    await  getDatalSubLinkModelFromPoped(
+                        ParentMainATitlePropertyForAllAppModel.id.toString() +
+                            ParentSubATitlePropertyForAllAppModel.id.toString());
+                    Navigator.of(context).pop();
+                  },
+                ),
+              ),
+            );
+
+          },
+          child: Container(
+            decoration: BoxDecoration(
+              // color: secondaryColor,
+              color: Colors.orange.shade300,
+              borderRadius: const BorderRadius.all(Radius.circular(10)),
+            ),
+
+            child:  Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 6.0),
+              child: SizedBox(
+                width: 80,
+                child: Row(
+                  children: [
+                    Text('Sort'),
+                    Icon(Icons.sort)
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ));
+    }
     return
-      Wrap(
-        // This next line does the trick.
-          direction: Axis.horizontal,
-          children: lw
+      // Wrap(
+      //   // This next line does the trick.
+      //     direction: Axis.horizontal,
+      //     children: lw
+      // );
+      Directionality(
+        textDirection: TextDirection.ltr,
+        child: ListView.builder(
+            itemCount: lw.length,
+            scrollDirection:Axis.horizontal ,
+            itemBuilder: (context, index) {
+              return   lw[index];
+            }),
       );
   }
 
@@ -1292,13 +1540,13 @@ class _AddEditMainSubLinkState extends State<AddEditMainSubLink> {
                       width: double.infinity,
                       child: ContainedTabBarView(
                         tabs: [
-                          Padding(
-                            padding: const EdgeInsets.all(8.0),
-                            child: Text(
-                              'Linker',
-                              style: TextStyle(fontSize: 18),
-                            ),
-                          ),
+                          // Padding(
+                          //   padding: const EdgeInsets.all(8.0),
+                          //   child: Text(
+                          //     'Linker',
+                          //     style: TextStyle(fontSize: 18),
+                          //   ),
+                          // ),
                           Padding(
                             padding: const EdgeInsets.all(8.0),
                             child: Text(
@@ -1341,11 +1589,11 @@ class _AddEditMainSubLinkState extends State<AddEditMainSubLink> {
                           unselectedLabelColor: Colors.grey[400],
                         ),
                         views: [
-                          Padding(
-                            padding: const EdgeInsets.all(8.0),
-                            child:
-                                BuildListLinker(providerAddEditBufferProvider),
-                          ),
+                          // Padding(
+                          //   padding: const EdgeInsets.all(8.0),
+                          //   child:
+                          //       BuildListLinker(providerAddEditBufferProvider),
+                          // ),
                           Padding(
                             padding: const EdgeInsets.all(8.0),
                             child: BuildListForMasterValue(

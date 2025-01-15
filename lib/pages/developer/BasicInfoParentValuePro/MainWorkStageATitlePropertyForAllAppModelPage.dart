@@ -27,8 +27,10 @@ class MainWorkStageATitlePropertyForAllAppModelPage extends StatelessWidget {
                   if (cart.viewATitlePropertyForAllAppModelAddEdit>0 && cart.viewATitlePropertyForAllAppModelAddEdit<3)
                     MainAddEditUploadATitlePropertyForAllAppModelPage(),
                   if(cart.viewATitlePropertyForAllAppModelAddEdit==3)
+                   ListSubAddEditPage(),//اضافة مواصفات
                   //  uploadFileCSVWid()//
-                   ListSubAddEditPage()
+                  // if(cart.viewATitlePropertyForAllAppModelAddEdit==4)
+                  //   ListSubAddEditPage()//اعادة ترتيب
                 ],
               );
           });

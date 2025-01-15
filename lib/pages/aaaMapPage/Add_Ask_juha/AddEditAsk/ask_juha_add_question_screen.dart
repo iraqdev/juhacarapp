@@ -987,7 +987,7 @@ bool checkStatusElement(){
                 if(coreMainModelFromData.ListMedia!.where((element) => element.ViewerType=='Video').toList().length==0){
                   String? source = await showImageSourceDialog(context);
                   if (source != null) {
-                    bool granted =source == 'gallery'? await PermissionHelper.requestPhotosPermission(): await PermissionHelper.requestMediaPermissions();
+                    bool granted =source == 'gallery'? await PermissionHelper.requestPhotosPermission(context): await PermissionHelper.requestMediaPermissions(context);
                     if(granted){
                       // Call MypickImage with the user's source choice
                       await MypickImage(context, 'Video', 'Video', source);
@@ -1008,7 +1008,7 @@ bool checkStatusElement(){
                 if(coreMainModelFromData.ListMedia!.where((element) => element.ViewerType=='Image').toList().length<5){
                   String? source = await showImageSourceDialog(context);
                   if (source != null) {
-                    bool granted =source == 'gallery'? await PermissionHelper.requestPhotosPermission(): await PermissionHelper.requestMediaPermissions();
+                    bool granted =source == 'gallery'? await PermissionHelper.requestPhotosPermission(context): await PermissionHelper.requestMediaPermissions(context);
                     if(granted){
                       // Call MypickImage with the user's source choice
                       await MypickImage(context, 'Image', 'Image', source);

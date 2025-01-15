@@ -8,13 +8,16 @@ import 'package:juhacar/constants/global_variables.dart';
 import 'package:juhacar/model/juhacarModels/ConvMessageModel.dart';
 import 'package:juhacar/model/juhacarModels/CoreMainModel.dart';
 import 'package:juhacar/model/userapp.dart';
+import 'package:juhacar/pages/SkipSpace/GotoForLogintoGeustUser.dart';
 import 'package:juhacar/pages/aaaMapPage/Add_Ask_juha/DetailsAskItemPageDir/DetailsAskItemPage.dart';
 import 'package:juhacar/pages/aaaMapPage/addpost/MediaOfCore/Vertical_Viewer_Media.dart';
 import 'package:juhacar/pages/aaaMapPage/message/ItemWithListConversations/ItemWithListConversationsPage.dart';
 import 'package:juhacar/pages/aaaMapPage/message/toWhere.dart';
 import 'package:juhacar/provider/GSpecialLocalData_Provider.dart';
+import 'package:juhacar/provider/MyUsersApp_Provider.dart';
 import 'package:juhacar/ramiwork/app_constants/colorsConstant.dart';
 import 'package:juhacar/ramiwork/app_constants/image_links_constant.dart';
+import 'package:provider/provider.dart';
 
 class Item_Ask_View extends StatelessWidget {
   final String role;
@@ -247,7 +250,12 @@ class Item_Ask_View extends StatelessWidget {
             //Answer button with last message
             GestureDetector(
               onTap: (){
-                ToWhereListOrRoomFromIneerOurOuter(coreMainModel.id.toString());
+                MyUsersApp_Provider userProviderTst = Provider.of<MyUsersApp_Provider>(context, listen: false);
+                if(userProviderTst.userApp.id.toString().isEmpty){
+                  navigateGeustUserToLoginOrCreateAccount(context);
+                }else{
+                      ToWhereListOrRoomFromIneerOurOuter(coreMainModel.id.toString());
+                      }
               },
               child:
                   Container(
@@ -796,7 +804,19 @@ class Item_Ask_View extends StatelessWidget {
               coreMainModel.Number_Conversations.toString(),
               ImageLinksConstant.messageIcon,
               ColorsConstant.appBlue, () {
-            ToWhereListOrRoomFromIneerOurOuter(coreMainModel.id.toString());
+            MyUsersApp_Provider userProviderTst = Provider.of<MyUsersApp_Provider>(context, listen: false);
+            if(userProviderTst.userApp.id.toString().isEmpty){
+              navigateGeustUserToLoginOrCreateAccount(context);
+            }else{
+              MyUsersApp_Provider userProviderTst = Provider.of<MyUsersApp_Provider>(context, listen: false);
+              if(userProviderTst.userApp.id.toString().isEmpty){
+                navigateGeustUserToLoginOrCreateAccount(context);
+              }else{
+                ToWhereListOrRoomFromIneerOurOuter(coreMainModel.id.toString());
+              }
+
+            }
+
           }),
           // _buildCloudContainer(context),
         ],

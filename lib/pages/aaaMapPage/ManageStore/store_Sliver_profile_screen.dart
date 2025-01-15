@@ -190,7 +190,7 @@ import GoogleMaps
                         icon: Icon(Icons.edit, color: Colors.white, size: 22),
                         onPressed: () async {
 
-                          bool granted =await PermissionHelper.requestLocationPermission();
+                          bool granted =await PermissionHelper.requestLocationPermission(context);
                           if(granted){
                             StoresModel storeModel = StoresModel.fromMap(gSpecialLocalDataProvider.storesModel.toJsonID());
                             generalProvider.setViewStoresModelAddEdit(2, storeModel);
@@ -846,7 +846,7 @@ class _ButtonChangeImageStoreState extends State<ButtonChangeImageStore> {
       onTap: () async{
 
 
-        bool granted =await PermissionHelper.requestPhotosPermission();
+        bool granted =await PermissionHelper.requestPhotosPermission(context);
         if(granted){
           editInfo == true
               ? showSnackBar(context, 'توجد عملية تحديث غير منتهية')

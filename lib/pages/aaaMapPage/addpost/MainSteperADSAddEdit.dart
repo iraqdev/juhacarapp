@@ -389,7 +389,7 @@ class _PageViewExampleState extends State<PageViewExample>
                 beginSave==false?
                 Text(
                   _currentPageIndex ==0  ?
-                  "معلومات الاعلان"
+                  "اكمال المعلومات"
                       :
                   _currentPageIndex < _tabController.length - 1?
                   'التالي'

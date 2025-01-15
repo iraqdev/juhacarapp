@@ -356,10 +356,15 @@ class AuthService {
 //Navigator.of(context) Do not use BuildContexts across async gaps
 //       if (!mounted) return;
        // Navigator.of(context).pushAndRemoveUntil( MaterialPageRoute(builder: (_) =>  WhatsAppLoginSignup()  ), (Route<dynamic> route) => false);
-      Navigator.of(context).pushNamedAndRemoveUntil('/', (route) => false);
+     // Navigator.of(context).pushNamedAndRemoveUntil('/', (route) => false);
+
+        Future.delayed(Duration(milliseconds: 300),(){  Navigator.of(context).pushNamedAndRemoveUntil('/', (route) => false);});
+
 
     } catch (e) {
       showSnackBar(context, e.toString());
+    }finally{
+
     }
   }
 

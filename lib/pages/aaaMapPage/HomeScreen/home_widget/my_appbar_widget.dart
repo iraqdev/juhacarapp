@@ -153,7 +153,7 @@ class MyAppBar extends StatelessWidget {
               //noti
               InkWell(
                 onTap: ()async {
-                  bool granted =await PermissionHelper.requestNotificationPermission();
+                  bool granted =await PermissionHelper.requestNotificationPermission(context);
                   if(granted){
                     Navigator.of(context).pushNamed('/notification-page');
 

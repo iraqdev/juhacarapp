@@ -27,6 +27,9 @@ import 'package:mime/mime.dart';
 import 'package:path/path.dart' as pathF;
 import 'package:image/image.dart' as myimage;
 import 'package:nanoid/nanoid.dart';
+import 'package:flutter/services.dart';
+
+import 'ClipboardExample.dart';
 /// PlutoGrid Example
 //
 /// For more examples, go to the demo web link on the github below.
@@ -230,9 +233,14 @@ class _ListSubAddEditPageState extends State<ListSubAddEditPage> {
   /// You can manipulate the grid dynamically at runtime by passing this through the [onLoaded] callback.
   late final PlutoGridStateManager stateManager;
 
+  bool viweModeSort=false;
+  bool HaveReorder =false;
+
+
   @override
   Widget build(BuildContext context) {
     return Container(
+
         padding: const EdgeInsets.all(15),
         height: MediaQuery.of(context).size.height - 200,
         width: MediaQuery.of(context).size.width - (Responsive.isDesktop(context)==true?228:0),
@@ -328,7 +336,7 @@ class _ListSubAddEditPageState extends State<ListSubAddEditPage> {
             ),
             Expanded(
               child:
-
+            viweModeSort==false?
               PlutoGrid(
                 mode: PlutoGridMode.normal,
                 columns: <PlutoColumn>[
@@ -450,9 +458,14 @@ class _ListSubAddEditPageState extends State<ListSubAddEditPage> {
                 columnGroups: columnGroups,
                 // columnGroups: columnGroups,
                 onLoaded: (PlutoGridOnLoadedEvent event) {
-                  event.stateManager.setSelectingMode(PlutoGridSelectingMode.cell);
-                  stateManager = event.stateManager;
-                  stateManager.setShowColumnFilter(false);
+                  try{
+                    event.stateManager.setSelectingMode(PlutoGridSelectingMode.cell);
+                    stateManager = event.stateManager;
+                    stateManager.setShowColumnFilter(false);
+                  }catch(exp){
+                    print(exp.toString());
+                  }
+
                 },
                 onChanged: (PlutoGridOnChangedEvent event) {
 
@@ -483,18 +496,46 @@ class _ListSubAddEditPageState extends State<ListSubAddEditPage> {
                 //     child: Text('Footer Button'),
                 //   ),
                 // ),
-              ),
+              )
+              :
+            ReorderableListView(
+              children: [
+                for (int i = 0; i < lAValuePropertyForAllAppModel.length; i++)
+                  ListTile(
+                    key: ValueKey(lAValuePropertyForAllAppModel[i].id.toString()), // Key to identify each item
+                    title: Text(lAValuePropertyForAllAppModel[i].AValueDescpAr.toString()),
+                    trailing: Icon(Icons.drag_handle),
+                  ),
+              ],
+              onReorder: (oldIndex, newIndex) {
+                setState(() {
+                  HaveReorder=true;
+                  if (newIndex > oldIndex) {
+                    newIndex -= 1;
+                  }
+                  // int indOld=lAValuePropertyForAllAppModel[oldIndex].Index!;
+                  // int indNew=lAValuePropertyForAllAppModel[newIndex].Index!;
+                  // lAValuePropertyForAllAppModel[oldIndex].Index = indNew;
+                  // lAValuePropertyForAllAppModel[newIndex].Index = indOld;
+
+                  final item = lAValuePropertyForAllAppModel.removeAt(oldIndex);
+                  lAValuePropertyForAllAppModel.insert(newIndex, item);
+                });
+              },
+            )
+              ,
             ),
             Padding(
               padding: const EdgeInsets.all(8.0),
               child: SizedBox(
                   height: 60,
                   width: MediaQuery.of(context).size.width,
-                  child: Row(
+                  child:
+                  Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                        padding: const EdgeInsets.symmetric(horizontal: 4.0),
                         child: ElevatedButton.icon(
                           style: TextButton.styleFrom(
                             backgroundColor: Colors.blue,
@@ -519,7 +560,7 @@ class _ListSubAddEditPageState extends State<ListSubAddEditPage> {
                         ),
                       ),
                       Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                        padding: const EdgeInsets.symmetric(horizontal: 4.0),
                         child: ElevatedButton.icon(
                           style: TextButton.styleFrom(
                             backgroundColor: Colors.green,
@@ -543,7 +584,7 @@ class _ListSubAddEditPageState extends State<ListSubAddEditPage> {
                         ),
                       ),
                       Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                        padding: const EdgeInsets.symmetric(horizontal: 4.0),
                         child: ElevatedButton.icon(
                           style: TextButton.styleFrom(
                             backgroundColor: Colors.white,
@@ -559,17 +600,114 @@ class _ListSubAddEditPageState extends State<ListSubAddEditPage> {
                                 }
                           },
                           icon: beginLoad == false
-                              ? Icon(Icons.table_rows_rounded,color: Colors.black54)
+                              ? Icon(Icons.file_present_sharp,color: Colors.black54)
                               : Icon(Icons.refresh,color: Colors.black54),
                           label: beginLoad == false
                               ? Text("رفع ملف اكسل",style: TextStyle(fontSize: 16,color: Colors.black54),)
                               : Text("جاري التحميل",style: TextStyle(fontSize: 16,color: Colors.black54),)
                         ),
                       ),
-
-
                       Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                        padding: const EdgeInsets.symmetric(horizontal: 4.0),
+                        child: ElevatedButton.icon(
+                            style: TextButton.styleFrom(
+                              backgroundColor: Colors.white,
+                              padding: EdgeInsets.symmetric(
+                                horizontal: defaultPadding * 1.5,
+                                vertical: defaultPadding /
+                                    (Responsive.isMobile(context) ? 2 : 1),
+                              ),
+                            ),
+                            onPressed: () async {
+                              if(beginLoad==false) {
+                                setState(() {
+                                  viweModeSort=!viweModeSort;
+                                });
+                                if(viweModeSort==true){
+                                  HaveReorder=false;//اذا كان انتقال جديد يصفر المؤشر
+                                }
+                                if(viweModeSort==false){
+                                  if(HaveReorder==true){
+                                    int jj=1;
+                                    lAValuePropertyForAllAppModel.forEach((action) async {
+                                      print(action.Index.toString() + " : "+  action.AValueDescpAr.toString());
+                                      action.Index=jj;
+                                      jj++;
+                                      await basicInfo.updateDocFun(
+                                          AValuePropertyForAllAppModel.staticNameCollection(),
+                                          action.id.toString(),
+                                          action.toJson(),
+                                          myUsersApp_Provider.userApp.token.toString(),
+                                          context,
+                                          2
+                                      );
+                                    });
+
+                                    providerAddEditBufferProvider.setViewATitlePropertyForAllAppModelAddEdit(0, ATitlePropertyForAllAppModel.fromMap(ATitlePropertyForAllAppModel.staticToJsonID()));
+                               // Future.delayed(Duration(milliseconds: 500),(){
+                               //   // providerAddEditBufferProvider.setViewATitlePropertyForAllAppModelAddEdit(0, ATitlePropertyForAllAppModel.fromMap(ATitlePropertyForAllAppModel.staticToJsonID()));
+                               //   //aTitlePropertyForAllAppModel
+                               //   AValuePropertyForAllAppModel aValuePropertyForAllAppModel= new AValuePropertyForAllAppModel.fromMapID('', AValuePropertyForAllAppModel.staticToJsonID());
+                               //   aValuePropertyForAllAppModel.parentPropertyID = aTitlePropertyForAllAppModel.id;
+                               //
+                               //   final providerAddEditBufferProvider =   Provider.of<GeneralProvider_provider>(context, listen: false);
+                               //   aValuePropertyForAllAppModel.Index = providerAddEditBufferProvider.Max_AValuePropertyForAllAppModel;
+                               //
+                               //   providerAddEditBufferProvider.setViewATitleWithValuePropertyForAllAppModelAddEdit(3, aTitlePropertyForAllAppModel,aValuePropertyForAllAppModel);
+                               //
+                               // });
+                               //
+
+
+                                    // getDataListAValue();
+                                    // getDataListAValue();
+                                  }
+                                  // getDataListAValue();
+                                  // buildRowPultoGrid(lAValuePropertyForAllAppModel);
+                                  //يجب ان تكون هناك عملية حفظ للتغيير واعادة جلب واعادة عرض
+                                }
+
+
+                                // uploadAndReadFileCSVFun();
+                              }
+                            },
+                            icon: beginLoad == false
+                                ? Icon(Icons.table_rows_rounded,color: Colors.black54)
+                                : Icon(Icons.refresh,color: Colors.black54),
+                            label: beginLoad == false
+                                ? Text("اعادة ترتيب",style: TextStyle(fontSize: 16,color: Colors.black54),)
+                                : Text("جاري التحميل",style: TextStyle(fontSize: 16,color: Colors.black54),)
+                        ),
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 4.0),
+                        child: ElevatedButton.icon(
+                            style: TextButton.styleFrom(
+                              backgroundColor: Colors.white,
+                              padding: EdgeInsets.symmetric(
+                                horizontal: defaultPadding * 1.5,
+                                vertical: defaultPadding /
+                                    (Responsive.isMobile(context) ? 2 : 1),
+                              ),
+                            ),
+                            onPressed: ()  async {
+                             // await  readClipboard();
+                              Navigator.of(context).push(
+                                MaterialPageRoute(
+                                  builder: (context) => ClipboardExample(),
+                                ),
+                              );
+                            },
+                            icon: beginLoad == false
+                                ? Icon(Icons.table_rows_rounded,color: Colors.black54)
+                                : Icon(Icons.refresh,color: Colors.black54),
+                            label: beginLoad == false
+                                ? Text("Copy/Paste",style: TextStyle(fontSize: 16,color: Colors.black54),)
+                                : Text("جاري التحميل",style: TextStyle(fontSize: 16,color: Colors.black54),)
+                        ),
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 4.0),
                         child: ElevatedButton.icon(
                           style: TextButton.styleFrom(
                             backgroundColor: Colors.redAccent,
@@ -656,7 +794,7 @@ class _ListSubAddEditPageState extends State<ListSubAddEditPage> {
         textExpr!.add(sdm);
       });
       //List<AValuePropertyForAllAppModel>? lAValuePropertyForAllAppModeltmp = await dataBaseProvider() .getAValuePropertyForAllAppModelServiceFutureList( myUsersApp_Provider.userApp.token.toString(), 0, 200, '', textExpr);
-      final mres = await dataBaseProvider().getAValuePropertyForAllAppModelServiceFutureListDynSerch('\"Index\" ASC ', 0, 200, '', textExpr, myUsersApp_Provider.userApp.token.toString());
+      final mres = await dataBaseProvider().getAValuePropertyForAllAppModelServiceFutureListDynSerch('\"Index\" ASC ', 0, 2000, '', textExpr, myUsersApp_Provider.userApp.token.toString());
       List<AValuePropertyForAllAppModel>? lAValuePropertyForAllAppModeltmp  = mres["lu"];
 
       //lAValuePropertyForAllAppModel = (await dataBaseProvider().getAValuePropertyForAllAppModelServiceFutureList(myUsersApp_Provider.userApp.token.toString()))!.cast<AValuePropertyForAllAppModel>();
@@ -960,26 +1098,35 @@ class _ListSubAddEditPageState extends State<ListSubAddEditPage> {
       csvData = lines;
 
 
-      // int k=1;
+      int k=1;
     csvData.forEach((element) {
+      bool itsHere=false;
       List<String> contentLine =  element.split(',');
-      print(contentLine[1]??'null');
-      if(contentLine[1].isNotEmpty){
-        AValuePropertyForAllAppModel aValuePropertyForAllAppModel = new AValuePropertyForAllAppModel.fromMapID(  '', AValuePropertyForAllAppModel.staticToJsonID());
+      // print(contentLine[0]);
+      if(contentLine[0].isNotEmpty){
+        lAValuePropertyForAllAppModel.forEach((actionTest){
+          if(actionTest.AValueDescp.toString().toLowerCase()==contentLine[0].toLowerCase()){
+            print('k : $k');
+            k++;
+            itsHere=true;
+          }
+        });
+        if(itsHere==false){
+          AValuePropertyForAllAppModel aValuePropertyForAllAppModel = new AValuePropertyForAllAppModel.fromMapID(  '', AValuePropertyForAllAppModel.staticToJsonID());
+          aValuePropertyForAllAppModel.Index = providerAddEditBufferProvider.Max_AValuePropertyForAllAppModel;
+          aValuePropertyForAllAppModel.parentPropertyID =aTitlePropertyForAllAppModel.id;
+          aValuePropertyForAllAppModel.AddEditMode = 1;
+          aValuePropertyForAllAppModel.AValueDescp = contentLine[0].toString();
+          aValuePropertyForAllAppModel.AValueDescpAr = contentLine[1].toString();
+          aValuePropertyForAllAppModel.AValueDescpKr = contentLine[2].toString();
 
-        aValuePropertyForAllAppModel.Index = providerAddEditBufferProvider.Max_AValuePropertyForAllAppModel;
-        aValuePropertyForAllAppModel.parentPropertyID =aTitlePropertyForAllAppModel.id;
-        aValuePropertyForAllAppModel.AddEditMode = 1;
-        aValuePropertyForAllAppModel.AValueDescp = contentLine[0]??'null';
-        aValuePropertyForAllAppModel.AValueDescpAr = contentLine[0]??'null';
-        aValuePropertyForAllAppModel.keywordAVlaue =contentLine[1]??'null';
-        // aValuePropertyForAllAppModel.AValueDescpKr = contentLine[2]??'null';
-        // aValuePropertyForAllAppModel.OtherVal =contentLine[3]??'null';
-        aValuePropertyForAllAppModel.LCD = DateTime.now();
+          aValuePropertyForAllAppModel.keywordAVlaue =contentLine[0].toString()+contentLine[1].toString() ;
 
+          // aValuePropertyForAllAppModel.OtherVal =contentLine[3]??'null';
+          aValuePropertyForAllAppModel.LCD = DateTime.now();
+          buildRowPultoGrid([aValuePropertyForAllAppModel]);
+        }
 
-
-        buildRowPultoGrid([aValuePropertyForAllAppModel]);
       }
 
 
@@ -1023,6 +1170,68 @@ class _ListSubAddEditPageState extends State<ListSubAddEditPage> {
      }
 
   }
+
+  List<List<String>>? tableData;
+
+  Future<void> readClipboard() async {
+    try {
+      tableData =null;
+      final clipboardData = await Clipboard.getData('text/plain');
+      if (clipboardData != null && clipboardData.text != null) {
+        // Split rows and columns
+        final rows = clipboardData.text!.trim().split('\n');
+        final data = rows.map((row) => row.split('\t')).toList();
+
+
+          tableData = data; // Store the table data
+
+
+        //new to build it
+        int k=1;
+        tableData!.forEach((element) {
+          bool itsHere=false;
+          List<String> contentLine =  element;
+          // print(contentLine[0]);
+          if(contentLine[1].isNotEmpty){
+            lAValuePropertyForAllAppModel.forEach((actionTest){
+              if(actionTest.AValueDescp.toString().toLowerCase()==contentLine[1].toLowerCase()){
+                print('k : $k');
+                k++;
+                itsHere=true;
+              }
+            });
+            if(itsHere==false){
+              AValuePropertyForAllAppModel aValuePropertyForAllAppModel = new AValuePropertyForAllAppModel.fromMapID(  '', AValuePropertyForAllAppModel.staticToJsonID());
+              aValuePropertyForAllAppModel.Index = providerAddEditBufferProvider.Max_AValuePropertyForAllAppModel;
+              aValuePropertyForAllAppModel.parentPropertyID =aTitlePropertyForAllAppModel.id;
+              aValuePropertyForAllAppModel.AddEditMode = 1;
+              aValuePropertyForAllAppModel.AValueDescp = contentLine[1].toString();
+              aValuePropertyForAllAppModel.AValueDescpAr = contentLine[0].toString();
+              aValuePropertyForAllAppModel.AValueDescpKr = contentLine[0].toString();
+
+              aValuePropertyForAllAppModel.keywordAVlaue =contentLine[0].toString()+' ' +contentLine[1].toString() ;
+
+              // aValuePropertyForAllAppModel.OtherVal =contentLine[3]??'null';
+              aValuePropertyForAllAppModel.LCD = DateTime.now();
+              buildRowPultoGrid([aValuePropertyForAllAppModel]);
+            }
+
+          }
+
+
+        });
+
+
+
+        beginLoad =false;
+        setState(() {});
+        //end new
+      }
+    } catch (e) {
+      print("Error reading clipboard: $e");
+    }
+  }
+
 
   int km=1000;
   void addNewRow(int i) {

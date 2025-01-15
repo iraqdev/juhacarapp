@@ -5,12 +5,14 @@
 import 'package:flutter/material.dart';
 import 'package:juhacar/FunServices/AddRLSFunServicesG.dart';
 import 'package:juhacar/model/juhacarModels/CoreMainModel.dart';
+import 'package:juhacar/pages/SkipSpace/GotoForLogintoGeustUser.dart';
 import 'package:juhacar/pages/aaaMapPage/ZStatistcs/FeadBackPage.dart';
 import 'package:juhacar/pages/aaaMapPage/ZStatistcs/StatisticsPage.dart';
 import 'package:juhacar/pages/aaaMapPage/message/toWhere.dart';
 import 'package:juhacar/provider/CountAllTypeProvider.dart';
 import 'package:juhacar/provider/GCoreMainProvider.dart';
 import 'package:juhacar/provider/GRefreshWidget_provider.dart';
+import 'package:juhacar/provider/MyUsersApp_Provider.dart';
 import 'package:provider/provider.dart';
 
 Widget BuildPopupMenuForFeedBack(BuildContext context, CoreMainModel coreMainModel,
@@ -85,21 +87,30 @@ Widget BuildPopupMenuForReels(BuildContext context,pageKey, CoreMainModel coreMa
     padding: const EdgeInsets.all(0),
     icon: Icon(Icons.more_horiz),
     onSelected: (String value) {
-      if (value == 'Edit') {
-        AddRLSFunServicesG(context, 2, coreMainModel, false);
-      } else if (value == 'Delete') {
-        _showDeleteDialogForReels(context,pageKey, dataIndex);
-      } else if (value == 'message') {
-        ToWhereListOrRoomFromIneerOurOuter(coreMainModel.id.toString());
-      } else if (value == 'report') {
+      MyUsersApp_Provider userProviderTst = Provider.of<MyUsersApp_Provider>(context, listen: false);
+      if(userProviderTst.userApp.id.toString().isEmpty){
+        navigateGeustUserToLoginOrCreateAccount(context);
+      }else
 
-        Navigator.push(
-          context,
-          MaterialPageRoute(
-            builder: (context) => CoreMainReportPage(coreMainModel: coreMainModel),
-          ),
-        );
+      {
+        if (value == 'Edit') {
+          AddRLSFunServicesG(context, 2, coreMainModel, false);
+        } else if (value == 'Delete') {
+          _showDeleteDialogForReels(context,pageKey, dataIndex);
+        } else if (value == 'message') {
+          ToWhereListOrRoomFromIneerOurOuter(coreMainModel.id.toString());
+        } else if (value == 'report') {
+
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => CoreMainReportPage(coreMainModel: coreMainModel),
+            ),
+          );
+        }
       }
+
+
     },
     itemBuilder: (BuildContext context) {
       return [

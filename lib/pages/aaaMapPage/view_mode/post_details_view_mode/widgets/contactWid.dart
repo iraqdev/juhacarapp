@@ -14,6 +14,7 @@ import 'package:juhacar/model/juhacarModels/CoreMainModel.dart';
 import 'package:intl/intl.dart' as intlF;
 import 'package:juhacar/model/juhacarModels/CoreMediaTable.dart';
 import 'package:juhacar/model/juhacarModels/CoreReactUserModel.dart';
+import 'package:juhacar/pages/SkipSpace/GotoForLogintoGeustUser.dart';
 import 'package:juhacar/pages/aaaMapPage/message/toWhere.dart';
 import 'package:juhacar/pages/aaaMapPage/view_mode/view_mode_post/widget/buttomTwoOptinButtonTOmessage.dart';
 import 'package:juhacar/provider/GCoreMainProvider.dart';
@@ -118,14 +119,19 @@ whatsappnew
 
                           GestureDetector(
                             onTap: (){
-
-                              checkOwner.checkOwnerByIDForCore(myUsersApp_Provider.userApp,coreMainModel)?
-                                    ToWhereListOrRoomFromIneerOurOuter(coreMainModel.id.toString())
-                              :
-                                    showBottomSheetTBH(context,coreMainModel,
-                                   _handleJuhaCarTap, // Pass the JuhaCar callback
-                                  _handleWhatsAppTap)
-                              ;
+              MyUsersApp_Provider userProviderTst = Provider.of<MyUsersApp_Provider>(context, listen: false);
+              if(userProviderTst.userApp.id.toString().isEmpty){
+                navigateGeustUserToLoginOrCreateAccount(context);
+              }else {
+                checkOwner.checkOwnerByIDForCore(
+                    myUsersApp_Provider.userApp, coreMainModel) ?
+                ToWhereListOrRoomFromIneerOurOuter(coreMainModel.id.toString())
+                    :
+                showBottomSheetTBH(context, coreMainModel,
+                    _handleJuhaCarTap, // Pass the JuhaCar callback
+                    _handleWhatsAppTap)
+                ;
+              }
                             },
                             child:
                             Padding(
@@ -156,19 +162,22 @@ whatsappnew
                             onTap: ()async {
 
 
-
-                              if(Platform.isAndroid){
-                                bool granted =await PermissionHelper.requestCallPermission();
-                                if(granted){
-                                  makePhoneCall( coreMainModel.Phone_Contact.toString());
-                                }else{
-                                  Navigator.of(context).push(MaterialPageRoute(builder: (context)=>  PermissionAndroidPage()));
-                                }
-                              }else{
-                                makePhoneCall( gCoreMainProvider.coreMainModel.Phone_Contact.toString());
-
-                              }
-
+    MyUsersApp_Provider userProviderTst = Provider.of<MyUsersApp_Provider>(context, listen: false);
+    if(userProviderTst.userApp.id.toString().isEmpty){
+    navigateGeustUserToLoginOrCreateAccount(context);
+    }else {
+      if (Platform.isAndroid) {
+        bool granted = await PermissionHelper.requestCallPermission(context);
+        if (granted) {
+          makePhoneCall(coreMainModel.Phone_Contact.toString());
+        } else {
+          Navigator.of(context).push(
+              MaterialPageRoute(builder: (context) => PermissionAndroidPage()));
+        }
+      } else {
+        makePhoneCall(coreMainModel.Phone_Contact.toString());
+      }
+    }
                             },
                             child: Padding(
                               padding: const EdgeInsets.symmetric(horizontal: 8.0),

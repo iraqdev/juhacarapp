@@ -9,6 +9,7 @@ import 'package:juhacar/FunServices/sendWhatsAppMessage.dart';
 import 'package:juhacar/model/juhacarModels/CoreMainModel.dart';
 import 'package:intl/intl.dart' as intlF;
 import 'package:juhacar/model/juhacarModels/CoreReactUserModel.dart';
+import 'package:juhacar/pages/SkipSpace/GotoForLogintoGeustUser.dart';
 import 'package:juhacar/pages/aaaMapPage/message/toWhere.dart';
 import 'package:juhacar/provider/GCoreMainProvider.dart';
 import 'package:juhacar/provider/MyUsersApp_Provider.dart';
@@ -75,16 +76,25 @@ class Likewidget extends StatelessWidget {
 
                   InkWell(
                     onTap: (){
-                      //dot it
-                      print('do it');
-                      print(coreReactUserModel.id.toString());
-                      if(coreReactUserModel.id.toString().isEmpty){
-                        gCoreMainProvider.ActionLikeUnLikeReact( context,coreMainModel.id.toString(),1,coreReactUserModel.id.toString(),myUsersApp_Provider.userApp.id.toString());
-                      }else{
-                        gCoreMainProvider.ActionLikeUnLikeReact( context,coreMainModel.id.toString(),2,coreReactUserModel.id.toString(),myUsersApp_Provider.userApp.id.toString());
-                      }
-
-
+              MyUsersApp_Provider userProviderTst = Provider.of<MyUsersApp_Provider>(context, listen: false);
+              if(userProviderTst.userApp.id.toString().isEmpty){
+                navigateGeustUserToLoginOrCreateAccount(context);
+              }else {
+                print(coreReactUserModel.id.toString());
+                if (coreReactUserModel.id
+                    .toString()
+                    .isEmpty) {
+                  gCoreMainProvider.ActionLikeUnLikeReact(
+                      context, coreMainModel.id.toString(), 1,
+                      coreReactUserModel.id.toString(),
+                      myUsersApp_Provider.userApp.id.toString());
+                } else {
+                  gCoreMainProvider.ActionLikeUnLikeReact(
+                      context, coreMainModel.id.toString(), 2,
+                      coreReactUserModel.id.toString(),
+                      myUsersApp_Provider.userApp.id.toString());
+                }
+              }
                     },
                     child:
                     gCoreMainProvider.isLoadingReact

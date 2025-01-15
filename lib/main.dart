@@ -9,6 +9,7 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:juhacar/MyConfigFCM/NotificationApi.dart';
 import 'package:juhacar/constants/global_variables.dart';
 import 'package:juhacar/model/juhacarModels/ConvMessageModel.dart';
@@ -68,6 +69,8 @@ import 'package:uuid/uuid.dart';
 import 'SocketServices/socket.dart';
 import 'buildSqlLiteBuilder/JuhaDataBase.dart';
 import 'model/juhacarModels/NotificationModel.dart';
+import 'pages/SkipSpace/SkipHomeDir/SkipHomeScreenPage.dart';
+import 'pages/SkipSpace/skipProfile/profile_screen.dart';
 import 'pages/WebLangingPage/tearmsandcondition/PP.dart';
 import 'pages/WebLangingPage/tearmsandcondition/TC.dart';
 import 'pages/aaaMapPage/ManageStore/store_Sliver_profile_screen.dart';
@@ -217,7 +220,13 @@ void main() async {
     }
 
   }
-  runApp(MyApp());
+
+  SystemChrome.setPreferredOrientations([
+    DeviceOrientation.portraitUp,
+    DeviceOrientation.portraitDown,
+  ]).then((_) {
+    runApp(MyApp());
+  });
 }
 
 
@@ -554,6 +563,7 @@ class _MyAppState extends State<MyApp>   with WidgetsBindingObserver{
             switch (settings.name) {
               case '/':
                 return MaterialPageRoute(builder: (context) => kIsWeb == true ? LandingPage() : SplashIntro());
+
               case '/pp':
                 return MaterialPageRoute(builder: (context) => PrivacyPolicyPage());
               case '/tc':
@@ -567,6 +577,8 @@ class _MyAppState extends State<MyApp>   with WidgetsBindingObserver{
                 return MaterialPageRoute(builder: (context) => LoginAIPage());
               // return MaterialPageRoute(builder: (context) => EditUserInfoPage());
                 //EditUserInfoPage
+              case '/SkipHomeScreenPage':
+                return MaterialPageRoute(builder: (context) => SkipHomeScreenPage());
               case '/LoginOtpScreen/:MobNum/:id':
                 final args = settings.arguments as LoginOtpScreen;
                 return MaterialPageRoute(builder: (context) => LoginOtpScreen(MobNum: args.MobNum, id: args.id));
@@ -576,6 +588,8 @@ class _MyAppState extends State<MyApp>   with WidgetsBindingObserver{
                 return MaterialPageRoute(builder: (context) => MainDeveloperAdminGroupPage());
               case '/profile':
                 return MaterialPageRoute(builder: (context) => ProfileScreen());
+              case '/skipprofile':
+                return MaterialPageRoute(builder: (context) => SkipProfileScreen());
               case '/mycar':
                 return MaterialPageRoute(builder: (context) => MyCarMainPAge());
               case '/ASKStage':

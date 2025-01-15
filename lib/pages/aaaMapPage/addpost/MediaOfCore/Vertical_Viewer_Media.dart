@@ -18,6 +18,7 @@ import 'package:juhacar/model/juhacarModels/CoreMediaTable.dart';
 import 'package:juhacar/model/juhacarModels/CoreReactUserModel.dart';
 import 'package:juhacar/model/juhacarModels/SettingCategoriesModel.dart';
 import 'package:juhacar/model/juhacarModels/SettingDepartmentModel.dart';
+import 'package:juhacar/pages/SkipSpace/GotoForLogintoGeustUser.dart';
 import 'package:juhacar/pages/aaaMapPage/Add_Ask_juha/AskJuhaItemAI/ExpandableText.dart';
 import 'package:juhacar/pages/aaaMapPage/ProfileStoreOrUserDir/MainProfileStoreOrUser.dart';
 import 'package:juhacar/pages/aaaMapPage/ZStatistcs/PopupMenuGeneral.dart';
@@ -522,12 +523,28 @@ class _Vertical_Viewer_MediaState extends State<Vertical_Viewer_Media> {
                                         vertical: 15),
                                     child: InkWell(
                                       onTap: () {
-
-                                        if(coreReactUserModel.id.toString().isEmpty){
-                                          gCoreMainProvider.ActionLikeUnLikeReact( context,widget.coreMainModel.id.toString(),1,coreReactUserModel.id.toString(),myUsersApp_Provider.userApp.id.toString());
-                                        }else{
-                                          gCoreMainProvider.ActionLikeUnLikeReact( context,widget.coreMainModel.id.toString(),2,coreReactUserModel.id.toString(),myUsersApp_Provider.userApp.id.toString());
-                                        }
+                                MyUsersApp_Provider userProviderTst = Provider.of<MyUsersApp_Provider>(context, listen: false);
+                                if(userProviderTst.userApp.id.toString().isEmpty){
+                                navigateGeustUserToLoginOrCreateAccount(context);
+                                }else {
+                                  if (coreReactUserModel.id
+                                      .toString()
+                                      .isEmpty) {
+                                    gCoreMainProvider.ActionLikeUnLikeReact(
+                                        context,
+                                        widget.coreMainModel.id.toString(), 1,
+                                        coreReactUserModel.id.toString(),
+                                        myUsersApp_Provider.userApp.id
+                                            .toString());
+                                  } else {
+                                    gCoreMainProvider.ActionLikeUnLikeReact(
+                                        context,
+                                        widget.coreMainModel.id.toString(), 2,
+                                        coreReactUserModel.id.toString(),
+                                        myUsersApp_Provider.userApp.id
+                                            .toString());
+                                  }
+                                }
                                       },
                                       child:
                                       gCoreMainProvider.isLoadingReact
@@ -584,7 +601,13 @@ class _Vertical_Viewer_MediaState extends State<Vertical_Viewer_Media> {
                                     InkWell(
                                       onTap: (){
 
-                                        ToWhereListOrRoomFromIneerOurOuter(widget.coreMainModel.id.toString());
+                                MyUsersApp_Provider userProviderTst = Provider.of<MyUsersApp_Provider>(context, listen: false);
+                                if(userProviderTst.userApp.id.toString().isEmpty){
+                                navigateGeustUserToLoginOrCreateAccount(context);
+                                }else {
+                                  ToWhereListOrRoomFromIneerOurOuter(
+                                      widget.coreMainModel.id.toString());
+                                }
                                       },
                                       child: SizedBox(
                                         height: 36,

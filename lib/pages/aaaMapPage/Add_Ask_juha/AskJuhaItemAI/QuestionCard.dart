@@ -8,12 +8,14 @@ import 'package:juhacar/model/juhacarModels/ConvMessageModel.dart';
 import 'package:juhacar/model/juhacarModels/CoreMainModel.dart';
 import 'package:juhacar/model/juhacarModels/CoreMediaTable.dart';
 import 'package:juhacar/model/userapp.dart';
+import 'package:juhacar/pages/SkipSpace/GotoForLogintoGeustUser.dart';
 import 'package:juhacar/pages/aaaMapPage/Add_Ask_juha/DetailsAskItemPageDir/DetailsAskItemPage.dart';
 import 'package:juhacar/pages/aaaMapPage/ZStatistcs/PopupMenuGeneral.dart';
 import 'package:juhacar/pages/aaaMapPage/message/toWhere.dart';
 import 'package:juhacar/pages/aaaMapPage/view_mode/view_mode_post/widget/buttomTwoOptinButtonTOmessage.dart';
 import 'package:juhacar/provider/GSpecialLocalData_Provider.dart';
 import 'package:juhacar/provider/LoadingProvider.dart';
+import 'package:juhacar/provider/MyUsersApp_Provider.dart';
 import 'package:juhacar/ramiwork/app_constants/colorsConstant.dart';
 import 'package:provider/provider.dart';
 
@@ -360,13 +362,21 @@ class QuestionCard extends StatelessWidget {
                         ElevatedButton(
 
                           onPressed: isLoading ? null : () {
+                            MyUsersApp_Provider userProviderTst = Provider.of<MyUsersApp_Provider>(context, listen: false);
+                            if(userProviderTst.userApp.id.toString().isEmpty){
+                              navigateGeustUserToLoginOrCreateAccount(context);
+                            }else{
                               //_handleReplyPress(context),
-                            showBottomSheetTBH(
-                              context,
-                              coreMainModel,
-                                  (id) => _handleReplyPress(context), // Pass the function as an argument
-                                  (model) => _handleWhatsAppTap(context, model), // Pass the function
-                            );},
+                              showBottomSheetTBH(
+                                context,
+                                coreMainModel,
+                                    (id) => _handleReplyPress(context), // Pass the function as an argument
+                                    (model) => _handleWhatsAppTap(context, model), // Pass the function
+                              );
+                            }
+
+
+                            },
 
                           // onPressed: () {
                           //   ToWhereListOrRoomFromIneerOurOuter(coreMainModel.id.toString());

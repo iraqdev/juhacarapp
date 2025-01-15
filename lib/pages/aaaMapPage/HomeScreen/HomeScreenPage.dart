@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'dart:math';
 
+// import 'package:app_version_update/app_version_update.dart';
 import 'package:flutter/material.dart';
 import 'package:juhacar/FunServices/AddADSFunServicesG.dart';
 import 'package:juhacar/SocketServices/socket.dart';
@@ -20,6 +21,7 @@ import 'package:juhacar/provider/MyUsersApp_Provider.dart';
 import 'package:juhacar/ramiwork/app_constants/colorsConstant.dart';
 import 'package:juhacar/responsive.dart';
 import 'package:provider/provider.dart';
+import 'package:upgrader/upgrader.dart';
 import 'home_widget/Department_widget.dart';
 import 'home_widget/my_appbar_widget.dart';
 import 'home_widget/sell_container_widget.dart';
@@ -87,49 +89,69 @@ class _MainHomeScreenState extends State<MainHomeScreen> with WidgetsBindingObse
     socketServiceInt = Provider.of<SocketService>(context, listen: false);
     socketServiceInt.connect( myUsersApp_Provider.userApp.token.toString(), myUsersApp_Provider.userApp.tokenFMC.toString());
     WidgetsBinding.instance.addObserver(this);
+    // _verifyVersion();
   }
-  // @override
-  // void initState() {
-  //   // TODO: implement initState
-  //   super.initState();
+  /*
+  	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsLocalNetworking</key>
+		<true/>
+		<key>NSAllowsArbitraryLoads</key>
+		<true/>
+	</dict>
+   */
+
+  // UpgradeAlert(
+  // canDismissDialog: false, // يمنع المستخدم من إغلاق الإشعار
+  // dialogStyle: UpgradeDialogStyle.material,
+  // showIgnore: false,       // يمنع زر التجاهل
+  // showLater: false,        // يمنع زر التحديث لاحقاً
+  // );
+
+  // void _verifyVersion() async {
+  //   print('_verifyVersion');
+  //   await AppVersionUpdate.checkForUpdates(appleId: '6504708955', playStoreId: 'com.hayderoz.juhacarapp',).then((result) async {
   //
+  //     print(result.storeVersion.toString());
+  //     print(result.playStoreId.toString());
+  //     print(result.platform.toString());
   //
-  //   myUsersApp_Provider       = Provider.of<MyUsersApp_Provider>(context, listen: false);
-  //   Map<String, dynamic>?  urlImageAvatar = myUsersApp_Provider.userApp.urlImageAvatar;
-  //   String?  NameUser = myUsersApp_Provider.userApp.NameUser;
-  //   String?   RegionCode = myUsersApp_Provider.userApp.RegionCode;
-  //   bool itsMostEditInfo=false;
-  //   if(urlImageAvatar==null || urlImageAvatar['filename'].toString().isEmpty){
-  //     print('not have urlImageAvatar');
-  //     itsMostEditInfo=true;
-  //   }
-  //   if(NameUser==null  || NameUser.isEmpty){
-  //     print('not have NameUser');
-  //     itsMostEditInfo=true;
-  //   }
-  //   if(RegionCode==null  || RegionCode.isEmpty){
-  //     print('not have RegionCode');
-  //     itsMostEditInfo=true;
-  //   }
-  //   if(   itsMostEditInfo==true){
-  //     // Navigator.of(context).pushNamedAndRemoveUntil('/', (route) => false);
-  //     Navigator.of(context).push(MaterialPageRoute(builder: (context)=>  EditProfileScreen()));
+  //     if (result.canUpdate!) {
+  //       // await AppVersionUpdate.showBottomSheetUpdate(context: context, appVersionResult: appVersionResult)
+  //       // await AppVersionUpdate.showPageUpdate(context: context, appVersionResult: appVersionResult)
+  //       // or use your own widget with information received from AppVersionResult
   //
-  //   }
+  //       //##############################################################################################
+  //       await AppVersionUpdate.showAlertUpdate(
+  //         appVersionResult: result,
+  //         context: context,
+  //         backgroundColor: Colors.grey[200],
+  //         title: 'التحقق من التحديث',
+  //         titleTextStyle: const TextStyle(color: Colors.black, fontWeight: FontWeight.w600, fontSize: 24.0),
+  //         content: 'يوجد اصدار جديد للتطبيق يرجى التحديث',
+  //         contentTextStyle: const TextStyle(
+  //           color: Colors.black,
+  //           fontWeight: FontWeight.w400,
+  //         ),
+  //         updateButtonText: 'تحديث',
+  //         cancelButtonText: 'تجاهل',
+  //       );
   //
-  //   gSpecialLocalDataProvider = Provider.of<GSpecialLocalDataProvider>(context, listen: false);
-  //   storeModel                = StoresModel.fromMap(gSpecialLocalDataProvider.storesModel.toJsonID());
-  //   generalProvider           = Provider.of<GeneralProvider_provider>(context, listen: false);
-  //   final   socketService     = Provider.of<SocketService>(context, listen: false);
-  //   //not right use uid with room name;
-  //   print('token auth to socket${myUsersApp_Provider.userApp.token.toString()}');
-  //   print('FCM to socket ${myUsersApp_Provider.userApp.tokenFMC.toString()}');
-  //   socketService.connect('GroupJuhaUsers${myUsersApp_Provider.userApp.id}',
-  //       myUsersApp_Provider.userApp.token.toString(),
-  //       myUsersApp_Provider.userApp.tokenFMC.toString()
-  //   );
-  //   WidgetsBinding.instance.addObserver(this);
+  //       //## AppVersionUpdate.showBottomSheetUpdate ##
+  //       // await AppVersionUpdate.showBottomSheetUpdate(
+  //       //   context: context,
+  //       //   mandatory: true,
+  //       //   appVersionResult: result,
+  //       // );
   //
+  //       //## AppVersionUpdate.showPageUpdate ##
+  //
+  //       // await AppVersionUpdate.showPageUpdate(
+  //       //   context: context,
+  //       //   appVersionResult: result,
+  //       // );
+  //     }
+  //   });
   // }
 
   @override
@@ -215,69 +237,76 @@ class _MainHomeScreenState extends State<MainHomeScreen> with WidgetsBindingObse
 
       Navigator.of(context).pushNamed('/ASKStage');
     }
-    return Scaffold(
-      key: homeScreenKey,
-      backgroundColor: ColorsConstant.background,
-      floatingActionButton:
-      // userProvider.userApp.role=='store'?
-      // MakeAdsFloatButton(myUsersApp_Provider: myUsersApp_Provider, gSpecialLocalDataProvider: gSpecialLocalDataProvider, storeModel: storeModel, generalProvider: generalProvider,)
-      //     :
-      AskJuhaFloatButton(onTap: (){
-        GoToASK();
-      },),
+    return
+      UpgradeAlert(
+        // canDismissDialog: false, // يمنع المستخدم من إغلاق الإشعار
+        // dialogStyle: UpgradeDialogStyle.material,
+        // showIgnore: false,       // يمنع زر التجاهل
+        // showLater: false,
+      child: Scaffold(
+        key: homeScreenKey,
+        backgroundColor: ColorsConstant.background,
+        floatingActionButton:
+        // userProvider.userApp.role=='store'?
+        // MakeAdsFloatButton(myUsersApp_Provider: myUsersApp_Provider, gSpecialLocalDataProvider: gSpecialLocalDataProvider, storeModel: storeModel, generalProvider: generalProvider,)
+        //     :
+        AskJuhaFloatButton(onTap: (){
+          GoToASK();
+        },),
 
-      floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
-      body:
-      Stack(
-        children: [
-          Column(
-            children: [
-              const MyAppBar(),
-              Department(),
-              // Row(
-              //   children: [
-              //     // AskJuhaMainContainer(),
-              //     UpgradeToStoreMainContainer(),
-              //     AddCoreMainContainer(),
-              //   ],
-              // ),
-              Expanded(
-                  child: ListView(
-                    physics: const BouncingScrollPhysics(),
-                    padding: EdgeInsets.zero,
-                    children:   [
-                      // SearchBarJuha(),
+        floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
+        body:
+        Stack(
+          children: [
+            Column(
+              children: [
+                const MyAppBar(),
+                Department(),
+                // Row(
+                //   children: [
+                //     // AskJuhaMainContainer(),
+                //     UpgradeToStoreMainContainer(),
+                //     AddCoreMainContainer(),
+                //   ],
+                // ),
+                Expanded(
+                    child: ListView(
+                      physics: const BouncingScrollPhysics(),
+                      padding: EdgeInsets.zero,
+                      children:   [
+                        // SearchBarJuha(),
 
-                      ShortVideos(DepartmentId: '',CategoryId: '',),
-                      SliderWithAds(),
-                      // AskJuhaButton(),
+                        ShortVideos(DepartmentId: '',CategoryId: '',),
+                        SliderWithAds(),
+                        // AskJuhaButton(),
 
-                      // Padding(
-                      //   padding: const EdgeInsets.symmetric(horizontal: 16.0,vertical: 8),
-                      //   child:
-                      //   SizedBox(
-                      //     child: AskJuhaHalfButton(
-                      //       onTap: GoToASK,
-                      //     ),
-                      //   )
-                      //
-                      // ),
+                        // Padding(
+                        //   padding: const EdgeInsets.symmetric(horizontal: 16.0,vertical: 8),
+                        //   child:
+                        //   SizedBox(
+                        //     child: AskJuhaHalfButton(
+                        //       onTap: GoToASK,
+                        //     ),
+                        //   )
+                        //
+                        // ),
 
-                      SellContainer(),
-                      SizedBox(
-                        height: 120,
-                      ),
-                    ],
-                  ))
-            ],
-          ),
-          Positioned(
-              bottom:0,
-              left: 0,
-              right: 0,
-              child: MyNavBar())
-        ]
-        ,
+                        SellContainer(),
+                        SizedBox(
+                          height: 120,
+                        ),
+                      ],
+                    ))
+              ],
+            ),
+            Positioned(
+                bottom:0,
+                left: 0,
+                right: 0,
+                child: MyNavBar())
+          ]
+          ,
+        ),
       ),
     );
   }

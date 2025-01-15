@@ -1,11 +1,52 @@
 import 'dart:io';
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/material.dart';
+import 'package:juhacar/constants/utils.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 class PermissionHelper {
 
 
+  /// عرض رسالة توضيحية للمستخدم
+  static Future<ScaffoldFeatureController<SnackBar, SnackBarClosedReason>> showPermissionDialog({
+    required BuildContext context,
+    required String title,
+    required String message,
+  }) async {
+
+    return
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+            content: Text(message),
+            duration:Duration(milliseconds: 500)
+
+        ),
+      );
+    // return showDialog(
+    //   context: context,
+    //   builder: (BuildContext context) {
+    //     return AlertDialog(
+    //       title: Text(title),
+    //       content: Text(message),
+    //       actions: [
+    //         TextButton(
+    //           onPressed: () {
+    //             Navigator.of(context).pop(); // إغلاق الحوار
+    //           },
+    //           child: Text("إلغاء"),
+    //         ),
+    //         TextButton(
+    //           onPressed: () {
+    //             openAppSettings(); // فتح إعدادات التطبيق
+    //             Navigator.of(context).pop(); // إغلاق الحوار
+    //           },
+    //           child: Text("فتح الإعدادات"),
+    //         ),
+    //       ],
+    //     );
+    //   },
+    // );
+  }
 
   /// Check notification permission
   static Future<bool> checkNotificationPermission() async {
@@ -16,13 +57,21 @@ class PermissionHelper {
 
 
   /// Request notification permission
-  static Future<bool> requestNotificationPermission() async {
+  static Future<bool> requestNotificationPermission(BuildContext context) async {
     if (Platform.isAndroid || Platform.isIOS) {
       var status = await Permission.notification.request();
       if (status.isGranted) {
         return true;
       } else if (status.isPermanentlyDenied) {
-        openAppSettings();
+        // openAppSettings();
+        // Navigator.of(context).pop();
+        return false;
+        // await showPermissionDialog(
+        //   context: context,
+        //   title: "الاشعارات",
+        //   message:
+        //   "تفعيل الاشعارات ضروري لتتمكن من استخدام هذه الميزة. يمكنك تمكين الإذن من الإعدادات.",
+        // );
       }
     }
     return false;
@@ -37,12 +86,20 @@ class PermissionHelper {
   }
 
   /// Request media permissions
-  static Future<bool> requestMediaPermissions() async {
+  static Future<bool> requestMediaPermissions(BuildContext context) async {
     var statuses = await [Permission.camera, Permission.microphone].request();
     if (statuses.values.every((status) => status.isGranted)) {
       return true;
     } else if (statuses.values.any((status) => status.isPermanentlyDenied)) {
-      openAppSettings();
+      // openAppSettings();
+      Navigator.of(context).pop();
+      return false;
+      // await showPermissionDialog(
+      //   context: context,
+      //   title: "تحديد الوسائط",
+      //   message:
+      //   "تحديد الوسائط ضروري لتتمكن من استخدام هذه الميزة. يمكنك تمكين الإذن من الإعدادات.",
+      // );
     }
     return false;
   }
@@ -55,12 +112,20 @@ class PermissionHelper {
   }
 
   /// Request location permission
-  static Future<bool> requestLocationPermission() async {
+  static Future<bool> requestLocationPermission(BuildContext context) async {
     var status = await Permission.locationWhenInUse.request();
     if (status.isGranted) {
       return true;
     } else if (status.isPermanentlyDenied) {
-      openAppSettings();
+      // openAppSettings();
+      Navigator.of(context).pop();
+      return false;
+      // await showPermissionDialog(
+      //   context: context,
+      //   title: "تحديد الموقع",
+      //   message:
+      //   " تحديد الموقع ضروري لتتمكن من استخدام هذه الميزة. يمكنك تمكين الإذن من الإعدادات.",
+      // );
     }
     return false;
   }
@@ -75,37 +140,27 @@ class PermissionHelper {
   }
 
   /// Request phone permission
-  static Future<bool> requestCallPermission() async {
+  static Future<bool> requestCallPermission(BuildContext context) async {
     if (Platform.isAndroid) {
       var status = await Permission.phone.request();
       if (status.isGranted) {
         return true;
       } else if (status.isPermanentlyDenied) {
-        openAppSettings();
+        // openAppSettings();
+        Navigator.of(context).pop();
+        return false;
+        // await showPermissionDialog(
+        //   context: context,
+        //   title: "الوصول إلى المكالمات",
+        //   message:
+        //   "الوصول إلى اجراء المكالمات ضروري لتتمكن من استخدام هذه الميزة. يمكنك تمكين الإذن من الإعدادات.",
+        // );
       }
     }
     return false;
   }
 
-  // /// Check Photos and Videos permission
-  // static Future<bool> checkPhotosPermission() async {
-  //   // Permission.storage,
-  //   // Permission.manageExternalStorage,
-  //   if (Platform.isAndroid) {
-  //     // Handle Android 13+ (READ_MEDIA_IMAGES/READ_MEDIA_VIDEO)
-  //     if (await Permission.photos.status.isGranted &&
-  //         await Permission.mediaLibrary.status.isGranted &&
-  //         (await Permission.videos.status.isGranted)) {
-  //       return true;
-  //     }
-  //   } else if (Platform.isIOS) {
-  //     var status = await Permission.photos.status;
-  //     if (status.isGranted || status.isLimited) {
-  //       return true;
-  //     }
-  //   }
-  //   return false;
-  // }
+
   /// Helper function to determine the Android version as an integer
   static  Future<int> _getAndroidVersion() async {
     int sdkInt=0;
@@ -175,7 +230,7 @@ class PermissionHelper {
   /// Request Photos and Videos permission
 
 
-  static Future<bool> requestPhotosPermission() async {
+  static Future<bool> requestPhotosPermission(BuildContext context) async {
     if (Platform.isAndroid) {
       // Request necessary permissions individually
       var statuses = await  checkPhotosPermission();
@@ -196,255 +251,15 @@ class PermissionHelper {
 
       // Handle permanently denied permissions for iOS
       if (status.isPermanentlyDenied) {
-        openAppSettings();
-      }
-    }
-
-    return false;
-  }
-  // static Future<bool> requestPhotosPermission() async {
-  //   if (Platform.isAndroid) {
-  //     // Request necessary permissions individually
-  //     var statuses = await [
-  //       // Permission.storage,
-  //       // Permission.manageExternalStorage,
-  //       Permission.mediaLibrary,
-  //         Permission.photos,
-  //         Permission.videos,
-  //     ].request();
-  //     // Check each permission status
-  //     if (
-  //         statuses[Permission.mediaLibrary]!.isDenied ||
-  //         statuses[Permission.photos]!.isDenied ||
-  //         statuses[Permission.videos]!.isDenied
-  //
-  //     ) {
-  //       // Some permissions are denied. Handle accordingly (e.g., show a message or open app settings)
-  //       if (
-  //           statuses[Permission.mediaLibrary]!.isPermanentlyDenied ||
-  //           statuses[Permission.photos]!.isPermanentlyDenied ||
-  //           statuses[Permission.videos]!.isPermanentlyDenied
-  //
-  //       ) {
-  //         openAppSettings();
-  //       }
-  //       return false;
-  //     }
-  //
-  //     return true;
-  //
-  //
-  //   } else if (Platform.isIOS) {
-  //     // Request permissions for iOS
-  //     var status = await Permission.photos.request();
-  //
-  //     if (status.isGranted || status.isLimited) {
-  //       return true;
-  //     }
-  //
-  //     // Handle permanently denied permissions for iOS
-  //     if (status.isPermanentlyDenied) {
-  //       openAppSettings();
-  //     }
-  //   }
-  //
-  //   return false;
-  // }
-
-
-}
-
-
-
-
-/*
-
-
-
-import 'dart:io';
-import 'package:flutter/material.dart';
-import 'package:path/path.dart';
-import 'package:permission_handler/permission_handler.dart';
-
-class PermissionHelper {
-
-  /// Notify the app that permissions might have changed
-  static void notifyPermissionChanges(BuildContext context) {
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      // if(Navigator.of(context).canPop()){
-      //   Navigator.of(context).maybePop(); // Close the settings screen
-      // }
-
-    });
-  }
-
-  /// Open app settings with a notification callback
-  static Future<void> openAppSettingsWithCallback(BuildContext context) async {
-    await openAppSettings();
-    notifyPermissionChanges(context);
-    // LocationPermissionChanges(context);
-    // MediaPermissionChanges(context);
-    // CallPermissionChanges(context);
-    // PhotosPermissionChanges(context);
-  }
-  static void openSettingsFun(BuildContext context) async {
-    await openAppSettingsWithCallback(context);
-    // Permissions will be refreshed automatically on app resume
-  }
-
-  /// Check notification permission
-  static Future<bool> checkNotificationPermission() async {
-    if (await Permission.notification.isGranted) return true;
-    return false;
-  }
-
-
-
-
-  /// Request notification permission
-  static Future<bool> requestNotificationPermission(BuildContext context) async {
-    if (Platform.isAndroid || Platform.isIOS) {
-      var status = await Permission.notification.request();
-      if (status.isGranted) {
-        return true;
-      } else if (status.isPermanentlyDenied) {
-        openAppSettings();
-        // openSettingsFun(context);
-      }
-    }
-    return false;
-  }
-
-  /// Check media permissions (camera, microphone)
-  static Future<bool> checkMediaPermissions() async {
-    var cameraStatus = await Permission.camera.status;
-    var micStatus = await Permission.microphone.status;
-
-    return cameraStatus.isGranted && micStatus.isGranted;
-  }
-
-  /// Request media permissions
-  static Future<bool> requestMediaPermissions(BuildContext context) async {
-    var statuses = await [Permission.camera, Permission.microphone].request();
-    if (statuses.values.every((status) => status.isGranted)) {
-      return true;
-    } else if (statuses.values.any((status) => status.isPermanentlyDenied)) {
-      openAppSettings();
-      // openSettingsFun(context);
-    }
-    return false;
-  }
-
-
-  /// Check location permission
-  static Future<bool> checkLocationPermission() async {
-    var status = await Permission.locationWhenInUse.status;
-    return status.isGranted;
-  }
-
-  /// Request location permission
-  static Future<bool> requestLocationPermission(BuildContext context) async {
-    var status = await Permission.locationWhenInUse.request();
-    if (status.isGranted) {
-      return true;
-    } else if (status.isPermanentlyDenied) {
-      openAppSettings();
-      // openSettingsFun(context);
-    }
-    return false;
-  }
-
-  /// Check phone permission
-  static Future<bool> checkCallPermission() async {
-    if (Platform.isAndroid) {
-      var status = await Permission.phone.status;
-      return status.isGranted;
-    }
-    return false; // Phone permission not required on iOS
-  }
-
-  /// Request phone permission
-  static Future<bool> requestCallPermission(BuildContext context) async {
-    if (Platform.isAndroid) {
-      var status = await Permission.phone.request();
-      if (status.isGranted) {
-        return true;
-      } else if (status.isPermanentlyDenied) {
-        openAppSettings();
-        // openSettingsFun(context);
-      }
-    }
-    return false;
-  }
-
-  /// Check Photos and Videos permission
-  static Future<bool> checkPhotosPermission() async {
-    if (Platform.isAndroid) {
-      // Handle Android 13+ (READ_MEDIA_IMAGES/READ_MEDIA_VIDEO)
-      if (await Permission.photos.status.isGranted &&
-          await Permission.mediaLibrary.status.isGranted &&
-          (await Permission.videos.status.isGranted)) {
-        return true;
-      }
-    } else if (Platform.isIOS) {
-      var status = await Permission.photos.status;
-      if (status.isGranted || status.isLimited) {
-        return true;
-      }
-    }
-    return false;
-  }
-
-  /// Request Photos and Videos permission
-  static Future<bool> requestPhotosPermission(BuildContext context) async {
-    if (Platform.isAndroid) {
-      // Request necessary permissions individually
-      var statuses = await [
-        // Permission.manageExternalStorage,
-        Permission.mediaLibrary,
-
-          // Permission.storage,
-          // Permission.manageExternalStorage,
-          Permission.photos,
-          Permission.videos,
-
-      ].request();
-
-      // Check each permission status
-      if (
-          statuses[Permission.mediaLibrary]!.isDenied ||
-          statuses[Permission.photos]!.isDenied ||
-          statuses[Permission.videos]!.isDenied
-
-      ) {
-        // Some permissions are denied. Handle accordingly (e.g., show a message or open app settings)
-        if (
-            statuses[Permission.mediaLibrary]!.isPermanentlyDenied ||
-            statuses[Permission.photos]!.isPermanentlyDenied ||
-            statuses[Permission.videos]!.isPermanentlyDenied
-
-        ) {
-          openAppSettings();
-          // openSettingsFun(context);
-        }
+        // openAppSettings();
+        Navigator.of(context).pop();
         return false;
-      }
-
-      return true;
-
-
-    } else if (Platform.isIOS) {
-      // Request permissions for iOS
-      var status = await Permission.photos.request();
-
-      if (status.isGranted || status.isLimited) {
-        return true;
-      }
-
-      // Handle permanently denied permissions for iOS
-      if (status.isPermanentlyDenied) {
-        openAppSettings();
-        // openSettingsFun(context);
+        // await showPermissionDialog(
+        //   context: context,
+        //   title: "الوصول إلى الصور",
+        //   message:
+        //   "الوصول إلى مكتبة الصور ضروري لتتمكن من استخدام هذه الميزة. يمكنك تمكين الإذن من الإعدادات.",
+        // );
       }
     }
 
@@ -452,6 +267,9 @@ class PermissionHelper {
   }
 
 
+
 }
 
- */
+
+
+

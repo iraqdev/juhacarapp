@@ -19,6 +19,7 @@ import 'package:juhacar/model/juhacarModels/CoreMediaTable.dart';
 import 'package:juhacar/model/juhacarModels/CoreReactUserModel.dart';
 import 'package:juhacar/model/juhacarModels/SettingCategoriesModel.dart';
 import 'package:juhacar/model/juhacarModels/SettingDepartmentModel.dart';
+import 'package:juhacar/pages/SkipSpace/GotoForLogintoGeustUser.dart';
 import 'package:juhacar/pages/aaaMapPage/ProfileStoreOrUserDir/MainProfileStoreOrUser.dart';
 import 'package:juhacar/pages/aaaMapPage/ZStatistcs/PopupMenuGeneral.dart';
 import 'package:juhacar/pages/aaaMapPage/addpost/MediaOfCore/ADDADS_ImageViewer.dart';
@@ -706,11 +707,24 @@ class _Vertical_Viewer_Reels_GeneraState extends State<Vertical_Viewer_Reels_Gen
                         child: InkWell(
                           onTap: () {
 
-                            if(coreReactUserModel.id.toString().isEmpty){
-                              gCoreMainProvider.ActionLikeUnLikeReact( context,listCoreMainToReels[index].id.toString(),1,coreReactUserModel.id.toString(),myUsersApp_Provider.userApp.id.toString());
-                            }else{
-                              gCoreMainProvider.ActionLikeUnLikeReact( context,listCoreMainToReels[index].id.toString(),2,coreReactUserModel.id.toString(),myUsersApp_Provider.userApp.id.toString());
-                            }
+                    MyUsersApp_Provider userProviderTst = Provider.of<MyUsersApp_Provider>(context, listen: false);
+                    if(userProviderTst.userApp.id.toString().isEmpty){
+                    navigateGeustUserToLoginOrCreateAccount(context);
+                    }else {
+                      if (coreReactUserModel.id
+                          .toString()
+                          .isEmpty) {
+                        gCoreMainProvider.ActionLikeUnLikeReact(
+                            context, listCoreMainToReels[index].id.toString(),
+                            1, coreReactUserModel.id.toString(),
+                            myUsersApp_Provider.userApp.id.toString());
+                      } else {
+                        gCoreMainProvider.ActionLikeUnLikeReact(
+                            context, listCoreMainToReels[index].id.toString(),
+                            2, coreReactUserModel.id.toString(),
+                            myUsersApp_Provider.userApp.id.toString());
+                      }
+                    }
                           },
                           child:
                           gCoreMainProvider.isLoadingReact
@@ -766,9 +780,14 @@ class _Vertical_Viewer_Reels_GeneraState extends State<Vertical_Viewer_Reels_Gen
                             :
                         InkWell(
                           onTap: (){
+                    MyUsersApp_Provider userProviderTst = Provider.of<MyUsersApp_Provider>(context, listen: false);
+                    if(userProviderTst.userApp.id.toString().isEmpty){
+                    navigateGeustUserToLoginOrCreateAccount(context);
+                    }else{
+                      print(listCoreMainToReels[index].id.toString());
+                      ToWhereListOrRoomFromIneerOurOuter(listCoreMainToReels[index].id.toString());
+                    }
 
-                            print(listCoreMainToReels[index].id.toString());
-                            ToWhereListOrRoomFromIneerOurOuter(listCoreMainToReels[index].id.toString());
 
                           },
                           child: SizedBox(
@@ -805,7 +824,7 @@ class _Vertical_Viewer_Reels_GeneraState extends State<Vertical_Viewer_Reels_Gen
                         if (phoneNumber.isEmpty || phoneNumber == "null") {
                           // If there's no phone number, show a notification (for example, using a SnackBar)
                           ScaffoldMessenger.of(context).showSnackBar(
-                              SnackBar(content: Text('You don\'t have a number'))
+                              SnackBar(content: Text('الرييلز لا يحتوي رقم'))
                           );
                         } else {
                           // If phoneNumber exists, proceed to send the WhatsApp message

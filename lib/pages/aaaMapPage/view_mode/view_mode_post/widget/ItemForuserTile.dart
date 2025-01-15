@@ -7,6 +7,7 @@ import 'package:juhacar/FunServices/checkOwner.dart';
 import 'package:juhacar/SocketServices/socket.dart';
 import 'package:juhacar/constants/global_variables.dart';
 import 'package:juhacar/model/juhacarModels/CoreMainModel.dart';
+import 'package:juhacar/pages/SkipSpace/GotoForLogintoGeustUser.dart';
 import 'package:juhacar/pages/aaaMapPage/Add_Ask_juha/AskJuhaItemAI/ExpandableText.dart';
 import 'package:juhacar/pages/aaaMapPage/ZStatistcs/PopupMenuGeneral.dart';
 import 'package:juhacar/pages/aaaMapPage/ZStatistcs/StatisticsPage.dart';
@@ -708,8 +709,13 @@ class ItemForuserTile extends StatelessWidget {
             );
           }),
           _buildStatContainer(context,coreMainModel.Number_Conversations.toString(), ImageLinksConstant.messageIcon, ColorsConstant.appBlue, () {
+            MyUsersApp_Provider userProviderTst = Provider.of<MyUsersApp_Provider>(context, listen: false);
+            if(userProviderTst.userApp.id.toString().isEmpty){
+              navigateGeustUserToLoginOrCreateAccount(context);
+            }else {
+              ToWhereListOrRoomFromIneerOurOuter(coreMainModel.id.toString());
+            }
 
-            ToWhereListOrRoomFromIneerOurOuter(coreMainModel.id.toString());
           }),
           // _buildCloudContainer(context),
         ],

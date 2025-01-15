@@ -27,7 +27,7 @@ Future<String?> showImageSourceDialog(BuildContext context, {bool isArabic = tru
               TextButton.icon(
                 onPressed: ()async {
 
-        bool granted =await PermissionHelper.requestMediaPermissions();
+        bool granted =await PermissionHelper.requestMediaPermissions(context);
         granted?
         Navigator.of(context).pop('camera')
             :
@@ -48,7 +48,7 @@ Future<String?> showImageSourceDialog(BuildContext context, {bool isArabic = tru
 
                 onPressed: ()async {
 
-                  bool granted =await PermissionHelper.requestPhotosPermission();
+                  bool granted =await PermissionHelper.requestPhotosPermission(context);
                   granted?
                   Navigator.of(context).pop('gallery')
                       :

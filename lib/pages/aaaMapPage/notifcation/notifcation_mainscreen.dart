@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart' as intelM;
 import 'package:juhacar/constants/global_variables.dart';
 import 'package:juhacar/model/juhacarModels/NotificationModel.dart';
+import 'package:juhacar/pages/SkipSpace/GotoForLogintoGeustUser.dart';
 import 'package:juhacar/pages/aaaMapPage/Add_Ask_juha/AskJuhaItemAI/ExpandableText.dart';
 import 'package:juhacar/pages/aaaMapPage/message/toWhere.dart';
 import 'package:juhacar/provider/GSpecialLocalData_Provider.dart';
@@ -312,38 +313,51 @@ class _NotificationListViewState extends State<NotificationListView> {
   }
 
   void handleNotificationTap(NotificationModel notification,int index) async {
-    setState(() {
-      loading = true;
-      loadingIndex=index;
-    });
-
-    try {
-      switch (notification.ActionType) {
-        case 'like':
-          break;
-        case 'view':
-          break;
-        case 'message':
-          String CoreId = notification.idObject.toString();
-          await ToWhereListOrRoomFromIneerOurOuter(CoreId, notification.titleObject.toString());
-          widget.MgSpecialLocalDataProvider.updateLocalNotificationModelSetSeen(notification.id.toString());
-          break;
-        case 'ask':
-          String CoreId = notification.idObject.toString();
-          await ToWhereListOrRoomFromIneerOurOuter(CoreId);
-          widget.MgSpecialLocalDataProvider.updateLocalNotificationModelSetSeen(notification.id.toString());
-          break;
-        default:
-          widget.MgSpecialLocalDataProvider.updateLocalNotificationModelSetSeen(notification.id.toString());
-      }
-    } catch (e) {
-      // Handle any errors here
-    } finally {
+    MyUsersApp_Provider userProviderTst = Provider.of<MyUsersApp_Provider>(context, listen: false);
+    if(userProviderTst.userApp.id.toString().isEmpty){
+      navigateGeustUserToLoginOrCreateAccount(context);
+    }else {
       setState(() {
-        loading = false;
-        loadingIndex=-1;
+        loading = true;
+        loadingIndex = index;
       });
+
+      try {
+        switch (notification.ActionType) {
+          case 'like':
+            break;
+          case 'view':
+            break;
+          case 'message':
+            String CoreId = notification.idObject.toString();
+            await ToWhereListOrRoomFromIneerOurOuter(
+                CoreId, notification.titleObject.toString());
+            widget.MgSpecialLocalDataProvider
+                .updateLocalNotificationModelSetSeen(
+                notification.id.toString());
+            break;
+          case 'ask':
+            String CoreId = notification.idObject.toString();
+            await ToWhereListOrRoomFromIneerOurOuter(CoreId);
+            widget.MgSpecialLocalDataProvider
+                .updateLocalNotificationModelSetSeen(
+                notification.id.toString());
+            break;
+          default:
+            widget.MgSpecialLocalDataProvider
+                .updateLocalNotificationModelSetSeen(
+                notification.id.toString());
+        }
+      } catch (e) {
+        // Handle any errors here
+      } finally {
+        setState(() {
+          loading = false;
+          loadingIndex = -1;
+        });
+      }
     }
+
   }
   void DeleteOnceNotificationTap(NotificationModel notification,int index) async {
     GSpecialLocalDataProvider MgSpecialLocalDataProvider = Provider.of<GSpecialLocalDataProvider>(context, listen: false);//GSpecialLocalDataProvider MgSpecialLocalDataProvider;//deleteLocalNotificationModel

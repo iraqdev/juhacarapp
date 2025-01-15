@@ -657,7 +657,7 @@ class _ListSubAddEditPageState extends State<ListSubAddEditPage> {
         textExpr!.add(sdm);
       });
       //List<AValuePropertyForAllAppModel>? lAValuePropertyForAllAppModeltmp = await dataBaseProvider() .getAValuePropertyForAllAppModelServiceFutureList( myUsersApp_Provider.userApp.token.toString(), 0, 200, '', textExpr);
-      final mres = await dataBaseProvider().getAValuePropertyForAllAppModelServiceFutureListDynSerch('\"Index\" ASC ', 0, 200, '', textExpr, myUsersApp_Provider.userApp.token.toString());
+      final mres = await dataBaseProvider().getAValuePropertyForAllAppModelServiceFutureListDynSerch('\"Index\" ASC ', 0, 2000, '', textExpr, myUsersApp_Provider.userApp.token.toString());
       List<AValuePropertyForAllAppModel>? lAValuePropertyForAllAppModeltmp  = mres["lu"];
 
       //lAValuePropertyForAllAppModel = (await dataBaseProvider().getAValuePropertyForAllAppModelServiceFutureList(myUsersApp_Provider.userApp.token.toString()))!.cast<AValuePropertyForAllAppModel>();

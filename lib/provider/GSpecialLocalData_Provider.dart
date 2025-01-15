@@ -12,7 +12,6 @@ import 'package:juhacar/model/juhacarModels/AValuePropertyForAllAppModel.dart';
 import 'package:juhacar/model/juhacarModels/BannerItemModel.dart';
 import 'package:juhacar/model/juhacarModels/ConvMessageModel.dart';
 import 'package:juhacar/model/juhacarModels/ConversationsModel.dart';
-import 'package:juhacar/model/juhacarModels/MyVehicleModel.dart';
 import 'package:juhacar/model/juhacarModels/NotificationModel.dart';
 import 'package:juhacar/model/juhacarModels/SettingActivitiesModel.dart';
 import 'package:juhacar/model/juhacarModels/SettingCategoriesModel.dart';
@@ -50,17 +49,19 @@ class GSpecialLocalDataProvider extends ChangeNotifier {
    if(role=='store'){
      await getStoresModelFromIdUser(token,UserId);
    }
-   await checkTableFun();
-   await getLocalMessageModel();
+   if(role=='user' || role=='store') {
+     await checkTableFun();
+     await getLocalMessageModel();
 
-   await getNotificationModelFromServerById(token,UserId);
-   await GCoreMainProvider().getYoutReactOnCore( token, UserId);
+     await getNotificationModelFromServerById(token, UserId);
+     await GCoreMainProvider().getYoutReactOnCore(token, UserId);
 
-   await getLocalUpdateLogTable(token);
+     await getLocalUpdateLogTable(token);
 
-   await syncDataBasedOnUpdateStatus(token, UserId);
+     await syncDataBasedOnUpdateStatus(token);
 
      getDetailesForMainValue();
+   }
    print('end date');
     print(DateTime.now());
    // // if(_listLocalUpdatelogtable.firstWhere((test)=>test.table_name.toString()=='BannerItemModel').checkForUpdate==true)
@@ -91,7 +92,50 @@ class GSpecialLocalDataProvider extends ChangeNotifier {
 
 
   }
-  Future<void> syncDataBasedOnUpdateStatus(String token, String userId) async {
+
+  Future<void> getDataFutureForSkip( String token ) async {
+
+
+    await checkTableFun();
+    await getLocalMessageModel();
+
+
+    await getLocalUpdateLogTable(token);
+
+    await syncDataBasedOnUpdateStatus(token);//UserId
+
+    getDetailesForMainValue();
+    print('end date');
+    print(DateTime.now());
+    // // if(_listLocalUpdatelogtable.firstWhere((test)=>test.table_name.toString()=='BannerItemModel').checkForUpdate==true)
+    // await getDataAllBanner(token.toString(),0,20,[]);
+    // // if(_listLocalUpdatelogtable.firstWhere((test)=>test.table_name.toString()=='ATitlePropertyForAllAppModel').checkForUpdate==true)
+    // await getDataListAPropert(token,UserId);
+    // // if(_listLocalUpdatelogtable.firstWhere((test)=>test.table_name.toString()=='AValuePropertyForAllAppModel').checkForUpdate==true)
+    // await getDataListAValue(token);
+    // // if(_listLocalUpdatelogtable.firstWhere((test)=>test.table_name.toString()=='SubLinkModel').checkForUpdate==true)
+    // await getDataListSubLink(token);
+    // // if(_listLocalUpdatelogtable.firstWhere((test)=>test.table_name.toString()=='ATypePropertyModel').checkForUpdate==true)
+    // await getATypePropertyModel(token);
+    // // if(_listLocalUpdatelogtable.firstWhere((test)=>test.table_name.toString()=='MyVehicleModel').checkForUpdate==true)
+    // // await getDataListMyVehicleModel(token,UserId);
+    // // if(_listLocalUpdatelogtable.firstWhere((test)=>test.table_name.toString()=='SettingDepartmentModel').checkForUpdate==true)
+    // await getDataListDepartment(token,UserId);
+    // // if(_listLocalUpdatelogtable.firstWhere((test)=>test.table_name.toString()=='SettingActivitiesModel').checkForUpdate==true)
+    // await getDataListActivities(token,UserId);
+    // // if(_listLocalUpdatelogtable.firstWhere((test)=>test.table_name.toString()=='SettingOperationModel').checkForUpdate==true)
+    // await getDataListOperations(token,UserId);
+    // //getDataListSchema//getDataListCategories
+    // // if(_listLocalUpdatelogtable.firstWhere((test)=>test.table_name.toString()=='SettingCategoriesModel').checkForUpdate==true)
+    // await getDataListCategories(token,UserId);
+    // // if(_listLocalUpdatelogtable.firstWhere((test)=>test.table_name.toString()=='SettingSchemaModel').checkForUpdate==true)
+    // await getDataListSchema(token,UserId);
+    // // if(_listLocalUpdatelogtable.firstWhere((test)=>test.table_name.toString()=='BannerItemModel').checkForUpdate==true)
+    // await getDetailesForMainValue();
+
+
+  }
+  Future<void> syncDataBasedOnUpdateStatus(String token) async {
     // Iterate through the list of tables and perform actions based on `checkForUpdate` status
     for (var action in _listLocalUpdatelogtable) {
       // if (action.checkForUpdate == true) {
@@ -101,7 +145,7 @@ class GSpecialLocalDataProvider extends ChangeNotifier {
           //   break;
           case 'ATitlePropertyForAllAppModel':
             if (action.checkForUpdate == true) {
-              await getDataListAPropert(token, userId, action.checkForUpdate);
+              await getDataListAPropert(token,  action.checkForUpdate);
               // Encode the list to JSON
 
               print('init var 11');
@@ -225,7 +269,7 @@ class GSpecialLocalDataProvider extends ChangeNotifier {
           case 'SettingDepartmentModel':
             {
               if(action.checkForUpdate == true){
-                await getDataListDepartment(token, userId,action.checkForUpdate);
+                await getDataListDepartment(token,  action.checkForUpdate);
 
                 print('init var 11');
                 List<dynamic> ld =[];
@@ -254,7 +298,7 @@ class GSpecialLocalDataProvider extends ChangeNotifier {
           case 'SettingActivitiesModel':
             {
               if(action.checkForUpdate == true){
-                await getDataListActivities(token, userId,action.checkForUpdate);
+                await getDataListActivities(token,  action.checkForUpdate);
 
                 print('init var 11');
                 List<dynamic> ld =[];
@@ -284,7 +328,7 @@ class GSpecialLocalDataProvider extends ChangeNotifier {
           case 'SettingOperationModel':
             {
               if(action.checkForUpdate == true){
-                await getDataListOperations(token, userId,action.checkForUpdate);
+                await getDataListOperations(token,  action.checkForUpdate);
 
                 print('init var 11');
                 List<dynamic> ld =[];
@@ -315,7 +359,7 @@ class GSpecialLocalDataProvider extends ChangeNotifier {
 
             {
               if(action.checkForUpdate == true){
-                await getDataListCategories(token, userId,action.checkForUpdate);
+                await getDataListCategories(token,  action.checkForUpdate);
                 print('init var 11');
                 List<dynamic> ld =[];
                 listSettingCategoriesModel.forEach((itemVar1){
@@ -345,7 +389,7 @@ class GSpecialLocalDataProvider extends ChangeNotifier {
 
             {
               if(action.checkForUpdate == true){
-                await getDataListSchema(token, userId,action.checkForUpdate);
+                await getDataListSchema(token, action.checkForUpdate);
                 action.table_content = {'listContent':listSettingSchemaModel};
 
                 print('init var 11');
@@ -752,7 +796,7 @@ class GSpecialLocalDataProvider extends ChangeNotifier {
   List<ATitlePropertyForAllAppModel> lATitlePropertyForAllAppModel = [];
   List<ATitlePropertyForAllAppModel> get LATitlePropertyForAllAppModel => this.lATitlePropertyForAllAppModel;
 
-  Future<void> getDataListAPropert(String token, String UserId,bool mostUpdate)async {
+  Future<void> getDataListAPropert(String token,  bool mostUpdate)async {
 
 
     try {
@@ -1039,7 +1083,7 @@ class GSpecialLocalDataProvider extends ChangeNotifier {
 
   List<SettingDepartmentModel> listSettingDepartmentModel =[] ;
   List<SettingDepartmentModel> get ListSettingDepartmentModel =>this.listSettingDepartmentModel  ;
-  Future<void> getDataListDepartment(String token, String UserId,bool mostUpdate)async {
+  Future<void> getDataListDepartment(String token,  bool mostUpdate)async {
     //print(' getDataListDepartment()');
 
     try {
@@ -1076,7 +1120,7 @@ class GSpecialLocalDataProvider extends ChangeNotifier {
 
   List<SettingActivitiesModel> listSettingActivitiesModel =[] ;
   List<SettingActivitiesModel> get ListSettingActivitiesModel => this.listSettingActivitiesModel;
-  Future<void> getDataListActivities(String token, String UserId,bool mostUpdate)async {
+  Future<void> getDataListActivities(String token,  bool mostUpdate)async {
     //print(' getDataListActivities()');
 
     try {
@@ -1118,7 +1162,7 @@ class GSpecialLocalDataProvider extends ChangeNotifier {
 
   List<SettingOperationModel> listSettingOperationModel =[] ;
   List<SettingOperationModel> get ListSettingOperationModel => this.listSettingOperationModel;
-  Future<void> getDataListOperations(String token, String UserId,bool mostUpdate)async {
+  Future<void> getDataListOperations(String token,  bool mostUpdate)async {
     //print(' getDataListActivities()');
 
     try {
@@ -1162,7 +1206,7 @@ class GSpecialLocalDataProvider extends ChangeNotifier {
 
   List<SettingCategoriesModel> listSettingCategoriesModel =[] ;
   List<SettingCategoriesModel> get ListSettingCategoriesModel => this.listSettingCategoriesModel;
-  Future<void> getDataListCategories(String token, String UserId,bool mostUpdate)async {
+  Future<void> getDataListCategories(String token,  bool mostUpdate)async {
     //print(' getDataListActivities()');
 
     try {
@@ -1208,7 +1252,7 @@ class GSpecialLocalDataProvider extends ChangeNotifier {
 
   List<SettingSchemaModel> listSettingSchemaModel =[] ;
   List<SettingSchemaModel> get ListSettingSchemaModel => this.listSettingSchemaModel;
-  Future<void> getDataListSchema(String token, String UserI,bool mostUpdate)async {
+  Future<void> getDataListSchema(String token,bool mostUpdate)async {
     //print(' getDataListActivities()');
 
     try {

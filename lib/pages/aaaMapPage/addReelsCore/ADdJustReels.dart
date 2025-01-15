@@ -721,7 +721,7 @@ default:strRet='غير محدد';
                   InkWell(onTap:()async{
 
 
-                    bool granted =await PermissionHelper.requestPhotosPermission();
+                    bool granted =await PermissionHelper.requestPhotosPermission(context);
                     if(granted){
                       int lenghtImg = coreMainModelFromData.ListMedia!.where((element) => element.ViewerType=='Image').toList().length;
                       if(lenghtImg==0)  MypickImage(context,'Image','Image');
@@ -735,7 +735,7 @@ default:strRet='غير محدد';
 
 
                   InkWell(onTap:() async {
-                    bool granted =await PermissionHelper.requestPhotosPermission();
+                    bool granted =await PermissionHelper.requestPhotosPermission(context);
                      if(granted){
                        if(coreMainModelFromData.ListMedia!.where((element) => element.ViewerType=='Reels').toList().length==0)
                          MypickImage(context,'Video','Reels');

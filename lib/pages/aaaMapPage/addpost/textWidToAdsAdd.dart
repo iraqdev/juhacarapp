@@ -55,11 +55,11 @@ class _TextFieldContainerGPTState extends State<TextFieldContainerGPT> {
                   ),
                   if (widget.itsNotVaild != null && widget.itsNotVaild == true)
                     TextSpan(
-                      text: '*',
+                      text: '* املئ الحقل',
                       style: const TextStyle(
                         fontSize: 14,
                         color: Colors.red,
-                        fontWeight: FontWeight.normal,
+                        fontWeight: FontWeight.bold,
                       ),
                     ),
                 ],

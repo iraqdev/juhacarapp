@@ -91,13 +91,14 @@ import 'package:juhacar/FunServices/convertStringToHixInt.dart';
                    return ListTile(
                      leading:
                      //haveImage==true?
+                     LocListAnyListModel[index].ImageInfo != null ?
                      Container(
                          alignment: Alignment.center,
                          height: 64,
                          width: 64,
                          child:
 
-                         LocListAnyListModel[index].ImageInfo != null ?
+
 
                          Image.network(
                            '$imageload${LocListAnyListModel[index].ImageInfo!['filename'].toString()}',
@@ -131,11 +132,12 @@ import 'package:juhacar/FunServices/convertStringToHixInt.dart';
 
 
                          )
-                             :
-                         Image.asset("assets/juhacarimg/car.png",width: 32,height: 32,color: Colors.black,)
+                         //     :
+                         // Image.asset("assets/juhacarimg/car.png",width: 32,height: 32,color: Colors.black,)
 
 
-                     )
+                     ):
+                         null
 
 
                      ,

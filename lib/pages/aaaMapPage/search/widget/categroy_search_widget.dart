@@ -136,7 +136,7 @@ class MyDepartmentContainer extends StatelessWidget {
       child:  Container(
         margin: const EdgeInsets.symmetric(horizontal: 16,vertical: 5),
         decoration: BoxDecoration(
-          color: ColorsConstant.whiteWithGray,
+          color: Colors.white,
           borderRadius: BorderRadius.circular(10),
         ),
         height: 35,

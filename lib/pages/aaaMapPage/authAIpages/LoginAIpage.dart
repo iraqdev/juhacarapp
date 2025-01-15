@@ -3,6 +3,8 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:intl_phone_number_field/intl_phone_number_field.dart';
 import 'package:juhacar/FunServices/ConvertHindiFarsiToArabic.dart';
 import 'package:juhacar/MyToFromServer/auth_service.dart';
+import 'package:juhacar/pages/SkipSpace/SkipHomeDir/SkipHomeScreenPage.dart';
+import 'package:juhacar/pages/SkipSpace/SkipSplashintro.dart';
 import 'package:juhacar/ramiwork/app_constants/image_links_constant.dart';
 
 import 'OptAIWithBlackCard.dart';
@@ -45,7 +47,8 @@ class _LoginAIPageState extends State<LoginAIPage> {
           mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            SvgPicture.asset(ImageLinksConstant.logoforlogin,height: 150,),
+
+            SvgPicture.asset(ImageLinksConstant.logoforlogin,height: 75,),
             SizedBox(height: 24),
             Text(
               'للوصول إلى حسابك، يرجى إدخال رقم هاتفك وسنرسل لك رمز تأكيد سريع.',
@@ -57,7 +60,7 @@ class _LoginAIPageState extends State<LoginAIPage> {
             ),
             SizedBox(height: 32),
             Text(
-              'يرجى إدخال رقم الواتس اب الخاص بك',
+              'يرجى إدخال رقم جوالك',
               textAlign: TextAlign.start,
               style: TextStyle(
                 fontSize: 14,
@@ -110,6 +113,42 @@ class _LoginAIPageState extends State<LoginAIPage> {
                 ),
               ),
             ),
+            SizedBox(height: 16),
+            // ElevatedButton(
+            //   onPressed: () =>gotoSkip() ,
+            //
+            //   style: ElevatedButton.styleFrom(
+            //     minimumSize: Size(double.infinity, 48),
+            //     backgroundColor: Colors.green,
+            //   ),
+            //   child:
+            //   beginReg==true?
+            //   CircularProgressIndicator()
+            //       :
+            //   Text(
+            //     'Skip',
+            //     style: TextStyle(
+            //       fontSize: 18,
+            //       color: Colors.white,
+            //     ),
+            //   ),
+            // ),
+            GestureDetector(
+              onTap:  () =>gotoSkip() ,
+              child: Container(
+                child:
+                beginReg==true?
+                SizedBox.shrink()
+                    :
+                Text(
+                  'تخطي',
+                  style: TextStyle(
+                    fontSize: 18,
+                    color: Colors.blue,
+                  ),
+                ),
+              ),
+            )
           ],
         ),
       ),
@@ -188,6 +227,16 @@ class _LoginAIPageState extends State<LoginAIPage> {
       );
 
     }
+  }
+
+  gotoSkip(){
+
+    Navigator.of(context).pushReplacement(
+      MaterialPageRoute(builder: (context) => SkipSplashIntro()),
+    );
+    // Navigator.of(context).pushNamedAndRemoveUntil('/SkipHomeScreenPage', (route) => false);
+    //SkipHomeScreenPage
+    //Navigator.of(context).pushNamedAndRemoveUntil('/login', (route) => false);
   }
 
 }

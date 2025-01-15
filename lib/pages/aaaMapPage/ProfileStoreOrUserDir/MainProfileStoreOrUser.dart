@@ -1419,7 +1419,7 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
                             _buildProfileButton('تعديل المعلومات', ()async {
                                     if (RoleOfYou == 'store') {
 
-                                      bool granted =await PermissionHelper.requestLocationPermission();
+                                      bool granted =await PermissionHelper.requestLocationPermission(context);
                                       if(granted){
                                         StoresModel storeModel =
                                         StoresModel.fromMap(gSpecialLocalDataProvider.storesModel.toJsonID());
@@ -1562,7 +1562,7 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
                             GSpecialLocalDataProvider gSpecialLocalDataProvider = Provider.of<GSpecialLocalDataProvider>(context, listen: false);
                             if (myUsersApp_Provider.userApp.role == 'user') {
 
-                              bool granted =await PermissionHelper.requestLocationPermission();
+                              bool granted =await PermissionHelper.requestLocationPermission(context);
                               if(granted){
                                 StoresModel storeModel = StoresModel.fromMap(StoresModel.staticToJsonID());
                                 storeModel.UserId = myUsersApp_Provider.userApp.id;

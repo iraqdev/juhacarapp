@@ -15,7 +15,7 @@ import 'package:package_info_plus/package_info_plus.dart';
 import 'package:provider/provider.dart';
 import 'dart:async';
 import 'dart:math' as Mathc;
-import 'strertEffectPage.dart';
+// import 'strertEffectPage.dart';
 
 class SplashIntro extends StatefulWidget {
   const SplashIntro({Key? key}) : super(key: key);

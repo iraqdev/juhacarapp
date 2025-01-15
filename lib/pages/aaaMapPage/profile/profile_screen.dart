@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'dart:ui';
 import 'package:gradient_borders/box_borders/gradient_box_border.dart';
+import 'package:in_app_review/in_app_review.dart';
 import 'package:package_info_plus/package_info_plus.dart' ;
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
@@ -29,7 +30,7 @@ import 'EditProfile/EditProfileScreen.dart';
 import 'EditProfile/SendEmailPak/sendemailwid.dart';
 import 'MediaAndCameraAccessWidget.dart';
 import 'MyCarDir/MyCarMainPage.dart';
-
+enum Availability { loading, available, unavailable }
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({Key? key}) : super(key: key);
@@ -55,7 +56,23 @@ class _ProfileScreenState extends State<ProfileScreen> {
     generalProvider = Provider.of<GeneralProvider_provider>(context, listen: false);
     gSpecialLocalDataProvider = Provider.of<GSpecialLocalDataProvider>(context, listen: false);
     _initPackageInfo();
+    (<T>(T? o) => o!)(WidgetsBinding.instance).addPostFrameCallback((_) async {
+      try {
+        final isAvailable = await _inAppReview.isAvailable();
 
+        setState(() {
+          // This plugin cannot be tested on Android by installing your app
+          // locally. See https://github.com/britannio/in_app_review#testing for
+          // more information.
+          _availability = isAvailable && !Platform.isAndroid
+              ? Availability.available
+              : Availability.unavailable;
+        });
+      } catch (_) {
+        setState(() => _availability = Availability.unavailable);
+      }
+    });
+    // _openStoreListing();
   }
 
   String version = '';
@@ -71,6 +88,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
 
 
+  final InAppReview _inAppReview = InAppReview.instance;
+  Availability _availability = Availability.loading;
+
+  Future<void> _requestReview() => _inAppReview.requestReview();
+
+  Future<void> _openStoreListing() => _inAppReview.openStoreListing(
+    appStoreId: '6504708955',
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -200,8 +225,23 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   onPress: (){
                     Navigator.of(context).push(MaterialPageRoute(builder: (context)=>  EmailSender()));
                   },),
+                ProfileButton(title: 'قيم التطبيق',color: Colors.blueGrey,icon: ImageLinksConstant.likeIcon,
+                  onPress: () async {
+                    // Navigator.pop(context); // Close the drawer
+                    if (await _inAppReview.isAvailable()) {
+                      // _inAppReview.requestReview();
+                      _requestReview() ;
+                    } else {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          content: Text("In-app review not available"),
+                        ),
+                      );
+                    }
+                  },),
+
                 ExitButton(title: "تسجيل خروج",color: Colors.white54, onPress:  (){
-                  ShowDialogSignout();
+                  ShowDialogSignout(context);
 
 
                 },),
@@ -229,7 +269,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
   String valueTextConf='';
   MDbBasicInfoFun basicInfoFun = new MDbBasicInfoFun();
 
-  ShowDialogSignout() {
+  ShowDialogSignout(BuildContext context) {
     showDialog(
       context: context,
       barrierDismissible: false,
@@ -321,13 +361,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               final SocketService socketService = Provider.of<SocketService>(context, listen: false);
                               if(socketService.serverStatus == ServerStatus.Online){
                                 socketService.disconnect();
-                                Future.delayed(Duration(milliseconds: 300),(){
+
                                   authService.logOut(context);
-                                });
+
                               }else{
                                 authService.logOut(context);
                               }
-                              Navigator.pop(context);
+                              // Navigator.pop(context);
                             },
                             child: Padding(
                               padding: const EdgeInsets.symmetric(horizontal: 4.0),

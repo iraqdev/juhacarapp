@@ -12,7 +12,7 @@ Future displayBottemSheetFromANyWhere(BuildContext context,String titleBottem,Wi
         height: MediaQuery.of(context).size.height-200,
         padding: EdgeInsets.all(2),
         decoration: BoxDecoration(
-          color: secondaryColor,
+          color: Colors.white,
           borderRadius: const BorderRadius.all(Radius.circular(10)),
         ),
         child: Center(

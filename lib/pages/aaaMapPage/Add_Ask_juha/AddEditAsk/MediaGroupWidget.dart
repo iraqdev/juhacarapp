@@ -49,7 +49,7 @@ class MediaGroupWidget extends StatelessWidget {
                                 if (coreMainModelFromData.ListMedia!.where((element) => element.ViewerType == 'Image').toList().length < 5) {
                                   String? source = await showImageSourceDialog(context);
                                   if (source != null) {
-                                    bool granted =source == 'gallery'? await PermissionHelper.requestPhotosPermission(): await PermissionHelper.requestMediaPermissions();
+                                    bool granted =source == 'gallery'? await PermissionHelper.requestPhotosPermission(context): await PermissionHelper.requestMediaPermissions(context);
                                     if(granted){
                                       // Call MypickImage with the user's source choice
                                       await MypickImage(context, 'Image', 'Image', source);
@@ -61,30 +61,30 @@ class MediaGroupWidget extends StatelessWidget {
                                 Navigator.pop(context);
                   },
                 ),
-                ListTile(
-                  leading: Container(width: 32,height: 28, child: SvgPicture.asset(ImageLinksConstant.videoRecIcon,fit: BoxFit.cover,color: Colors.black,)),
-                  title: Text('اضافة فديو'),
-                  onTap: () async {
-                              if (coreMainModelFromData.ListMedia!.where((element) => element.ViewerType == 'Video').toList().isEmpty) {
-                                String? source = await showImageSourceDialog(context);
-                                if (source != null) {
-                                  bool granted =source == 'gallery'? await PermissionHelper.requestPhotosPermission(): await PermissionHelper.requestMediaPermissions();
-                                  if(granted){
-                                    await MypickImage(context, 'Video', 'Video', source);
-                                  }else{
-                                    Navigator.of(context).push(MaterialPageRoute(builder: (context)=>  PermissionAndroidPage()));
-                                  }
-                                }
-
-
-                              }
-                    Navigator.pop(context);
-                    // String? source = await showImageSourceDialog(context);
-                    // if (source != null) {
-                    //   await MypickImage(context, 'Video', 'Video', source);
-                    // }
-                  },
-                ),
+                // ListTile(
+                //   leading: Container(width: 32,height: 28, child: SvgPicture.asset(ImageLinksConstant.videoRecIcon,fit: BoxFit.cover,color: Colors.black,)),
+                //   title: Text('اضافة فديو'),
+                //   onTap: () async {
+                //               if (coreMainModelFromData.ListMedia!.where((element) => element.ViewerType == 'Video').toList().isEmpty) {
+                //                 String? source = await showImageSourceDialog(context);
+                //                 if (source != null) {
+                //                   bool granted =source == 'gallery'? await PermissionHelper.requestPhotosPermission(context): await PermissionHelper.requestMediaPermissions(context);
+                //                   if(granted){
+                //                     await MypickImage(context, 'Video', 'Video', source);
+                //                   }else{
+                //                     Navigator.of(context).push(MaterialPageRoute(builder: (context)=>  PermissionAndroidPage()));
+                //                   }
+                //                 }
+                //
+                //
+                //               }
+                //     Navigator.pop(context);
+                //     // String? source = await showImageSourceDialog(context);
+                //     // if (source != null) {
+                //     //   await MypickImage(context, 'Video', 'Video', source);
+                //     // }
+                //   },
+                // ),
                 SizedBox(height: 40,),
               ],
             ),
@@ -128,8 +128,21 @@ class MediaGroupWidget extends StatelessWidget {
         else
         // Empty media container with tap action to open bottom sheet
           GestureDetector(
-            onTap: ()=>
-        _showAddMediaOptions(context)
+            onTap: () async {
+              if (coreMainModelFromData.ListMedia!.where((element) => element.ViewerType == 'Image').toList().length < 5) {
+                String? source = await showImageSourceDialog(context);
+                if (source != null) {
+                  bool granted =source == 'gallery'? await PermissionHelper.requestPhotosPermission(context): await PermissionHelper.requestMediaPermissions(context);
+              if(granted){
+              // Call MypickImage with the user's source choice
+              await MypickImage(context, 'Image', 'Image', source);
+              }else{
+              Navigator.of(context).push(MaterialPageRoute(builder: (context)=>  PermissionAndroidPage()));
+              }
+            }
+            }
+            }
+        // _showAddMediaOptions(context)
 
              ,
             child: Container(

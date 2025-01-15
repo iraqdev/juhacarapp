@@ -242,12 +242,12 @@ if(lATitlePropertyForAllAppModeltmp!=null){
                 DataColumn(
                   label: Expanded(child:Text("Title property",textAlign: TextAlign.center,)),
                 ),
-                DataColumn(
-                  label: Expanded(child:Text("Property Logo",textAlign: TextAlign.center,)),
-                ),
-                DataColumn(
-                  label: Expanded(child:Text("Type Inpute",textAlign: TextAlign.center,)),
-                ),
+                // DataColumn(
+                //   label: Expanded(child:Text("Property Logo",textAlign: TextAlign.center,)),
+                // ),
+                // DataColumn(
+                //   label: Expanded(child:Text("Type Inpute",textAlign: TextAlign.center,)),
+                // ),
 
 
                 DataColumn(
@@ -259,6 +259,7 @@ if(lATitlePropertyForAllAppModeltmp!=null){
                 DataColumn(
                   label: Expanded(child: Text("Add list",textAlign: TextAlign.center)),
                 ),
+
               ],
               rows: List.generate(
                 lATitlePropertyForAllAppModel.length,
@@ -368,71 +369,66 @@ if(lATitlePropertyForAllAppModeltmp!=null){
         DataCell(
             Text("${aTitlePropertyForAllAppModel.ATitleProperty.toString()}\n${aTitlePropertyForAllAppModel.ATitlePropertyDeclareName.toString()}",
                 overflow: TextOverflow.ellipsis, maxLines: 2, softWrap: false)),
-        DataCell(
-          CircleAvatar(
-            backgroundColor: Colors.white,
-            radius: 40,
-            child:
-
-
-            CircleAvatar(
-              backgroundColor: Colors.grey,
-              radius: 39,
-
-
-              backgroundImage:
-
-              aTitlePropertyForAllAppModel.ATitlePropertyLogo!=null ?
-              Image.network(
-                '$imageload${aTitlePropertyForAllAppModel.ATitlePropertyLogo!['filename'].toString()}',
-                loadingBuilder: (BuildContext context, Widget child,
-                    ImageChunkEvent? loadingProgress) {
-                  if (loadingProgress == null) {
-                    return child;
-                  }
-                  return Center(
-                    child: CircularProgressIndicator(
-                      value: loadingProgress.expectedTotalBytes != null
-                          ? loadingProgress.cumulativeBytesLoaded /
-                          loadingProgress.expectedTotalBytes!
-                          : null,
-                    ),
-                  );
-                },
-                fit: BoxFit.fitHeight,
-                errorBuilder: (context, exception, stackTrack) => Icon(
-                  Icons.error,
-                  size: 32,
-                ),
-                height: 114,
-                width: 114,
-                // loadingBuilder: (context, exception, stackTrack) => CircularProgressIndicator(),
-                headers: {
-                  'Content-Type': 'application/json; charset=UTF-8',
-                  'x-auth-token': myUsersApp_Provider.userApp.token.toString(),
-                },
-
-
-
-              ).image
-                  :
-              Image.asset("assets/icons/gallery.png").image,
-            )
-
-            ,
-          )
-
-          ,
-        ),
-
-
-        DataCell(
-            Text("${aTitlePropertyForAllAppModel.ATitlePropertyTypeValue.toString()}\n${aTitlePropertyForAllAppModel.ATitlePropertyTypeInput.toString()}\n${aTitlePropertyForAllAppModel.ATitlePropertyTypeFillter.toString()}",
-                overflow: TextOverflow.ellipsis, maxLines: 3, softWrap: false)),
-
-
-
-
+        // DataCell(
+        //   CircleAvatar(
+        //     backgroundColor: Colors.white,
+        //     radius: 40,
+        //     child:
+        //
+        //
+        //     CircleAvatar(
+        //       backgroundColor: Colors.grey,
+        //       radius: 39,
+        //
+        //
+        //       backgroundImage:
+        //
+        //       aTitlePropertyForAllAppModel.ATitlePropertyLogo!=null ?
+        //       Image.network(
+        //         '$imageload${aTitlePropertyForAllAppModel.ATitlePropertyLogo!['filename'].toString()}',
+        //         loadingBuilder: (BuildContext context, Widget child,
+        //             ImageChunkEvent? loadingProgress) {
+        //           if (loadingProgress == null) {
+        //             return child;
+        //           }
+        //           return Center(
+        //             child: CircularProgressIndicator(
+        //               value: loadingProgress.expectedTotalBytes != null
+        //                   ? loadingProgress.cumulativeBytesLoaded /
+        //                   loadingProgress.expectedTotalBytes!
+        //                   : null,
+        //             ),
+        //           );
+        //         },
+        //         fit: BoxFit.fitHeight,
+        //         errorBuilder: (context, exception, stackTrack) => Icon(
+        //           Icons.error,
+        //           size: 32,
+        //         ),
+        //         height: 114,
+        //         width: 114,
+        //         // loadingBuilder: (context, exception, stackTrack) => CircularProgressIndicator(),
+        //         headers: {
+        //           'Content-Type': 'application/json; charset=UTF-8',
+        //           'x-auth-token': myUsersApp_Provider.userApp.token.toString(),
+        //         },
+        //
+        //
+        //
+        //       ).image
+        //           :
+        //       Image.asset("assets/icons/gallery.png").image,
+        //     )
+        //
+        //     ,
+        //   )
+        //
+        //   ,
+        // ),
+        // DataCell(
+        //     Text("${aTitlePropertyForAllAppModel.ATitlePropertyTypeValue.toString()}\n${aTitlePropertyForAllAppModel.ATitlePropertyTypeInput.toString()}\n${aTitlePropertyForAllAppModel.ATitlePropertyTypeFillter.toString()}",
+        //         overflow: TextOverflow.ellipsis, maxLines: 3, softWrap: false)),
+        //
         DataCell(Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
