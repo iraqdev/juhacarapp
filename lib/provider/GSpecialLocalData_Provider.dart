@@ -163,7 +163,7 @@ class GSpecialLocalDataProvider extends ChangeNotifier {
               final tmpv = _listLocalUpdatelogtable.firstWhere((test)=>test.table_name.toString()=='ATitlePropertyForAllAppModel').table_content!['listContent'];
               final var1 = jsonDecode(tmpv)['l1'];
               print('var 11');
-              print(var1[0]);
+              // print(var1[0]);
               print('----');
               print(tmpv);
               lATitlePropertyForAllAppModel=[];
@@ -193,7 +193,7 @@ class GSpecialLocalDataProvider extends ChangeNotifier {
 
                 final tmpv = _listLocalUpdatelogtable.firstWhere((test)=>test.table_name.toString()=='AValuePropertyForAllAppModel').table_content!['listContent'];
                 final var1 = jsonDecode(tmpv)['l1'];
-                print(var1[0]);
+                // print(var1[0]);
                 lAValuePropertyForAllAppModel=[];
                 var1.forEach((item){
                   AValuePropertyForAllAppModel itemConv = new AValuePropertyForAllAppModel.fromMap(item as Map<String, dynamic>);
@@ -223,7 +223,7 @@ class GSpecialLocalDataProvider extends ChangeNotifier {
                 final tmpv= _listLocalUpdatelogtable.firstWhere((test)=>test.table_name.toString()=='SubLinkModel').table_content!['listContent'];
                 final var1 = jsonDecode(tmpv)['l1'];
                 print('var 12');
-                print(var1[0]);
+                // print(var1[0]);
 
                  lSubLinkModel=[];
                 var1.forEach((item){
@@ -255,7 +255,7 @@ class GSpecialLocalDataProvider extends ChangeNotifier {
 
                 final var1 = jsonDecode(tmpv)['l1'];
                 print('var 13');
-                print(var1[0]);
+                // print(var1[0]);
                 lATypePropertyModel =[];
                 var1.forEach((item){
                   ATypePropertyModel itemConv = new ATypePropertyModel.fromMap(item as Map<String, dynamic>);
@@ -284,7 +284,7 @@ class GSpecialLocalDataProvider extends ChangeNotifier {
                 final tmpv= _listLocalUpdatelogtable.firstWhere((test)=>test.table_name.toString()=='SettingDepartmentModel').table_content!['listContent'];
                 final var1 = jsonDecode(tmpv)['l1'];
                 print('var 14');
-                print(var1[0]);
+                // print(var1[0]);
                 listSettingDepartmentModel =[];
                 var1.forEach((item){
                   SettingDepartmentModel itemConv = new SettingDepartmentModel.fromMap(item as Map<String, dynamic>);
@@ -314,7 +314,7 @@ class GSpecialLocalDataProvider extends ChangeNotifier {
                 final var1 = jsonDecode(tmpv)['l1'];
 
                 print('var 15');
-                print(var1[0]);
+                // print(var1[0]);
                 listSettingActivitiesModel  =[];
                 var1.forEach((item){
                   SettingActivitiesModel itemConv = new SettingActivitiesModel.fromMap(item as Map<String, dynamic>);
@@ -344,7 +344,7 @@ class GSpecialLocalDataProvider extends ChangeNotifier {
                 final var1 = jsonDecode(tmpv)['l1'];
 
                 print('var 16');
-                print(var1[0]);
+                // print(var1[0]);
                 listSettingOperationModel =[];
                 var1.forEach((item){
                   SettingOperationModel itemConv = new SettingOperationModel.fromMap(item as Map<String, dynamic>);
@@ -374,7 +374,7 @@ class GSpecialLocalDataProvider extends ChangeNotifier {
                 final var1 = jsonDecode(tmpv)['l1'];
 
                 print('var 17');
-                print(var1[0]);
+                // print(var1[0]);
                 listSettingCategoriesModel  =[];
                 var1.forEach((item){
                   SettingCategoriesModel itemConv = new SettingCategoriesModel.fromMap(item as Map<String, dynamic>);
@@ -406,7 +406,7 @@ class GSpecialLocalDataProvider extends ChangeNotifier {
                 final var1 = jsonDecode(tmpv)['l1'];
 
                 print('var 18');
-                print(var1[0]);
+                // print(var1[0]);
                 listSettingSchemaModel =[];
                 var1.forEach((item){
                   SettingSchemaModel itemConv = new SettingSchemaModel.fromMap(item as Map<String, dynamic>);
