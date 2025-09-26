@@ -5,15 +5,14 @@ import 'package:juhacar/hayderWid/TimerAgoWid.dart';
 import 'package:juhacar/model/userapp.dart';
 import 'package:juhacar/pages/SkipSpace/GotoForLogintoGeustUser.dart';
 import 'package:juhacar/pages/aaaMapPage/Add_Ask_juha/AskJuhaItemAI/ExpandableText.dart';
-import 'package:juhacar/pages/aaaMapPage/message/ItemWithListConversations/ItemUserInListRooms.dart';
 import 'package:juhacar/pages/aaaMapPage/message/toWhere.dart';
 import 'package:juhacar/provider/MyUsersApp_Provider.dart';
 import 'package:juhacar/ramiwork/app_constants/image_links_constant.dart';
 import 'package:provider/provider.dart';
-import 'package:juhacar/provider/JuhaDataProvider.dart';
 import 'package:juhacar/model/juhacarModels/ConversationsModel.dart';
 import 'package:juhacar/provider/GConversationsProvider.dart';
 import 'package:intl/intl.dart' as intelM;
+
 class MainConversationCenter extends StatefulWidget {
   const MainConversationCenter({super.key});
 
@@ -22,12 +21,11 @@ class MainConversationCenter extends StatefulWidget {
 }
 
 class _MainConversationCenterState extends State<MainConversationCenter> {
-  
   String MyUserId = ""; // Replace with the actual user ID
-late MyUsersApp_Provider myUsersApp_Provider;
-String token='';
+  late MyUsersApp_Provider myUsersApp_Provider;
+  String token = '';
   bool loading = false;
-  int  loadingIndex = -1;
+  int loadingIndex = -1;
 // Helper function to format the timestamp
   String formatDate(DateTime timestamp) {
     // Arabic months in a list for conversion
@@ -52,7 +50,8 @@ String token='';
     // Get day, month, and time parts
     String day = intelM.DateFormat('d').format(timestamp);
     String month = arabicMonths[timestamp.month - 1]; // Convert month to Arabic
-    String time = intelM.DateFormat('h:mm a', 'ar').format(timestamp); // Format time to Arabic (am/pm)
+    String time = intelM.DateFormat('h:mm a', 'ar')
+        .format(timestamp); // Format time to Arabic (am/pm)
 
     // If the notification is from a previous year, include the year
     if (timestamp.year < currentYear) {
@@ -98,78 +97,87 @@ String token='';
   //   return res;
   // }
 
-  Future<void> handleNotificationTap(ConversationsModel conversationsModel,int index) async {
-    MyUsersApp_Provider userProviderTst = Provider.of<MyUsersApp_Provider>(context, listen: false);
-    if(userProviderTst.userApp.id.toString().isEmpty){
+  Future<void> handleNotificationTap(
+      ConversationsModel conversationsModel, int index) async {
+    MyUsersApp_Provider userProviderTst =
+        Provider.of<MyUsersApp_Provider>(context, listen: false);
+    if (userProviderTst.userApp.id.toString().isEmpty) {
       navigateGeustUserToLoginOrCreateAccount(context);
-    }else{
-    print('handleNotificationTap');
-    setState(() {
-      loading = true;
-      loadingIndex = index;
-    });
-
-    try {
-      switch (conversationsModel.FromCoreOrAsk) {
-        case 'core':
-          String CoreId = conversationsModel.CoreId.toString();
-          await ToWhereListOrRoomFromIneerOurOuter(
-              CoreId, conversationsModel.id.toString());
-          // widget.MgSpecialLocalDataProvider.updateLocalNotificationModelSetSeen(notification.id.toString());
-          break;
-        case 'ask':
-          String CoreId = conversationsModel.CoreId.toString();
-          await ToWhereListOrRoomFromIneerOurOuter(CoreId);
-          // widget.MgSpecialLocalDataProvider.updateLocalNotificationModelSetSeen(notification.id.toString());
-          break;
-        default :
-          String CoreId = conversationsModel.CoreId.toString();
-          await ToWhereListOrRoomFromIneerOurOuter(CoreId);
-          // widget.MgSpecialLocalDataProvider.updateLocalNotificationModelSetSeen(notification.id.toString());
-          break;
-      }
-    } catch (e) {
-      // Handle any errors here
-    } finally {
+    } else {
+      print('handleNotificationTap');
       setState(() {
-        loading = false;
-        loadingIndex = -1;
+        loading = true;
+        loadingIndex = index;
       });
+
+      try {
+        switch (conversationsModel.FromCoreOrAsk) {
+          case 'core':
+            String CoreId = conversationsModel.CoreId.toString();
+            await ToWhereListOrRoomFromIneerOurOuter(
+                CoreId, conversationsModel.id.toString());
+            // widget.MgSpecialLocalDataProvider.updateLocalNotificationModelSetSeen(notification.id.toString());
+            break;
+          case 'ask':
+            String CoreId = conversationsModel.CoreId.toString();
+            await ToWhereListOrRoomFromIneerOurOuter(CoreId);
+            // widget.MgSpecialLocalDataProvider.updateLocalNotificationModelSetSeen(notification.id.toString());
+            break;
+          default:
+            String CoreId = conversationsModel.CoreId.toString();
+            await ToWhereListOrRoomFromIneerOurOuter(CoreId);
+            // widget.MgSpecialLocalDataProvider.updateLocalNotificationModelSetSeen(notification.id.toString());
+            break;
+        }
+      } catch (e) {
+        // Handle any errors here
+      } finally {
+        setState(() {
+          loading = false;
+          loadingIndex = -1;
+        });
+      }
     }
   }
-  }
+
   String getCoreOrAskReadable(String coreOrAsk) {
     switch (coreOrAsk) {
       case 'core':
         return 'منشور'; // For 'core'
       case 'ask':
         return 'سؤال'; // For 'ask'
-      default :
+      default:
         return 'ريلييز'; // For 'reels'
     }
   }
+
   String getRoleReadable(String otherRole) {
     switch (otherRole) {
       case 'user':
         return 'مستخدم'; // For 'core'
       case 'store':
         return 'متجر'; // For 'ask'
-      default :
+      default:
         return 'ادمن'; // For 'reels'
     }
   }
-  Widget buildTag(String text,int typeColor) {
+
+  Widget buildTag(String text, int typeColor) {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       decoration: BoxDecoration(
-        color: typeColor == 1? Colors.blueAccent.withOpacity(0.2):Colors.black.withOpacity(0.1) , // Background color for the tag
+        color: typeColor == 1
+            ? Colors.blueAccent.withOpacity(0.2)
+            : Colors.black.withOpacity(0.1), // Background color for the tag
         borderRadius: BorderRadius.circular(12), // Rounded corners
       ),
       child: Text(
         text,
         style: TextStyle(
           fontSize: 10,
-          color:typeColor == 1? Colors.blue:Colors.black, // Text color for the tag
+          color: typeColor == 1
+              ? Colors.blue
+              : Colors.black, // Text color for the tag
         ),
       ),
     );
@@ -178,25 +186,29 @@ String token='';
   @override
   void initState() {
     super.initState();
-    myUsersApp_Provider = Provider.of<MyUsersApp_Provider>(context, listen: false);
-    token=myUsersApp_Provider.userApp.token.toString();
-    MyUserId= myUsersApp_Provider.userApp.id.toString();
-    
-    Future.microtask(() {
-      Provider.of<GConversationsProvider>(context, listen: false).InitGetLocalConversationsModel(context, MyUserId);
-    });
+    myUsersApp_Provider =
+        Provider.of<MyUsersApp_Provider>(context, listen: false);
+    token = myUsersApp_Provider.userApp.token.toString();
+    MyUserId = myUsersApp_Provider.userApp.id.toString();
 
+    Future.microtask(() {
+      Provider.of<GConversationsProvider>(context, listen: false)
+          .InitGetLocalConversationsModel(context, MyUserId);
+    });
   }
+
   // Future<void> getDataOfConversations() async{
   //   await  Future.microtask(() async => GeneralListConvMessageModel = await gSpecialLocalDataProvider.getMessagesByIdCore(coreMainModel.id.toString()));
   // }
   void _deleteConversation(String id) {
-    Provider.of<GConversationsProvider>(context, listen: false).deleteLocalConversationModel(id, context, MyUserId);
+    Provider.of<GConversationsProvider>(context, listen: false)
+        .deleteLocalConversationModel(id, context, MyUserId);
   }
 
   void _pinConversation(ConversationsModel conversation) {
     conversation.pinned = !(conversation.pinned ?? false);
-    Provider.of<GConversationsProvider>(context, listen: false).updateLocalConversationModel(conversation, context, MyUserId);
+    Provider.of<GConversationsProvider>(context, listen: false)
+        .updateLocalConversationModel(conversation, context, MyUserId);
   }
 
   @override
@@ -223,10 +235,17 @@ String token='';
               return Center(child: CircularProgressIndicator());
             }
             if (provider.listLocalConversationsModel.isEmpty) {
-              return Center(child:Column(children: [
-                SvgPicture.asset(ImageLinksConstant.empty_open_mailbox,),
-                SvgPicture.asset(ImageLinksConstant.empty_txt_msg,)
-              ],));
+              return Center(
+                  child: Column(
+                children: [
+                  SvgPicture.asset(
+                    ImageLinksConstant.empty_open_mailbox,
+                  ),
+                  SvgPicture.asset(
+                    ImageLinksConstant.empty_txt_msg,
+                  )
+                ],
+              ));
             }
             //  // empty_open_mailbox.svg
             //   // empty_txt_msg.svg
@@ -251,272 +270,347 @@ String token='';
                   child: ListView.builder(
                     itemCount: provider.listLocalConversationsModel.length,
                     itemBuilder: (context, index) {
-
-                      final conversation = provider.listLocalConversationsModel[index];
-                      UserApp otherUserApp = conversation.WhoInConverstion!.firstWhere((test)=>test.id.toString() != MyUserId.toString(),orElse: ()=>UserApp.fromMap(UserApp.staticToJsonID()));
-                      Map<String,dynamic>? otherURLAvatar =otherUserApp.role=='store'?otherUserApp.StoreUrlLogo:otherUserApp.urlImageAvatar; if(otherURLAvatar==null){otherURLAvatar={};};
+                      final conversation =
+                          provider.listLocalConversationsModel[index];
+                      UserApp otherUserApp = conversation.WhoInConverstion!
+                          .firstWhere(
+                              (test) =>
+                                  test.id.toString() != MyUserId.toString(),
+                              orElse: () =>
+                                  UserApp.fromMap(UserApp.staticToJsonID()));
+                      Map<String, dynamic>? otherURLAvatar =
+                          otherUserApp.role == 'store'
+                              ? otherUserApp.StoreUrlLogo
+                              : otherUserApp.urlImageAvatar;
+                      if (otherURLAvatar == null) {
+                        otherURLAvatar = {};
+                      }
+                      ;
                       print('otherURLAvatar');
                       print(otherURLAvatar['filename']);
-                      String otherName =otherUserApp.role=='store'?otherUserApp.StoreName.toString():otherUserApp.NameUser.toString();
-                      String otherID =otherUserApp.id.toString();
-                      String otherRole =otherUserApp.role.toString();
+                      String otherName = otherUserApp.role == 'store'
+                          ? otherUserApp.StoreName.toString()
+                          : otherUserApp.NameUser.toString();
+                      String otherID = otherUserApp.id.toString();
+                      String otherRole = otherUserApp.role.toString();
                       String CoreOrAsk = conversation.FromCoreOrAsk.toString();
-                      String conversationTitle = conversation.ConversationName.toString();
-                      String lastMsgContent = conversation.Last_msg_text.toString();
-                      DateTime? conversationDate =conversation.DateCreated;
-
+                      String conversationTitle =
+                          conversation.ConversationName.toString();
+                      String lastMsgContent =
+                          conversation.Last_msg_text.toString();
+                      DateTime? conversationDate = conversation.DateCreated;
 
                       return
-                        //ItemUserInListRooms(conversationsModel: conversation,  GeneralListConvMessageModel:[],token: token, coreMainModel: coreMainModel, userApp: myUsersApp_Provider.userApp, WhoInConverstion:otherUserApp);
-                        GestureDetector(
-                        onTap: ()async {
-
-                          // Navigate to detailed conversation page or any other action
-                          await handleNotificationTap(conversation,index);
-
-                        },
-                        child:
-                        // ListTile(
-                        //   contentPadding: EdgeInsets.only(right: 16,left: 16),
-                        //   leading: CircleAvatar(
-                        //     backgroundImage: NetworkImage('$imageload${otherURLAvatar["filename"]}',
-                        //       headers: {
-                        //         'Content-Type': 'application/json; charset=UTF-8',
-                        //         'x-auth-token': token.toString(),
-                        //       },
-                        //     ),
-                        //   ),
-                        //   title:
-                        //   loading && loadingIndex == index
-                        //       ? Center(
-                        //     child: SizedBox(
-                        //       height: 50,
-                        //       width: 50,
-                        //       child: CircularProgressIndicator(),
-                        //     ),
-                        //   )
-                        //       :
-                        //   Row(
-                        //
-                        //     children: [
-                        //       Text(otherName,style: TextStyle(fontWeight: FontWeight.bold),),
-                        //       if (conversation.pinned == true) ...[
-                        //         SizedBox(width: 8),
-                        //         Icon(
-                        //           Icons.push_pin,
-                        //           size: 16,
-                        //           color: Colors.blue,
-                        //         ),
-                        //       ],
-                        //       Padding(
-                        //         padding: const EdgeInsets.symmetric(horizontal: 4.0),
-                        //         child: buildTag(getRoleReadable(otherRole),2),
-                        //       ),
-                        //     ],
-                        //   ),
-                        //   subtitle:
-                        //   loading && loadingIndex == index
-                        //       ? SizedBox.shrink() // Hide subtitle when loading
-                        //       :
-                        //   ExpandableText(text:'${conversationTitle}\n${lastMsgContent}' ?? ''),
-                        //
-                        //   trailing:
-                        //   loading && loadingIndex == index
-                        //       ? SizedBox.shrink() // Hide trailing when loading
-                        //       :
-                        //   Column(
-                        //     mainAxisAlignment: MainAxisAlignment.end,
-                        //     crossAxisAlignment: CrossAxisAlignment.end,
-                        //     children: [
-                        //       Padding(
-                        //         padding: const EdgeInsets.only(bottom: 8.0),
-                        //         child: buildTag(getCoreOrAskReadable(CoreOrAsk),1),
-                        //       ),
-                        //       Text(
-                        //
-                        //         conversation.DateCreated != null
-                        //             ? formatDate(conversation.DateCreated!.toLocal())
-                        //             : 'منذ مدة'
-                        //         ,style: TextStyle(fontSize: 10),),
-                        //     ],
-                        //   ),
-                        //   // onTap: ()async {
-                        //   //   // Navigate to detailed conversation page or any other action
-                        //   //   await handleNotificationTap(conversation,index);
-                        //   // },
-                        // ),
-                        Container(
-                          // key: ValueKey(providerGSpecialLocalDataProvider.updateCounter),
-                          margin: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
-                          height: 80,
-                          padding: const EdgeInsets.all(4),
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(10),
-                            border: Border.all(color: Colors.grey, width: 0.5),
-                          ),
-                          child:
-                            loading && loadingIndex == index
-                                ? Center(
-                              child: SizedBox(
-                                height: 50,
-                                width: 50,
-                                child: CircularProgressIndicator(),
-                              ),
-                            )
-                                :
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children:   [
-                              Row(
-                                mainAxisAlignment: MainAxisAlignment.end,
-                                crossAxisAlignment: CrossAxisAlignment.center,
-                                children: [
-                                  CircleAvatar(
-                                    backgroundColor: Colors.grey,
-                                    radius: 28,
-
-
-                                    backgroundImage:
-
-                                    otherURLAvatar["filename"]!=null ?
-                                    Image.network(
-                                      //userApp.urlImageAvatar!['filename'].toString()
-                                      // '$imageload${"thumbnail"+cart.userApp.urlImageAvatar!['filename'].toString()}',
-                                      '$imageload${otherURLAvatar["filename"]}',
-                                      // '$imageload${conversation.}',
-                                      loadingBuilder: (BuildContext context, Widget child,
-                                          ImageChunkEvent? loadingProgress) {
-                                        if (loadingProgress == null) {
-                                          return child;
-                                        }
-                                        return Center(
-                                          child: CircularProgressIndicator(
-                                            value: loadingProgress.expectedTotalBytes != null
-                                                ? loadingProgress.cumulativeBytesLoaded /
-                                                loadingProgress.expectedTotalBytes!
-                                                : null,
-                                          ),
-                                        );
-                                      },
-                                      fit: BoxFit.fitHeight,
-                                      errorBuilder: (context, exception, stackTrack) => Icon(
-                                        Icons.error,
-                                        size: 32,
-                                      ),
-                                      height: 70,
-                                      width: 70,
-                                      // loadingBuilder: (context, exception, stackTrack) => CircularProgressIndicator(),
-                                      headers: {
-                                        'Content-Type': 'application/json; charset=UTF-8',
-                                        'x-auth-token':  token.toString(),
-                                      },
-
-
-
-                                    ).image
-                                        :
-                                    Image.asset("assets/icons/gallery.png").image,
-                                  ),
-                                  Column(
-                                    mainAxisAlignment: MainAxisAlignment.start,
-                                    crossAxisAlignment: CrossAxisAlignment.start,
-                                    children: [
-                                      Row(
-                                        mainAxisAlignment: MainAxisAlignment.start,
-                                        crossAxisAlignment: CrossAxisAlignment.center,
+                          //ItemUserInListRooms(conversationsModel: conversation,  GeneralListConvMessageModel:[],token: token, coreMainModel: coreMainModel, userApp: myUsersApp_Provider.userApp, WhoInConverstion:otherUserApp);
+                          GestureDetector(
+                              onTap: () async {
+                                // Navigate to detailed conversation page or any other action
+                                await handleNotificationTap(
+                                    conversation, index);
+                              },
+                              child:
+                                  // ListTile(
+                                  //   contentPadding: EdgeInsets.only(right: 16,left: 16),
+                                  //   leading: CircleAvatar(
+                                  //     backgroundImage: NetworkImage('$imageload${otherURLAvatar["filename"]}',
+                                  //       headers: {
+                                  //         'Content-Type': 'application/json; charset=UTF-8',
+                                  //         'x-auth-token': token.toString(),
+                                  //       },
+                                  //     ),
+                                  //   ),
+                                  //   title:
+                                  //   loading && loadingIndex == index
+                                  //       ? Center(
+                                  //     child: SizedBox(
+                                  //       height: 50,
+                                  //       width: 50,
+                                  //       child: CircularProgressIndicator(),
+                                  //     ),
+                                  //   )
+                                  //       :
+                                  //   Row(
+                                  //
+                                  //     children: [
+                                  //       Text(otherName,style: TextStyle(fontWeight: FontWeight.bold),),
+                                  //       if (conversation.pinned == true) ...[
+                                  //         SizedBox(width: 8),
+                                  //         Icon(
+                                  //           Icons.push_pin,
+                                  //           size: 16,
+                                  //           color: Colors.blue,
+                                  //         ),
+                                  //       ],
+                                  //       Padding(
+                                  //         padding: const EdgeInsets.symmetric(horizontal: 4.0),
+                                  //         child: buildTag(getRoleReadable(otherRole),2),
+                                  //       ),
+                                  //     ],
+                                  //   ),
+                                  //   subtitle:
+                                  //   loading && loadingIndex == index
+                                  //       ? SizedBox.shrink() // Hide subtitle when loading
+                                  //       :
+                                  //   ExpandableText(text:'${conversationTitle}\n${lastMsgContent}' ?? ''),
+                                  //
+                                  //   trailing:
+                                  //   loading && loadingIndex == index
+                                  //       ? SizedBox.shrink() // Hide trailing when loading
+                                  //       :
+                                  //   Column(
+                                  //     mainAxisAlignment: MainAxisAlignment.end,
+                                  //     crossAxisAlignment: CrossAxisAlignment.end,
+                                  //     children: [
+                                  //       Padding(
+                                  //         padding: const EdgeInsets.only(bottom: 8.0),
+                                  //         child: buildTag(getCoreOrAskReadable(CoreOrAsk),1),
+                                  //       ),
+                                  //       Text(
+                                  //
+                                  //         conversation.DateCreated != null
+                                  //             ? formatDate(conversation.DateCreated!.toLocal())
+                                  //             : 'منذ مدة'
+                                  //         ,style: TextStyle(fontSize: 10),),
+                                  //     ],
+                                  //   ),
+                                  //   // onTap: ()async {
+                                  //   //   // Navigate to detailed conversation page or any other action
+                                  //   //   await handleNotificationTap(conversation,index);
+                                  //   // },
+                                  // ),
+                                  Container(
+                                // key: ValueKey(providerGSpecialLocalDataProvider.updateCounter),
+                                margin: const EdgeInsets.symmetric(
+                                    horizontal: 4, vertical: 4),
+                                height: 80,
+                                padding: const EdgeInsets.all(4),
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(10),
+                                  border: Border.all(
+                                      color: Colors.grey, width: 0.5),
+                                ),
+                                child: loading && loadingIndex == index
+                                    ? Center(
+                                        child: SizedBox(
+                                          height: 50,
+                                          width: 50,
+                                          child: CircularProgressIndicator(),
+                                        ),
+                                      )
+                                    : Row(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.spaceBetween,
                                         children: [
-                                          SizedBox(width: 10),
-                                          Text(
-                                            otherName,
-                                            textDirection: TextDirection.rtl,
-                                            style: TextStyle(color: Colors.black),
-                                          ),
-                                          SizedBox(width: 10),
-                                          Text(
-                                            getRoleReadable(otherRole),
-                                            textDirection: TextDirection.rtl,
-                                            style: TextStyle(color: Colors.orange,fontSize: 10),
-                                          ),
+                                          Row(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.end,
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.center,
+                                            children: [
+                                              CircleAvatar(
+                                                backgroundColor: Colors.grey,
+                                                radius: 28,
+                                                backgroundImage: otherURLAvatar[
+                                                            "filename"] !=
+                                                        null
+                                                    ? Image.network(
+                                                        //userApp.urlImageAvatar!['filename'].toString()
+                                                        // '$imageload${"thumbnail"+cart.userApp.urlImageAvatar!['filename'].toString()}',
+                                                        '$imageload${otherURLAvatar["filename"]}',
+                                                        // '$imageload${conversation.}',
+                                                        loadingBuilder:
+                                                            (BuildContext
+                                                                    context,
+                                                                Widget child,
+                                                                ImageChunkEvent?
+                                                                    loadingProgress) {
+                                                          if (loadingProgress ==
+                                                              null) {
+                                                            return child;
+                                                          }
+                                                          return Center(
+                                                            child:
+                                                                CircularProgressIndicator(
+                                                              value: loadingProgress
+                                                                          .expectedTotalBytes !=
+                                                                      null
+                                                                  ? loadingProgress
+                                                                          .cumulativeBytesLoaded /
+                                                                      loadingProgress
+                                                                          .expectedTotalBytes!
+                                                                  : null,
+                                                            ),
+                                                          );
+                                                        },
+                                                        fit: BoxFit.fitHeight,
+                                                        errorBuilder: (context,
+                                                                exception,
+                                                                stackTrack) =>
+                                                            Icon(
+                                                          Icons.error,
+                                                          size: 32,
+                                                        ),
+                                                        height: 70,
+                                                        width: 70,
+                                                        // loadingBuilder: (context, exception, stackTrack) => CircularProgressIndicator(),
+                                                        headers: {
+                                                          'Content-Type':
+                                                              'application/json; charset=UTF-8',
+                                                          'x-auth-token':
+                                                              token.toString(),
+                                                        },
+                                                      ).image
+                                                    : Image.asset(
+                                                            "assets/icons/gallery.png")
+                                                        .image,
+                                              ),
+                                              Column(
+                                                mainAxisAlignment:
+                                                    MainAxisAlignment.start,
+                                                crossAxisAlignment:
+                                                    CrossAxisAlignment.start,
+                                                children: [
+                                                  Row(
+                                                    mainAxisAlignment:
+                                                        MainAxisAlignment.start,
+                                                    crossAxisAlignment:
+                                                        CrossAxisAlignment
+                                                            .center,
+                                                    children: [
+                                                      SizedBox(width: 10),
+                                                      Text(
+                                                        otherName,
+                                                        textDirection:
+                                                            TextDirection.rtl,
+                                                        style: TextStyle(
+                                                            color:
+                                                                Colors.black),
+                                                      ),
+                                                      SizedBox(width: 10),
+                                                      Text(
+                                                        getRoleReadable(
+                                                            otherRole),
+                                                        textDirection:
+                                                            TextDirection.rtl,
+                                                        style: TextStyle(
+                                                            color:
+                                                                Colors.orange,
+                                                            fontSize: 10),
+                                                      ),
+                                                    ],
+                                                  ),
+                                                  SizedBox(
+                                                    height: 4,
+                                                  ),
 
+                                                  //Last msg
+                                                  conversation.ConversationName!
+                                                          .isNotEmpty
+                                                      ? Padding(
+                                                          padding:
+                                                              const EdgeInsets
+                                                                  .symmetric(
+                                                                  horizontal:
+                                                                      10),
+                                                          child: Container(
+                                                            alignment: Alignment
+                                                                .centerRight,
+                                                            child: Text(
+                                                              conversation
+                                                                      .ConversationName
+                                                                  .toString(),
+                                                              textDirection:
+                                                                  TextDirection
+                                                                      .rtl,
+                                                              style: TextStyle(
+                                                                  color: Colors
+                                                                      .black,
+                                                                  fontSize: 12),
+                                                            ),
+                                                          ),
+                                                        )
+                                                      : SizedBox.shrink(),
+                                                  //Last msg
 
+                                                  conversation.Last_msg_text!
+                                                          .isNotEmpty
+                                                      ? Padding(
+                                                          padding:
+                                                              const EdgeInsets
+                                                                  .symmetric(
+                                                                  horizontal:
+                                                                      10),
+                                                          child: Container(
+                                                            alignment: Alignment
+                                                                .centerRight,
+                                                            child:
+                                                                ExpandableText(
+                                                              text:
+                                                                  '${conversation.Last_msg_text}' ??
+                                                                      '',
+                                                              fontSize: 10,
+                                                            ),
+                                                          ),
+                                                        )
+                                                      : SizedBox.shrink(),
+                                                ],
+                                              ),
+                                              // SizedBox(width: 4),
+                                            ],
+                                          ),
+                                          Expanded(
+                                            child: Row(
+                                              mainAxisAlignment:
+                                                  MainAxisAlignment.end,
+                                              crossAxisAlignment:
+                                                  CrossAxisAlignment.start,
+                                              children: [
+                                                Column(
+                                                  mainAxisAlignment:
+                                                      MainAxisAlignment
+                                                          .spaceBetween,
+                                                  // crossAxisAlignment: CrossAxisAlignment.end,
+                                                  children: [
+                                                    Row(
+                                                      children: [
+                                                        Padding(
+                                                            padding:
+                                                                const EdgeInsets
+                                                                    .symmetric(
+                                                                    horizontal:
+                                                                        4.0),
+                                                            child: conversation
+                                                                        .Last_timestampe !=
+                                                                    null
+                                                                ?
+                                                                // timeago.format( convMessageModel.msg_timestampe! , locale: 'ar')
+                                                                TimeAgoWidget(
+                                                                    dateTime:
+                                                                        conversation
+                                                                            .Last_timestampe!)
+                                                                : TimeAgoWidget(
+                                                                    dateTime:
+                                                                        conversation
+                                                                            .DateCreated!)),
+                                                      ],
+                                                    ),
+                                                    Padding(
+                                                      padding:
+                                                          const EdgeInsets.only(
+                                                              bottom: 8.0),
+                                                      child: buildTag(
+                                                          getCoreOrAskReadable(
+                                                              CoreOrAsk),
+                                                          1),
+                                                    ),
+                                                  ],
+                                                ),
+                                              ],
+                                            ),
+                                          ),
                                         ],
                                       ),
-                                      SizedBox(height: 4,),
-
-                                      //Last msg
-                                      conversation.ConversationName!.isNotEmpty?
-                                      Padding(
-                                        padding: const EdgeInsets.symmetric(horizontal: 10),
-                                        child: Container(
-                                          alignment: Alignment.centerRight,
-                                          child:   Text(
-                                            conversation.ConversationName.toString(),
-                                            textDirection: TextDirection.rtl,
-                                            style: TextStyle(color: Colors.black, fontSize: 12),
-                                          ),
-                                        ),
-                                      )
-                                          :
-                                      SizedBox.shrink(),
-                                      //Last msg
-
-                                      conversation.Last_msg_text!.isNotEmpty?
-                                      Padding(
-                                        padding: const EdgeInsets.symmetric(horizontal: 10),
-                                        child: Container(
-                                          alignment: Alignment.centerRight,
-                                          child: ExpandableText(text:'${conversation.Last_msg_text}' ?? '',fontSize: 10,),
-                                        ),
-                                      )
-                                          :
-                                      SizedBox.shrink(),
-                                    ],
-                                  ),
-                                  // SizedBox(width: 4),
-
-                                ],
-                              ),
-                              Expanded(
-                                child: Row(
-                                  mainAxisAlignment: MainAxisAlignment.end,
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Column(
-                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                      // crossAxisAlignment: CrossAxisAlignment.end,
-                                      children: [
-                                        Row(
-
-                                          children:
-                                          [
-                                            Padding(
-                                                padding: const EdgeInsets.symmetric(horizontal: 4.0),
-                                                child:
-                                                conversation.Last_timestampe != null?
-                                                // timeago.format( convMessageModel.msg_timestampe! , locale: 'ar')
-                                                TimeAgoWidget(dateTime: conversation.Last_timestampe!)
-                                                    :
-                                                TimeAgoWidget(dateTime: conversation.DateCreated!)
-                                            ),
-                                          ],
-                                        ),
-                                        Padding(
-                                                  padding: const EdgeInsets.only(bottom: 8.0),
-                                                  child: buildTag(getCoreOrAskReadable(CoreOrAsk),1),
-                                                ),
-                                      ],
-                                    ),
-                                  ],
-                                ),
-                              ),
-
-                            ],
-                          ),
-                        )
-                      );
-
-
-
+                              ));
 
                       // return Dismissible(
                       //   key: UniqueKey(),

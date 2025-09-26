@@ -21,7 +21,6 @@ import 'package:juhacar/provider/GStoreListManagement.dart';
 import 'package:juhacar/ramiwork/app_constants/colorsConstant.dart';
 import 'package:juhacar/ramiwork/app_constants/image_links_constant.dart';
 
-
 import 'dart:async';
 import 'package:juhacar/model/juhacarModels/CoreMainModel.dart';
 import 'package:juhacar/model/juhacarModels/SettingDepartmentModel.dart';
@@ -35,8 +34,6 @@ import 'package:juhacar/widgets/builderSchemaDetailesForm/bottomsheetFromAnyWher
 import 'package:juhacar/widgets/sourceImageGalaryOrCamera/SourceGalaryOrCamera.dart';
 import 'package:provider/provider.dart';
 
-
-
 import 'dart:io';
 import 'package:image_picker/image_picker.dart';
 import 'package:juhacar/FunServices/ImageVideoSelectServices.dart';
@@ -47,7 +44,6 @@ import 'package:url_launcher/url_launcher.dart';
 import 'dart:ui';
 import 'package:uuid/uuid.dart';
 
-
 class Add_Juha_ASK_AI extends StatefulWidget {
   // final String comeStageOrProfile;
   const Add_Juha_ASK_AI({Key? key}) : super(key: key);
@@ -57,275 +53,387 @@ class Add_Juha_ASK_AI extends StatefulWidget {
 }
 
 class _Add_Juha_ASK_AIState extends State<Add_Juha_ASK_AI> {
-  late CoreMainModel coreMainModelFromData ;
-  final TextEditingController _DepartmentSelected=TextEditingController();
-  final TextEditingController _CoreTitle=TextEditingController();
+  late CoreMainModel coreMainModelFromData;
+  final TextEditingController _DepartmentSelected = TextEditingController();
+  final TextEditingController _CoreTitle = TextEditingController();
   String pageKey = 'AskStage';
 
-  List<SettingDepartmentModel> ListDepartment =[];
+  List<SettingDepartmentModel> ListDepartment = [];
   // List<SettingCategoriesModel> ListCategories =[];
-
-
 
   final GlobalKey<FormState> keyFS = GlobalKey<FormState>();
   late MyUsersApp_Provider myUsersApp_Provider;
   late GeneralProvider_provider generalProvider;
-  late GlobalKeyStatusForm_Provider globalKeyStatusForm_Provider ;
+  late GlobalKeyStatusForm_Provider globalKeyStatusForm_Provider;
   late GSpecialLocalDataProvider gSpecialLocalDataProvider;
-  late StoresModel storeModel = StoresModel.fromMap(StoresModel.staticToJsonID());
-  late SettingSchemaModel settingSchemaModel;// = SettingSchemaModel.fromMap(SettingSchemaModel.staticToJsonID());
+  late StoresModel storeModel =
+      StoresModel.fromMap(StoresModel.staticToJsonID());
+  late SettingSchemaModel
+      settingSchemaModel; // = SettingSchemaModel.fromMap(SettingSchemaModel.staticToJsonID());
 
   late GCoreMainProvider gCoreMainProvider;
-  int ind=0;
+  int ind = 0;
   int AddEditMode = 0;
-  String token='';
+  String token = '';
 
   @override
   void initState() {
     super.initState();
     print('.initState()');
 
-    myUsersApp_Provider = Provider.of<MyUsersApp_Provider>(context, listen: false);
+    myUsersApp_Provider =
+        Provider.of<MyUsersApp_Provider>(context, listen: false);
     token = myUsersApp_Provider.userApp.token.toString();
-    generalProvider = Provider.of<GeneralProvider_provider>(context, listen: false);
-    coreMainModelFromData         = new CoreMainModel.fromMap(generalProvider.coreMainModel.toJsonID()) ;
+    generalProvider =
+        Provider.of<GeneralProvider_provider>(context, listen: false);
+    coreMainModelFromData =
+        new CoreMainModel.fromMap(generalProvider.coreMainModel.toJsonID());
     AddEditMode = generalProvider.viewCoreMainModelAddEdit;
-    coreMainModelFromData.AddEditMode=AddEditMode;
-    try{
-      coreMainModelFromData.ListMedia!.forEach((action){
-        action.AddEditMode=AddEditMode;
+    coreMainModelFromData.AddEditMode = AddEditMode;
+    try {
+      coreMainModelFromData.ListMedia!.forEach((action) {
+        action.AddEditMode = AddEditMode;
       });
-    }catch(expM){}
+    } catch (expM) {}
 
-    gSpecialLocalDataProvider = Provider.of<GSpecialLocalDataProvider>(context, listen: false);
-    globalKeyStatusForm_Provider = Provider.of<GlobalKeyStatusForm_Provider>(context, listen: false);
-    ListDepartment = gSpecialLocalDataProvider.listSettingDepartmentModel.toList();
+    gSpecialLocalDataProvider =
+        Provider.of<GSpecialLocalDataProvider>(context, listen: false);
+    globalKeyStatusForm_Provider =
+        Provider.of<GlobalKeyStatusForm_Provider>(context, listen: false);
+    ListDepartment =
+        gSpecialLocalDataProvider.listSettingDepartmentModel.toList();
     gCoreMainProvider = Provider.of<GCoreMainProvider>(context, listen: false);
-
 
     // _CategoriesSelected.text =  ListCategories.firstWhere((element) => element.Categories.toString()==coreMainModelFromData.CategoryId.toString(),orElse: ()=>new SettingCategoriesModel.fromMap(SettingDepartmentModel.staticToJsonID())).CategoriesAr.toString();
     // print('_CategoriesSelected' + _CategoriesSelected.text);
-    _CoreTitle.text          = coreMainModelFromData.Title.toString();
+    _CoreTitle.text = coreMainModelFromData.Title.toString();
 
-    gSpecialLocalDataProvider = Provider.of<GSpecialLocalDataProvider>(context, listen: false);
-    globalKeyStatusForm_Provider = Provider.of<GlobalKeyStatusForm_Provider>(context, listen: false);
+    gSpecialLocalDataProvider =
+        Provider.of<GSpecialLocalDataProvider>(context, listen: false);
+    globalKeyStatusForm_Provider =
+        Provider.of<GlobalKeyStatusForm_Provider>(context, listen: false);
     if (myUsersApp_Provider.userApp.role.toString() == 'store') {
-      storeModel = StoresModel.fromMap(gSpecialLocalDataProvider.storesModel.toJsonID());
-      ListDepartment = gSpecialLocalDataProvider.listSettingDepartmentModel.where((test)=>test.Department.toString()!=storeModel.ListDepartmentActive![0].Department.toString()).toList();
-    }else{
-      ListDepartment = gSpecialLocalDataProvider.listSettingDepartmentModel.toList();
-
+      storeModel =
+          StoresModel.fromMap(gSpecialLocalDataProvider.storesModel.toJsonID());
+      ListDepartment = gSpecialLocalDataProvider.listSettingDepartmentModel
+          .where((test) =>
+              test.Department.toString() !=
+              storeModel.ListDepartmentActive![0].Department.toString())
+          .toList();
+    } else {
+      ListDepartment =
+          gSpecialLocalDataProvider.listSettingDepartmentModel.toList();
     }
 
-
-    SettingDepartmentModel settingDepartmentModel = ListDepartment.firstWhere((test)=>test.Department.toString().trim()==coreMainModelFromData.DepartmentId.toString(),orElse: ()=>new SettingDepartmentModel.fromMap(SettingDepartmentModel.staticToJsonID()));
+    SettingDepartmentModel settingDepartmentModel = ListDepartment.firstWhere(
+        (test) =>
+            test.Department.toString().trim() ==
+            coreMainModelFromData.DepartmentId.toString(),
+        orElse: () => new SettingDepartmentModel.fromMap(
+            SettingDepartmentModel.staticToJsonID()));
     _DepartmentSelected.text = settingDepartmentModel.DepartmentAr.toString();
 
+    settingSchemaModel =
+        gSpecialLocalDataProvider.ListSettingSchemaModel.firstWhere(
+            (element) => (element.DepartmentId ==
+                    coreMainModelFromData.DepartmentId.toString() &&
+                element.SchemaStatus == 'Ready'),
+            orElse: () => SettingSchemaModel.fromMap(
+                SettingSchemaModel.staticToJsonID()));
+    lATitlePropertyForAllAppModel =
+        gSpecialLocalDataProvider.lATitlePropertyForAllAppModel.toList();
+    mapListAValuePropertyForAll =
+        gSpecialLocalDataProvider.mapListAValuePropertyForAll;
 
-    settingSchemaModel            = gSpecialLocalDataProvider.ListSettingSchemaModel.firstWhere((element) => (element.DepartmentId == coreMainModelFromData.DepartmentId.toString() && element.SchemaStatus=='Ready'),  orElse: () => SettingSchemaModel.fromMap(SettingSchemaModel.staticToJsonID()));
-    lATitlePropertyForAllAppModel = gSpecialLocalDataProvider.lATitlePropertyForAllAppModel.toList();
-    mapListAValuePropertyForAll   = gSpecialLocalDataProvider.mapListAValuePropertyForAll;
-
-
-    if(AddEditMode>1){
+    if (AddEditMode > 1) {
       buildFormFun(0);
     }
-    if(AddEditMode==2 ){
-      statusButtonColor=2;
+    if (AddEditMode == 2) {
+      statusButtonColor = 2;
     }
-
   }
-
 
   bool showAllFields = false; // Track if all fields should be shown
 
-  void buildFormFun([int secondbuild=1]){
-
-
-
-
-    int indexSD=0;
-    ListFieldWidget =[];
+  void buildFormFun([int secondbuild = 1]) {
+    int indexSD = 0;
+    ListFieldWidget = [];
 
     // Limit the number of fields to 3 by default, but show all if showAllFields is true
-    int maxFieldsToShow = showAllFields ? settingSchemaModel.SchemaDetails!.length : 2;
+    int maxFieldsToShow =
+        showAllFields ? settingSchemaModel.SchemaDetails!.length : 2;
 
-    settingSchemaModel.SchemaDetails!.take(maxFieldsToShow).forEach((elementSD) {
-
+    settingSchemaModel.SchemaDetails!
+        .take(maxFieldsToShow)
+        .forEach((elementSD) {
       SettingSchemaDetailsModel settingSchemaDetailsModel = elementSD;
 
-      ATitlePropertyForAllAppModel aTitlePropertyForAllAppModel = lATitlePropertyForAllAppModel.firstWhere((elementProperty) => elementProperty.ATitlePropertyDeclareName.toString()==settingSchemaDetailsModel.TitleProperty.toString());
-
+      ATitlePropertyForAllAppModel aTitlePropertyForAllAppModel =
+          lATitlePropertyForAllAppModel.firstWhere((elementProperty) =>
+              elementProperty.ATitlePropertyDeclareName.toString() ==
+              settingSchemaDetailsModel.TitleProperty.toString());
 
       //اولاً ناخذ قيمة كل خاصية مع التحقق من السنين
-      List<AValuePropertyForAllAppModel> lAValuePropertyForAllAppModel =[];
-      try{
-        if(aTitlePropertyForAllAppModel.ATitlePropertyDeclareName.toString().trim()=='YearMake'){
+      List<AValuePropertyForAllAppModel> lAValuePropertyForAllAppModel = [];
+      try {
+        if (aTitlePropertyForAllAppModel.ATitlePropertyDeclareName.toString()
+                .trim() ==
+            'YearMake') {
           print('in  YearModel');
-          for(int i=DateTime.now().year+1;i>1900;i--){
-
-            AValuePropertyForAllAppModel aValuePropertyForAllAppModel = new AValuePropertyForAllAppModel.fromMap(AValuePropertyForAllAppModel.staticToJsonID());
-            aValuePropertyForAllAppModel.id=i.toString();
-            aValuePropertyForAllAppModel.Index=i;
-            aValuePropertyForAllAppModel.AValueDescp=i.toString();
-            aValuePropertyForAllAppModel.AValueDescpAr=i.toString();
-            aValuePropertyForAllAppModel.AValueDescpKr=i.toString();
-            aValuePropertyForAllAppModel.AValueDescpFT=i.toString();
+          for (int i = DateTime.now().year + 1; i > 1900; i--) {
+            AValuePropertyForAllAppModel aValuePropertyForAllAppModel =
+                new AValuePropertyForAllAppModel.fromMap(
+                    AValuePropertyForAllAppModel.staticToJsonID());
+            aValuePropertyForAllAppModel.id = i.toString();
+            aValuePropertyForAllAppModel.Index = i;
+            aValuePropertyForAllAppModel.AValueDescp = i.toString();
+            aValuePropertyForAllAppModel.AValueDescpAr = i.toString();
+            aValuePropertyForAllAppModel.AValueDescpKr = i.toString();
+            aValuePropertyForAllAppModel.AValueDescpFT = i.toString();
             lAValuePropertyForAllAppModel.add(aValuePropertyForAllAppModel);
           }
           print(lAValuePropertyForAllAppModel.length);
-
-        }else{
-
+        } else {
           mapListAValuePropertyForAll.keys.forEach((elementKey) {
-            if(elementKey.toString().compareTo(aTitlePropertyForAllAppModel.ATitlePropertyDeclareName.toString()) == 0 ){
+            if (elementKey.toString().compareTo(aTitlePropertyForAllAppModel
+                    .ATitlePropertyDeclareName.toString()) ==
+                0) {
               print(aTitlePropertyForAllAppModel.ATitlePropertyDeclareName);
-              lAValuePropertyForAllAppModel =   mapListAValuePropertyForAll[elementKey] !=null? mapListAValuePropertyForAll[elementKey]!.toList():[];
+              lAValuePropertyForAllAppModel =
+                  mapListAValuePropertyForAll[elementKey] != null
+                      ? mapListAValuePropertyForAll[elementKey]!.toList()
+                      : [];
               print(lAValuePropertyForAllAppModel.length);
             }
           });
-
-
         }
-
 
         /// second check if have parent التحقق اذا كان لديه صفة اب لاخذ قيم الابناء الصفة التي ترتبط بالاب مثل براند الشركة اب لطراز السيارة
         // التحقق من وجب كاستينك للقائمة اذا كان هناك اب
         // قائمة تتاثر بقائمة
-        if(aTitlePropertyForAllAppModel.ATitlePropertyParent!.length>0){//التحقق من وجود اباء
+        if (aTitlePropertyForAllAppModel.ATitlePropertyParent!.length > 0) {
+          //التحقق من وجود اباء
           print('h1');
           print(aTitlePropertyForAllAppModel.ATitlePropertyValAr);
 
-          aTitlePropertyForAllAppModel.ATitlePropertyParent!.forEach((elementPropertyParent) {//الوصول الى الاباء
-            ATitlePropertyForAllAppModel aTitlePropertyForAllAppModelParentProperty = ATitlePropertyForAllAppModel.fromMap(elementPropertyParent);//استخراج الاب
-            settingSchemaModel.SchemaDetails!.forEach((elementSDcheck) {//الرجوع على السكيما والمقاطعة مع معلومات الاب
-              SettingSchemaDetailsModel settingSchemaDetailsModelForCheckParent = elementSDcheck;
+          aTitlePropertyForAllAppModel.ATitlePropertyParent!
+              .forEach((elementPropertyParent) {
+            //الوصول الى الاباء
+            ATitlePropertyForAllAppModel
+                aTitlePropertyForAllAppModelParentProperty =
+                ATitlePropertyForAllAppModel.fromMap(
+                    elementPropertyParent); //استخراج الاب
+            settingSchemaModel.SchemaDetails!.forEach((elementSDcheck) {
+              //الرجوع على السكيما والمقاطعة مع معلومات الاب
+              SettingSchemaDetailsModel
+                  settingSchemaDetailsModelForCheckParent = elementSDcheck;
 
-              ATitlePropertyForAllAppModel aTitlePropertyForAllAppModelParentForCheck = lATitlePropertyForAllAppModel.firstWhere((elementPropertyForCheckParent) =>
-              elementPropertyForCheckParent.ATitlePropertyDeclareName.toString() == settingSchemaDetailsModelForCheckParent.TitleProperty.toString());
+              ATitlePropertyForAllAppModel
+                  aTitlePropertyForAllAppModelParentForCheck =
+                  lATitlePropertyForAllAppModel.firstWhere(
+                      (elementPropertyForCheckParent) =>
+                          elementPropertyForCheckParent
+                              .ATitlePropertyDeclareName.toString() ==
+                          settingSchemaDetailsModelForCheckParent.TitleProperty
+                              .toString());
 
-              if (aTitlePropertyForAllAppModelParentProperty.ATitlePropertyDeclareName.toString().trim()==aTitlePropertyForAllAppModelParentForCheck.ATitlePropertyDeclareName.toString().trim()){
+              if (aTitlePropertyForAllAppModelParentProperty
+                          .ATitlePropertyDeclareName.toString()
+                      .trim() ==
+                  aTitlePropertyForAllAppModelParentForCheck
+                          .ATitlePropertyDeclareName.toString()
+                      .trim()) {
                 print('h2');
-                print(aTitlePropertyForAllAppModelParentProperty.ATitlePropertyValAr);
+                print(aTitlePropertyForAllAppModelParentProperty
+                    .ATitlePropertyValAr);
 
-                CoreDetailesModel CoreDetailesModelSelectFromParent = new CoreDetailesModel.fromMap( coreMainModelFromData.ListAttributes!.firstWhere((elementListAttributes) => elementListAttributes.AProperty == aTitlePropertyForAllAppModelParentProperty.ATitlePropertyDeclareName.toString(),orElse: ()=> CoreDetailesModel.fromMap(CoreDetailesModel.staticToJsonID())).toJsonID());
-                print('length h4 ' + CoreDetailesModelSelectFromParent.AValueString.toString() );
-                List<SubLinkModel> lSubLinkModelForPreperty = gSpecialLocalDataProvider.LSubLinkModel.where((elementSL) => elementSL.IdParentMasterProperty.toString() == aTitlePropertyForAllAppModelParentProperty.id && elementSL.IdParentSubProperty.toString() == aTitlePropertyForAllAppModel.id && elementSL.IdMainValue.toString() == CoreDetailesModelSelectFromParent.AValueId.toString() ).toList();
-                print('length h3 ' + lSubLinkModelForPreperty.length.toString());
-
-
-
+                CoreDetailesModel CoreDetailesModelSelectFromParent =
+                    new CoreDetailesModel.fromMap(coreMainModelFromData
+                        .ListAttributes!
+                        .firstWhere(
+                            (elementListAttributes) =>
+                                elementListAttributes.AProperty ==
+                                aTitlePropertyForAllAppModelParentProperty
+                                    .ATitlePropertyDeclareName.toString(),
+                            orElse: () => CoreDetailesModel.fromMap(
+                                CoreDetailesModel.staticToJsonID()))
+                        .toJsonID());
+                print('length h4 ' +
+                    CoreDetailesModelSelectFromParent.AValueString.toString());
+                List<SubLinkModel> lSubLinkModelForPreperty =
+                    gSpecialLocalDataProvider.LSubLinkModel.where((elementSL) =>
+                        elementSL.IdParentMasterProperty.toString() ==
+                            aTitlePropertyForAllAppModelParentProperty.id &&
+                        elementSL.IdParentSubProperty.toString() ==
+                            aTitlePropertyForAllAppModel.id &&
+                        elementSL.IdMainValue.toString() ==
+                            CoreDetailesModelSelectFromParent.AValueId
+                                .toString()).toList();
+                print(
+                    'length h3 ' + lSubLinkModelForPreperty.length.toString());
 
                 // AValuePropertyForAllAppModel aValuePropertyForAllAppModelSelectedFromParent = new AValuePropertyForAllAppModel(co)
-                if( lSubLinkModelForPreperty.length>0){
-                  lAValuePropertyForAllAppModel =[];
-                  List<AValuePropertyForAllAppModel> lAValuePropertyForAllAppModeltmp =    mapListAValuePropertyForAll[aTitlePropertyForAllAppModel.ATitlePropertyDeclareName.toString().trim()]!.toList();
+                if (lSubLinkModelForPreperty.length > 0) {
+                  lAValuePropertyForAllAppModel = [];
+                  List<AValuePropertyForAllAppModel>
+                      lAValuePropertyForAllAppModeltmp =
+                      mapListAValuePropertyForAll[aTitlePropertyForAllAppModel
+                                  .ATitlePropertyDeclareName.toString()
+                              .trim()]!
+                          .toList();
                   print('h 5 ${lAValuePropertyForAllAppModeltmp.length}');
                   lSubLinkModelForPreperty.forEach((elementSLFromParent) {
-                    if(elementSLFromParent.IdParentMasterProperty == aTitlePropertyForAllAppModelParentProperty.id){
-                      AValuePropertyForAllAppModel aValuePropertyForAllAppModelTmp = lAValuePropertyForAllAppModeltmp.firstWhere((elementSf) => elementSf.id == elementSLFromParent.IdSubValue ,orElse: ()=>AValuePropertyForAllAppModel.fromMap(AValuePropertyForAllAppModel.staticToJsonID()));
+                    if (elementSLFromParent.IdParentMasterProperty ==
+                        aTitlePropertyForAllAppModelParentProperty.id) {
+                      AValuePropertyForAllAppModel
+                          aValuePropertyForAllAppModelTmp =
+                          lAValuePropertyForAllAppModeltmp.firstWhere(
+                              (elementSf) =>
+                                  elementSf.id ==
+                                  elementSLFromParent.IdSubValue,
+                              orElse: () =>
+                                  AValuePropertyForAllAppModel.fromMap(
+                                      AValuePropertyForAllAppModel
+                                          .staticToJsonID()));
                       // print('h 6 ${aValuePropertyForAllAppModelTmp.AValueDescpAr}');
-                      lAValuePropertyForAllAppModel.add(aValuePropertyForAllAppModelTmp);
+                      lAValuePropertyForAllAppModel
+                          .add(aValuePropertyForAllAppModelTmp);
                     }
-
                   });
                   // if(){
                   //
                   // }
                   //lAValuePropertyForAllAppModel
                 }
-
-
-
-
               }
             });
           });
-
-
-
         }
         //
-
-      }catch(exp){
+      } catch (exp) {
         print('not have value');
       }
 
       ///third التحقق من الصفة لديها ابناء صفات مرتبطة كي ننقل متغير مضاء ان لديه ابناء مع اسماء صفات الابناء للنتعامل معها لاحقاً
-      bool itsHaveChildren=false;
-      List<String> listChildren=[];
-      try{
+      bool itsHaveChildren = false;
+      List<String> listChildren = [];
+      try {
         settingSchemaModel.SchemaDetails!.forEach((elementSDcheck) {
-          SettingSchemaDetailsModel settingSchemaDetailsModelForCheckParent = elementSDcheck;
+          SettingSchemaDetailsModel settingSchemaDetailsModelForCheckParent =
+              elementSDcheck;
 
-          ATitlePropertyForAllAppModel aTitlePropertyForAllAppModelchildrenForCheck = lATitlePropertyForAllAppModel.firstWhere((elementPropertyForCheckParent) =>
+          ATitlePropertyForAllAppModel
+              aTitlePropertyForAllAppModelchildrenForCheck =
+              lATitlePropertyForAllAppModel.firstWhere(
+                  (elementPropertyForCheckParent) =>
+                      elementPropertyForCheckParent.ATitlePropertyDeclareName
+                          .toString() ==
+                      settingSchemaDetailsModelForCheckParent.TitleProperty
+                          .toString());
 
-          elementPropertyForCheckParent.ATitlePropertyDeclareName.toString() == settingSchemaDetailsModelForCheckParent.TitleProperty.toString()   );
+          if (aTitlePropertyForAllAppModelchildrenForCheck
+                  .ATitlePropertyParent!.length >
+              0) {
+            aTitlePropertyForAllAppModelchildrenForCheck.ATitlePropertyParent!
+                .forEach((elementPropertyParent) {
+              //الوصول الى الاباء
 
-          if(aTitlePropertyForAllAppModelchildrenForCheck.ATitlePropertyParent!.length>0){
+              ATitlePropertyForAllAppModel
+                  aTitlePropertyForAllAppModelParentProperty =
+                  ATitlePropertyForAllAppModel.fromMap(elementPropertyParent);
 
-            aTitlePropertyForAllAppModelchildrenForCheck.ATitlePropertyParent!.forEach((elementPropertyParent) { //الوصول الى الاباء
-
-              ATitlePropertyForAllAppModel aTitlePropertyForAllAppModelParentProperty = ATitlePropertyForAllAppModel.fromMap(elementPropertyParent);
-
-              if(aTitlePropertyForAllAppModelParentProperty.ATitlePropertyDeclareName.toString() == aTitlePropertyForAllAppModel.ATitlePropertyDeclareName.toString()){
+              if (aTitlePropertyForAllAppModelParentProperty
+                      .ATitlePropertyDeclareName.toString() ==
+                  aTitlePropertyForAllAppModel.ATitlePropertyDeclareName
+                      .toString()) {
                 //if()
 
                 itsHaveChildren = true;
-                listChildren.add(aTitlePropertyForAllAppModelchildrenForCheck.ATitlePropertyDeclareName.toString());
-                /// send name chlidren property سننقل اسماء الابناء لكي يحذف قيمتهن عند كل اختيار جديد وفق عملية خاصة
+                listChildren.add(aTitlePropertyForAllAppModelchildrenForCheck
+                    .ATitlePropertyDeclareName.toString());
 
+                /// send name chlidren property سننقل اسماء الابناء لكي يحذف قيمتهن عند كل اختيار جديد وفق عملية خاصة
               }
             });
           }
-
         });
-      }catch(exp){
-        print('error 2'+ exp.toString());
+      } catch (exp) {
+        print('error 2' + exp.toString());
       }
       print(elementSD);
-      if(settingSchemaDetailsModel.SingleOrMultiOrLock=='Single'){
-        bool itsHaveParent=false;
+      if (settingSchemaDetailsModel.SingleOrMultiOrLock == 'Single') {
+        bool itsHaveParent = false;
 
-        if(aTitlePropertyForAllAppModel.ATitlePropertyParent!=null ){
-          itsHaveParent=true;
+        if (aTitlePropertyForAllAppModel.ATitlePropertyParent != null) {
+          itsHaveParent = true;
         }
-        ListFieldWidget.add(
-            buildFieldSingleChooseDynamics(indexSD,settingSchemaDetailsModel,aTitlePropertyForAllAppModel,lAValuePropertyForAllAppModel,itsHaveChildren,listChildren,false)
-        );
-      }else if(settingSchemaDetailsModel.SingleOrMultiOrLock=='Lock'){
-        bool itsHaveParent=false;
+        ListFieldWidget.add(buildFieldSingleChooseDynamics(
+            indexSD,
+            settingSchemaDetailsModel,
+            aTitlePropertyForAllAppModel,
+            lAValuePropertyForAllAppModel,
+            itsHaveChildren,
+            listChildren,
+            false));
+      } else if (settingSchemaDetailsModel.SingleOrMultiOrLock == 'Lock') {
+        bool itsHaveParent = false;
 
-        if(aTitlePropertyForAllAppModel.ATitlePropertyParent!=null ){
-          itsHaveParent=true;
+        if (aTitlePropertyForAllAppModel.ATitlePropertyParent != null) {
+          itsHaveParent = true;
         }
+
         /// set value if lock
-        if(secondbuild==0){
-          AValuePropertyForAllAppModel aValuePropertyForAllAppModelIfLock = lAValuePropertyForAllAppModel.firstWhere((elementValueIfLock) => elementValueIfLock.id.toString() == settingSchemaDetailsModel.SelectedValueIfLock.toString(),orElse: ()=>AValuePropertyForAllAppModel.fromMap(AValuePropertyForAllAppModel.staticToJsonID()))  ;
-          print('set if lock = ${aValuePropertyForAllAppModelIfLock.AValueDescpAr}');
-          CoreDetailesModel coreDetailesModel = new CoreDetailesModel.fromMap(CoreDetailesModel.staticToJsonID());
-          coreDetailesModel.Core_id =  coreMainModelFromData.id;
-          coreDetailesModel.AProperty = aTitlePropertyForAllAppModel.ATitlePropertyDeclareName;
-          coreDetailesModel.AValueId = aValuePropertyForAllAppModelIfLock.id.toString();
-          coreDetailesModel.AValueString = aValuePropertyForAllAppModelIfLock.AValueDescp.toString() + aValuePropertyForAllAppModelIfLock.AValueDescpAr.toString() + aValuePropertyForAllAppModelIfLock.AValueDescpKr.toString();
-          coreMainModelFromData.ListAttributes!.removeWhere((element) => element.AProperty.toString()==aTitlePropertyForAllAppModel.ATitlePropertyDeclareName.toString());
+        if (secondbuild == 0) {
+          AValuePropertyForAllAppModel aValuePropertyForAllAppModelIfLock =
+              lAValuePropertyForAllAppModel.firstWhere(
+                  (elementValueIfLock) =>
+                      elementValueIfLock.id.toString() ==
+                      settingSchemaDetailsModel.SelectedValueIfLock.toString(),
+                  orElse: () => AValuePropertyForAllAppModel.fromMap(
+                      AValuePropertyForAllAppModel.staticToJsonID()));
+          print(
+              'set if lock = ${aValuePropertyForAllAppModelIfLock.AValueDescpAr}');
+          CoreDetailesModel coreDetailesModel =
+              new CoreDetailesModel.fromMap(CoreDetailesModel.staticToJsonID());
+          coreDetailesModel.Core_id = coreMainModelFromData.id;
+          coreDetailesModel.AProperty =
+              aTitlePropertyForAllAppModel.ATitlePropertyDeclareName;
+          coreDetailesModel.AValueId =
+              aValuePropertyForAllAppModelIfLock.id.toString();
+          coreDetailesModel.AValueString =
+              aValuePropertyForAllAppModelIfLock.AValueDescp.toString() +
+                  aValuePropertyForAllAppModelIfLock.AValueDescpAr.toString() +
+                  aValuePropertyForAllAppModelIfLock.AValueDescpKr.toString();
+          coreMainModelFromData.ListAttributes!.removeWhere((element) =>
+              element.AProperty.toString() ==
+              aTitlePropertyForAllAppModel.ATitlePropertyDeclareName
+                  .toString());
           coreMainModelFromData.ListAttributes!.add(coreDetailesModel);
           // generalProvider.setCoreMainModel(coreMainModelFromData);
-
         }
 
+        ListFieldWidget.add(buildFieldSingleChooseDynamics(
+            indexSD,
+            settingSchemaDetailsModel,
+            aTitlePropertyForAllAppModel,
+            lAValuePropertyForAllAppModel,
+            itsHaveChildren,
+            listChildren,
+            true));
+      } else if (settingSchemaDetailsModel.SingleOrMultiOrLock == 'Multi') {
+        bool itsHaveParent = false;
 
-        ListFieldWidget.add(buildFieldSingleChooseDynamics(indexSD,settingSchemaDetailsModel,aTitlePropertyForAllAppModel,lAValuePropertyForAllAppModel,itsHaveChildren,listChildren,true)
-        );
-      }else if(settingSchemaDetailsModel.SingleOrMultiOrLock=='Multi'){
-        bool itsHaveParent=false;
-
-        if(aTitlePropertyForAllAppModel.ATitlePropertyParent!=null ){
-          itsHaveParent=true;
+        if (aTitlePropertyForAllAppModel.ATitlePropertyParent != null) {
+          itsHaveParent = true;
         }
-        ListFieldWidget.add(
-            buildFieldMultiChooseDynamics(indexSD,settingSchemaDetailsModel,aTitlePropertyForAllAppModel,lAValuePropertyForAllAppModel,itsHaveChildren,listChildren,false)
-        );
+        ListFieldWidget.add(buildFieldMultiChooseDynamics(
+            indexSD,
+            settingSchemaDetailsModel,
+            aTitlePropertyForAllAppModel,
+            lAValuePropertyForAllAppModel,
+            itsHaveChildren,
+            listChildren,
+            false));
       }
 
       indexSD++;
@@ -344,7 +452,9 @@ class _Add_Juha_ASK_AIState extends State<Add_Juha_ASK_AI> {
           child: Padding(
             padding: const EdgeInsets.symmetric(vertical: 8.0),
             child: Text(
-              showAllFields ? "تقليل التفاصيل" : "اضافة المزيد من التفاصيل", // Toggle button text
+              showAllFields
+                  ? "تقليل التفاصيل"
+                  : "اضافة المزيد من التفاصيل", // Toggle button text
               style: TextStyle(color: Colors.blue),
             ),
           ),
@@ -352,251 +462,321 @@ class _Add_Juha_ASK_AIState extends State<Add_Juha_ASK_AI> {
       );
     }
 
-    if(secondbuild>0){
+    if (secondbuild > 0) {
       setStatusElement(checkStatusElement());
     }
 
-
-    setState(() {
-
-    });
+    setState(() {});
   }
-
-
-
-
 
   List<Widget> ListFieldWidget = [];
   List<ATitlePropertyForAllAppModel> lATitlePropertyForAllAppModel = [];
 
-  Map<String,List<AValuePropertyForAllAppModel>> mapListAValuePropertyForAll =  {};
+  Map<String, List<AValuePropertyForAllAppModel>> mapListAValuePropertyForAll =
+      {};
   List<SettingSchemaDetailsModel> listSettingSchemaDetailsModel = [];
 
+  Widget buildFieldSingleChooseDynamics(
+      int index,
+      SettingSchemaDetailsModel settingSchemaDetailsModel,
+      ATitlePropertyForAllAppModel aTitlePropertyForAllAppModel,
+      List<AValuePropertyForAllAppModel> lAValuePropertyForAllAppModel,
+      bool itsHaveChildren,
+      List<String> listChildren,
+      bool ItsReadOnly) {
+    return InkWell(
+        onTap: () async {
+          if (ItsReadOnly == true) {
+          } else {
+            print(settingSchemaDetailsModel.TitleProperty);
+            //SelectListAnyWid
+            List<AnyListModel> listAnyListModel = [];
+            bool itsColor = false;
+            bool itsGrid = false;
 
+            if (settingSchemaDetailsModel.TitleProperty.toString().trim() ==
+                'CarColor') {
+              itsColor = true;
+              itsGrid = true;
+            }
 
-  Widget buildFieldSingleChooseDynamics(int index,SettingSchemaDetailsModel settingSchemaDetailsModel, ATitlePropertyForAllAppModel aTitlePropertyForAllAppModel,List<AValuePropertyForAllAppModel> lAValuePropertyForAllAppModel,bool itsHaveChildren,List<String> listChildren,bool ItsReadOnly){
-
-
-    return
-      InkWell(
-          onTap: () async {
-
-
-            if(ItsReadOnly==true){
-
-            }else{
-              print(settingSchemaDetailsModel.TitleProperty);
-              //SelectListAnyWid
-              List<AnyListModel> listAnyListModel = [];
-              bool itsColor=false;
-              bool itsGrid=false;
-
-              if(settingSchemaDetailsModel.TitleProperty.toString().trim()=='CarColor'){
-                itsColor=true;
-                itsGrid=true;
+            lAValuePropertyForAllAppModel.forEach((elementAVAlueProperty) {
+              bool isSelect = false;
+              try {
+                coreMainModelFromData.ListAttributes!
+                    .where((elementAttributes) =>
+                        elementAttributes.AProperty.toString() ==
+                        aTitlePropertyForAllAppModel.ATitlePropertyDeclareName
+                            .toString())
+                    .toList()
+                    .forEach((elementAttributesSelected) {
+                  if (elementAttributesSelected.AValueId.toString() ==
+                      elementAVAlueProperty.id) {
+                    isSelect = true;
+                  }
+                });
+              } catch (exp) {
+                print(exp.toString());
               }
 
-              lAValuePropertyForAllAppModel.forEach((elementAVAlueProperty) {
-                bool isSelect=false;
-                try{
-                  coreMainModelFromData.ListAttributes!.where((elementAttributes) => elementAttributes.AProperty.toString()==aTitlePropertyForAllAppModel.ATitlePropertyDeclareName.toString()).toList().forEach((elementAttributesSelected) {
+              AnyListModel anyListModel =
+                  new AnyListModel.fromMap(AnyListModel.staticToJsonID());
+              anyListModel.ImageInfo = elementAVAlueProperty.AValueLogo;
+              anyListModel.id = elementAVAlueProperty.id.toString();
+              anyListModel.Index = elementAVAlueProperty.Index;
+              anyListModel.NameVal = elementAVAlueProperty.AValueDescpAr;
+              anyListModel.DiscrptionVal =
+                  elementAVAlueProperty.AValueDescp.toString();
+              anyListModel.OtherValue =
+                  elementAVAlueProperty.OtherVal.toString();
+              anyListModel.FilterVal =
+                  elementAVAlueProperty.AValueDescpAr.toString() +
+                      " " +
+                      elementAVAlueProperty.AValueDescp.toString() +
+                      " " +
+                      elementAVAlueProperty.AVGroup.toString();
+              anyListModel.isSelect = isSelect;
+              listAnyListModel.add(anyListModel);
+            });
 
-                    if(elementAttributesSelected.AValueId.toString()==elementAVAlueProperty.id){
-                      isSelect=true;
-                    }
-                  });
-                }catch(exp){
-                  print(exp.toString());
-                }
-
-
-                AnyListModel anyListModel  = new AnyListModel.fromMap(AnyListModel.staticToJsonID());
-                anyListModel.ImageInfo     = elementAVAlueProperty.AValueLogo;
-                anyListModel.id            = elementAVAlueProperty.id.toString();
-                anyListModel.Index         = elementAVAlueProperty.Index;
-                anyListModel.NameVal       = elementAVAlueProperty.AValueDescpAr;
-                anyListModel.DiscrptionVal = elementAVAlueProperty.AValueDescp.toString();
-                anyListModel.OtherValue    = elementAVAlueProperty.OtherVal.toString();
-                anyListModel.FilterVal = elementAVAlueProperty.AValueDescpAr.toString() + " " +elementAVAlueProperty.AValueDescp.toString() + " " +elementAVAlueProperty.AVGroup.toString() ;
-                anyListModel.isSelect=isSelect;
-                listAnyListModel.add(anyListModel);
-
-
-              });
-
-              await  displayBottemSheetFromANyWhere(context,
-                aTitlePropertyForAllAppModel.ATitlePropertyValAr.toString(),
-                SingleChoose(
-                  itsColor: itsColor,
-                  itsGrid: itsGrid,
-                  haveImage: true,token: token, ListAnyListModel:listAnyListModel,onselectAnyList: (AnyListModel anyListModelSelect){
-
-
+            await displayBottemSheetFromANyWhere(
+              context,
+              aTitlePropertyForAllAppModel.ATitlePropertyValAr.toString(),
+              SingleChoose(
+                itsColor: itsColor,
+                itsGrid: itsGrid,
+                haveImage: true,
+                token: token,
+                ListAnyListModel: listAnyListModel,
+                onselectAnyList: (AnyListModel anyListModelSelect) {
                   ///begin remove chlidren اذا كان لديه ابناء نحذف الخيارات اذا كان الاختبار الجديد لا يشبه الاختبار السابق
-                  if(itsHaveChildren==true){
+                  if (itsHaveChildren == true) {
                     listChildren.forEach((elementlistChildren) {
                       print('R6');
 
-                      if(coreMainModelFromData.ListAttributes!.where((element) => element.AValueId.toString()==anyListModelSelect.id.toString()).toList().length==0){
-                        coreMainModelFromData.ListAttributes!.removeWhere((elementListAttributes) => elementListAttributes.AProperty.toString()==elementlistChildren.toString());
+                      if (coreMainModelFromData.ListAttributes!
+                              .where((element) =>
+                                  element.AValueId.toString() ==
+                                  anyListModelSelect.id.toString())
+                              .toList()
+                              .length ==
+                          0) {
+                        coreMainModelFromData.ListAttributes!.removeWhere(
+                            (elementListAttributes) =>
+                                elementListAttributes.AProperty.toString() ==
+                                elementlistChildren.toString());
                       }
 
                       print('R7');
                     });
                   }
+
                   ///end remove chlidren
                   ///
                   setState(() {
                     print(anyListModelSelect.id);
-                    CoreDetailesModel coreDetailesModel = new CoreDetailesModel.fromMap(CoreDetailesModel.staticToJsonID());
-                    coreDetailesModel.Core_id =  coreMainModelFromData.id;
-                    coreDetailesModel.AProperty = aTitlePropertyForAllAppModel.ATitlePropertyDeclareName;
+                    CoreDetailesModel coreDetailesModel =
+                        new CoreDetailesModel.fromMap(
+                            CoreDetailesModel.staticToJsonID());
+                    coreDetailesModel.Core_id = coreMainModelFromData.id;
+                    coreDetailesModel.AProperty =
+                        aTitlePropertyForAllAppModel.ATitlePropertyDeclareName;
                     coreDetailesModel.AValueId = anyListModelSelect.id;
-                    coreDetailesModel.AValueString = anyListModelSelect.FilterVal;
-                    coreMainModelFromData.ListAttributes!.removeWhere((element) => element.AProperty.toString()==aTitlePropertyForAllAppModel.ATitlePropertyDeclareName.toString());
-                    coreMainModelFromData.ListAttributes!.add(coreDetailesModel);
+                    coreDetailesModel.AValueString =
+                        anyListModelSelect.FilterVal;
+                    coreMainModelFromData.ListAttributes!.removeWhere(
+                        (element) =>
+                            element.AProperty.toString() ==
+                            aTitlePropertyForAllAppModel
+                                .ATitlePropertyDeclareName.toString());
+                    coreMainModelFromData.ListAttributes!
+                        .add(coreDetailesModel);
                     generalProvider.setCoreMainModel(coreMainModelFromData);
 
                     Navigator.pop(context);
-                    setState(() { });
+                    setState(() {});
 
+                    // showTextField=true;
+                  });
+                  buildFormFun();
+                },
+              ),
+            );
+            print('t1');
+          }
+        },
+        child: SingleTitleCustomTextFiled(
+          Requered: settingSchemaDetailsModel.RequiredOrOptional.toString() ==
+              'Required',
+          title: aTitlePropertyForAllAppModel.ATitlePropertyValAr,
+          value: (coreMainModelFromData.ListAttributes != null &&
+                  coreMainModelFromData.ListAttributes!.length > 0 &&
+                  coreMainModelFromData.ListAttributes!
+                          .where((element) =>
+                              element.AProperty.toString() ==
+                              aTitlePropertyForAllAppModel
+                                  .ATitlePropertyDeclareName)
+                          .toList()
+                          .length >
+                      0)
+              ? lAValuePropertyForAllAppModel
+                  .firstWhere((elementAV) =>
+                      elementAV.id.toString() ==
+                      coreMainModelFromData.ListAttributes!
+                          .firstWhere(
+                              (element) =>
+                                  element.AProperty.toString() ==
+                                  aTitlePropertyForAllAppModel
+                                      .ATitlePropertyDeclareName,
+                              orElse: () => CoreDetailesModel.fromMap(
+                                  CoreDetailesModel.staticToJsonID()))
+                          .AValueId
+                          .toString())
+                  .AValueDescpAr
+                  .toString()
+              : '',
+        ));
+  }
+
+  Widget buildFieldMultiChooseDynamics(
+      int index,
+      SettingSchemaDetailsModel settingSchemaDetailsModel,
+      ATitlePropertyForAllAppModel aTitlePropertyForAllAppModel,
+      List<AValuePropertyForAllAppModel> lAValuePropertyForAllAppModel,
+      bool itsHaveChildren,
+      List<String> listChildren,
+      bool ItsReadOnly) {
+    Widget FD = InkWell(
+        onTap: () {
+          //SelectListAnyWid
+          List<AnyListModel> listAnyListModel = [];
+
+          lAValuePropertyForAllAppModel.forEach((elementAVAlueProperty) {
+            bool isSelect = false;
+            try {
+              coreMainModelFromData.ListAttributes!
+                  .where((elementAttributes) =>
+                      elementAttributes.AProperty.toString() ==
+                      aTitlePropertyForAllAppModel.ATitlePropertyDeclareName
+                          .toString())
+                  .toList()
+                  .forEach((elementAttributesSelected) {
+                if (elementAttributesSelected.AValueId.toString() ==
+                    elementAVAlueProperty.id) {
+                  isSelect = true;
+                }
+              });
+            } catch (exp) {
+              print(exp.toString());
+            }
+            AnyListModel anyListModel =
+                new AnyListModel.fromMap(AnyListModel.staticToJsonID());
+            anyListModel.ImageInfo = elementAVAlueProperty.AValueLogo;
+            anyListModel.id = elementAVAlueProperty.id.toString();
+            anyListModel.Index = elementAVAlueProperty.Index;
+            anyListModel.NameVal = elementAVAlueProperty.AValueDescpAr;
+            anyListModel.DiscrptionVal =
+                elementAVAlueProperty.AValueDescp.toString();
+            anyListModel.FilterVal =
+                elementAVAlueProperty.AValueDescpAr.toString() +
+                    " " +
+                    elementAVAlueProperty.AValueDescp.toString() +
+                    " " +
+                    elementAVAlueProperty.AVGroup.toString();
+            anyListModel.isSelect = isSelect;
+            listAnyListModel.add(anyListModel);
+          });
+
+          displayBottemSheetFromANyWhere(
+              context,
+              aTitlePropertyForAllAppModel.ATitlePropertyValAr.toString(),
+              MultiChoose(
+                title:
+                    aTitlePropertyForAllAppModel.ATitlePropertyValAr.toString(),
+                haveImage: true,
+                token: token,
+                ListAnyListModel: listAnyListModel,
+                onselectAnyList: (List<AnyListModel> anyListModelSelect) {
+                  // ///begin remove chlidren
+                  // if(itsHaveChildren==true){
+                  //   listChildren.forEach((elementlistChildren) {
+                  //     print('R6');
+                  //     coreMainModelFromData.ListAttributes!.removeWhere((elementListAttributes) => elementListAttributes.AProperty.toString()==elementlistChildren.toString());
+                  //     print('R7');
+                  //   });
+                  // }
+                  // ///end remove chlidren
+
+                  ///reset value
+                  setState(() {
+                    coreMainModelFromData.ListAttributes!.removeWhere(
+                        (element) =>
+                            element.AProperty.toString().trim() ==
+                            aTitlePropertyForAllAppModel
+                                    .ATitlePropertyDeclareName.toString()
+                                .trim());
+                    anyListModelSelect.forEach((elementAnyListModelSelect) {
+                      // if(elementAnyListModelSelect.isSelect==false){
+                      //   CoreDetailesModel coreDetailesModel = new CoreDetailesModel.fromMap(CoreDetailesModel.staticToJsonID());
+                      //   coreDetailesModel.Core_id =  coreMainModelFromData.id;
+                      //   coreDetailesModel.AProperty = aTitlePropertyForAllAppModel.ATitlePropertyDeclareName;
+                      //   coreDetailesModel.AValueId = elementAnyListModelSelect.id;
+                      //   coreDetailesModel.AValueString = elementAnyListModelSelect.FilterVal;
+                      //   //storeModelFromData.ListAttributes!.removeWhere((element) => element.AProperty.toString()==aTitlePropertyForAllAppModel.ATitlePropertyDeclareName.toString() &&  element.AValueId == elementAnyListModelSelect.id);
+                      //   storeModelFromData.ListAttributes!.removeWhere((element) => element.AProperty.toString()==coreDetailesModel.AProperty.toString() &&  element.AValueId == coreDetailesModel.AValueId);
+                      //
+                      // }else{
+                      CoreDetailesModel coreDetailesModel =
+                          new CoreDetailesModel.fromMap(
+                              CoreDetailesModel.staticToJsonID());
+                      coreDetailesModel.Core_id = coreMainModelFromData.id;
+                      coreDetailesModel.AProperty = aTitlePropertyForAllAppModel
+                          .ATitlePropertyDeclareName;
+                      coreDetailesModel.AValueId = elementAnyListModelSelect.id;
+                      coreDetailesModel.AValueString =
+                          elementAnyListModelSelect.FilterVal;
+
+                      coreMainModelFromData.ListAttributes!
+                          .add(coreDetailesModel);
+                      // }
+                    });
+
+                    generalProvider.setCoreMainModel(coreMainModelFromData);
+                    Navigator.pop(context);
 
                     // showTextField=true;
                   });
                   buildFormFun();
 
-
-                },),
-              );
-              print('t1');
-
-            }
-
-          },
-          child:
-          SingleTitleCustomTextFiled(
-            Requered:settingSchemaDetailsModel.RequiredOrOptional.toString()=='Required' ,
-            title:   aTitlePropertyForAllAppModel.ATitlePropertyValAr,
-            value:
-            (coreMainModelFromData.ListAttributes !=null && coreMainModelFromData.ListAttributes!.length > 0 &&  coreMainModelFromData.ListAttributes!.where((element) => element.AProperty.toString() == aTitlePropertyForAllAppModel.ATitlePropertyDeclareName ).toList().length>0) ?
-            lAValuePropertyForAllAppModel.firstWhere((elementAV) => elementAV.id.toString() == coreMainModelFromData.ListAttributes!.firstWhere((element) => element.AProperty.toString() == aTitlePropertyForAllAppModel.ATitlePropertyDeclareName, orElse:()=>CoreDetailesModel.fromMap(CoreDetailesModel.staticToJsonID())).AValueId.toString()).AValueDescpAr.toString()
-                :
-            '',
-          )
-
-
-      );
-
-
-  }
-
-  Widget buildFieldMultiChooseDynamics(int index,SettingSchemaDetailsModel settingSchemaDetailsModel, ATitlePropertyForAllAppModel aTitlePropertyForAllAppModel ,List<AValuePropertyForAllAppModel> lAValuePropertyForAllAppModel,bool itsHaveChildren,List<String> listChildren,bool ItsReadOnly){
-
-    Widget FD =
-    InkWell(
-        onTap: (){
-
-          //SelectListAnyWid
-          List<AnyListModel> listAnyListModel = [];
-
-
-          lAValuePropertyForAllAppModel.forEach((elementAVAlueProperty) {
-            bool isSelect=false;
-            try{
-              coreMainModelFromData.ListAttributes!.where((elementAttributes) => elementAttributes.AProperty.toString()==aTitlePropertyForAllAppModel.ATitlePropertyDeclareName.toString()).toList().forEach((elementAttributesSelected) {
-                if(  elementAttributesSelected.AValueId.toString()==elementAVAlueProperty.id){
-                  isSelect=true;
-                }
-              });
-            }catch(exp){
-              print(exp.toString());
-            }
-            AnyListModel anyListModel = new AnyListModel.fromMap(AnyListModel.staticToJsonID());
-            anyListModel.ImageInfo = elementAVAlueProperty.AValueLogo;
-            anyListModel.id        = elementAVAlueProperty.id.toString();
-            anyListModel.Index     = elementAVAlueProperty.Index;
-            anyListModel.NameVal   = elementAVAlueProperty.AValueDescpAr;
-            anyListModel.DiscrptionVal = elementAVAlueProperty.AValueDescp.toString();
-            anyListModel.FilterVal = elementAVAlueProperty.AValueDescpAr.toString() + " " +elementAVAlueProperty.AValueDescp.toString() + " " +elementAVAlueProperty.AVGroup.toString() ;
-            anyListModel.isSelect=isSelect;
-            listAnyListModel.add(anyListModel);
-
-
-          });
-
-          displayBottemSheetFromANyWhere(context,
-              aTitlePropertyForAllAppModel.ATitlePropertyValAr.toString(),
-              MultiChoose( title:  aTitlePropertyForAllAppModel.ATitlePropertyValAr.toString(), haveImage: true,token: token, ListAnyListModel:listAnyListModel,onselectAnyList: (List<AnyListModel> anyListModelSelect){
-
-                // ///begin remove chlidren
-                // if(itsHaveChildren==true){
-                //   listChildren.forEach((elementlistChildren) {
-                //     print('R6');
-                //     coreMainModelFromData.ListAttributes!.removeWhere((elementListAttributes) => elementListAttributes.AProperty.toString()==elementlistChildren.toString());
-                //     print('R7');
-                //   });
-                // }
-                // ///end remove chlidren
-
-                ///reset value
-                setState(() {
-
-                  coreMainModelFromData.ListAttributes!.removeWhere((element) => element.AProperty.toString().trim()==aTitlePropertyForAllAppModel.ATitlePropertyDeclareName.toString().trim());
-                  anyListModelSelect.forEach((elementAnyListModelSelect) {
-                    // if(elementAnyListModelSelect.isSelect==false){
-                    //   CoreDetailesModel coreDetailesModel = new CoreDetailesModel.fromMap(CoreDetailesModel.staticToJsonID());
-                    //   coreDetailesModel.Core_id =  coreMainModelFromData.id;
-                    //   coreDetailesModel.AProperty = aTitlePropertyForAllAppModel.ATitlePropertyDeclareName;
-                    //   coreDetailesModel.AValueId = elementAnyListModelSelect.id;
-                    //   coreDetailesModel.AValueString = elementAnyListModelSelect.FilterVal;
-                    //   //storeModelFromData.ListAttributes!.removeWhere((element) => element.AProperty.toString()==aTitlePropertyForAllAppModel.ATitlePropertyDeclareName.toString() &&  element.AValueId == elementAnyListModelSelect.id);
-                    //   storeModelFromData.ListAttributes!.removeWhere((element) => element.AProperty.toString()==coreDetailesModel.AProperty.toString() &&  element.AValueId == coreDetailesModel.AValueId);
-                    //
-                    // }else{
-                    CoreDetailesModel coreDetailesModel = new CoreDetailesModel.fromMap(CoreDetailesModel.staticToJsonID());
-                    coreDetailesModel.Core_id =  coreMainModelFromData.id;
-                    coreDetailesModel.AProperty = aTitlePropertyForAllAppModel.ATitlePropertyDeclareName;
-                    coreDetailesModel.AValueId = elementAnyListModelSelect.id;
-                    coreDetailesModel.AValueString = elementAnyListModelSelect.FilterVal;
-
-                    coreMainModelFromData.ListAttributes!.add(coreDetailesModel);
-                    // }
-                  });
-
-
-
-                  generalProvider.setCoreMainModel(coreMainModelFromData);
-                  Navigator.pop(context);
-
-
-                  // showTextField=true;
-                });
-                buildFormFun();
-                ///end reset
-
-
-              },),
-              false
-          );
+                  ///end reset
+                },
+              ),
+              false);
         },
-        child:
-        MultiTitleCustomTextFiled(
-            Requered:settingSchemaDetailsModel.RequiredOrOptional.toString()=='Required' ,
-            lAValuePropertyForAllAppModel :lAValuePropertyForAllAppModel,
-
-            title:aTitlePropertyForAllAppModel.ATitlePropertyValAr,
-            value:
-            (coreMainModelFromData.ListAttributes !=null && coreMainModelFromData.ListAttributes!.length > 0 &&  coreMainModelFromData.ListAttributes!.where((element) => element.AProperty.toString() == aTitlePropertyForAllAppModel.ATitlePropertyDeclareName ).toList().length>0) ?
-            coreMainModelFromData.ListAttributes!.where((element) => element.AProperty.toString() == aTitlePropertyForAllAppModel.ATitlePropertyDeclareName ).toList()
-                :
-            []
-        )
-
-    );
+        child: MultiTitleCustomTextFiled(
+            Requered: settingSchemaDetailsModel.RequiredOrOptional.toString() ==
+                'Required',
+            lAValuePropertyForAllAppModel: lAValuePropertyForAllAppModel,
+            title: aTitlePropertyForAllAppModel.ATitlePropertyValAr,
+            value: (coreMainModelFromData.ListAttributes != null &&
+                    coreMainModelFromData.ListAttributes!.length > 0 &&
+                    coreMainModelFromData.ListAttributes!
+                            .where((element) =>
+                                element.AProperty.toString() ==
+                                aTitlePropertyForAllAppModel
+                                    .ATitlePropertyDeclareName)
+                            .toList()
+                            .length >
+                        0)
+                ? coreMainModelFromData.ListAttributes!
+                    .where((element) =>
+                        element.AProperty.toString() ==
+                        aTitlePropertyForAllAppModel.ATitlePropertyDeclareName)
+                    .toList()
+                : []));
 
     return FD;
   }
-
 
   /*
   coreMainModelFromData
@@ -606,78 +786,83 @@ class _Add_Juha_ASK_AIState extends State<Add_Juha_ASK_AI> {
 
 globalKeyStatusForm_Provider.setKeyFormStateGK(keyFS.currentState!.validate());
    */
-  Future<void> checkStatus()async {
-    Future.delayed(Duration(milliseconds: 500),(){
+  Future<void> checkStatus() async {
+    Future.delayed(Duration(milliseconds: 500), () {
       // globalKeyStatusForm_Provider.setKeyFormStateGK(true);
-      if(
-      // _CategoriesSelected.text.isNotEmpty &&
-      coreMainModelFromData.CategoryId.toString().isNotEmpty &&
-          coreMainModelFromData.Title.toString().isNotEmpty
-      //&&   coreMainModelFromData.Description.toString().isNotEmpty
+      if (
+          // _CategoriesSelected.text.isNotEmpty &&
+          coreMainModelFromData.CategoryId.toString().isNotEmpty &&
+              coreMainModelFromData.Title.toString().isNotEmpty
+          //&&   coreMainModelFromData.Description.toString().isNotEmpty
 
-
-      ){
+          ) {
         globalKeyStatusForm_Provider.setKeyFormStateGK(true);
-      }else{
+      } else {
         globalKeyStatusForm_Provider.setKeyFormStateGK(false);
       }
       // globalKeyStatusForm_Provider.setKeyFormStateGK(keyFS.currentState!.validate());
     });
-
   }
-  bool checkStatusElement(){
-    /// Form Validation التحقق من القيم المختاره تتطابق مع المطلوب ، عدا ذلك لامكن الانتقال
-    List<bool> ListCheckField=[];
-    int CountCheckField=0;
-    bool checkField=false;
-    settingSchemaModel.SchemaDetails!.forEach((elementSD) {
-      SettingSchemaDetailsModel settingSchemaDetailsModel =  elementSD;
-      ATitlePropertyForAllAppModel aTitlePropertyForAllAppModel = lATitlePropertyForAllAppModel.firstWhere((elementProperty) => elementProperty.ATitlePropertyDeclareName.toString()==settingSchemaDetailsModel.TitleProperty.toString());
 
-      if(settingSchemaDetailsModel.RequiredOrOptional.toString()=='Required'){
+  bool checkStatusElement() {
+    /// Form Validation التحقق من القيم المختاره تتطابق مع المطلوب ، عدا ذلك لامكن الانتقال
+    List<bool> ListCheckField = [];
+    int CountCheckField = 0;
+    bool checkField = false;
+    settingSchemaModel.SchemaDetails!.forEach((elementSD) {
+      SettingSchemaDetailsModel settingSchemaDetailsModel = elementSD;
+      ATitlePropertyForAllAppModel aTitlePropertyForAllAppModel =
+          lATitlePropertyForAllAppModel.firstWhere((elementProperty) =>
+              elementProperty.ATitlePropertyDeclareName.toString() ==
+              settingSchemaDetailsModel.TitleProperty.toString());
+
+      if (settingSchemaDetailsModel.RequiredOrOptional.toString() ==
+          'Required') {
         CountCheckField++;
-        if(coreMainModelFromData.ListAttributes !=null && coreMainModelFromData.ListAttributes!.length > 0 &&  coreMainModelFromData.ListAttributes!.where((element) => element.AProperty.toString() == aTitlePropertyForAllAppModel.ATitlePropertyDeclareName ).toList().length>0) {
+        if (coreMainModelFromData.ListAttributes != null &&
+            coreMainModelFromData.ListAttributes!.length > 0 &&
+            coreMainModelFromData.ListAttributes!
+                    .where((element) =>
+                        element.AProperty.toString() ==
+                        aTitlePropertyForAllAppModel.ATitlePropertyDeclareName)
+                    .toList()
+                    .length >
+                0) {
           ListCheckField.add(true);
         }
       }
-
     });
-    if(ListCheckField.length==CountCheckField){
+    if (ListCheckField.length == CountCheckField) {
       print('its ok');
-      checkField=true;
+      checkField = true;
     }
-    if(keyFS.currentState!.validate() && checkField){
-      statusButtonColor=2;
-    }else{
-      statusButtonColor=1;
+    if (keyFS.currentState!.validate() && checkField) {
+      statusButtonColor = 2;
+    } else {
+      statusButtonColor = 1;
     }
 
-    return statusButtonColor==2;
+    return statusButtonColor == 2;
   }
-  Future<void> setStatusElement(bool checkField)async {
-    Future.delayed(Duration(milliseconds: 500),(){
-      if(checkField==true){
+
+  Future<void> setStatusElement(bool checkField) async {
+    Future.delayed(Duration(milliseconds: 500), () {
+      if (checkField == true) {
         globalKeyStatusForm_Provider.setKeyFormStateGK(true);
-      }else{
+      } else {
         globalKeyStatusForm_Provider.setKeyFormStateGK(false);
       }
     });
-
   }
 
   @override
   void dispose() {
-
     print('dispose');
     super.dispose();
 //
   }
 
-
   List<Widget> get BuildDepartmentWid {
-
-
-
     List<Widget> LWb = [];
     ListDepartment.forEach((element) {
       // print(element.AssetsImg.toString());
@@ -686,26 +871,34 @@ globalKeyStatusForm_Provider.setKeyFormStateGK(keyFS.currentState!.validate());
           setState(() {
             _DepartmentSelected.text = element.DepartmentAr.toString();
             coreMainModelFromData.DepartmentId = element.Department;
-            settingSchemaModel            = gSpecialLocalDataProvider.ListSettingSchemaModel.firstWhere((element) => (element.DepartmentId == coreMainModelFromData.DepartmentId.toString() && element.SchemaStatus=='Ready'),  orElse: () => SettingSchemaModel.fromMap(SettingSchemaModel.staticToJsonID()));
+            settingSchemaModel =
+                gSpecialLocalDataProvider.ListSettingSchemaModel.firstWhere(
+                    (element) => (element.DepartmentId ==
+                            coreMainModelFromData.DepartmentId.toString() &&
+                        element.SchemaStatus == 'Ready'),
+                    orElse: () => SettingSchemaModel.fromMap(
+                        SettingSchemaModel.staticToJsonID()));
             buildFormFun(0);
-            print( coreMainModelFromData.DepartmentId);
+            print(coreMainModelFromData.DepartmentId);
             Navigator.pop(context);
           });
         },
         child: MyDepartmentContainer(
             text: element.DepartmentAr.toString(),
-            itsSelect: element.DepartmentAr.toString()==_DepartmentSelected.text.toString(),
-            icon:'./assets/'+element.AssetsImg.toString()
-        ),
+            itsSelect: element.DepartmentAr.toString() ==
+                _DepartmentSelected.text.toString(),
+            icon: './assets/' + element.AssetsImg.toString()),
       );
       LWb.add(Wb);
     });
     return LWb;
   }
-  int statusButtonColor=0;
+
+  int statusButtonColor = 0;
   Future<void> _sendMessageOnWhatsApp() async {
     const String phoneNumber = '+9647773311924';
-    final String message = Uri.encodeComponent('مرحبا، انا جديد في استخدام النظام ، كيف اطرح مشكلتي واسال عليها؟');
+    final String message = Uri.encodeComponent(
+        'مرحبا، انا جديد في استخدام النظام ، كيف اطرح مشكلتي واسال عليها؟');
     final String whatsappUrl = 'https://wa.me/$phoneNumber?text=$message';
 
     if (await canLaunch(whatsappUrl)) {
@@ -715,24 +908,24 @@ globalKeyStatusForm_Provider.setKeyFormStateGK(keyFS.currentState!.validate());
       print('Could not launch WhatsApp');
     }
   }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor:Colors.white,
+      backgroundColor: Colors.white,
       appBar: AppBar(
         automaticallyImplyLeading: false,
-        backgroundColor:Colors.white,
+        backgroundColor: Colors.white,
         elevation: 0.0,
-        leading: GestureDetector(onTap:_sendMessageOnWhatsApp,child: Container(width:100,child: Icon(Icons.headset_mic))),
-        title:    const Text(
+        leading: GestureDetector(
+            onTap: _sendMessageOnWhatsApp,
+            child: Container(width: 100, child: Icon(Icons.headset_mic))),
+        title: const Text(
           "اسال ",
           style: TextStyle(
-              color: Colors.black,
-              fontSize: 26,
-              fontWeight: FontWeight.bold),
+              color: Colors.black, fontSize: 26, fontWeight: FontWeight.bold),
         ),
         actions: [
-
           IconButton(
             onPressed: () {
               Navigator.of(context).pop();
@@ -745,113 +938,117 @@ globalKeyStatusForm_Provider.setKeyFormStateGK(keyFS.currentState!.validate());
           ),
         ],
       ),
-
       body: Form(
         onChanged: () {
           setState(() {
-            print('from form ${keyFS.currentState!.validate() && checkStatusElement()}');
+            print(
+                'from form ${keyFS.currentState!.validate() && checkStatusElement()}');
 
             coreMainModelFromData.Title = _CoreTitle.text;
-            if(AddEditMode==1){
+            if (AddEditMode == 1) {
               // storeModel.photoF = generalProvider.storesModel.photoF;
-
             }
-            globalKeyStatusForm_Provider.setKeyFormStateGK(checkStatusElement());
+            globalKeyStatusForm_Provider
+                .setKeyFormStateGK(checkStatusElement());
             // generalProvider.setViewCoreMainModelAddEdit(AddEditMode, coreMainModelFromData);
           });
         },
         // <-- Add this widget. (Don't forget to close it!)
-        autovalidateMode: AutovalidateMode.onUserInteraction, // <-- Add this line
+        autovalidateMode:
+            AutovalidateMode.onUserInteraction, // <-- Add this line
         key: keyFS, //
 
-        child:
-        SingleChildScrollView(
+        child: SingleChildScrollView(
           child: Column(
             mainAxisAlignment: MainAxisAlignment.start,
-            children:   [
+            children: [
               //القسم
               TextFieldContainerGPT(
-                inputType:'String',
+                inputType: 'String',
                 maxLines: 1,
                 maxLength: 80,
                 isRequired: true,
-                title: "القسم",isReadOnly: true,controller: _DepartmentSelected,label: "حدد القسم المعني"
-                ,onTap: (){
-                showModalBottomSheet(
-                  backgroundColor: Colors.white,
-                  isDismissible: true,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(20.0),
-                  ),
-                  context: context,
-                  builder: (context) {
-                    return FractionallySizedBox(
-                      heightFactor: 0.8,
-                      child: Wrap(
-                        alignment: WrapAlignment.center,
-                        children: [
-                          Container(
-                            margin: const EdgeInsets.symmetric(vertical: 5),
-                            width: 30,
-                            height: 5,
-                            decoration: BoxDecoration(
-                                color: Colors.black,
-                                borderRadius: BorderRadius.circular(10)),
-                          ),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              SizedBox(
-                                width:
-                                MediaQuery.of(context).size.width * 0.10,
-                              ),
-                              const Text(
-                                "مالذي ترغب بالسؤال عنه",
-                                style: TextStyle(
-                                    fontWeight: FontWeight.bold,
-                                    fontSize: 12),
-                              ),
-                              IconButton(
-                                  onPressed: () {
-                                    Navigator.pop(context);
-                                  },
-                                  icon:
-                                  const Icon(Icons.arrow_forward_rounded))
-                            ],
-                          ),
-                          const Divider(
-                            thickness: 1,
-                          ),
-                          const SizedBox(
-                            height: 32,
-                          ),
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.center,
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children:BuildDepartmentWid,
-                          ),
-                          Container(
-                            height: MediaQuery.of(context).size.height * 0.4,
-                          ),
-                        ],
-                      ),
-                    );
-                  },
-                  isScrollControlled: true,
-                );
-              },),
+                title: "القسم",
+                isReadOnly: true,
+                controller: _DepartmentSelected,
+                label: "حدد القسم المعني",
+                onTap: () {
+                  showModalBottomSheet(
+                    backgroundColor: Colors.white,
+                    isDismissible: true,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(20.0),
+                    ),
+                    context: context,
+                    builder: (context) {
+                      return FractionallySizedBox(
+                        heightFactor: 0.8,
+                        child: Wrap(
+                          alignment: WrapAlignment.center,
+                          children: [
+                            Container(
+                              margin: const EdgeInsets.symmetric(vertical: 5),
+                              width: 30,
+                              height: 5,
+                              decoration: BoxDecoration(
+                                  color: Colors.black,
+                                  borderRadius: BorderRadius.circular(10)),
+                            ),
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                SizedBox(
+                                  width:
+                                      MediaQuery.of(context).size.width * 0.10,
+                                ),
+                                const Text(
+                                  "مالذي ترغب بالسؤال عنه",
+                                  style: TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 12),
+                                ),
+                                IconButton(
+                                    onPressed: () {
+                                      Navigator.pop(context);
+                                    },
+                                    icon:
+                                        const Icon(Icons.arrow_forward_rounded))
+                              ],
+                            ),
+                            const Divider(
+                              thickness: 1,
+                            ),
+                            const SizedBox(
+                              height: 32,
+                            ),
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.center,
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: BuildDepartmentWid,
+                            ),
+                            Container(
+                              height: MediaQuery.of(context).size.height * 0.4,
+                            ),
+                          ],
+                        ),
+                      );
+                    },
+                    isScrollControlled: true,
+                  );
+                },
+              ),
 
               //الوصف
               TextFieldContainerGPT(
-                  inputType:'String',
-                  maxLines:  2,
+                  inputType: 'String',
+                  maxLines: 2,
                   maxLength: 255,
                   title: "ماهو السؤال",
                   isReadOnly: true,
                   controller: _CoreTitle,
                   label: 'وصف الموضوع (سؤال، استفسار، طلب)',
                   isRequired: true,
-                  onTap: (){
+                  onTap: () {
                     showModalBottomSheet(
                       isDismissible: true,
                       shape: RoundedRectangleBorder(
@@ -873,11 +1070,12 @@ globalKeyStatusForm_Provider.setKeyFormStateGK(keyFS.currentState!.validate());
                                     borderRadius: BorderRadius.circular(10)),
                               ),
                               Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
                                 children: [
                                   SizedBox(
-                                    width:
-                                    MediaQuery.of(context).size.width * 0.10,
+                                    width: MediaQuery.of(context).size.width *
+                                        0.10,
                                   ),
                                   const Text(
                                     'وصف السؤال',
@@ -889,8 +1087,7 @@ globalKeyStatusForm_Provider.setKeyFormStateGK(keyFS.currentState!.validate());
                                       onPressed: () {
                                         Navigator.pop(context);
                                       },
-                                      icon:
-                                      const Icon(Icons.close))
+                                      icon: const Icon(Icons.close))
                                 ],
                               ),
                               const Divider(
@@ -904,20 +1101,22 @@ globalKeyStatusForm_Provider.setKeyFormStateGK(keyFS.currentState!.validate());
                                   Padding(
                                     padding: const EdgeInsets.all(8.0),
                                     child: TextFieldContainerGPT(
-                                      inputType:'String',maxLines:  2,
+                                      inputType: 'String',
+                                      maxLines: 2,
                                       maxLength: 255,
                                       title: "وصف السؤال",
                                       isReadOnly: false,
                                       controller: _CoreTitle,
                                       label: 'وصف الموضوع (سؤال، استفسار، طلب)',
                                       isRequired: false,
-                                      onTap: (){},
+                                      onTap: () {},
                                     ),
                                   ),
                                 ],
                               ),
                               Container(
-                                height: MediaQuery.of(context).size.height * 0.4,
+                                height:
+                                    MediaQuery.of(context).size.height * 0.4,
                               ),
                             ],
                           ),
@@ -926,7 +1125,9 @@ globalKeyStatusForm_Provider.setKeyFormStateGK(keyFS.currentState!.validate());
                       isScrollControlled: true,
                     );
                   }),
-              SizedBox(height: 8,),
+              SizedBox(
+                height: 8,
+              ),
               ...ListFieldWidget,
 
               // SizedBox(height: 8,),
@@ -935,17 +1136,23 @@ globalKeyStatusForm_Provider.setKeyFormStateGK(keyFS.currentState!.validate());
                 onClear: (CoreMediaTable coreMediaTable) async {
                   await RemoveMediaFrom(coreMediaTable);
                 },
-                MypickImage: MypickImage, // The function for picking images or videos
-                showImageSourceDialog: showImageSourceDialog, // The function for showing the dialog
+                MypickImage:
+                    MypickImage, // The function for picking images or videos
+                showImageSourceDialog:
+                    showImageSourceDialog, // The function for showing the dialog
               ),
 
-              SizedBox(height: 8,),
+              SizedBox(
+                height: 8,
+              ),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 10.0),
                 child: Container(
                   decoration: BoxDecoration(
-                    border: Border.all(color: Colors.red.withOpacity(0.5), width: 0.5),
-                    borderRadius: BorderRadius.circular(8), // Optional: Add rounded corners
+                    border: Border.all(
+                        color: Colors.red.withOpacity(0.5), width: 0.5),
+                    borderRadius: BorderRadius.circular(
+                        8), // Optional: Add rounded corners
                   ),
                   child: Padding(
                     padding: const EdgeInsets.all(8.0),
@@ -957,23 +1164,34 @@ globalKeyStatusForm_Provider.setKeyFormStateGK(keyFS.currentState!.validate());
                           children: [
                             TextSpan(
                               text: 'سيتم توجيه سؤالك إلى ',
-                              style: TextStyle(fontSize: 16, color: Colors.black87),
+                              style: TextStyle(
+                                  fontSize: 16, color: Colors.black87),
                             ),
                             TextSpan(
-                              text: 'جميع المتاجر والشركات المتخصصة والخبراء المعنيين',
-                              style: TextStyle(fontSize: 16, color: Colors.black, fontWeight: FontWeight.bold),
+                              text:
+                                  'جميع المتاجر والشركات المتخصصة والخبراء المعنيين',
+                              style: TextStyle(
+                                  fontSize: 16,
+                                  color: Colors.black,
+                                  fontWeight: FontWeight.bold),
                             ),
                             TextSpan(
                               text: '، وستتلقى ',
-                              style: TextStyle(fontSize: 16, color: Colors.black87),
+                              style: TextStyle(
+                                  fontSize: 16, color: Colors.black87),
                             ),
                             TextSpan(
                               text: 'إشعارًا فور تجاوب أحدهم',
-                              style: TextStyle(fontSize: 16, color: Colors.black, fontWeight: FontWeight.bold),
+                              style: TextStyle(
+                                  fontSize: 16,
+                                  color: Colors.black,
+                                  fontWeight: FontWeight.bold),
                             ),
                             TextSpan(
-                              text: ' مع استفسارك لضمان وصول الإجابة بأسرع وقت ممكن.',
-                              style: TextStyle(fontSize: 16, color: Colors.black87),
+                              text:
+                                  ' مع استفسارك لضمان وصول الإجابة بأسرع وقت ممكن.',
+                              style: TextStyle(
+                                  fontSize: 16, color: Colors.black87),
                             ),
                           ],
                         ),
@@ -982,18 +1200,17 @@ globalKeyStatusForm_Provider.setKeyFormStateGK(keyFS.currentState!.validate());
                   ),
                 ),
               ),
-              SizedBox(height: 8,),
+              SizedBox(
+                height: 8,
+              ),
               GestureDetector(
-
-                onTap: (){
-                  if(checkStatusElement()  ){
+                onTap: () {
+                  if (checkStatusElement()) {
                     _doRegister();
-                  }else{
+                  } else {
                     print('else _doRegister');
                   }
-
                 },
-
                 child: Container(
                   margin: const EdgeInsets.only(left: 10, right: 10),
                   height: 56,
@@ -1003,36 +1220,34 @@ globalKeyStatusForm_Provider.setKeyFormStateGK(keyFS.currentState!.validate());
                     color: statusButtonColor == 2
                         ? ColorsConstant.appGreen
                         : statusButtonColor == 1
-                        ? ColorsConstant.appRed
-                        : Colors.grey.withOpacity(0.4),
+                            ? ColorsConstant.appRed
+                            : Colors.grey.withOpacity(0.4),
                     borderRadius: BorderRadius.circular(10),
                   ),
                   child: beginSave
                       ? CircularProgressIndicator(
-                    valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
-                  )
+                          valueColor:
+                              AlwaysStoppedAnimation<Color>(Colors.white),
+                        )
                       : const Text(
-                    "ارسال",
-                    textDirection: TextDirection.rtl,
-                    style: TextStyle(color: Colors.white, fontSize: 25),
-                  ),
+                          "ارسال",
+                          textDirection: TextDirection.rtl,
+                          style: TextStyle(color: Colors.white, fontSize: 25),
+                        ),
                 ),
               ),
-
-
             ],
           ),
         ),
       ),
     );
   }
+
   final picker = ImagePicker();
-  int loaderTest=0;
+  int loaderTest = 0;
 
-
-
-
-  Future<void> MypickImage(BuildContext context, String MediaType, String ViewerType, String imageSource) async {
+  Future<void> MypickImage(BuildContext context, String MediaType,
+      String ViewerType, String imageSource) async {
     final ImagePicker picker = ImagePicker();
     setState(() {
       loaderTest = 1;
@@ -1061,9 +1276,9 @@ globalKeyStatusForm_Provider.setKeyFormStateGK(keyFS.currentState!.validate());
             pickedFile = await picker.pickImage(source: ImageSource.camera);
           } else {
             pickedFiles = await picker.pickMultiImage(
-              imageQuality: 100,  // Set image quality
-              maxHeight: 1280,  // Max height
-              maxWidth: 1280,   // Max width
+              imageQuality: 100, // Set image quality
+              maxHeight: 1280, // Max height
+              maxWidth: 1280, // Max width
             );
           }
         }
@@ -1081,9 +1296,11 @@ globalKeyStatusForm_Provider.setKeyFormStateGK(keyFS.currentState!.validate());
           if (xfilePick.isNotEmpty) {
             bool itsAllImage = true;
             for (var i = 0; i < xfilePick.length; i++) {
-              final MetaDataModel metaDataModel = await getImageMetadata(context, xfilePick[i].path);
+              final MetaDataModel metaDataModel =
+                  await getImageMetadata(context, xfilePick[i].path);
               if (metaDataModel.checkAspectRatio == 1) {
-                await selectedMedia(context, MediaType, ViewerType, xfilePick[i].path, metaDataModel);
+                await selectedMedia(context, MediaType, ViewerType,
+                    xfilePick[i].path, metaDataModel);
               } else {
                 itsAllImage = false;
               }
@@ -1099,26 +1316,31 @@ globalKeyStatusForm_Provider.setKeyFormStateGK(keyFS.currentState!.validate());
             );
           }
         } else if (ViewerType == 'Panorama') {
-          final MetaDataModel metaDataModel = await getImageMetadata(context, pickedFile!.path);
+          final MetaDataModel metaDataModel =
+              await getImageMetadata(context, pickedFile!.path);
           if (metaDataModel.checkAspectRatio == 2) {
-            await selectedMedia(context, MediaType, ViewerType, pickedFile!.path, metaDataModel);
+            await selectedMedia(
+                context, MediaType, ViewerType, pickedFile.path, metaDataModel);
           } else {
             ScaffoldMessenger.of(context).showSnackBar(
               const SnackBar(content: Text('The image is not a panorama')),
             );
           }
         } else {
-          final MetaDataModel metaDataModel = await getVideoMetadata(pickedFile!.path);
+          final MetaDataModel metaDataModel =
+              await getVideoMetadata(pickedFile!.path);
           if (ViewerType == 'Video' && metaDataModel.checkAspectRatio != 1) {
             ScaffoldMessenger.of(context).showSnackBar(
               const SnackBar(content: Text('The selected file is not a video')),
             );
-          } else if (ViewerType == 'Reels' && metaDataModel.checkAspectRatio != 2) {
+          } else if (ViewerType == 'Reels' &&
+              metaDataModel.checkAspectRatio != 2) {
             ScaffoldMessenger.of(context).showSnackBar(
               const SnackBar(content: Text('The selected file is not a reel')),
             );
           } else {
-            await selectedMedia(context, MediaType, ViewerType, pickedFile!.path, metaDataModel);
+            await selectedMedia(
+                context, MediaType, ViewerType, pickedFile.path, metaDataModel);
           }
         }
       } else {
@@ -1395,136 +1617,148 @@ globalKeyStatusForm_Provider.setKeyFormStateGK(keyFS.currentState!.validate());
   //
   // }
 
-  Future<void> selectedMedia(BuildContext context,String MediaType,String ViewerType,String pathFS, MetaDataModel metaDataModel)  async{
-
-
-    try{
+  Future<void> selectedMedia(BuildContext context, String MediaType,
+      String ViewerType, String pathFS, MetaDataModel metaDataModel) async {
+    try {
       File? _photo = File(pathFS);
 
       var uuid = Uuid();
 
-
       ind++;
-      CoreMediaTable coreMediaTable = new CoreMediaTable.fromMap(CoreMediaTable.staticToJsonID());
+      CoreMediaTable coreMediaTable =
+          new CoreMediaTable.fromMap(CoreMediaTable.staticToJsonID());
       coreMediaTable.id = uuid.v4();
-      coreMediaTable.UserId=coreMainModelFromData.UserId;//edit for current user
-      coreMediaTable.StoreId=coreMainModelFromData.StoreId;
-      coreMediaTable.CoreId=coreMainModelFromData.id;
-      coreMediaTable.Index=ind;
+      coreMediaTable.UserId =
+          coreMainModelFromData.UserId; //edit for current user
+      coreMediaTable.StoreId = coreMainModelFromData.StoreId;
+      coreMediaTable.CoreId = coreMainModelFromData.id;
+      coreMediaTable.Index = ind;
       coreMediaTable.Title = coreMainModelFromData.Title.toString();
       coreMediaTable.Description = coreMainModelFromData.Description.toString();
-      coreMediaTable.MediaPath =  metaDataModel;
+      coreMediaTable.MediaPath = metaDataModel;
 
-      coreMediaTable.Repeat =0 ;
-      coreMediaTable.MediaType = MediaType;//'Video';//Image,Video
-      coreMediaTable.ViewerType =ViewerType;// 'Video';//Image,Video,Reels,panorama_viewer
+      coreMediaTable.Repeat = 0;
+      coreMediaTable.MediaType = MediaType; //'Video';//Image,Video
+      coreMediaTable.ViewerType =
+          ViewerType; // 'Video';//Image,Video,Reels,panorama_viewer
 
-      coreMediaTable.aspectRatio =metaDataModel.aspectRatio;
-      coreMediaTable.heightMedia=metaDataModel.heightMedia;
-      coreMediaTable.widthMedia=metaDataModel.widthMedia;
-      coreMediaTable.durationMedia=metaDataModel.durationMedia;
-      coreMediaTable.sizeMedia=metaDataModel.sizeMedia;
+      coreMediaTable.aspectRatio = metaDataModel.aspectRatio;
+      coreMediaTable.heightMedia = metaDataModel.heightMedia;
+      coreMediaTable.widthMedia = metaDataModel.widthMedia;
+      coreMediaTable.durationMedia = metaDataModel.durationMedia;
+      coreMediaTable.sizeMedia = metaDataModel.sizeMedia;
 
-      coreMediaTable.DateUpload =DateTime.now() ;
-      coreMediaTable.DateReleas =DateTime.now() ;
-      coreMediaTable.DateExpired =DateTime.now() ;
-      coreMediaTable.Status_Show ='Offline' ;//Online//
-      coreMediaTable.Number_Views =0 ;
-      coreMediaTable.Number_Like = 0 ;
-      if(AddEditMode==1) {
+      coreMediaTable.DateUpload = DateTime.now();
+      coreMediaTable.DateReleas = DateTime.now();
+      coreMediaTable.DateExpired = DateTime.now();
+      coreMediaTable.Status_Show = 'Offline'; //Online//
+      coreMediaTable.Number_Views = 0;
+      coreMediaTable.Number_Like = 0;
+      if (AddEditMode == 1) {
         coreMediaTable.photoF = _photo;
         coreMediaTable.AddEditMode = 1;
         coreMainModelFromData.ListMedia!.add(coreMediaTable);
-
-      }else{
+      } else {
         coreMediaTable.photoF = null;
         coreMediaTable.AddEditMode = 2;
 
-        try{
+        try {
           setState(() {
-            loaderTest=2;
+            loaderTest = 2;
           });
 
-          List<Map<String,dynamic>>   lImagePath=[];
-          lImagePath.add(
-              {
-                "blop":coreMediaTable.MediaPath!.mainBase64,
-                "blopthumbnail": coreMediaTable.MediaPath!.thumbnailBase64,
-                "filename": coreMediaTable.MediaPath!.filename,
-                "mime": coreMediaTable.MediaPath!.mime,
-                "filesize": coreMediaTable.MediaPath!.filesize,
-                "ViewerType":coreMediaTable.ViewerType,
-                'coreornot':true
-              }
-          );
-          bool IsAdded =await mDbBasicInfoFun.addElementsToDocFun(CoreMainModel.staticNameCollection(), coreMainModelFromData.id.toString(),CoreMainModel.ListMediaFN(),coreMediaTable.toJsonID(),token,lImagePath,context,2);
-          if(IsAdded){
-            coreMediaTable.AddEditMode=2;
+          List<Map<String, dynamic>> lImagePath = [];
+          lImagePath.add({
+            "blop": coreMediaTable.MediaPath!.mainBase64,
+            "blopthumbnail": coreMediaTable.MediaPath!.thumbnailBase64,
+            "filename": coreMediaTable.MediaPath!.filename,
+            "mime": coreMediaTable.MediaPath!.mime,
+            "filesize": coreMediaTable.MediaPath!.filesize,
+            "ViewerType": coreMediaTable.ViewerType,
+            'coreornot': true
+          });
+          bool IsAdded = await mDbBasicInfoFun.addElementsToDocFun(
+              CoreMainModel.staticNameCollection(),
+              coreMainModelFromData.id.toString(),
+              CoreMainModel.ListMediaFN(),
+              coreMediaTable.toJsonID(),
+              token,
+              lImagePath,
+              context,
+              2);
+          if (IsAdded) {
+            coreMediaTable.AddEditMode = 2;
             coreMainModelFromData.ListMedia!.add(coreMediaTable);
-            gCoreMainProvider.updateItem(context,pageKey, coreMainModelFromData);
-            generalProvider.setViewCoreMainModelEdit(AddEditMode, coreMainModelFromData,CoreMainModel.fromMap(coreMainModelFromData.toJsonID()));
+            gCoreMainProvider.updateItem(
+                context, pageKey, coreMainModelFromData);
+            generalProvider.setViewCoreMainModelEdit(
+                AddEditMode,
+                coreMainModelFromData,
+                CoreMainModel.fromMap(coreMainModelFromData.toJsonID()));
             print('Is add to List');
           }
-
-
-        }catch(exp){
+        } catch (exp) {
           print(exp.toString());
-        }finally{
+        } finally {
           setState(() {
-            loaderTest=0;
+            loaderTest = 0;
           });
         }
-
-
       }
-
-
-
-    }catch(exp){
-      ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(exp.toString())));
-    }finally{
+    } catch (exp) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(exp.toString())));
+    } finally {
       setState(() {
-        loaderTest=0;
+        loaderTest = 0;
       });
-
     }
-
   }
+
   MDbBasicInfoFun mDbBasicInfoFun = MDbBasicInfoFun();
-  Future RemoveMediaFrom(CoreMediaTable coreMediaTable) async{
-    try{
+  Future RemoveMediaFrom(CoreMediaTable coreMediaTable) async {
+    try {
       setState(() {
-        loaderTest=2;
+        loaderTest = 2;
       });
 
-      if(coreMediaTable.AddEditMode==1){
-        bool itsRemove = coreMainModelFromData.ListMedia!.remove(coreMediaTable);
+      if (coreMediaTable.AddEditMode == 1) {
+        bool itsRemove =
+            coreMainModelFromData.ListMedia!.remove(coreMediaTable);
         print(itsRemove);
-      }else{
-        List<String> lImagePath=[];
+      } else {
+        List<String> lImagePath = [];
         lImagePath.add(coreMediaTable.MediaPath!.filename.toString());
-        bool IsRemove =await mDbBasicInfoFun.removeElementsToDocFun(CoreMainModel.staticNameCollection(), coreMainModelFromData.id.toString(),CoreMainModel.ListMediaFN(),coreMediaTable.toJsonID(),token,lImagePath,context,2);
-        if(IsRemove){
-          bool IsRemoveList = coreMainModelFromData.ListMedia!.remove(coreMediaTable);
-          gCoreMainProvider.updateItem(context,pageKey, coreMainModelFromData);
-          generalProvider.setViewCoreMainModelEdit(AddEditMode, coreMainModelFromData,CoreMainModel.fromMap(coreMainModelFromData.toJsonID()));
+        bool IsRemove = await mDbBasicInfoFun.removeElementsToDocFun(
+            CoreMainModel.staticNameCollection(),
+            coreMainModelFromData.id.toString(),
+            CoreMainModel.ListMediaFN(),
+            coreMediaTable.toJsonID(),
+            token,
+            lImagePath,
+            context,
+            2);
+        if (IsRemove) {
+          bool IsRemoveList =
+              coreMainModelFromData.ListMedia!.remove(coreMediaTable);
+          gCoreMainProvider.updateItem(context, pageKey, coreMainModelFromData);
+          generalProvider.setViewCoreMainModelEdit(
+              AddEditMode,
+              coreMainModelFromData,
+              CoreMainModel.fromMap(coreMainModelFromData.toJsonID()));
           print('IsRemoveList');
           print(IsRemoveList);
         }
-
       }
-    }catch(exp){
+    } catch (exp) {
       print(exp.toString());
-    }finally{
+    } finally {
       setState(() {
-        loaderTest=0;
+        loaderTest = 0;
       });
     }
-
-
-
   }
+
   OverlayEntry? _overlayEntry;
 
   OverlayEntry _createOverlayEntry() {
@@ -1557,7 +1791,6 @@ globalKeyStatusForm_Provider.setKeyFormStateGK(keyFS.currentState!.validate());
     );
   }
 
-
   void _showOverlay() {
     if (_overlayEntry != null) {
       _overlayEntry?.remove();
@@ -1571,194 +1804,223 @@ globalKeyStatusForm_Provider.setKeyFormStateGK(keyFS.currentState!.validate());
     _overlayEntry = null;
   }
 
-  bool beginSave=false;
-  MDbBasicInfoFun basicInfo = new  MDbBasicInfoFun();
+  bool beginSave = false;
+  MDbBasicInfoFun basicInfo = new MDbBasicInfoFun();
   Future _doRegister() async {
     if (beginSave) return; // Prevent multiple clicks
     print('beginSave $beginSave');
     //CREATE INDEX idx_list_attributes ON public."CoreMainModel" USING GIN ("ListAttributes");
     setState(() {
-      beginSave=true;
+      beginSave = true;
     });
-    try{
+    try {
       if (AddEditMode == 1) {
         print('t 1');
         // if (coreMainModelFromData.ListMedia!.length==0) return;
         // if (coreMainModelFromData.ListAttributes!.length==0) return;
         setState(() {
-          beginSave=true;
+          beginSave = true;
         });
-        final myUsersApp_Provider = Provider.of<MyUsersApp_Provider>(context, listen: false);
-        List<Map<String,dynamic>> listImage = [];
+        final myUsersApp_Provider =
+            Provider.of<MyUsersApp_Provider>(context, listen: false);
+        List<Map<String, dynamic>> listImage = [];
         coreMainModelFromData.ListMedia!.forEach((elementListMedia) {
-          listImage.add(
-              { "blop":elementListMedia.MediaPath!.mainBase64,
-                "blopthumbnail": elementListMedia.MediaPath!.thumbnailBase64,
-                "filename": elementListMedia.MediaPath!.filename,
-                "mime": elementListMedia.MediaPath!.mime,
-                "filesize": elementListMedia.MediaPath!.filesize,
-                "ViewerType":elementListMedia.ViewerType,
-                'coreornot':true
-              }
-          );
+          listImage.add({
+            "blop": elementListMedia.MediaPath!.mainBase64,
+            "blopthumbnail": elementListMedia.MediaPath!.thumbnailBase64,
+            "filename": elementListMedia.MediaPath!.filename,
+            "mime": elementListMedia.MediaPath!.mime,
+            "filesize": elementListMedia.MediaPath!.filesize,
+            "ViewerType": elementListMedia.ViewerType,
+            'coreornot': true
+          });
           print(elementListMedia.ViewerType);
         });
         print('t 2');
 
-
-        coreMainModelFromData.FullText =  CentralGetCOREWithTypeFilter().getValueInfoForFullText(context,'ask',coreMainModelFromData, gSpecialLocalDataProvider);
+        coreMainModelFromData.FullText = CentralGetCOREWithTypeFilter()
+            .getValueInfoForFullText(context, 'ask', coreMainModelFromData,
+                gSpecialLocalDataProvider);
         print('FullText');
         print(coreMainModelFromData.FullText);
-        Map<String,dynamic> objRet =   await basicInfo.addAnyDocWithRetObjFun(CoreMainModel.staticNameCollection(),coreMainModelFromData.toJson(),myUsersApp_Provider.userApp.token.toString(),listImage,context,2);
-        if (objRet['id']!=null && objRet['id'].toString().isNotEmpty){
+        Map<String, dynamic> objRet = await basicInfo.addAnyDocWithRetObjFun(
+            CoreMainModel.staticNameCollection(),
+            coreMainModelFromData.toJson(),
+            myUsersApp_Provider.userApp.token.toString(),
+            listImage,
+            context,
+            2);
+        if (objRet['id'] != null && objRet['id'].toString().isNotEmpty) {
           coreMainModelFromData.id = objRet['id'].toString();
           CoreMainModel coreMainModelreturn = CoreMainModel.fromMap(objRet);
-          coreMainModelreturn.AddEditMode=2;
-          for(int j=0;j< coreMainModelreturn.ListMedia!.length;++j){
-            coreMainModelreturn.ListMedia![j].AddEditMode=2;
+          coreMainModelreturn.AddEditMode = 2;
+          for (int j = 0; j < coreMainModelreturn.ListMedia!.length; ++j) {
+            coreMainModelreturn.ListMedia![j].AddEditMode = 2;
           }
           //String pageKey,
 
-          if(myUsersApp_Provider.userApp.role.toString()=='store'){
-            final _gStoreListManagement = Provider.of<GStoreListManagement_provider>(context, listen: false);
-            if(myUsersApp_Provider.userApp.StoreID.toString() ==_gStoreListManagement.storesModelOfJuhaProfile.id.toString()){
-              gCoreMainProvider.addItem(context, 'askProfile', coreMainModelFromData);
-
-
+          if (myUsersApp_Provider.userApp.role.toString() == 'store') {
+            final _gStoreListManagement =
+                Provider.of<GStoreListManagement_provider>(context,
+                    listen: false);
+            if (myUsersApp_Provider.userApp.StoreID.toString() ==
+                _gStoreListManagement.storesModelOfJuhaProfile.id.toString()) {
+              gCoreMainProvider.addItem(
+                  context, 'askProfile', coreMainModelFromData);
             }
-          }else{
-            final _gStoreListManagement = Provider.of<GStoreListManagement_provider>(context, listen: false);
-            if(myUsersApp_Provider.userApp.id.toString() ==_gStoreListManagement.userOfJuhaProfile.id.toString()){
-              gCoreMainProvider.addItem(context, 'askProfile', coreMainModelFromData);
+          } else {
+            final _gStoreListManagement =
+                Provider.of<GStoreListManagement_provider>(context,
+                    listen: false);
+            if (myUsersApp_Provider.userApp.id.toString() ==
+                _gStoreListManagement.userOfJuhaProfile.id.toString()) {
+              gCoreMainProvider.addItem(
+                  context, 'askProfile', coreMainModelFromData);
               // Future.delayed(Duration(milliseconds: 300) ,(){
               //   gCoreMainProvider.addItem(context, pageKey, coreMainModelFromData);
               // });
             }
           }
-          Future.delayed(Duration(milliseconds: 300) ,(){
+          Future.delayed(Duration(milliseconds: 300), () {
             gCoreMainProvider.addItem(context, pageKey, coreMainModelFromData);
           });
-          Provider.of<CountAllTypeProvider>(context, listen: false).addRemoveAsk(context, 1);
+          Provider.of<CountAllTypeProvider>(context, listen: false)
+              .addRemoveAsk(context, 1);
         }
 
-
         print('end save');
-
-      }else{
+      } else {
         setState(() {
-          beginSave=true;
+          beginSave = true;
         });
         print('beginEdit coreMainModelFromData');
 
-        coreMainModelFromData.FullText =  CentralGetCOREWithTypeFilter().getValueInfoForFullText(context,'ask',coreMainModelFromData, gSpecialLocalDataProvider);
+        coreMainModelFromData.FullText = CentralGetCOREWithTypeFilter()
+            .getValueInfoForFullText(context, 'ask', coreMainModelFromData,
+                gSpecialLocalDataProvider);
 
-        await basicInfo.updateDocFun(CoreMainModel.staticNameCollection(),coreMainModelFromData.id.toString(),coreMainModelFromData.toJsonWithOutImage(),myUsersApp_Provider.userApp.token.toString() ,context);
+        await basicInfo.updateDocFun(
+            CoreMainModel.staticNameCollection(),
+            coreMainModelFromData.id.toString(),
+            coreMainModelFromData.toJsonWithOutImage(),
+            myUsersApp_Provider.userApp.token.toString(),
+            context);
 
         // print(pageKey);
         // gCoreMainProvider.updateItem(context, pageKey, coreMainModelFromData);
 
-        if(myUsersApp_Provider.userApp.role.toString()=='store'){
-          final _gStoreListManagement = Provider.of<GStoreListManagement_provider>(context, listen: false);
-          if(myUsersApp_Provider.userApp.StoreID.toString() ==_gStoreListManagement.storesModelOfJuhaProfile.id.toString()){
-            gCoreMainProvider.updateItem(context, 'askProfile', coreMainModelFromData);
-
-
+        if (myUsersApp_Provider.userApp.role.toString() == 'store') {
+          final _gStoreListManagement =
+              Provider.of<GStoreListManagement_provider>(context,
+                  listen: false);
+          if (myUsersApp_Provider.userApp.StoreID.toString() ==
+              _gStoreListManagement.storesModelOfJuhaProfile.id.toString()) {
+            gCoreMainProvider.updateItem(
+                context, 'askProfile', coreMainModelFromData);
           }
-        }else{
-          final _gStoreListManagement = Provider.of<GStoreListManagement_provider>(context, listen: false);
-          if(myUsersApp_Provider.userApp.id.toString() ==_gStoreListManagement.userOfJuhaProfile.id.toString()){
-            gCoreMainProvider.updateItem(context, 'askProfile', coreMainModelFromData);
-
+        } else {
+          final _gStoreListManagement =
+              Provider.of<GStoreListManagement_provider>(context,
+                  listen: false);
+          if (myUsersApp_Provider.userApp.id.toString() ==
+              _gStoreListManagement.userOfJuhaProfile.id.toString()) {
+            gCoreMainProvider.updateItem(
+                context, 'askProfile', coreMainModelFromData);
           }
         }
-        Future.delayed(Duration(milliseconds: 300) ,(){
+        Future.delayed(Duration(milliseconds: 300), () {
           gCoreMainProvider.updateItem(context, pageKey, coreMainModelFromData);
         });
 
-
         setState(() {
-          beginSave=false;
+          beginSave = false;
         });
       }
 
       //begin send noti
-      List<Map<String,dynamic>> desiredPropertiesAndValues = [];
-      coreMainModelFromData.ListAttributes!.forEach((actionProAE){
-        if(actionProAE.AProperty.toString().trim()=='MakeBrand' ||  actionProAE.AProperty.toString().trim()=='VehicleModel'   ){
-          desiredPropertiesAndValues.add({ 'property': actionProAE.AProperty.toString().trim(), 'value': actionProAE.AValueId.toString().trim()});
+      List<Map<String, dynamic>> desiredPropertiesAndValues = [];
+      coreMainModelFromData.ListAttributes!.forEach((actionProAE) {
+        if (actionProAE.AProperty.toString().trim() == 'MakeBrand' ||
+            actionProAE.AProperty.toString().trim() == 'VehicleModel') {
+          desiredPropertiesAndValues.add({
+            'property': actionProAE.AProperty.toString().trim(),
+            'value': actionProAE.AValueId.toString().trim()
+          });
         }
       });
       String idtmp = uuid.v4();
-      NotificationModel notificationModel = NotificationModel.fromMapID(idtmp, NotificationModel.staticToJsonID());
-      notificationModel.receiver_id='';
-      notificationModel.Index=0;
-      notificationModel.sender_id=myUsersApp_Provider.userApp.id;
-      notificationModel.sender_name=myUsersApp_Provider.userApp.role.toString()=='store'? myUsersApp_Provider.userApp.StoreName.toString(): myUsersApp_Provider.userApp.NameUser.toString();
-      notificationModel.sender_image=myUsersApp_Provider.userApp.role.toString()=='store'?  myUsersApp_Provider.userApp.StoreUrlLogo!['filename']: myUsersApp_Provider.userApp.urlImageAvatar!['filename'];
-      notificationModel.sender_type=myUsersApp_Provider.userApp.role;
-      notificationModel.title=coreMainModelFromData.Title.toString();
-      notificationModel.target_url='askjuha';
-      notificationModel.status='new';
-      notificationModel.created_at=DateTime.now().toUtc();
-      notificationModel.seen_at=DateTime.now().toUtc();
-      notificationModel.expire_at=DateTime.now().toUtc().add(Duration(days: 1));
-      notificationModel.CoreOrAsk=coreMainModelFromData.CoreOrAsk.toString();
-      notificationModel.idObject=coreMainModelFromData.id.toString();
-      notificationModel.mediaObject='';
-      notificationModel.titleObject='';
-      notificationModel.ActionType='ask';//like view message
-      notificationModel.typeMedia='';
+      NotificationModel notificationModel = NotificationModel.fromMapID(
+          idtmp, NotificationModel.staticToJsonID());
+      notificationModel.receiver_id = '';
+      notificationModel.Index = 0;
+      notificationModel.sender_id = myUsersApp_Provider.userApp.id;
+      notificationModel.sender_name =
+          myUsersApp_Provider.userApp.role.toString() == 'store'
+              ? myUsersApp_Provider.userApp.StoreName.toString()
+              : myUsersApp_Provider.userApp.NameUser.toString();
+      notificationModel.sender_image =
+          myUsersApp_Provider.userApp.role.toString() == 'store'
+              ? myUsersApp_Provider.userApp.StoreUrlLogo!['filename']
+              : myUsersApp_Provider.userApp.urlImageAvatar!['filename'];
+      notificationModel.sender_type = myUsersApp_Provider.userApp.role;
+      notificationModel.title = coreMainModelFromData.Title.toString();
+      notificationModel.target_url = 'askjuha';
+      notificationModel.status = 'new';
+      notificationModel.created_at = DateTime.now().toUtc();
+      notificationModel.seen_at = DateTime.now().toUtc();
+      notificationModel.expire_at =
+          DateTime.now().toUtc().add(Duration(days: 1));
+      notificationModel.CoreOrAsk = coreMainModelFromData.CoreOrAsk.toString();
+      notificationModel.idObject = coreMainModelFromData.id.toString();
+      notificationModel.mediaObject = '';
+      notificationModel.titleObject = '';
+      notificationModel.ActionType = 'ask'; //like view message
+      notificationModel.typeMedia = '';
       /*
        'NotiID':idtmp,
        'NotiForReceiver':notificationModel.toJsonID()
        */
       final data = {
-
-        'coreMainModelId':coreMainModelFromData.id.toString(),
+        'coreMainModelId': coreMainModelFromData.id.toString(),
         'collection': CoreMainModel.staticNameCollection(),
         'DataOpj': coreMainModelFromData.toJsonID(),
-        'listimage':[],// Doc Id
+        'listimage': [], // Doc Id
         'id': coreMainModelFromData.id.toString(),
         'typeAct': 'Add',
-        'typeOpj':'ask',
-        'SenderId':  myUsersApp_Provider.userApp.id.toString(),
-        'SenderName':  myUsersApp_Provider.userApp.NameUser.toString(),
-        'SenderImageUrl':  myUsersApp_Provider.userApp.urlImageAvatar!['filename'],
-        'Department':coreMainModelFromData.DepartmentId,
-        'desiredPropertiesAndValues':desiredPropertiesAndValues.toSet().toList(),
-        'NotiID':idtmp,
-        'NotiForReceiver':notificationModel.toJsonID()
+        'typeOpj': 'ask',
+        'SenderId': myUsersApp_Provider.userApp.id.toString(),
+        'SenderName': myUsersApp_Provider.userApp.NameUser.toString(),
+        'SenderImageUrl':
+            myUsersApp_Provider.userApp.urlImageAvatar!['filename'],
+        'Department': coreMainModelFromData.DepartmentId,
+        'desiredPropertiesAndValues':
+            desiredPropertiesAndValues.toSet().toList(),
+        'NotiID': idtmp,
+        'NotiForReceiver': notificationModel.toJsonID()
       };
-      SocketService  socketService = Provider.of<SocketService>(context, listen: false);
-      socketService.socket.emit('HowInterestedASKJuha',data );
+      SocketService socketService =
+          Provider.of<SocketService>(context, listen: false);
+      socketService.socket.emit('HowInterestedASKJuha', data);
 
       //end send
-
-    }catch(exp){
+    } catch (exp) {
       print(exp.toString());
       print('error');
-    }finally{
-
+    } finally {
       await Future.delayed(Duration(seconds: 1));
 
       // Check if the widget is still mounted before popping
       // setState(() {
-      beginSave=false;
+      beginSave = false;
       // });
-      if (  Navigator.of(context).canPop()) {
+      if (Navigator.of(context).canPop()) {
         Navigator.of(context).pop();
-        generalProvider.setViewCoreMainModelAddEdit(0,  CoreMainModel.fromMapID('', CoreMainModel.staticToJsonID()));
+        generalProvider.setViewCoreMainModelAddEdit(
+            0, CoreMainModel.fromMapID('', CoreMainModel.staticToJsonID()));
       }
     }
-
   }
-
 }
-
-
-
-
-
 
 class AddImageContainer extends StatelessWidget {
   const AddImageContainer({Key? key}) : super(key: key);
@@ -1770,24 +2032,27 @@ class AddImageContainer extends StatelessWidget {
         Container(
           height: 200,
           width: double.infinity,
-          margin: const EdgeInsets.symmetric(horizontal: 18,vertical: 8),
+          margin: const EdgeInsets.symmetric(horizontal: 18, vertical: 8),
           decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(10),
-              color: ColorsConstant.whiteWithGray
-          ),
+              color: ColorsConstant.whiteWithGray),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              SvgPicture.asset(ImageLinksConstant.addImageIcon ),
-              Text("العناصر المضافة سوف تظهر هنا",style: TextStyle(color: ColorsConstant.graniteGray),)
+              SvgPicture.asset(ImageLinksConstant.addImageIcon),
+              Text(
+                "العناصر المضافة سوف تظهر هنا",
+                style: TextStyle(color: ColorsConstant.graniteGray),
+              )
             ],
           ),
         ),
         Container(
           alignment: Alignment.centerRight,
           margin: const EdgeInsets.symmetric(horizontal: 20),
-          child:  Text("الصور: 0/10",style: TextStyle(color: ColorsConstant.graniteGray)),
+          child: Text("الصور: 0/10",
+              style: TextStyle(color: ColorsConstant.graniteGray)),
         )
       ],
     );
@@ -1803,11 +2068,11 @@ class BigTextFiledQuestionContainer extends StatelessWidget {
       children: [
         Container(
           height: 140,
-          margin: const EdgeInsets.symmetric(horizontal: 10,vertical: 10),
+          margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
           decoration: BoxDecoration(
-              border: Border.all(color: ColorsConstant.graniteGray3,width: 1.2),
-              borderRadius: BorderRadius.circular(10)
-          ),
+              border:
+                  Border.all(color: ColorsConstant.graniteGray3, width: 1.2),
+              borderRadius: BorderRadius.circular(10)),
           child: Directionality(
             textDirection: TextDirection.rtl,
             child: TextFormField(
@@ -1819,13 +2084,9 @@ class BigTextFiledQuestionContainer extends StatelessWidget {
                   borderRadius: BorderRadius.circular(10.0),
                 ),
 
-
                 focusedBorder: const OutlineInputBorder(
                   borderSide: BorderSide.none,
-
-
                 ),
-
 
                 hintText: "اكتب سؤالك هنا ...",
 
@@ -1833,12 +2094,8 @@ class BigTextFiledQuestionContainer extends StatelessWidget {
                 hintStyle: const TextStyle(
                   color: Colors.grey,
                   fontSize: 12,
-
                   fontWeight: FontWeight.w400,
                 ),
-
-
-
               ),
             ),
           ),
@@ -1846,44 +2103,57 @@ class BigTextFiledQuestionContainer extends StatelessWidget {
         Container(
           alignment: Alignment.topRight,
           margin: const EdgeInsets.symmetric(horizontal: 10),
-          child:  Text("اكتب سؤالك بوضوح تام لكي تتم الإجابة عنه بدقة من قبل المختصين",textDirection: TextDirection.rtl,style: TextStyle(fontSize: 12,color: ColorsConstant.graniteGray2)),
+          child: Text(
+              "اكتب سؤالك بوضوح تام لكي تتم الإجابة عنه بدقة من قبل المختصين",
+              textDirection: TextDirection.rtl,
+              style:
+                  TextStyle(fontSize: 12, color: ColorsConstant.graniteGray2)),
         ),
-
       ],
     );
   }
 }
-
 
 class MyCustomTextFiled extends StatelessWidget {
   final String? title;
   final String? hint;
   final TextEditingController? controller;
 
-  const MyCustomTextFiled({Key? key,this.title,this.hint,this.controller}) : super(key: key);
+  const MyCustomTextFiled({Key? key, this.title, this.hint, this.controller})
+      : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    return  Column(
+    return Column(
       children: [
-        const SizedBox(height: 10,),
+        const SizedBox(
+          height: 10,
+        ),
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            (false)?   Row(
-              children: [
-                Container(
-
-                  margin: const EdgeInsets.only(left: 10),
-                  child:  Text(" يرجى ملى هذا الحقل",textDirection: TextDirection.rtl,style: TextStyle(fontSize: 14,color: ColorsConstant.appRed)),
-                ),
-                SvgPicture.asset(ImageLinksConstant.wrongIcon),
-              ],
-            ):const SizedBox(),
+            (false)
+                ? Row(
+                    children: [
+                      Container(
+                        margin: const EdgeInsets.only(left: 10),
+                        child: Text(" يرجى ملى هذا الحقل",
+                            textDirection: TextDirection.rtl,
+                            style: TextStyle(
+                                fontSize: 14, color: ColorsConstant.appRed)),
+                      ),
+                      SvgPicture.asset(ImageLinksConstant.wrongIcon),
+                    ],
+                  )
+                : const SizedBox(),
             Container(
-
               margin: const EdgeInsets.symmetric(horizontal: 10),
-              child:    Text(title.toString(),textDirection: TextDirection.rtl,style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold,color: Colors.black)),
+              child: Text(title.toString(),
+                  textDirection: TextDirection.rtl,
+                  style: TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.black)),
             ),
           ],
         ),
@@ -1891,9 +2161,9 @@ class MyCustomTextFiled extends StatelessWidget {
           height: 46,
           margin: const EdgeInsets.symmetric(horizontal: 10),
           decoration: BoxDecoration(
-              border: Border.all(color: ColorsConstant.graniteGray3,width: 1.2),
-              borderRadius: BorderRadius.circular(10)
-          ),
+              border:
+                  Border.all(color: ColorsConstant.graniteGray3, width: 1.2),
+              borderRadius: BorderRadius.circular(10)),
           child: Directionality(
             textDirection: TextDirection.rtl,
             child: TextFormField(
@@ -1904,13 +2174,13 @@ class MyCustomTextFiled extends StatelessWidget {
                   borderSide: BorderSide.none,
                   borderRadius: BorderRadius.circular(10.0),
                 ),
-                suffixIcon: const Icon(Icons.arrow_forward_ios,color: Colors.black,),
+                suffixIcon: const Icon(
+                  Icons.arrow_forward_ios,
+                  color: Colors.black,
+                ),
                 focusedBorder: const OutlineInputBorder(
                   borderSide: BorderSide.none,
-
-
                 ),
-
 
                 hintText: hint.toString(),
 
@@ -1921,9 +2191,6 @@ class MyCustomTextFiled extends StatelessWidget {
                   height: 1.2,
                   fontWeight: FontWeight.w400,
                 ),
-
-
-
               ),
             ),
           ),
@@ -1931,14 +2198,15 @@ class MyCustomTextFiled extends StatelessWidget {
       ],
     );
   }
-
 }
+
 class SingleTitleCustomTextFiled extends StatelessWidget {
   final bool Requered;
   final String? value;
   final String? title;
 
-  const SingleTitleCustomTextFiled({Key? key, this.title, this.value, required this.Requered})
+  const SingleTitleCustomTextFiled(
+      {Key? key, this.title, this.value, required this.Requered})
       : super(key: key);
 
   @override
@@ -1948,60 +2216,66 @@ class SingleTitleCustomTextFiled extends StatelessWidget {
         const SizedBox(
           height: 10,
         ),
-
         Container(
             alignment: Alignment.center,
             margin: const EdgeInsets.symmetric(horizontal: 10),
             decoration: BoxDecoration(
                 border:
-                Border.all(color: ColorsConstant.graniteGray3, width: 1.2),
+                    Border.all(color: ColorsConstant.graniteGray3, width: 1.2),
                 borderRadius: BorderRadius.circular(10)),
-            child:
-            Column(
+            child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Container(
-                  margin: const EdgeInsets.only(right: 10,top: 4),
+                  margin: const EdgeInsets.only(right: 10, top: 4),
                   alignment: Alignment.centerRight,
                   width: double.infinity,
-                  child:
-                  Row(
+                  child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-
                       (Requered)
                           ? Row(
-                        children: [
-                          if(this.value==null || this.value!.isEmpty)
-                            Container(
-                              margin: const EdgeInsets.only(left: 10),
-                              child: Text(" هذا الحقل ضروري ",
-                                  textDirection: TextDirection.rtl,
-                                  style: TextStyle(
-                                      fontSize: 12, color: ColorsConstant.appRed)),
-                            ),
-                          (this.value==null || this.value!.isEmpty)?
-                          Icon(Icons.info,size: 16,color: Colors.redAccent,)
-                              :
-                          Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 8.0),
-                            child: Icon(Icons.download_done_sharp,size: 16,color: Colors.green,),
-                          )
-                          // Container(
-                          //   margin: const EdgeInsets.only(left: 10),
-                          //   child: Text(" هذا الحقل ضروري ",
-                          //       textDirection: TextDirection.rtl,
-                          //       style: TextStyle(
-                          //           fontSize: 12, color: ColorsConstant.appRed)),
-                          // ),
-                          // Icon(Icons.info,size: 16,color: Colors.redAccent,)
-                        ],
-                      )
+                              children: [
+                                if (this.value == null || this.value!.isEmpty)
+                                  Container(
+                                    margin: const EdgeInsets.only(left: 10),
+                                    child: Text(" هذا الحقل ضروري ",
+                                        textDirection: TextDirection.rtl,
+                                        style: TextStyle(
+                                            fontSize: 12,
+                                            color: ColorsConstant.appRed)),
+                                  ),
+                                (this.value == null || this.value!.isEmpty)
+                                    ? Icon(
+                                        Icons.info,
+                                        size: 16,
+                                        color: Colors.redAccent,
+                                      )
+                                    : Padding(
+                                        padding: const EdgeInsets.symmetric(
+                                            horizontal: 8.0),
+                                        child: Icon(
+                                          Icons.download_done_sharp,
+                                          size: 16,
+                                          color: Colors.green,
+                                        ),
+                                      )
+                                // Container(
+                                //   margin: const EdgeInsets.only(left: 10),
+                                //   child: Text(" هذا الحقل ضروري ",
+                                //       textDirection: TextDirection.rtl,
+                                //       style: TextStyle(
+                                //           fontSize: 12, color: ColorsConstant.appRed)),
+                                // ),
+                                // Icon(Icons.info,size: 16,color: Colors.redAccent,)
+                              ],
+                            )
                           : const SizedBox(),
-
                       Text(
                         title!,
-                        style: const TextStyle(color: Colors.black,  fontWeight: FontWeight.w600,
+                        style: const TextStyle(
+                            color: Colors.black,
+                            fontWeight: FontWeight.w600,
                             fontSize: 12),
                       ),
                     ],
@@ -2021,23 +2295,24 @@ class SingleTitleCustomTextFiled extends StatelessWidget {
                   ),
                 )
               ],
-            )
-
-        ),
-
+            )),
       ],
     );
   }
 }
 
 class MultiTitleCustomTextFiled extends StatelessWidget {
-
   final bool Requered;
   final List<AValuePropertyForAllAppModel> lAValuePropertyForAllAppModel;
   final List<CoreDetailesModel>? value;
   final String? title;
 
-  const MultiTitleCustomTextFiled({Key? key, this.title, this.value, required this.Requered, required this.lAValuePropertyForAllAppModel})
+  const MultiTitleCustomTextFiled(
+      {Key? key,
+      this.title,
+      this.value,
+      required this.Requered,
+      required this.lAValuePropertyForAllAppModel})
       : super(key: key);
 
   @override
@@ -2047,64 +2322,68 @@ class MultiTitleCustomTextFiled extends StatelessWidget {
         const SizedBox(
           height: 10,
         ),
-
         Container(
             alignment: Alignment.center,
             margin: const EdgeInsets.symmetric(horizontal: 10),
             decoration: BoxDecoration(
                 border:
-                Border.all(color: ColorsConstant.graniteGray3, width: 1.2),
+                    Border.all(color: ColorsConstant.graniteGray3, width: 1.2),
                 borderRadius: BorderRadius.circular(10)),
-            child:
-            Column(
+            child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Container(
-                  margin: const EdgeInsets.only(right: 10,top: 4),
+                  margin: const EdgeInsets.only(right: 10, top: 4),
                   alignment: Alignment.centerRight,
                   width: double.infinity,
-                  child:
-                  Row(
+                  child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-
                       (Requered)
-                          ?
-
-                      Row(
-                        children: [
-                          if(this.value!.length==0)
-                            Container(
-                              margin: const EdgeInsets.only(left: 10),
-                              child: Text(" هذا الحقل ضروري ",
-                                  textDirection: TextDirection.rtl,
-                                  style: TextStyle(
-                                      fontSize: 12, color: ColorsConstant.appRed)),
-                            ),
-                          this.value!.length==0?
-                          Icon(Icons.info,size: 16,color: Colors.redAccent,)
-                              :
-                          Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 8.0),
-                            child: Icon(Icons.download_done_sharp,size: 16,color: Colors.green,),
-                          )
-                          // Container(
-                          //   margin: const EdgeInsets.only(left: 10),
-                          //   child: Text(" هذا الحقل ضروري ",
-                          //       textDirection: TextDirection.rtl,
-                          //       style: TextStyle(
-                          //           fontSize: 12, color: ColorsConstant.appRed)),
-                          // )
-                          //
-                          // ,
-                          // Icon(Icons.info,size: 16,color: Colors.redAccent,)
-                        ],
-                      )
+                          ? Row(
+                              children: [
+                                if (this.value!.length == 0)
+                                  Container(
+                                    margin: const EdgeInsets.only(left: 10),
+                                    child: Text(" هذا الحقل ضروري ",
+                                        textDirection: TextDirection.rtl,
+                                        style: TextStyle(
+                                            fontSize: 12,
+                                            color: ColorsConstant.appRed)),
+                                  ),
+                                this.value!.length == 0
+                                    ? Icon(
+                                        Icons.info,
+                                        size: 16,
+                                        color: Colors.redAccent,
+                                      )
+                                    : Padding(
+                                        padding: const EdgeInsets.symmetric(
+                                            horizontal: 8.0),
+                                        child: Icon(
+                                          Icons.download_done_sharp,
+                                          size: 16,
+                                          color: Colors.green,
+                                        ),
+                                      )
+                                // Container(
+                                //   margin: const EdgeInsets.only(left: 10),
+                                //   child: Text(" هذا الحقل ضروري ",
+                                //       textDirection: TextDirection.rtl,
+                                //       style: TextStyle(
+                                //           fontSize: 12, color: ColorsConstant.appRed)),
+                                // )
+                                //
+                                // ,
+                                // Icon(Icons.info,size: 16,color: Colors.redAccent,)
+                              ],
+                            )
                           : const SizedBox(),
-
                       Text(
                         title!,
-                        style: const TextStyle(color: Colors.black,  fontWeight: FontWeight.w600,
+                        style: const TextStyle(
+                            color: Colors.black,
+                            fontWeight: FontWeight.w600,
                             fontSize: 14),
                       ),
                     ],
@@ -2115,53 +2394,64 @@ class MultiTitleCustomTextFiled extends StatelessWidget {
                   padding: const EdgeInsets.only(right: 10),
                   alignment: Alignment.centerRight,
                   width: double.infinity,
-                  child:  Directionality(textDirection: TextDirection.rtl, child:
-                  SizedBox(height: 40,
-                    child:
-                    ListView.builder(shrinkWrap: false,scrollDirection: Axis.horizontal,padding: const EdgeInsets.only(top: 15),itemCount: value!.length,itemBuilder: (context, index) {
-                      return Container(
-
-                        padding: const EdgeInsets.symmetric(horizontal: 4),
-                        height: 30,
-                        alignment: Alignment.center,
-                        decoration: BoxDecoration(
-                            color: Colors.black,
-                            borderRadius: BorderRadius.circular(8)
-                        ),
-                        margin: const EdgeInsets.symmetric(horizontal:4),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          children:   [
-                            const SizedBox(width: 5,),
-                            Text('${lAValuePropertyForAllAppModel.firstWhere((elementAV) => elementAV.id.toString() == value![index].AValueId.toString()).AValueDescpAr.toString()}' ,style: const TextStyle(
-                                color: Colors.white,fontSize: 12,
-                                fontWeight: FontWeight.bold
-                            ),),
-                            const SizedBox(width: 5,),
-                          ],
-                        ),
-                      );
-                    },),),
+                  child: Directionality(
+                    textDirection: TextDirection.rtl,
+                    child: SizedBox(
+                      height: 40,
+                      child: ListView.builder(
+                        shrinkWrap: false,
+                        scrollDirection: Axis.horizontal,
+                        padding: const EdgeInsets.only(top: 15),
+                        itemCount: value!.length,
+                        itemBuilder: (context, index) {
+                          return Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 4),
+                            height: 30,
+                            alignment: Alignment.center,
+                            decoration: BoxDecoration(
+                                color: Colors.black,
+                                borderRadius: BorderRadius.circular(8)),
+                            margin: const EdgeInsets.symmetric(horizontal: 4),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              crossAxisAlignment: CrossAxisAlignment.center,
+                              children: [
+                                const SizedBox(
+                                  width: 5,
+                                ),
+                                Text(
+                                  '${lAValuePropertyForAllAppModel.firstWhere((elementAV) => elementAV.id.toString() == value![index].AValueId.toString()).AValueDescpAr.toString()}',
+                                  style: const TextStyle(
+                                      color: Colors.white,
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.bold),
+                                ),
+                                const SizedBox(
+                                  width: 5,
+                                ),
+                              ],
+                            ),
+                          );
+                        },
+                      ),
+                    ),
                   ),
                 )
               ],
-            )
-
-        ),
+            )),
         (Requered)
             ? Row(
-          children: [
-            Container(
-              margin: const EdgeInsets.only(left: 10),
-              child: Text(" هذا الحقل ضروري ",
-                  textDirection: TextDirection.rtl,
-                  style: TextStyle(
-                      fontSize: 12, color: ColorsConstant.appRed)),
-            ),
-            SvgPicture.asset(ImageLinksConstant.wrongIcon),
-          ],
-        )
+                children: [
+                  Container(
+                    margin: const EdgeInsets.only(left: 10),
+                    child: Text(" هذا الحقل ضروري ",
+                        textDirection: TextDirection.rtl,
+                        style: TextStyle(
+                            fontSize: 12, color: ColorsConstant.appRed)),
+                  ),
+                  SvgPicture.asset(ImageLinksConstant.wrongIcon),
+                ],
+              )
             : const SizedBox(),
       ],
     );

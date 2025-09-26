@@ -1,5 +1,4 @@
 import 'dart:convert';
-import 'dart:io';
 
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/cupertino.dart';
@@ -13,51 +12,51 @@ import 'package:juhacar/pages/aaaMapPage/message/toWhere.dart';
 import 'package:juhacar/provider/GSpecialLocalData_Provider.dart';
 import 'package:provider/provider.dart';
 
-
 @pragma('vm:entry-point')
-void notificationTapBackground(NotificationResponse notificationResponse)   {
+void notificationTapBackground(NotificationResponse notificationResponse) {
   print('notificationTapBackground api');
 
   // await saveToSharedPreferences('lastNotification_main', jsonEncode(notificationResponse.payload));
-
-
-
 }
+
 class NotificationApi {
   static final _notification = FlutterLocalNotificationsPlugin();
 
   static Future<void> init() async {
-
-      // Create the notification channel
-      const AndroidNotificationChannel channel = AndroidNotificationChannel(
-        'juhacars_channel_general', // id
-        'juhacars General Notifications', // name
-        description: 'This channel is used for general notifications',
-        sound: RawResourceAndroidNotificationSound('sound'),// description
-        importance: Importance.max,
-      );
-     await _notification
-          .resolvePlatformSpecificImplementation<
-          IOSFlutterLocalNotificationsPlugin>()
-          ?.requestPermissions(
-        alert: true,
-        badge: true,
-        sound: true,
-      );
-   _notification.resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>()?.createNotificationChannel(channel);
+    // Create the notification channel
+    const AndroidNotificationChannel channel = AndroidNotificationChannel(
+      'juhacars_channel_general', // id
+      'juhacars General Notifications', // name
+      description: 'This channel is used for general notifications',
+      sound: RawResourceAndroidNotificationSound('sound'), // description
+      importance: Importance.max,
+    );
+    await _notification
+        .resolvePlatformSpecificImplementation<
+            IOSFlutterLocalNotificationsPlugin>()
+        ?.requestPermissions(
+          alert: true,
+          badge: true,
+          sound: true,
+        );
+    _notification
+        .resolvePlatformSpecificImplementation<
+            AndroidFlutterLocalNotificationsPlugin>()
+        ?.createNotificationChannel(channel);
     _notification.initialize(
       const InitializationSettings(
         android: AndroidInitializationSettings('@mipmap/ic_launcher'),
         iOS: DarwinInitializationSettings(),
       ),
-
-        onDidReceiveNotificationResponse: onDidReceiveLocalNotification,
-        onDidReceiveBackgroundNotificationResponse:notificationTapBackground,
+      onDidReceiveNotificationResponse: onDidReceiveLocalNotification,
+      onDidReceiveBackgroundNotificationResponse: notificationTapBackground,
     );
   }
-  static void clearAlNotiBadge(){
+
+  static void clearAlNotiBadge() {
     _notification.cancelAll();
   }
+
   static void setupInteractedMessage() {
     // Handle notification when the app is opened from a background state
     FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) {
@@ -73,9 +72,14 @@ class NotificationApi {
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       final currentContext = MyApp.navigatorKey.currentContext;
 
-      if(currentContext !=null){
-        GSpecialLocalDataProvider gSpecialLocalDataProvider = Provider.of<GSpecialLocalDataProvider>(currentContext, listen: false);
-        Map<String, dynamic> notiForReceiver =event.data['NotiForReceiver']!=null? jsonDecode(event.data['NotiForReceiver']):NotificationModel.staticToJsonID();
+      if (currentContext != null) {
+        GSpecialLocalDataProvider gSpecialLocalDataProvider =
+            Provider.of<GSpecialLocalDataProvider>(currentContext,
+                listen: false);
+        Map<String, dynamic> notiForReceiver =
+            event.data['NotiForReceiver'] != null
+                ? jsonDecode(event.data['NotiForReceiver'])
+                : NotificationModel.staticToJsonID();
         //   //new save noti to local
         // try{
         //   NotificationModel forSqlToSaveNewNotification = NotificationModel.fromMapID(event.data['NotiID']??'$id', notiForReceiver);
@@ -117,83 +121,89 @@ class NotificationApi {
             }
           case 'message':
             {
-              String  CoreId =notiForReceiver['idObject']??'';
-              ToWhereListOrRoomFromIneerOurOuter(CoreId,notiForReceiver['titleObject']);
-              await gSpecialLocalDataProvider.updateLocalNotificationModelSetSeen(notiForReceiver['id']);
+              String CoreId = notiForReceiver['idObject'] ?? '';
+              ToWhereListOrRoomFromIneerOurOuter(
+                  CoreId, notiForReceiver['titleObject']);
+              await gSpecialLocalDataProvider
+                  .updateLocalNotificationModelSetSeen(notiForReceiver['id']);
               break;
             }
           case 'ask':
             {
-              String  CoreId =notiForReceiver['idObject']??'';
+              String CoreId = notiForReceiver['idObject'] ?? '';
               ToWhereListOrRoomFromIneerOurOuter(CoreId);
-              await gSpecialLocalDataProvider.updateLocalNotificationModelSetSeen(notiForReceiver['id']);
+              await gSpecialLocalDataProvider
+                  .updateLocalNotificationModelSetSeen(notiForReceiver['id']);
               break;
             }
           default:
             {
               Navigator.of(currentContext).pushNamed('/notification-page');
-              await gSpecialLocalDataProvider.updateLocalNotificationModelSetSeen(notiForReceiver['id']);
+              await gSpecialLocalDataProvider
+                  .updateLocalNotificationModelSetSeen(notiForReceiver['id']);
             }
-
         }
       }
-    });//WidgetsBinding
+    }); //WidgetsBinding
   }
 
   // //in forground
-  static void  onDidReceiveLocalNotification(NotificationResponse notificationResponse) async {
-  //     // int id, String? title, String? body, String? payload
+  static void onDidReceiveLocalNotification(
+      NotificationResponse notificationResponse) async {
+    //     // int id, String? title, String? body, String? payload
     WidgetsBinding.instance.addPostFrameCallback((_) async {
-    final currentContext = MyApp.navigatorKey.currentContext;
+      final currentContext = MyApp.navigatorKey.currentContext;
 
-    // final currentContext = navigatorObserver.currentContext;
+      // final currentContext = navigatorObserver.currentContext;
 
-    if(currentContext !=null){
-      GSpecialLocalDataProvider gSpecialLocalDataProvider = Provider.of<GSpecialLocalDataProvider>(currentContext, listen: false);
+      if (currentContext != null) {
+        GSpecialLocalDataProvider gSpecialLocalDataProvider =
+            Provider.of<GSpecialLocalDataProvider>(currentContext,
+                listen: false);
 
-      Map<String, dynamic> notiForReceiver =notificationResponse.payload !=null? jsonDecode(notificationResponse.payload.toString()):NotificationModel.staticToJsonID();
+        Map<String, dynamic> notiForReceiver =
+            notificationResponse.payload != null
+                ? jsonDecode(notificationResponse.payload.toString())
+                : NotificationModel.staticToJsonID();
 
-      switch (notiForReceiver['ActionType']) {
-        case 'like':
-          {
-            break;
-          }
-        case 'view':
-          {
-            break;
-          }
-        case 'message':
-          {
-            String  CoreId =notiForReceiver['idObject']??'';
-            ToWhereListOrRoomFromIneerOurOuter(CoreId,notiForReceiver['titleObject']);
-            await gSpecialLocalDataProvider.updateLocalNotificationModelSetSeen(notiForReceiver['id']);
-            break;
-          }
-        case 'ask':
-          {
-            String  CoreId =notiForReceiver['idObject']??'';
-            ToWhereListOrRoomFromIneerOurOuter(CoreId);
-            await gSpecialLocalDataProvider.updateLocalNotificationModelSetSeen(notiForReceiver['id']);
-            break;
-          }
-        default:
-          {
-            Navigator.of(currentContext).pushNamed('/notification-page');
-            await gSpecialLocalDataProvider.updateLocalNotificationModelSetSeen(notiForReceiver['id']);
-
-          }
-
+        switch (notiForReceiver['ActionType']) {
+          case 'like':
+            {
+              break;
+            }
+          case 'view':
+            {
+              break;
+            }
+          case 'message':
+            {
+              String CoreId = notiForReceiver['idObject'] ?? '';
+              ToWhereListOrRoomFromIneerOurOuter(
+                  CoreId, notiForReceiver['titleObject']);
+              await gSpecialLocalDataProvider
+                  .updateLocalNotificationModelSetSeen(notiForReceiver['id']);
+              break;
+            }
+          case 'ask':
+            {
+              String CoreId = notiForReceiver['idObject'] ?? '';
+              ToWhereListOrRoomFromIneerOurOuter(CoreId);
+              await gSpecialLocalDataProvider
+                  .updateLocalNotificationModelSetSeen(notiForReceiver['id']);
+              break;
+            }
+          default:
+            {
+              Navigator.of(currentContext).pushNamed('/notification-page');
+              await gSpecialLocalDataProvider
+                  .updateLocalNotificationModelSetSeen(notiForReceiver['id']);
+            }
+        }
       }
-    }
-  });//WidgetsBinding
-
+    }); //WidgetsBinding
   }
 
-  static pushNotification(
-      int id,
-      RemoteMessage message,
-      int fb
-      ) async {
+  static pushNotification(int id, RemoteMessage message, int fb) async {
     var androidPlatformChannelSpecifics = const AndroidNotificationDetails(
       // 'channed id',
       // 'channel name',
@@ -204,7 +214,7 @@ class NotificationApi {
       importance: Importance.max,
       priority: Priority.high,
     );
-    var iOSPlatformChannelSpecifics =   DarwinNotificationDetails(
+    var iOSPlatformChannelSpecifics = DarwinNotificationDetails(
       sound: 'sound.wav',
     );
     var platformChannelSpecifics = NotificationDetails(
@@ -217,14 +227,10 @@ class NotificationApi {
 
     // logToFile("_notification.show $id ").then((ondod){});
     //اذا كان fb ٢ يعني من الباكروند
-    if(fb==2){
-      await _notification.show(
-          id,
-          message.notification!.title,
-          message.notification!.body,
-          platformChannelSpecifics,
-          payload:message.data['NotiForReceiver']
-      );
+    if (fb == 2) {
+      await _notification.show(id, message.notification!.title,
+          message.notification!.body, platformChannelSpecifics,
+          payload: message.data['NotiForReceiver']);
       //تبين ان هذه هي التي تحفظ في الباكروند بروسس background process to save noti
       // try {
       //
@@ -264,30 +270,41 @@ class NotificationApi {
       //   print("Error processing background notification: $exp");
       //   print("StackTrace: $stackTrace");
       // }
-    }else{
-      try{
-        Map<String, dynamic> notiForReceiver =message.data['NotiForReceiver']!=null? jsonDecode(message.data['NotiForReceiver']):NotificationModel.staticToJsonID();
+    } else {
+      try {
+        Map<String, dynamic> notiForReceiver =
+            message.data['NotiForReceiver'] != null
+                ? jsonDecode(message.data['NotiForReceiver'])
+                : NotificationModel.staticToJsonID();
 
-        NotificationModel forSqlToSaveNewNotification = NotificationModel.fromMapID(message.data['NotiID']??'$id', notiForReceiver);
+        NotificationModel forSqlToSaveNewNotification =
+            NotificationModel.fromMapID(
+                message.data['NotiID'] ?? '$id', notiForReceiver);
         // forSqlToSaveNewNotification.id =uuid.v4().toString();
-        forSqlToSaveNewNotification.Index =id;
-        forSqlToSaveNewNotification.status ='new';
-        forSqlToSaveNewNotification.created_at =DateTime.now().toUtc();// forSqlToSaveNewNotification.created_at!.toIso8601String() : '';
-        forSqlToSaveNewNotification.seen_at=DateTime.now().toUtc();//!= null ? forSqlToSaveNewNotification.seen_at!.toIso8601String() : '';
-        forSqlToSaveNewNotification.expire_at=DateTime.now().toUtc().add(Duration(hours: 1));// != null ? forSqlToSaveNewNotification.expire_at!.toIso8601String() : '';
+        forSqlToSaveNewNotification.Index = id;
+        forSqlToSaveNewNotification.status = 'new';
+        forSqlToSaveNewNotification.created_at = DateTime.now()
+            .toUtc(); // forSqlToSaveNewNotification.created_at!.toIso8601String() : '';
+        forSqlToSaveNewNotification.seen_at = DateTime.now()
+            .toUtc(); //!= null ? forSqlToSaveNewNotification.seen_at!.toIso8601String() : '';
+        forSqlToSaveNewNotification.expire_at = DateTime.now().toUtc().add(Duration(
+            hours:
+                1)); // != null ? forSqlToSaveNewNotification.expire_at!.toIso8601String() : '';
 
         // تخزين الإشعار في SQLite باستخدام JuhaDataBase
-        JuhaDataBase.instance.create(forSqlToSaveNewNotification).then((onValue){
-          try{
+        JuhaDataBase.instance
+            .create(forSqlToSaveNewNotification)
+            .then((onValue) {
+          try {
             final currentContext = MyApp.navigatorKey.currentContext!;
-            GSpecialLocalDataProvider gSpecialLocalDataProvider = Provider.of<GSpecialLocalDataProvider>(currentContext, listen: false);
+            GSpecialLocalDataProvider gSpecialLocalDataProvider =
+                Provider.of<GSpecialLocalDataProvider>(currentContext,
+                    listen: false);
             gSpecialLocalDataProvider.getLocalNotificationModel();
-          }catch(expReadAlNoti){
+          } catch (expReadAlNoti) {
             print(expReadAlNoti.toString());
           }
-
-        }
-        );
+        });
         //await logToFile("Notification stored successfully");
       } catch (exp, stackTrace) {
         print("Error: $exp");
@@ -295,6 +312,5 @@ class NotificationApi {
         // logToFile("Error storing notification $id : $exp\n$stackTrace").then((ondod){});
       }
     }
-
   }
 }

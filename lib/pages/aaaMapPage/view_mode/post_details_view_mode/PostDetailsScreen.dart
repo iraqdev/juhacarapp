@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:juhacar/FunServices/checkOwner.dart';
-import 'package:juhacar/SocketServices/socket.dart';
-import 'package:juhacar/constants/global_variables.dart';
 import 'package:juhacar/model/juhacarModels/ATitlePropertyForAllAppModel.dart';
 import 'package:juhacar/model/juhacarModels/AValuePropertyForAllAppModel.dart';
 import 'package:juhacar/model/juhacarModels/CoreMainModel.dart';
@@ -12,18 +10,14 @@ import 'package:juhacar/model/juhacarModels/SettingSchemaModel.dart';
 import 'package:juhacar/model/juhacarModels/StoresModel.dart';
 import 'package:juhacar/pages/aaaMapPage/view_mode/post_details_view_mode/widgets/add_ads_widget.dart';
 import 'package:juhacar/pages/aaaMapPage/view_mode/post_details_view_mode/widgets/ads_owner_widget.dart';
-import 'package:juhacar/pages/aaaMapPage/view_mode/post_details_view_mode/widgets/shear_now_widget.dart';
 import 'package:juhacar/provider/GCoreMainProvider.dart';
-import 'package:juhacar/provider/GRefreshWidget_provider.dart';
 import 'package:juhacar/provider/GSpecialLocalData_Provider.dart';
 import 'package:juhacar/provider/GeneralProvider_provider.dart';
 import 'package:juhacar/provider/GlobalKeyStatusForm_Provider.dart';
 import 'package:juhacar/provider/MyUsersApp_Provider.dart';
-import 'package:juhacar/widgets/objectSize.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
 
-import 'widgets/descriptionText_widget.dart';
 import 'widgets/image_slider_widegetReviewer.dart';
 import 'widgets/list_data_info_widget.dart';
 import 'widgets/top_data_info_widget.dart';
@@ -330,7 +324,9 @@ class _PostDetailsScreenState extends State<PostDetailsScreen> {
 
                     //ShearNow(),
 
-                    SizedBox(height: 20,),
+                    SizedBox(
+                      height: 20,
+                    ),
                     // Divider(
                     //   endIndent: 125,
                     //   indent: 125,
@@ -390,40 +386,54 @@ class _PostDetailsScreenState extends State<PostDetailsScreen> {
                       //   ),
                       // ),
 
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 8.0,vertical: 16),
-                      child: Directionality(
-                        textDirection: TextDirection.rtl,
-                        child: Container(
-                          height: 50,
-                          decoration: BoxDecoration(
-                            border: Border.all(color: Colors.blue, width: 1.2), // Optional: Adds a border color and width
-                            borderRadius: BorderRadius.circular(12), // Rounded corners with a radius of 12
-                            color: coreMainModelFormData.ActionBackOffice.toString()=='accept'? Colors.green : coreMainModelFormData.ActionBackOffice.toString()=='pending'?Colors.amber:Colors.redAccent,
-                          ),
-                          width: MediaQuery.of(context).size.width,
-                          // color: coreMainModelFormData.ActionBackOffice.toString()=='accept'? Colors.green : coreMainModelFormData.ActionBackOffice.toString()=='pending'?Colors.amber:Colors.redAccent,
-                          child: Row(
-                            children: [
-                              Padding(
-                                padding: const EdgeInsets.symmetric(horizontal: 8.0),
-                                child: Text(
-                                    statusofBackOffice(coreMainModelFormData.ActionBackOffice.toString().toLowerCase())
-
+                      Padding(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 8.0, vertical: 16),
+                        child: Directionality(
+                          textDirection: TextDirection.rtl,
+                          child: Container(
+                            height: 50,
+                            decoration: BoxDecoration(
+                              border: Border.all(
+                                  color: Colors.blue,
+                                  width:
+                                      1.2), // Optional: Adds a border color and width
+                              borderRadius: BorderRadius.circular(
+                                  12), // Rounded corners with a radius of 12
+                              color: coreMainModelFormData.ActionBackOffice
+                                          .toString() ==
+                                      'accept'
+                                  ? Colors.green
+                                  : coreMainModelFormData.ActionBackOffice
+                                              .toString() ==
+                                          'pending'
+                                      ? Colors.amber
+                                      : Colors.redAccent,
+                            ),
+                            width: MediaQuery.of(context).size.width,
+                            // color: coreMainModelFormData.ActionBackOffice.toString()=='accept'? Colors.green : coreMainModelFormData.ActionBackOffice.toString()=='pending'?Colors.amber:Colors.redAccent,
+                            child: Row(
+                              children: [
+                                Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 8.0),
+                                  child: Text(statusofBackOffice(
+                                      coreMainModelFormData.ActionBackOffice
+                                              .toString()
+                                          .toLowerCase())),
                                 ),
-                              ),
-                              Text(' : '),
-                              Text(
-                                  coreMainModelFormData.ActionBackOffice.toString()=='pending' ?
-                                  'بانتظار موافقة ادارة التطبيق'
-                                      :
-                                  coreMainModelFormData.ActionBOMessage.toString()
-                              ),
-                            ],
+                                Text(' : '),
+                                Text(coreMainModelFormData.ActionBackOffice
+                                            .toString() ==
+                                        'pending'
+                                    ? 'بانتظار موافقة ادارة التطبيق'
+                                    : coreMainModelFormData.ActionBOMessage
+                                        .toString()),
+                              ],
+                            ),
                           ),
                         ),
                       ),
-                    ),
                     // ObjectSizeCalculator(exampleObject: coreMainModelFormData,),
                     const SizedBox(
                       height: 100,

@@ -4,57 +4,53 @@ import 'package:juhacar/MyToFromServer/addQuery.dart';
 import 'package:juhacar/model/generateMOd/searchDynModel.dart';
 import 'package:juhacar/model/juhacarModels/CoreMainModel.dart';
 import 'package:juhacar/model/juhacarModels/SettingCategoriesModel.dart';
-import 'package:juhacar/model/juhacarModels/SettingDepartmentModel.dart';
 import 'package:juhacar/provider/GSpecialLocalData_Provider.dart';
 import 'package:juhacar/provider/fillter_provider.dart';
-import 'package:juhacar/ramiwork/app_constants/colorsConstant.dart';
-import 'package:juhacar/ramiwork/app_constants/image_links_constant.dart';
-import 'package:path/path.dart';
 import 'package:provider/provider.dart';
-
 
 class Department extends StatelessWidget {
   const Department({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-
     return Container(
       // margin: const EdgeInsets.all(10),
-      decoration:
-      BoxDecoration(borderRadius: BorderRadius.circular(20),
-      //     boxShadow: [
-      //   BoxShadow(
-      //       blurRadius: 24,
-      //       offset: const Offset(1, 6),
-      //       color: ColorsConstant.myBlack2.withOpacity(0.1))
-      // ]
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(20),
+        //     boxShadow: [
+        //   BoxShadow(
+        //       blurRadius: 24,
+        //       offset: const Offset(1, 6),
+        //       color: ColorsConstant.myBlack2.withOpacity(0.1))
+        // ]
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
         mainAxisAlignment: MainAxisAlignment.center,
-        children:buildButtonDepartment(context),
+        children: buildButtonDepartment(context),
       ),
     );
   }
 
-  buildButtonDepartment(BuildContext context){
+  buildButtonDepartment(BuildContext context) {
     double screenHeight = MediaQuery.of(context).size.height;
     double screenWidth = MediaQuery.of(context).size.width;
     double containerHeight = screenHeight * 0.12; // Adjust as needed
     double navBarHeight = screenHeight * 0.1; // 12% of the screen height
-    double iconSize = screenWidth * 0.08; // Icon size as a percentage of screen width
-    double fontSize = screenWidth * 0.022; // Font size as a percentage of screen width
+    double iconSize =
+        screenWidth * 0.08; // Icon size as a percentage of screen width
+    double fontSize =
+        screenWidth * 0.022; // Font size as a percentage of screen width
     double sidePadding = screenWidth * 0.04; // 5% of the screen width
     double bottomPadding = screenHeight * 0.02; // 2.5% of the screen height
 
-    List<Widget> listWD=[];
+    List<Widget> listWD = [];
 
     final List<Color> transitionColors = [
       Color(0xFF050505), // Green
       Color(0xFF050505), // Blue
 
-      Color(0xFF050505),// Red
+      Color(0xFF050505), // Red
       Color(0xFF050505), // Yellow
     ];
 
@@ -76,220 +72,215 @@ class Department extends StatelessWidget {
     //   }
     //   return interpolateColor(transitionColors[segmentIndex], transitionColors[segmentIndex + 1], t);
     // }
-    final  gSpecialLocalDataProvider = Provider.of<GSpecialLocalDataProvider>(context, listen: false);
-    gSpecialLocalDataProvider.ListSettingDepartmentModel.reversed.forEachIndexed((indexD, department) {
-      Color dynamicColor =Colors.black;// getColorFromIndex(indexD,  gSpecialLocalDataProvider.ListSettingDepartmentModel.length - 1);
+    final gSpecialLocalDataProvider =
+        Provider.of<GSpecialLocalDataProvider>(context, listen: false);
+    gSpecialLocalDataProvider.ListSettingDepartmentModel.reversed
+        .forEachIndexed((indexD, department) {
+      Color dynamicColor = Colors
+          .black; // getColorFromIndex(indexD,  gSpecialLocalDataProvider.ListSettingDepartmentModel.length - 1);
 
-      if(indexD==0){
-        listWD.add(
-            Expanded(
-                child:
-                InkWell(
-                  onTap: (){
-
-                    goToViewModeStage(context,department.Department.toString(),department.DepartmentAr.toString());
-                  },
-                  child: Container(
-                    // margin: const EdgeInsets.only(right: 1),
-                    height: containerHeight,
-                    decoration: BoxDecoration(
-                        borderRadius: const BorderRadius.only(
-                          // topLeft: Radius.circular(20),
-                            bottomLeft: Radius.circular(20)),
-                        border: Border.all(color: Colors.white, width: 2),
-                        color: const Color(0xFFF7F7F7)),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        Container(
-                          height: containerHeight/2,
-                          width: containerHeight/2,
-                          alignment: Alignment.center,
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(19),
-                            border: Border.all(color: dynamicColor, width: 2),
-                            gradient: LinearGradient(
-                              begin: Alignment.topCenter,
-                              end: Alignment.bottomCenter,
-                              colors: [
-                                dynamicColor.withOpacity(0.8),
-                                dynamicColor.withOpacity(0.5),
-                              ],
-                            ),
-                            boxShadow: [
-                              BoxShadow(
-                                offset: const Offset(0, 4),
-                                blurRadius: 15,
-                                color: dynamicColor.withOpacity(0.6),
-                              ),
-                            ],
-                          ),
-                          child:
-                          Padding(
-                            padding: const EdgeInsets.all(8),
-                            child: Image.asset(
-                              // ImageLinksConstant.lease,
-                              './assets/'+department.AssetsImg.toString(),
-                              width: containerHeight*0.3,
-                              height: containerHeight*0.3,
-                            ),
-                          ),
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.only(top: 4.0),
-                          child: Text(
-                            department.DepartmentAr.toString(),
-                            style: TextStyle(fontWeight: FontWeight.bold,fontSize: fontSize),
-                          ),
-                        )
+      if (indexD == 0) {
+        listWD.add(Expanded(
+            child: InkWell(
+          onTap: () {
+            goToViewModeStage(context, department.Department.toString(),
+                department.DepartmentAr.toString());
+          },
+          child: Container(
+            // margin: const EdgeInsets.only(right: 1),
+            height: containerHeight,
+            decoration: BoxDecoration(
+                borderRadius: const BorderRadius.only(
+                    // topLeft: Radius.circular(20),
+                    bottomLeft: Radius.circular(20)),
+                border: Border.all(color: Colors.white, width: 2),
+                color: const Color(0xFFF7F7F7)),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Container(
+                  height: containerHeight / 2,
+                  width: containerHeight / 2,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(19),
+                    border: Border.all(color: dynamicColor, width: 2),
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [
+                        dynamicColor.withOpacity(0.8),
+                        dynamicColor.withOpacity(0.5),
                       ],
                     ),
+                    boxShadow: [
+                      BoxShadow(
+                        offset: const Offset(0, 4),
+                        blurRadius: 15,
+                        color: dynamicColor.withOpacity(0.6),
+                      ),
+                    ],
                   ),
-                ))
-        );
-      }
-      else if(indexD==gSpecialLocalDataProvider.ListSettingDepartmentModel.length-1){
-
-        listWD.add(
-            Expanded(
-                child:
-                InkWell(
-                  onTap: (){
-                    goToViewModeStage(context,department.Department.toString(),department.DepartmentAr.toString());
-                  },
-                  child: Container(
-                    height: containerHeight,
-                    decoration: BoxDecoration(
-                        borderRadius: const BorderRadius.only(
-                          // topRight: Radius.circular(20),
-                            bottomRight: Radius.circular(20)),
-                        border: Border.all(color: Colors.white, width: 2),
-                        color: const Color(0xFFF7F7F7)),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        Container(
-                          height: containerHeight/2,
-                          width: containerHeight/2,
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(19),
-                            border: Border.all(color: dynamicColor, width: 2),
-                            gradient: LinearGradient(
-                              begin: Alignment.topCenter,
-                              end: Alignment.bottomCenter,
-                              colors: [
-                                dynamicColor.withOpacity(0.8),
-                                dynamicColor.withOpacity(0.5),
-                              ],
-                            ),
-                            boxShadow: [
-                              BoxShadow(
-                                offset: const Offset(0, 4),
-                                blurRadius: 15,
-                                color: dynamicColor.withOpacity(0.6),
-                              ),
-                            ],
-                          ),
-                          child: Image.asset(
-                            //ImageLinksConstant.brakeDiscs,
-                            './assets/'+department.AssetsImg.toString(),
-                            width: containerHeight*0.3,
-                            height: containerHeight*0.3,
-                          ),
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.only(top: 4.0),
-                          child: Text(
-                            // "قطع غيار",
-                            department.DepartmentAr.toString(),
-                            style: TextStyle(fontWeight: FontWeight.bold,fontSize: fontSize),
-                          ),
-                        )
-                      ],
+                  child: Padding(
+                    padding: const EdgeInsets.all(8),
+                    child: Image.asset(
+                      // ImageLinksConstant.lease,
+                      './assets/' + department.AssetsImg.toString(),
+                      width: containerHeight * 0.3,
+                      height: containerHeight * 0.3,
                     ),
                   ),
-                ))
-
-        );
-      }
-      else{
-
-        listWD.add(
-            Expanded(
-                child:
-                InkWell(
-                  onTap: (){
-                    goToViewModeStage(context,department.Department.toString(),department.DepartmentAr.toString());
-                  },
-                  child: Container(
-                    // margin: const EdgeInsets.only(right: 1),
-                    height: containerHeight,
-                    decoration: BoxDecoration(
-                        border: Border.all(color: Colors.white, width: 2),
-                        color: const Color(0xFFF7F7F7)),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        Container(
-                          height: containerHeight/2,
-                          width: containerHeight/2,
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(19),
-                            border: Border.all(color: dynamicColor, width: 2),
-                            gradient: LinearGradient(
-                              begin: Alignment.topCenter,
-                              end: Alignment.bottomCenter,
-                              colors: [
-                                dynamicColor.withOpacity(0.8),
-                                dynamicColor.withOpacity(0.5),
-                              ],
-                            ),
-                            boxShadow: [
-                              BoxShadow(
-                                offset: const Offset(0, 4),
-                                blurRadius: 15,
-                                color: dynamicColor.withOpacity(0.6),
-                              ),
-                            ],
-                          ),
-                          child: Padding(
-                            padding: const EdgeInsets.all(8),
-                            child: Image.asset(
-                              // ImageLinksConstant.carService,
-                              './assets/'+ department.AssetsImg.toString(),
-                              width: containerHeight*0.3,
-                              height: containerHeight*0.3,
-                            ),
-                          ),
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.only(top: 4.0),
-                          child: Text(
-                            department.DepartmentAr.toString(),
-                            style: TextStyle(fontWeight: FontWeight.bold,fontSize: fontSize),
-                          ),
-                        )
+                ),
+                Padding(
+                  padding: const EdgeInsets.only(top: 4.0),
+                  child: Text(
+                    department.DepartmentAr.toString(),
+                    style: TextStyle(
+                        fontWeight: FontWeight.bold, fontSize: fontSize),
+                  ),
+                )
+              ],
+            ),
+          ),
+        )));
+      } else if (indexD ==
+          gSpecialLocalDataProvider.ListSettingDepartmentModel.length - 1) {
+        listWD.add(Expanded(
+            child: InkWell(
+          onTap: () {
+            goToViewModeStage(context, department.Department.toString(),
+                department.DepartmentAr.toString());
+          },
+          child: Container(
+            height: containerHeight,
+            decoration: BoxDecoration(
+                borderRadius: const BorderRadius.only(
+                    // topRight: Radius.circular(20),
+                    bottomRight: Radius.circular(20)),
+                border: Border.all(color: Colors.white, width: 2),
+                color: const Color(0xFFF7F7F7)),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Container(
+                  height: containerHeight / 2,
+                  width: containerHeight / 2,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(19),
+                    border: Border.all(color: dynamicColor, width: 2),
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [
+                        dynamicColor.withOpacity(0.8),
+                        dynamicColor.withOpacity(0.5),
                       ],
                     ),
+                    boxShadow: [
+                      BoxShadow(
+                        offset: const Offset(0, 4),
+                        blurRadius: 15,
+                        color: dynamicColor.withOpacity(0.6),
+                      ),
+                    ],
                   ),
-                ))
-        );
+                  child: Image.asset(
+                    //ImageLinksConstant.brakeDiscs,
+                    './assets/' + department.AssetsImg.toString(),
+                    width: containerHeight * 0.3,
+                    height: containerHeight * 0.3,
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.only(top: 4.0),
+                  child: Text(
+                    // "قطع غيار",
+                    department.DepartmentAr.toString(),
+                    style: TextStyle(
+                        fontWeight: FontWeight.bold, fontSize: fontSize),
+                  ),
+                )
+              ],
+            ),
+          ),
+        )));
+      } else {
+        listWD.add(Expanded(
+            child: InkWell(
+          onTap: () {
+            goToViewModeStage(context, department.Department.toString(),
+                department.DepartmentAr.toString());
+          },
+          child: Container(
+            // margin: const EdgeInsets.only(right: 1),
+            height: containerHeight,
+            decoration: BoxDecoration(
+                border: Border.all(color: Colors.white, width: 2),
+                color: const Color(0xFFF7F7F7)),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Container(
+                  height: containerHeight / 2,
+                  width: containerHeight / 2,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(19),
+                    border: Border.all(color: dynamicColor, width: 2),
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [
+                        dynamicColor.withOpacity(0.8),
+                        dynamicColor.withOpacity(0.5),
+                      ],
+                    ),
+                    boxShadow: [
+                      BoxShadow(
+                        offset: const Offset(0, 4),
+                        blurRadius: 15,
+                        color: dynamicColor.withOpacity(0.6),
+                      ),
+                    ],
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.all(8),
+                    child: Image.asset(
+                      // ImageLinksConstant.carService,
+                      './assets/' + department.AssetsImg.toString(),
+                      width: containerHeight * 0.3,
+                      height: containerHeight * 0.3,
+                    ),
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.only(top: 4.0),
+                  child: Text(
+                    department.DepartmentAr.toString(),
+                    style: TextStyle(
+                        fontWeight: FontWeight.bold, fontSize: fontSize),
+                  ),
+                )
+              ],
+            ),
+          ),
+        )));
       }
-
     });
     return listWD;
   }
 
-  goToViewModeStage(BuildContext context, String department,String departmentAr) {
-    final  gSpecialLocalDataProvider = Provider.of<GSpecialLocalDataProvider>(context, listen: false);
+  goToViewModeStage(
+      BuildContext context, String department, String departmentAr) {
+    final gSpecialLocalDataProvider =
+        Provider.of<GSpecialLocalDataProvider>(context, listen: false);
 
-
-    FilterProvider filterProvider = Provider.of<FilterProvider>(context, listen: false);
-    List<SearchDynModel>? textExpr =  [];
-    SearchDynModel sdm =   addToTextExpr(
+    FilterProvider filterProvider =
+        Provider.of<FilterProvider>(context, listen: false);
+    List<SearchDynModel>? textExpr = [];
+    SearchDynModel sdm = addToTextExpr(
       nameF: CoreMainModel.DepartmentIdFN(),
       typeF: 'string',
       haveRange: false,
@@ -299,7 +290,8 @@ class Department extends StatelessWidget {
       valueF2: '',
     );
 
-    textExpr.removeWhere((element) => element.nameF ==  CoreMainModel.DepartmentIdFN());
+    textExpr.removeWhere(
+        (element) => element.nameF == CoreMainModel.DepartmentIdFN());
     textExpr.add(sdm);
     SearchDynModel sdm3 = addToTextExpr(
       nameF: CoreMainModel.Status_ShowFN(),
@@ -310,7 +302,8 @@ class Department extends StatelessWidget {
       opr2: '',
       valueF2: '',
     );
-    textExpr.removeWhere((element) => element.nameF ==  CoreMainModel.Status_ShowFN());
+    textExpr.removeWhere(
+        (element) => element.nameF == CoreMainModel.Status_ShowFN());
     textExpr.add(sdm3);
 
     SearchDynModel sdm4 = addToTextExpr(
@@ -322,17 +315,27 @@ class Department extends StatelessWidget {
       opr2: '',
       valueF2: '',
     );
-    textExpr.removeWhere((element) => element.nameF ==  CoreMainModel.ActionBackOfficeFN());
+    textExpr.removeWhere(
+        (element) => element.nameF == CoreMainModel.ActionBackOfficeFN());
     textExpr.add(sdm4);
-    List<DeclareBasicField> listDeclareBasicField =[];
-    listDeclareBasicField.add(new DeclareBasicField(typeProperty:CoreMainModel.DepartmentIdFN(),idProperty: department,titleProperty: departmentAr,Lock:false,indexProperty:0));
-    List<SettingCategoriesModel> listCategoriesAvailable = gSpecialLocalDataProvider.ListSettingCategoriesModel.where((test)=>test.DepartmentId.toString()==department.toString()).toList();
+    List<DeclareBasicField> listDeclareBasicField = [];
+    listDeclareBasicField.add(new DeclareBasicField(
+        typeProperty: CoreMainModel.DepartmentIdFN(),
+        idProperty: department,
+        titleProperty: departmentAr,
+        Lock: false,
+        indexProperty: 0));
+    List<SettingCategoriesModel> listCategoriesAvailable =
+        gSpecialLocalDataProvider.ListSettingCategoriesModel.where(
+                (test) => test.DepartmentId.toString() == department.toString())
+            .toList();
     filterProvider.setListCategoriesAvailable(listCategoriesAvailable);
-    filterProvider.setOtherExpr(1, textExpr,listDeclareBasicField);
+    filterProvider.setOtherExpr(1, textExpr, listDeclareBasicField);
 
     Navigator.of(context).pushNamed('/viewmode');
   }
 }
+
 extension on int {
   int clamp(int min, int max) {
     if (this < min) return min;

@@ -19,16 +19,13 @@ import 'package:juhacar/pages/aaaMapPage/Add_Ask_juha/AskJuhaItemAI/ExpandableTe
 import 'package:juhacar/pages/aaaMapPage/Add_Ask_juha/AskJuhaItemAI/MediaCarousel.dart';
 import 'package:juhacar/pages/aaaMapPage/Add_Ask_juha/DetailsAskItemPageDir/DetailsAskItemPage.dart';
 import 'package:juhacar/pages/aaaMapPage/addpost/MediaOfCore/Vertical_Viewer_Media.dart';
-import 'package:juhacar/pages/aaaMapPage/message/ItemWithListConversations/ItemWithListConversationsPage.dart';
 import 'package:juhacar/provider/GSpecialLocalData_Provider.dart';
 import 'package:juhacar/provider/MyUsersApp_Provider.dart';
 import 'package:juhacar/ramiwork/app_constants/colorsConstant.dart';
 import 'package:juhacar/ramiwork/app_constants/image_links_constant.dart';
-import 'package:juhacar/FunServices/checkOwner.dart';
 import 'package:provider/provider.dart';
-import 'package:share_plus/share_plus.dart';
-class TopItem_Ask_View extends StatelessWidget {
 
+class TopItem_Ask_View extends StatelessWidget {
   final String role;
   final String idUSer;
   final String IsStore;
@@ -66,33 +63,32 @@ class TopItem_Ask_View extends StatelessWidget {
     String NameOwner = '';
     String OwnerIdUser = coreMainModel.UserId.toString().trim();
     String OwnerIdStore = coreMainModel.StoreId.toString().trim();
-    String goToStoreOrUser='';
-    if(coreMainModel.UserId.toString().trim()==coreMainModel.StoreId.toString().trim()){
+    String goToStoreOrUser = '';
+    if (coreMainModel.UserId.toString().trim() ==
+        coreMainModel.StoreId.toString().trim()) {
       URlAvataOwner = coreMainModel.UserImg!.filename.toString();
-      NameOwner     = coreMainModel.UserName.toString();
-      goToStoreOrUser='user';
-
-    }else{
+      NameOwner = coreMainModel.UserName.toString();
+      goToStoreOrUser = 'user';
+    } else {
       URlAvataOwner = coreMainModel.StoreImgLogo!.filename.toString();
-      NameOwner     = coreMainModel.StoreName.toString();
-      goToStoreOrUser='store';
-
+      NameOwner = coreMainModel.StoreName.toString();
+      goToStoreOrUser = 'store';
     }
     return GestureDetector(
-      onTap: (){
+      onTap: () {
         Navigator.of(context).push(MaterialPageRoute(
           builder: (context) => DetailsAskItemPage(
             key: key,
-            IsStore: '',// IsStore,
-            role:role,
-            idUSer:idUSer,
+            IsStore: '', // IsStore,
+            role: role,
+            idUSer: idUSer,
             coreMainModel: coreMainModel,
-            index: 0,//index,
-            userAppMain:userAppMain,
+            index: 0, //index,
+            userAppMain: userAppMain,
             token: token,
             imagePath: imagePath.toString(),
             gSpecialLocalDataProvider: gSpecialLocalDataProvider,
-            titleValueProperty:titleValueProperty,
+            titleValueProperty: titleValueProperty,
             titleDepartment: titleDepartment,
             titleCategory: titleCategory,
           ),
@@ -115,47 +111,46 @@ class TopItem_Ask_View extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.end,
           children: [
             Row(
-
               children: [
-                checkOwner.checkOwnerByIDForCore(userAppMain,coreMainModel)?
-                _buildPopupMenu(context)
-                    :
-                InkWell(
-                  onTap: (){
-                    Navigator.of(context).push(MaterialPageRoute(
-                      builder: (context) => DetailsAskItemPage(
-                        key: key,
-                        IsStore:  IsStore,
-                        role:role,
-                        idUSer:idUSer,
-                        coreMainModel: coreMainModel,
-                        index: 0,
-                        userAppMain:userAppMain,
-                        token: token,
-                        imagePath: imagePath,
-                        gSpecialLocalDataProvider: gSpecialLocalDataProvider,
-                        titleValueProperty:titleValueProperty,
-                        titleDepartment: titleDepartment,
-                        titleCategory: titleCategory,
+                checkOwner.checkOwnerByIDForCore(userAppMain, coreMainModel)
+                    ? _buildPopupMenu(context)
+                    : InkWell(
+                        onTap: () {
+                          Navigator.of(context).push(MaterialPageRoute(
+                            builder: (context) => DetailsAskItemPage(
+                              key: key,
+                              IsStore: IsStore,
+                              role: role,
+                              idUSer: idUSer,
+                              coreMainModel: coreMainModel,
+                              index: 0,
+                              userAppMain: userAppMain,
+                              token: token,
+                              imagePath: imagePath,
+                              gSpecialLocalDataProvider:
+                                  gSpecialLocalDataProvider,
+                              titleValueProperty: titleValueProperty,
+                              titleDepartment: titleDepartment,
+                              titleCategory: titleCategory,
+                            ),
+                          ));
+                        },
+                        child: Container(
+                          width: 50,
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.end,
+                            children: [
+                              Icon(Icons.expand),
+                              // Padding(
+                              //   padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                              //   child: Text('التفاصيل'),
+                              // ),
+                            ],
+                          ),
+                        ),
                       ),
-                    ));
-                  },
-                  child: Container(width: 50,child:  Row(
-                    mainAxisAlignment: MainAxisAlignment.end,
-                    children: [
-                      Icon(Icons.expand),
-                      // Padding(
-                      //   padding: const EdgeInsets.symmetric(horizontal: 8.0),
-                      //   child: Text('التفاصيل'),
-                      // ),
-                    ],
-                  ),),
-                )
-                ,
-
                 Expanded(
-                  child:
-                  Padding(
+                  child: Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 2.0),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.end,
@@ -163,19 +158,26 @@ class TopItem_Ask_View extends StatelessWidget {
                         Text(
                           NameOwner,
                           textDirection: TextDirection.rtl,
-                          style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12),
+                          style: TextStyle(
+                              fontWeight: FontWeight.bold, fontSize: 12),
                         ),
-                        SizedBox(height: 4,),
+                        SizedBox(
+                          height: 4,
+                        ),
                         Text(
                           //Fintil.DateFormat.yMMMMEEEEd().format(coreMainModel.DateCreated!)
                           formatDate(coreMainModel.DateCreated!.toLocal()) +
-                              ' | ' + coreMainModel.Index.toString(),
+                              ' | ' +
+                              coreMainModel.Index.toString(),
                           textDirection: TextDirection.rtl,
-                          style: TextStyle(color: ColorsConstant.graniteGray2, height: 1.2, fontSize: 11),
+                          style: TextStyle(
+                              color: ColorsConstant.graniteGray2,
+                              height: 1.2,
+                              fontSize: 11),
                         ),
                       ],
                     ),
-                  ) ,
+                  ),
                   // Column(
                   //   crossAxisAlignment: CrossAxisAlignment.start,
                   //   children: [
@@ -192,94 +194,88 @@ class TopItem_Ask_View extends StatelessWidget {
                 ),
                 SizedBox(width: 10),
                 Padding(
-                  padding: const EdgeInsets.only(top: 5.0,right: 5),
+                  padding: const EdgeInsets.only(top: 5.0, right: 5),
                   child: CircleAvatar(
                     backgroundColor: Colors.grey,
                     radius: 22,
-
-
-                    backgroundImage:
-
-                    URlAvataOwner.isNotEmpty?
-                    Image.network(
-                      //userApp.urlImageAvatar!['filename'].toString()
-                      // '$imageload${"thumbnail"+cart.userApp.urlImageAvatar!['filename'].toString()}',
-                      '$imageload${URlAvataOwner.toString()}',
-                      loadingBuilder: (BuildContext context, Widget child,
-                          ImageChunkEvent? loadingProgress) {
-                        if (loadingProgress == null) {
-                          return child;
-                        }
-                        return Center(
-                          child: CircularProgressIndicator(
-                            value: loadingProgress.expectedTotalBytes != null
-                                ? loadingProgress.cumulativeBytesLoaded /
-                                loadingProgress.expectedTotalBytes!
-                                : null,
-                          ),
-                        );
-                      },
-                      fit: BoxFit.fitHeight,
-                      errorBuilder: (context, exception, stackTrack) => Icon(
-                        Icons.error,
-                        size: 32,
-                      ),
-                      height: 32,
-                      width: 32,
-                      // loadingBuilder: (context, exception, stackTrack) => CircularProgressIndicator(),
-                      headers: {
-                        'Content-Type': 'application/json; charset=UTF-8',
-                        'x-auth-token': token.toString(),
-                      },
-
-
-
-                    ).image
-                        :
-                    Image.asset("assets/icons/gallery.png").image ,
+                    backgroundImage: URlAvataOwner.isNotEmpty
+                        ? Image.network(
+                            //userApp.urlImageAvatar!['filename'].toString()
+                            // '$imageload${"thumbnail"+cart.userApp.urlImageAvatar!['filename'].toString()}',
+                            '$imageload${URlAvataOwner.toString()}',
+                            loadingBuilder: (BuildContext context, Widget child,
+                                ImageChunkEvent? loadingProgress) {
+                              if (loadingProgress == null) {
+                                return child;
+                              }
+                              return Center(
+                                child: CircularProgressIndicator(
+                                  value: loadingProgress.expectedTotalBytes !=
+                                          null
+                                      ? loadingProgress.cumulativeBytesLoaded /
+                                          loadingProgress.expectedTotalBytes!
+                                      : null,
+                                ),
+                              );
+                            },
+                            fit: BoxFit.fitHeight,
+                            errorBuilder: (context, exception, stackTrack) =>
+                                Icon(
+                              Icons.error,
+                              size: 32,
+                            ),
+                            height: 32,
+                            width: 32,
+                            // loadingBuilder: (context, exception, stackTrack) => CircularProgressIndicator(),
+                            headers: {
+                              'Content-Type': 'application/json; charset=UTF-8',
+                              'x-auth-token': token.toString(),
+                            },
+                          ).image
+                        : Image.asset("assets/icons/gallery.png").image,
                     child: URlAvataOwner.isEmpty
-                        ? Icon(Icons.error, size: 32) // Display an icon when image URL is empty
+                        ? Icon(Icons.error,
+                            size: 32) // Display an icon when image URL is empty
                         : null,
                   ),
                 ),
-
               ],
             ),
-            coreMainModel.ListMedia!.length>0?
-            Directionality(
-              textDirection: TextDirection.rtl,
-              child: ImageCarousel(
-                  coreMainModelFormData: coreMainModel
-              ),
-            )
-                :
-            SizedBox.shrink(),
-            SizedBox(height: 10,),
+            coreMainModel.ListMedia!.length > 0
+                ? Directionality(
+                    textDirection: TextDirection.rtl,
+                    child: ImageCarousel(coreMainModelFormData: coreMainModel),
+                  )
+                : SizedBox.shrink(),
+            SizedBox(
+              height: 10,
+            ),
             //tilte
             Padding(
-              padding: const EdgeInsets.only(right: 16.0,left: 16),
-              child:
-              Directionality(
+              padding: const EdgeInsets.only(right: 16.0, left: 16),
+              child: Directionality(
                 textDirection: TextDirection.rtl,
-                child: ExpandableText(text:
-                coreMainModel.Title.toString(),
+                child: ExpandableText(
+                  text: coreMainModel.Title.toString(),
                   isExpanded: false,
                   fontSize: 20,
                   fontWeight: FontWeight.bold,
                   //"احتاج الى مساعدة في اصلاح سيارتي,احتاج الى مساعدة في اصلاح سيارتي,احتاج الى مساعدة في اصلاح سيارتي,احتاج الى مساعدة في اصلاح سيارتي,احتاج الى مساعدة في اصلاح سيارتي,احتاج الى مساعدة في اصلاح سيارتي,احتاج الى مساعدة في اصلاح سيارتي"
                 ),
               ),
-
             ),
 
             //التصنيف
             Padding(
-              padding: const EdgeInsets.only(right: 16.0,left: 16),
-              child:
-              Directionality(
+              padding: const EdgeInsets.only(right: 16.0, left: 16),
+              child: Directionality(
                 textDirection: TextDirection.rtl,
-                child: ExpandableText(text:
-                "التصنيف" + " / " + "${titleDepartment}" + " / " + "${ titleValueProperty.toString()}",
+                child: ExpandableText(
+                  text: "التصنيف" +
+                      " / " +
+                      "${titleDepartment}" +
+                      " / " +
+                      "${titleValueProperty.toString()}",
                   isExpanded: false,
                   color: Colors.grey,
                   fontSize: 12,
@@ -287,140 +283,167 @@ class TopItem_Ask_View extends StatelessWidget {
                   //"احتاج الى مساعدة في اصلاح سيارتي,احتاج الى مساعدة في اصلاح سيارتي,احتاج الى مساعدة في اصلاح سيارتي,احتاج الى مساعدة في اصلاح سيارتي,احتاج الى مساعدة في اصلاح سيارتي,احتاج الى مساعدة في اصلاح سيارتي,احتاج الى مساعدة في اصلاح سيارتي"
                 ),
               ),
-
             ),
 
+            !checkOwner.checkOwnerByIDForCore(userAppMain, coreMainModel)
+                ? Row(
+                    children: [
+                      //call
+                      coreMainModel.Phone_Contact!.isNotEmpty
+                          ? InkWell(
+                              onTap: () async {
+                                MyUsersApp_Provider userProviderTst =
+                                    Provider.of<MyUsersApp_Provider>(context,
+                                        listen: false);
+                                if (userProviderTst.userApp.id
+                                    .toString()
+                                    .isEmpty) {
+                                  navigateGeustUserToLoginOrCreateAccount(
+                                      context);
+                                } else {
+                                  if (Platform.isAndroid) {
+                                    bool granted = await PermissionHelper
+                                        .requestCallPermission(context);
+                                    if (granted) {
+                                      makePhoneCall(coreMainModel.Phone_Contact
+                                          .toString());
+                                    } else {
+                                      Navigator.of(context).push(
+                                          MaterialPageRoute(
+                                              builder: (context) =>
+                                                  PermissionAndroidPage()));
+                                    }
+                                  } else {
+                                    makePhoneCall(
+                                        coreMainModel.Phone_Contact.toString());
+                                  }
+                                }
+                              },
+                              child: Container(
+                                  width:
+                                      (MediaQuery.of(context).size.width / 2) -
+                                          20, //* 0.35,
+                                  height: 40,
+                                  margin: const EdgeInsets.all(5),
+                                  decoration: BoxDecoration(
+                                    color: ColorsConstant.appBlue,
+                                    borderRadius: BorderRadius.circular(10),
+                                  ),
+                                  child: Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      Text(
+                                        'اتصال مباشر',
+                                        style: TextStyle(
+                                            color: Colors.white,
+                                            fontSize: 14,
+                                            fontWeight: FontWeight.bold),
+                                      ),
+                                      Padding(
+                                        padding: const EdgeInsets.symmetric(
+                                            vertical: 4, horizontal: 8),
+                                        child: SvgPicture.asset(
+                                          ImageLinksConstant.phoneIcon,
+                                          fit: BoxFit.fitHeight,
+                                          height: 16,
+                                          width: 16,
+                                        ),
+                                      ),
+                                    ],
+                                  )),
+                            )
+                          : SizedBox.shrink(),
 
-            !checkOwner.checkOwnerByIDForCore(userAppMain, coreMainModel)?
-             Row(
-               children: [
-                 //call
-                 coreMainModel.Phone_Contact!.isNotEmpty?
-                             InkWell(
-                  onTap: ()async {
-    MyUsersApp_Provider userProviderTst = Provider.of<MyUsersApp_Provider>(context, listen: false);
-    if(userProviderTst.userApp.id.toString().isEmpty){
-    navigateGeustUserToLoginOrCreateAccount(context);
-    }else {
-      if (Platform.isAndroid) {
-        bool granted = await PermissionHelper.requestCallPermission(context);
-        if (granted) {
-          makePhoneCall(coreMainModel.Phone_Contact.toString());
-        } else {
-          Navigator.of(context).push(MaterialPageRoute(
-              builder: (context) => PermissionAndroidPage()));
-        }
-      } else {
-        makePhoneCall(coreMainModel.Phone_Contact.toString());
-      }
-    }
-                  },
-                  child: Container(
-                      width: (MediaQuery.of(context).size.width/2) -20 ,//* 0.35,
-                      height: 40,
-                      margin: const EdgeInsets.all(5),
-                      decoration: BoxDecoration(
-                        color: ColorsConstant.appBlue,
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Text('اتصال مباشر', style: TextStyle(color: Colors.white,fontSize: 14,fontWeight: FontWeight.bold),),
-                          Padding(
-                            padding: const EdgeInsets.symmetric(vertical: 4,horizontal: 8),
-                            child: SvgPicture.asset(
-                              ImageLinksConstant.phoneIcon,
-                              fit: BoxFit.fitHeight,
-                              height: 16,
-                              width: 16,
-                            ),
-                          ),
-                        ],
-                      )),
-                             )
-                                   :
-                             SizedBox.shrink()
-                             ,
+                      //whatsapp
+                      coreMainModel.Phone_Contact!.isNotEmpty
+                          ? InkWell(
+                              onTap: () async {
+                                if (coreMainModel.AddEditMode == 2) {
+                                  String title = coreMainModel.Title.toString();
+                                  String description =
+                                      coreMainModel.Title.toString();
+                                  String mediaUrl = coreMainModel.ListMedia!
+                                      .firstWhere(
+                                          (element) =>
+                                              element.ViewerType == 'Image',
+                                          orElse: () => CoreMediaTable.fromMap(
+                                              CoreMediaTable.staticToJsonID()))
+                                      .MediaPath!
+                                      .filename
+                                      .toString();
+                                  const typeMedia = "image";
+                                  String phoneNumber =
+                                      coreMainModel.Phone_Contact.toString();
+                                  // Check if phoneNumber is not empty or null
+                                  if (phoneNumber.isEmpty ||
+                                      phoneNumber == "null") {
+                                    // If there's no phone number, show a notification (for example, using a SnackBar)
+                                    ScaffoldMessenger.of(context).showSnackBar(
+                                        SnackBar(
+                                            content: Text(
+                                                'You don\'t have a number')));
+                                  } else {
+                                    // If phoneNumber exists, proceed to send the WhatsApp message
+                                    sendWhatsAppMessage(phoneNumber, title,
+                                        description, mediaUrl, typeMedia);
+                                  }
+                                }
 
-
-                             //whatsapp
-                             coreMainModel.Phone_Contact!.isNotEmpty?
-                             InkWell(
-                  onTap: ()async {
-
-                    if(coreMainModel.AddEditMode==2){
-                      String title = coreMainModel.Title.toString();
-                      String description = coreMainModel.Title.toString() ;
-                      String mediaUrl = coreMainModel.ListMedia!.firstWhere(
-                              (element) => element.ViewerType == 'Image',
-                          orElse: () => CoreMediaTable.fromMap(CoreMediaTable.staticToJsonID())
-                      ).MediaPath!.filename.toString() ;
-                      const typeMedia = "image";
-                      String phoneNumber = coreMainModel.Phone_Contact.toString();
-                      // Check if phoneNumber is not empty or null
-                      if (phoneNumber.isEmpty || phoneNumber == "null") {
-                        // If there's no phone number, show a notification (for example, using a SnackBar)
-                        ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(content: Text('You don\'t have a number'))
-                        );
-                      } else {
-                        // If phoneNumber exists, proceed to send the WhatsApp message
-                        sendWhatsAppMessage(phoneNumber, title,description,mediaUrl,typeMedia);
-
-                      }
-                    }
-
-                    // Share.share(
-                    //     '$imageload${coreMainModel.ListMedia!.firstWhere((elementM)=> elementM.ViewerType.toString()=='Image', orElse:()=>CoreMediaTable.fromMap(CoreMediaTable.staticToJsonID())).MediaPath!.filename.toString()}'
-                    // );
-                    // if(Platform.isAndroid){
-                    //   bool granted =await PermissionHelper.requestCallPermission(context);
-                    //   if(granted){
-                    //     makePhoneCall(  coreMainModel.Phone_Contact.toString());
-                    //
-                    //   }else{
-                    //     Navigator.of(context).push(MaterialPageRoute(builder: (context)=>  PermissionAndroidPage()));
-                    //   }
-                    // }else{
-                    //
-                    //   makePhoneCall( coreMainModel.Phone_Contact.toString());
-                    //
-                    // }
-
-                  },
-                  child: Container(
-                      width: (MediaQuery.of(context).size.width/2) -20 ,//* 0.35,
-                      height: 40,
-                      margin: const EdgeInsets.all(5),
-                      decoration: BoxDecoration(
-                        color: ColorsConstant.appGreen,
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Text('واتس اب', style: TextStyle(color: Colors.white,fontSize: 14,fontWeight: FontWeight.bold),),
-                          Padding(
-                            padding: const EdgeInsets.symmetric(vertical: 4,horizontal: 8),
-                            child: SvgPicture.asset(
-                              ImageLinksConstant.whatsappnew,
-                              color: Colors.white,
-                              fit: BoxFit.fitHeight,
-                              height: 16,
-                              width: 16,
-                            ),
-                          ),
-                        ],
-                      )),
-                             )
-                              :
-                             SizedBox.shrink(),
-               ],
-             )
-                :
-                SizedBox.shrink()
-            ,
+                                // Share.share(
+                                //     '$imageload${coreMainModel.ListMedia!.firstWhere((elementM)=> elementM.ViewerType.toString()=='Image', orElse:()=>CoreMediaTable.fromMap(CoreMediaTable.staticToJsonID())).MediaPath!.filename.toString()}'
+                                // );
+                                // if(Platform.isAndroid){
+                                //   bool granted =await PermissionHelper.requestCallPermission(context);
+                                //   if(granted){
+                                //     makePhoneCall(  coreMainModel.Phone_Contact.toString());
+                                //
+                                //   }else{
+                                //     Navigator.of(context).push(MaterialPageRoute(builder: (context)=>  PermissionAndroidPage()));
+                                //   }
+                                // }else{
+                                //
+                                //   makePhoneCall( coreMainModel.Phone_Contact.toString());
+                                //
+                                // }
+                              },
+                              child: Container(
+                                  width:
+                                      (MediaQuery.of(context).size.width / 2) -
+                                          20, //* 0.35,
+                                  height: 40,
+                                  margin: const EdgeInsets.all(5),
+                                  decoration: BoxDecoration(
+                                    color: ColorsConstant.appGreen,
+                                    borderRadius: BorderRadius.circular(10),
+                                  ),
+                                  child: Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      Text(
+                                        'واتس اب',
+                                        style: TextStyle(
+                                            color: Colors.white,
+                                            fontSize: 14,
+                                            fontWeight: FontWeight.bold),
+                                      ),
+                                      Padding(
+                                        padding: const EdgeInsets.symmetric(
+                                            vertical: 4, horizontal: 8),
+                                        child: SvgPicture.asset(
+                                          ImageLinksConstant.whatsappnew,
+                                          color: Colors.white,
+                                          fit: BoxFit.fitHeight,
+                                          height: 16,
+                                          width: 16,
+                                        ),
+                                      ),
+                                    ],
+                                  )),
+                            )
+                          : SizedBox.shrink(),
+                    ],
+                  )
+                : SizedBox.shrink(),
             // Container(
             //   margin: const EdgeInsets.all(10),
             //   child: const Text(
@@ -445,7 +468,9 @@ class TopItem_Ask_View extends StatelessWidget {
             //     style: TextStyle(color: Colors.blue, fontSize: 14),
             //   ),
             // ),
-            SizedBox(height: 10,)
+            SizedBox(
+              height: 10,
+            )
           ],
         ),
       ),
@@ -485,12 +510,6 @@ class TopItem_Ask_View extends StatelessWidget {
       ),
     );
   }
-
-
-
-
-
-
 
   Widget _buildImageSection(BuildContext context) {
     return Stack(
@@ -543,7 +562,9 @@ class TopItem_Ask_View extends StatelessWidget {
             onTap: () {
               Navigator.of(context).push(MaterialPageRoute(
                 builder: (context) => Vertical_Viewer_Media(
-                    itsComeFromDetails:false, coreMainModel: coreMainModel, startIndex: 0),
+                    itsComeFromDetails: false,
+                    coreMainModel: coreMainModel,
+                    startIndex: 0),
               ));
             },
             child: Container(
@@ -742,7 +763,8 @@ class TopItem_Ask_View extends StatelessWidget {
     );
   }
 
-  Widget _buildStatContainer(BuildContext context, String text, String asset, Color color, Function onTap) {
+  Widget _buildStatContainer(BuildContext context, String text, String asset,
+      Color color, Function onTap) {
     return Expanded(
       child: InkWell(
         onTap: () => onTap(),
@@ -792,27 +814,35 @@ class TopItem_Ask_View extends StatelessWidget {
     return PopupMenuButton<String>(
       color: Colors.white,
       onSelected: (String value) {
-        if(value=='details'){
+        if (value == 'details') {
           Navigator.of(context).push(MaterialPageRoute(
             builder: (context) => DetailsAskItemPage(
               key: key,
-              IsStore:  IsStore,
-              role:role,
-              idUSer:idUSer,
+              IsStore: IsStore,
+              role: role,
+              idUSer: idUSer,
               coreMainModel: coreMainModel,
               index: 0,
-              userAppMain:userAppMain,
+              userAppMain: userAppMain,
               token: token,
               imagePath: imagePath,
               gSpecialLocalDataProvider: gSpecialLocalDataProvider,
-              titleValueProperty:titleValueProperty,
+              titleValueProperty: titleValueProperty,
               titleDepartment: titleDepartment,
               titleCategory: titleCategory,
             ),
           ));
         } else if (value == 'Edit') {
           // AddADSFunServicesG(context, 2, coreMainModel, false);
-          AddASKFunServicesG(context,2,coreMainModel,false,coreMainModel.DepartmentId.toString(),coreMainModel.Governorate.toString(),coreMainModel.Phone_Contact.toString(),'AskStage');
+          AddASKFunServicesG(
+              context,
+              2,
+              coreMainModel,
+              false,
+              coreMainModel.DepartmentId.toString(),
+              coreMainModel.Governorate.toString(),
+              coreMainModel.Phone_Contact.toString(),
+              'AskStage');
         }
         // else if (value == 'Delete') {
         //   _showDeleteDialog(context);
@@ -828,7 +858,8 @@ class TopItem_Ask_View extends StatelessWidget {
     );
   }
 
-  PopupMenuItem<String> _buildPopupMenuItem( String value, IconData icon, String text) {
+  PopupMenuItem<String> _buildPopupMenuItem(
+      String value, IconData icon, String text) {
     return PopupMenuItem(
       value: value,
       child: Row(
@@ -842,6 +873,7 @@ class TopItem_Ask_View extends StatelessWidget {
       ),
     );
   }
+
   void _showDeleteDialog(BuildContext context) {
     showDialog(
       context: context,
@@ -869,5 +901,3 @@ class TopItem_Ask_View extends StatelessWidget {
     );
   }
 }
-
-

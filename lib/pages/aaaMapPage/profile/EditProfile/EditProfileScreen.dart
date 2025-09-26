@@ -1,9 +1,3 @@
-
-
-
-
-
-
 import 'package:juhacar/MyToFromServer/MDbBasicInfo.dart';
 import 'package:juhacar/constants/utils.dart';
 import 'package:juhacar/model/userapp.dart';
@@ -13,17 +7,18 @@ import 'package:flutter/material.dart';
 import 'package:juhacar/ramiwork/app_constants/colorsConstant.dart';
 import 'package:provider/provider.dart';
 
-
 import 'EditInfoMid/EditimageProfileScreen.dart';
+
 class EditProfileScreen extends StatefulWidget {
   final bool itsMostEditInfo; // Added optional parameter
   final String NameUser; //NameUser//urlImageAvatar
   final String FileName;
-  const   EditProfileScreen({Key? key,
-    this.itsMostEditInfo = false, // Use const here
-    this.NameUser = '',
-    this.FileName = ''
-   }) : super(key: key);
+  const EditProfileScreen(
+      {Key? key,
+      this.itsMostEditInfo = false, // Use const here
+      this.NameUser = '',
+      this.FileName = ''})
+      : super(key: key);
 
   @override
   State<EditProfileScreen> createState() => _EditProfileScreenState();
@@ -37,7 +32,6 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
   final GlobalKey _dropdownKey = GlobalKey();
 
   void _openDropdown() {
-
     // Simulate the dropdown opening by triggering the GestureDetector's onTap
     GestureDetector? gestureDetector;
     _dropdownKey.currentContext?.visitChildElements((element) {
@@ -55,7 +49,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     super.initState();
 
     MyUsersApp_Provider myUsersApp_Provider =
-    Provider.of<MyUsersApp_Provider>(context, listen: false);
+        Provider.of<MyUsersApp_Provider>(context, listen: false);
 
     nameControl.text = myUsersApp_Provider.userApp.NameUser.toString();
 
@@ -80,7 +74,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
-                backgroundColor:Colors.white,
+        backgroundColor: Colors.white,
         appBar: AppBar(
           backgroundColor: Colors.white,
           automaticallyImplyLeading: false,
@@ -90,26 +84,32 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
             style: TextStyle(
                 color: Colors.black, fontWeight: FontWeight.bold, fontSize: 28),
           ),
-          leading:
-            IconButton(onPressed: (){
-              if(widget.itsMostEditInfo==true){
-                MyUsersApp_Provider  myUsersApp_ProviderForTest = Provider.of<MyUsersApp_Provider>(context, listen: false);
-                Map<String, dynamic>? urlImageAvatar = myUsersApp_ProviderForTest.userApp.urlImageAvatar;
-                if((myUsersApp_ProviderForTest.userApp.NameUser.toString().isEmpty ||myUsersApp_ProviderForTest.userApp.NameUser.toString().length<2) || (urlImageAvatar == null || urlImageAvatar['filename'].toString().isEmpty)){
-                  showSnackBar(context, 'يجب تحديث معلوماتك اسمك وصورة الشخصية');
-                }else{
+          leading: IconButton(
+              onPressed: () {
+                if (widget.itsMostEditInfo == true) {
+                  MyUsersApp_Provider myUsersApp_ProviderForTest =
+                      Provider.of<MyUsersApp_Provider>(context, listen: false);
+                  Map<String, dynamic>? urlImageAvatar =
+                      myUsersApp_ProviderForTest.userApp.urlImageAvatar;
+                  if ((myUsersApp_ProviderForTest.userApp.NameUser
+                              .toString()
+                              .isEmpty ||
+                          myUsersApp_ProviderForTest.userApp.NameUser
+                                  .toString()
+                                  .length <
+                              2) ||
+                      (urlImageAvatar == null ||
+                          urlImageAvatar['filename'].toString().isEmpty)) {
+                    showSnackBar(
+                        context, 'يجب تحديث معلوماتك اسمك وصورة الشخصية');
+                  } else {
+                    Navigator.of(context).pop();
+                  }
+                } else {
                   Navigator.of(context).pop();
                 }
-
-
-              }else{
-                Navigator.of(context).pop();
-              }
-
-
-
-              }, icon: Icon(Icons.arrow_back_rounded))
-          ,
+              },
+              icon: Icon(Icons.arrow_back_rounded)),
         ),
         body: SingleChildScrollView(
           child: Padding(
@@ -135,9 +135,10 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                           ),
                           onEditingComplete: () {
                             print(nameControl.text);
-                            cart.userApp.NameUser =nameControl.text;
-                            updateValue(context,cart.userApp);
-                            FocusScope.of(context).requestFocus(governorateFocusNode);
+                            cart.userApp.NameUser = nameControl.text;
+                            updateValue(context, cart.userApp);
+                            FocusScope.of(context)
+                                .requestFocus(governorateFocusNode);
                           },
                         ),
                         SizedBox(height: 24),
@@ -148,35 +149,171 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                             labelText: 'المحافظة',
                           ),
                           items: [
-                            DropdownMenuItem(child: Text('اختيار محافظة', textDirection: TextDirection.rtl,style: TextStyle(fontWeight: FontWeight.w100),), value: 'اختيار محافظة', enabled: false, alignment: Alignment.centerRight),
-                            DropdownMenuItem(child: Text('بغداد', textDirection: TextDirection.rtl,style: TextStyle(fontWeight: FontWeight.bold),), value: 'بغداد', alignment: Alignment.centerRight),
-                            DropdownMenuItem(child: Text('البصرة', textDirection: TextDirection.rtl,style: TextStyle(fontWeight: FontWeight.bold),), value: 'البصرة', alignment: Alignment.centerRight),
-                            DropdownMenuItem(child: Text('نينوى', textDirection: TextDirection.rtl,style: TextStyle(fontWeight: FontWeight.bold),), value: 'نينوى', alignment: Alignment.centerRight),
-                            DropdownMenuItem(child: Text('أربيل', textDirection: TextDirection.rtl,style: TextStyle(fontWeight: FontWeight.bold),), value: 'أربيل', alignment: Alignment.centerRight),
-                            DropdownMenuItem(child: Text('السليمانية', textDirection: TextDirection.rtl,style: TextStyle(fontWeight: FontWeight.bold),), value: 'السليمانية', alignment: Alignment.centerRight),
-                            DropdownMenuItem(child: Text('دهوك', textDirection: TextDirection.rtl,style: TextStyle(fontWeight: FontWeight.bold),), value: 'دهوك', alignment: Alignment.centerRight),
-                            DropdownMenuItem(child: Text('كركوك', textDirection: TextDirection.rtl,style: TextStyle(fontWeight: FontWeight.bold),), value: 'كركوك', alignment: Alignment.centerRight),
-                            DropdownMenuItem(child: Text('صلاح الدين', textDirection: TextDirection.rtl,style: TextStyle(fontWeight: FontWeight.bold),), value: 'صلاح الدين', alignment: Alignment.centerRight),
-                            DropdownMenuItem(child: Text('ديالى', textDirection: TextDirection.rtl,style: TextStyle(fontWeight: FontWeight.bold),), value: 'ديالى', alignment: Alignment.centerRight),
-                            DropdownMenuItem(child: Text('الأنبار', textDirection: TextDirection.rtl,style: TextStyle(fontWeight: FontWeight.bold),), value: 'الأنبار', alignment: Alignment.centerRight),
-                            DropdownMenuItem(child: Text('بابل', textDirection: TextDirection.rtl,style: TextStyle(fontWeight: FontWeight.bold),), value: 'بابل', alignment: Alignment.centerRight),
-                            DropdownMenuItem(child: Text('كربلاء', textDirection: TextDirection.rtl,style: TextStyle(fontWeight: FontWeight.bold),), value: 'كربلاء', alignment: Alignment.centerRight),
-                            DropdownMenuItem(child: Text('النجف', textDirection: TextDirection.rtl,style: TextStyle(fontWeight: FontWeight.bold),), value: 'النجف', alignment: Alignment.centerRight),
-                            DropdownMenuItem(child: Text('القادسية', textDirection: TextDirection.rtl,style: TextStyle(fontWeight: FontWeight.bold),), value: 'القادسية', alignment: Alignment.centerRight),
-                            DropdownMenuItem(child: Text('المثنى', textDirection: TextDirection.rtl,style: TextStyle(fontWeight: FontWeight.bold),), value: 'المثنى', alignment: Alignment.centerRight),
-                            DropdownMenuItem(child: Text('ذي قار', textDirection: TextDirection.rtl,style: TextStyle(fontWeight: FontWeight.bold),), value: 'ذي قار', alignment: Alignment.centerRight),
-                            DropdownMenuItem(child: Text('ميسان', textDirection: TextDirection.rtl,style: TextStyle(fontWeight: FontWeight.bold),), value: 'ميسان', alignment: Alignment.centerRight),
-                            DropdownMenuItem(child: Text('واسط', textDirection: TextDirection.rtl,style: TextStyle(fontWeight: FontWeight.bold),), value: 'واسط', alignment: Alignment.centerRight),
+                            DropdownMenuItem(
+                                child: Text(
+                                  'اختيار محافظة',
+                                  textDirection: TextDirection.rtl,
+                                  style: TextStyle(fontWeight: FontWeight.w100),
+                                ),
+                                value: 'اختيار محافظة',
+                                enabled: false,
+                                alignment: Alignment.centerRight),
+                            DropdownMenuItem(
+                                child: Text(
+                                  'بغداد',
+                                  textDirection: TextDirection.rtl,
+                                  style: TextStyle(fontWeight: FontWeight.bold),
+                                ),
+                                value: 'بغداد',
+                                alignment: Alignment.centerRight),
+                            DropdownMenuItem(
+                                child: Text(
+                                  'البصرة',
+                                  textDirection: TextDirection.rtl,
+                                  style: TextStyle(fontWeight: FontWeight.bold),
+                                ),
+                                value: 'البصرة',
+                                alignment: Alignment.centerRight),
+                            DropdownMenuItem(
+                                child: Text(
+                                  'نينوى',
+                                  textDirection: TextDirection.rtl,
+                                  style: TextStyle(fontWeight: FontWeight.bold),
+                                ),
+                                value: 'نينوى',
+                                alignment: Alignment.centerRight),
+                            DropdownMenuItem(
+                                child: Text(
+                                  'أربيل',
+                                  textDirection: TextDirection.rtl,
+                                  style: TextStyle(fontWeight: FontWeight.bold),
+                                ),
+                                value: 'أربيل',
+                                alignment: Alignment.centerRight),
+                            DropdownMenuItem(
+                                child: Text(
+                                  'السليمانية',
+                                  textDirection: TextDirection.rtl,
+                                  style: TextStyle(fontWeight: FontWeight.bold),
+                                ),
+                                value: 'السليمانية',
+                                alignment: Alignment.centerRight),
+                            DropdownMenuItem(
+                                child: Text(
+                                  'دهوك',
+                                  textDirection: TextDirection.rtl,
+                                  style: TextStyle(fontWeight: FontWeight.bold),
+                                ),
+                                value: 'دهوك',
+                                alignment: Alignment.centerRight),
+                            DropdownMenuItem(
+                                child: Text(
+                                  'كركوك',
+                                  textDirection: TextDirection.rtl,
+                                  style: TextStyle(fontWeight: FontWeight.bold),
+                                ),
+                                value: 'كركوك',
+                                alignment: Alignment.centerRight),
+                            DropdownMenuItem(
+                                child: Text(
+                                  'صلاح الدين',
+                                  textDirection: TextDirection.rtl,
+                                  style: TextStyle(fontWeight: FontWeight.bold),
+                                ),
+                                value: 'صلاح الدين',
+                                alignment: Alignment.centerRight),
+                            DropdownMenuItem(
+                                child: Text(
+                                  'ديالى',
+                                  textDirection: TextDirection.rtl,
+                                  style: TextStyle(fontWeight: FontWeight.bold),
+                                ),
+                                value: 'ديالى',
+                                alignment: Alignment.centerRight),
+                            DropdownMenuItem(
+                                child: Text(
+                                  'الأنبار',
+                                  textDirection: TextDirection.rtl,
+                                  style: TextStyle(fontWeight: FontWeight.bold),
+                                ),
+                                value: 'الأنبار',
+                                alignment: Alignment.centerRight),
+                            DropdownMenuItem(
+                                child: Text(
+                                  'بابل',
+                                  textDirection: TextDirection.rtl,
+                                  style: TextStyle(fontWeight: FontWeight.bold),
+                                ),
+                                value: 'بابل',
+                                alignment: Alignment.centerRight),
+                            DropdownMenuItem(
+                                child: Text(
+                                  'كربلاء',
+                                  textDirection: TextDirection.rtl,
+                                  style: TextStyle(fontWeight: FontWeight.bold),
+                                ),
+                                value: 'كربلاء',
+                                alignment: Alignment.centerRight),
+                            DropdownMenuItem(
+                                child: Text(
+                                  'النجف',
+                                  textDirection: TextDirection.rtl,
+                                  style: TextStyle(fontWeight: FontWeight.bold),
+                                ),
+                                value: 'النجف',
+                                alignment: Alignment.centerRight),
+                            DropdownMenuItem(
+                                child: Text(
+                                  'القادسية',
+                                  textDirection: TextDirection.rtl,
+                                  style: TextStyle(fontWeight: FontWeight.bold),
+                                ),
+                                value: 'القادسية',
+                                alignment: Alignment.centerRight),
+                            DropdownMenuItem(
+                                child: Text(
+                                  'المثنى',
+                                  textDirection: TextDirection.rtl,
+                                  style: TextStyle(fontWeight: FontWeight.bold),
+                                ),
+                                value: 'المثنى',
+                                alignment: Alignment.centerRight),
+                            DropdownMenuItem(
+                                child: Text(
+                                  'ذي قار',
+                                  textDirection: TextDirection.rtl,
+                                  style: TextStyle(fontWeight: FontWeight.bold),
+                                ),
+                                value: 'ذي قار',
+                                alignment: Alignment.centerRight),
+                            DropdownMenuItem(
+                                child: Text(
+                                  'ميسان',
+                                  textDirection: TextDirection.rtl,
+                                  style: TextStyle(fontWeight: FontWeight.bold),
+                                ),
+                                value: 'ميسان',
+                                alignment: Alignment.centerRight),
+                            DropdownMenuItem(
+                                child: Text(
+                                  'واسط',
+                                  textDirection: TextDirection.rtl,
+                                  style: TextStyle(fontWeight: FontWeight.bold),
+                                ),
+                                value: 'واسط',
+                                alignment: Alignment.centerRight),
                           ],
-                          value: cart.userApp.RegionCode,
+                          initialValue: cart.userApp.RegionCode,
                           onChanged: (value) {
                             // setState(() {
-                              cart.userApp.RegionCode = value;
+                            cart.userApp.RegionCode = value;
                             // });
-                            updateValue(context,cart.userApp);
+                            updateValue(context, cart.userApp);
                           },
                         ),
-                        SizedBox(height: 150,),
+                        SizedBox(
+                          height: 150,
+                        ),
                         // Text('هذه المعلومات ضرورية ليمكن التواصل معك بشكل'),
                         /*
 
@@ -185,35 +322,42 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                 Map<String, dynamic>? urlImageAvatar = myUsersApp_ProviderForTest.userApp.urlImageAvatar;
                 if((myUsersApp_ProviderForTest.userApp.NameUser.toString().isEmpty ||myUsersApp_ProviderForTest.userApp.NameUser.toString().length<2) || (urlImageAvatar == null || urlImageAvatar['filename'].toString().isEmpty)){
                          */
-                         (widget.itsMostEditInfo==true) && ((cart.userApp.NameUser.toString().isEmpty ||cart.userApp.NameUser.toString().length<2) || (cart.userApp.urlImageAvatar == null || cart.userApp.urlImageAvatar!['filename'].toString().isEmpty))?
-                          Text('يجب تحديث بيانات اسمك وتثبيت صورة شخصية',style: TextStyle(color: Colors.red),)
-                             :
-                         (widget.itsMostEditInfo==true)?
-                        Container(child: Column(
-                          children: [
-
-                            Text('معلوماتك الشخصية مكتملة يمكنك الانتقال الى الصفحة الرئيسية'),
-                            ElevatedButton(
-                              onPressed: (){
-
-                                  Navigator.of(context).pop();
-
-
-
-
-                              },
-                              child: const Text(
-                                'الانتقال الى الصفحة الرئيسية',
-                                style: TextStyle(color: Colors.white),
-                              ),
-                              style: ElevatedButton.styleFrom(
-                                backgroundColor: ColorsConstant.appBlue,
-                              ),
-                            ),
-                          ],
-                        ))
-                             :
-                             SizedBox.shrink()
+                        (widget.itsMostEditInfo == true) &&
+                                ((cart.userApp.NameUser.toString().isEmpty ||
+                                        cart.userApp.NameUser
+                                                .toString()
+                                                .length <
+                                            2) ||
+                                    (cart.userApp.urlImageAvatar == null ||
+                                        cart.userApp.urlImageAvatar!['filename']
+                                            .toString()
+                                            .isEmpty))
+                            ? Text(
+                                'يجب تحديث بيانات اسمك وتثبيت صورة شخصية',
+                                style: TextStyle(color: Colors.red),
+                              )
+                            : (widget.itsMostEditInfo == true)
+                                ? Container(
+                                    child: Column(
+                                    children: [
+                                      Text(
+                                          'معلوماتك الشخصية مكتملة يمكنك الانتقال الى الصفحة الرئيسية'),
+                                      ElevatedButton(
+                                        onPressed: () {
+                                          Navigator.of(context).pop();
+                                        },
+                                        child: const Text(
+                                          'الانتقال الى الصفحة الرئيسية',
+                                          style: TextStyle(color: Colors.white),
+                                        ),
+                                        style: ElevatedButton.styleFrom(
+                                          backgroundColor:
+                                              ColorsConstant.appBlue,
+                                        ),
+                                      ),
+                                    ],
+                                  ))
+                                : SizedBox.shrink()
                         // ElevatedButton(
                         //   onPressed: (){
                         //     if(widget.itsMostEditInfo==true){
@@ -255,7 +399,6 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                     );
                   },
                 ),
-
 
                 // Spacer(),
                 // ElevatedButton(
@@ -302,7 +445,9 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                     title,
                     style: const TextStyle(color: Colors.black, fontSize: 14),
                   ),
-                  const SizedBox(height: 2,),
+                  const SizedBox(
+                    height: 2,
+                  ),
                   Text(
                     subTitle,
                     style: const TextStyle(color: Colors.black, fontSize: 14),
@@ -310,10 +455,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                 ],
               ),
             ),
-
-            IconButton(
-                onPressed: onPress,
-                icon: Icon(Icons.edit))
+            IconButton(onPressed: onPress, icon: Icon(Icons.edit))
           ],
         ),
         const Divider(
@@ -323,16 +465,26 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
       ],
     );
   }
-  MDbBasicInfoFun mDbBasicInfoFun = MDbBasicInfoFun();
-  Future<void> updateValue(BuildContext context, UserApp UserAppFormData) async {
-    MyUsersApp_Provider  myUsersApp_Provider = Provider.of<MyUsersApp_Provider>(context, listen: false);
-    GStoreListManagement_provider _gStoreListManagement=   Provider.of<GStoreListManagement_provider>(context, listen: false);
-    myUsersApp_Provider.setViewMainAddEdit(2,UserAppFormData);
-    bool retDataEdit =   await mDbBasicInfoFun.updateDocFun(UserApp.staticNameCollection(),UserAppFormData.id.toString(),UserAppFormData.toJsonWithOutImage(),myUsersApp_Provider.userApp.token.toString(),context);
 
-    if(retDataEdit==true){
-      myUsersApp_Provider.setViewMainAddEdit(0,UserAppFormData);
-      if(_gStoreListManagement.userOfJuhaProfile.id.toString()==UserAppFormData.id.toString()){
+  MDbBasicInfoFun mDbBasicInfoFun = MDbBasicInfoFun();
+  Future<void> updateValue(
+      BuildContext context, UserApp UserAppFormData) async {
+    MyUsersApp_Provider myUsersApp_Provider =
+        Provider.of<MyUsersApp_Provider>(context, listen: false);
+    GStoreListManagement_provider _gStoreListManagement =
+        Provider.of<GStoreListManagement_provider>(context, listen: false);
+    myUsersApp_Provider.setViewMainAddEdit(2, UserAppFormData);
+    bool retDataEdit = await mDbBasicInfoFun.updateDocFun(
+        UserApp.staticNameCollection(),
+        UserAppFormData.id.toString(),
+        UserAppFormData.toJsonWithOutImage(),
+        myUsersApp_Provider.userApp.token.toString(),
+        context);
+
+    if (retDataEdit == true) {
+      myUsersApp_Provider.setViewMainAddEdit(0, UserAppFormData);
+      if (_gStoreListManagement.userOfJuhaProfile.id.toString() ==
+          UserAppFormData.id.toString()) {
         _gStoreListManagement.changeInfoUserForJuhaProfile(UserAppFormData);
       }
     }

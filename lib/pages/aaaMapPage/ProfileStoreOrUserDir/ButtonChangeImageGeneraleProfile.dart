@@ -1,6 +1,5 @@
 //ButtonChangeImageGeneraleProfile
 import 'dart:async';
-import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:juhacar/PermissionHelper/PermissionScreen.dart';
 import 'package:juhacar/PermissionHelper/permission_helper.dart';
@@ -24,23 +23,30 @@ import 'package:mime/mime.dart';
 import 'package:path/path.dart' as pathF;
 import 'package:image/image.dart' as myimage;
 
-
 class ButtonChangeImageGeneraleProfile extends StatefulWidget {
   final bool statusSilver;
-  final String  roleOfProfileJuha;
+  final String roleOfProfileJuha;
   final bool yourOwner;
-  const ButtonChangeImageGeneraleProfile({Key? key, required this.statusSilver, required this.roleOfProfileJuha, required this.yourOwner}) : super(key: key);
+  const ButtonChangeImageGeneraleProfile(
+      {Key? key,
+      required this.statusSilver,
+      required this.roleOfProfileJuha,
+      required this.yourOwner})
+      : super(key: key);
 
   @override
-  State<ButtonChangeImageGeneraleProfile> createState() => _ButtonChangeImageGeneraleProfileState();
+  State<ButtonChangeImageGeneraleProfile> createState() =>
+      _ButtonChangeImageGeneraleProfileState();
 }
 
-class _ButtonChangeImageGeneraleProfileState extends State<ButtonChangeImageGeneraleProfile> {
+class _ButtonChangeImageGeneraleProfileState
+    extends State<ButtonChangeImageGeneraleProfile> {
   final GlobalKey<FormState> keyFS = GlobalKey<FormState>();
   late MyUsersApp_Provider myUsersApp_Provider;
   late GSpecialLocalDataProvider gSpecialLocalDataProvider;
   late GStoreListManagement_provider _gStoreListManagement;
-  late StoresModel storeModel =  StoresModel.fromMap(StoresModel.staticToJsonID());
+  late StoresModel storeModel =
+      StoresModel.fromMap(StoresModel.staticToJsonID());
 
   late UserApp userApp;
   late UserApp userAppMainProfile;
@@ -50,125 +56,114 @@ class _ButtonChangeImageGeneraleProfileState extends State<ButtonChangeImageGene
   @override
   void initState() {
     super.initState();
-    myUsersApp_Provider = Provider.of<MyUsersApp_Provider>(context, listen: false);
-    gSpecialLocalDataProvider = Provider.of<GSpecialLocalDataProvider>(context, listen: false);
-    _gStoreListManagement = Provider.of<GStoreListManagement_provider>(context, listen: false);
-    storeModel = StoresModel.fromMap(gSpecialLocalDataProvider.storesModel.toJsonID());
+    myUsersApp_Provider =
+        Provider.of<MyUsersApp_Provider>(context, listen: false);
+    gSpecialLocalDataProvider =
+        Provider.of<GSpecialLocalDataProvider>(context, listen: false);
+    _gStoreListManagement =
+        Provider.of<GStoreListManagement_provider>(context, listen: false);
+    storeModel =
+        StoresModel.fromMap(gSpecialLocalDataProvider.storesModel.toJsonID());
     userApp = myUsersApp_Provider.userApp;
-    userAppMainProfile =_gStoreListManagement.userOfJuhaProfile;
-    storesModelMainModel =_gStoreListManagement.storesModelOfJuhaProfile;
-
+    userAppMainProfile = _gStoreListManagement.userOfJuhaProfile;
+    storesModelMainModel = _gStoreListManagement.storesModelOfJuhaProfile;
   }
 
   @override
   Widget build(BuildContext context) {
     return InkWell(
-      onTap:widget.yourOwner==true?
-
-
-          () async{
-        if(widget.yourOwner==true){
-
-          bool granted =await PermissionHelper.requestPhotosPermission(context);
-          if(granted){
-            editInfo == true
-                ? showSnackBar(context, 'توجد عملية تحديث غير منتهية')
-                : MypickImage(context);
-          }else{
-            Navigator.of(context).push(MaterialPageRoute(builder: (context)=>  PermissionAndroidPage()));
-          }
-
-
-        }
-
-      }
-      :
-      null
-      ,
+      onTap: widget.yourOwner == true
+          ? () async {
+              if (widget.yourOwner == true) {
+                bool granted =
+                    await PermissionHelper.requestPhotosPermission(context);
+                if (granted) {
+                  editInfo == true
+                      ? showSnackBar(context, 'توجد عملية تحديث غير منتهية')
+                      : MypickImage(context);
+                } else {
+                  Navigator.of(context).push(MaterialPageRoute(
+                      builder: (context) => PermissionAndroidPage()));
+                }
+              }
+            }
+          : null,
       child: Container(
         child: CircleAvatar(
             radius: 40,
             backgroundColor: Colors.black.withOpacity(0.5),
             child: editInfo == true
-                ?  SizedBox(width: 50,child: Center(child: CircularProgressIndicator()),)
-                :
-
-            Consumer<GStoreListManagement_provider>(
-                builder: (context, cart, child) {
-                  return
-                    Container(
+                ? SizedBox(
+                    width: 50,
+                    child: Center(child: CircularProgressIndicator()),
+                  )
+                : Consumer<GStoreListManagement_provider>(
+                    builder: (context, cart, child) {
+                    return Container(
                       decoration: BoxDecoration(
                         border: Border.all(
-                          color:
-                          Colors.blueAccent, // Set your desired border color
+                          color: Colors
+                              .blueAccent, // Set your desired border color
                           width: 2.0, // Set border thickness
                         ),
                         borderRadius:
-                        BorderRadius.circular(50.0), // Round corners
+                            BorderRadius.circular(50.0), // Round corners
                       ),
-                      child:
-                      widget.statusSilver==true?
-
-                      ClipRRect(
-                          borderRadius:
-                          const BorderRadius.all(Radius.circular(50)),
-                          child:
-
-                          Image.network(
-                            widget.roleOfProfileJuha=='store'?
-                            '${imageload}thumbnail${cart.storesModelOfJuhaProfile.StroeLogoImg!.filename.toString()}'
-                            :
-                            '${imageload}thumbnail${cart.userOfJuhaProfile.urlImageAvatar!['filename'].toString()}'
-                            ,
-                            loadingBuilder: (BuildContext context, Widget child,
-                                ImageChunkEvent? loadingProgress) {
-                              if (loadingProgress == null) {
-                                return child;
-                              }
-                              return Center(
-                                child: CircularProgressIndicator(
-                                  value: loadingProgress.expectedTotalBytes !=
-                                      null
-                                      ? loadingProgress.cumulativeBytesLoaded /
-                                      loadingProgress.expectedTotalBytes!
-                                      : null,
-                                ),
-                              );
-                            },
-                            fit: BoxFit.fitHeight,
-                            errorBuilder: (context, exception, stackTrack) =>
-                                Icon(
+                      child: widget.statusSilver == true
+                          ? ClipRRect(
+                              borderRadius:
+                                  const BorderRadius.all(Radius.circular(50)),
+                              child: Image.network(
+                                widget.roleOfProfileJuha == 'store'
+                                    ? '${imageload}thumbnail${cart.storesModelOfJuhaProfile.StroeLogoImg!.filename.toString()}'
+                                    : '${imageload}thumbnail${cart.userOfJuhaProfile.urlImageAvatar!['filename'].toString()}',
+                                loadingBuilder: (BuildContext context,
+                                    Widget child,
+                                    ImageChunkEvent? loadingProgress) {
+                                  if (loadingProgress == null) {
+                                    return child;
+                                  }
+                                  return Center(
+                                    child: CircularProgressIndicator(
+                                      value:
+                                          loadingProgress.expectedTotalBytes !=
+                                                  null
+                                              ? loadingProgress
+                                                      .cumulativeBytesLoaded /
+                                                  loadingProgress
+                                                      .expectedTotalBytes!
+                                              : null,
+                                    ),
+                                  );
+                                },
+                                fit: BoxFit.fitHeight,
+                                errorBuilder:
+                                    (context, exception, stackTrack) => Icon(
                                   Icons.error,
                                   size: 32,
                                 ),
-                            height: 114,
-                            width: 114,
-                            // loadingBuilder: (context, exception, stackTrack) => CircularProgressIndicator(),
-                            headers: {
-                              'Content-Type': 'application/json; charset=UTF-8',
-                              'x-auth-token':
-                              myUsersApp_Provider.userApp.token.toString(),
-                            },
-                          )
-
-                      )
-                          :
-                      SizedBox(
-                        height: 114,
-                        width: 114,
-                        child: Icon(
-                          Icons.camera_alt,
-                          color: Colors.white,
-                          size: 22,
-                        ),
-                      )
-
-                      ,
+                                height: 114,
+                                width: 114,
+                                // loadingBuilder: (context, exception, stackTrack) => CircularProgressIndicator(),
+                                headers: {
+                                  'Content-Type':
+                                      'application/json; charset=UTF-8',
+                                  'x-auth-token': myUsersApp_Provider
+                                      .userApp.token
+                                      .toString(),
+                                },
+                              ))
+                          : SizedBox(
+                              height: 114,
+                              width: 114,
+                              child: Icon(
+                                Icons.camera_alt,
+                                color: Colors.white,
+                                size: 22,
+                              ),
+                            ),
                     );
-                })
-
-
-        ),
+                  })),
       ),
     );
   }
@@ -219,7 +214,7 @@ class _ButtonChangeImageGeneraleProfileState extends State<ButtonChangeImageGene
     var fileType = FileMIME!.split('/')[0];
     myimage.Image? image = await myimage.decodeImage(FileData);
     myimage.Image thumbnail =
-    myimage.copyResize(image!, width: 128, height: 128);
+        myimage.copyResize(image!, width: 128, height: 128);
 
 //// Encode the thumbnail as a JPEG file
     List<int> thumbnailData = myimage.encodeJpg(thumbnail);
@@ -235,33 +230,25 @@ class _ButtonChangeImageGeneraleProfileState extends State<ButtonChangeImageGene
     if (FileMIME == 'image/jpeg' || FileMIME == 'image/png') {
       // if(mounted){}
       bool retAvatar = await mDbBasicInfoFun.setReplaceOnceImageFun(
-        widget.roleOfProfileJuha=='store'?
-          StoresModel.staticNameCollection()
-          :
-          UserApp.staticNameCollection()
-          ,
-          widget.roleOfProfileJuha=='store'?
-
-          storesModelMainModel.id.toString()
-          :
-          userAppMainProfile.id.toString(),
-
+          widget.roleOfProfileJuha == 'store'
+              ? StoresModel.staticNameCollection()
+              : UserApp.staticNameCollection(),
+          widget.roleOfProfileJuha == 'store'
+              ? storesModelMainModel.id.toString()
+              : userAppMainProfile.id.toString(),
           {
-            widget.roleOfProfileJuha=='store'?
-            StoresModel.StroeLogoImgFN()
-          :
-            UserApp.urlImageAvatarFN()
-                : {
+            widget.roleOfProfileJuha == 'store'
+                ? StoresModel.StroeLogoImgFN()
+                : UserApp.urlImageAvatarFN(): {
               "filename": Filename,
               "mime": FileMIME,
               "filesize": FileSize,
             }
           },
           myUsersApp_Provider.userApp.token.toString(),
-          widget.roleOfProfileJuha=='store'?
-          StoresModel.StroeLogoImgFN()
-              :
-          UserApp.urlImageAvatarFN() ,
+          widget.roleOfProfileJuha == 'store'
+              ? StoresModel.StroeLogoImgFN()
+              : UserApp.urlImageAvatarFN(),
           {
             "blop": headerB64,
             "blopthumbnail": thumbnailDataU8HeaderB64,
@@ -273,14 +260,15 @@ class _ButtonChangeImageGeneraleProfileState extends State<ButtonChangeImageGene
 
       print(retAvatar);
       if (retAvatar == true) {
-        if(widget.roleOfProfileJuha=='store'){
+        if (widget.roleOfProfileJuha == 'store') {
           storeModel.StroeLogoImg = new MetaDataModel.fromMap({
             "filename": Filename,
             "mime": FileMIME,
             "filesize": FileSize,
           });
           // GSpecialLocalDataProvider gSpecialLocalDataProvider = Provider.of<GSpecialLocalDataProvider>(context, listen: false);
-          gSpecialLocalDataProvider.setStoreModelToLocal(StoresModel.fromMap(storeModel.toJsonID()));
+          gSpecialLocalDataProvider
+              .setStoreModelToLocal(StoresModel.fromMap(storeModel.toJsonID()));
           myUsersApp_Provider.setUserAppImageStore(new MetaDataModel.fromMap({
             "filename": Filename,
             "mime": FileMIME,
@@ -288,15 +276,16 @@ class _ButtonChangeImageGeneraleProfileState extends State<ButtonChangeImageGene
           }).toJson());
 
           //
-          if(_gStoreListManagement.storesModelOfJuhaProfile.id.toString()== storeModel.id.toString()){
-            _gStoreListManagement.changeStoreImgForJuhaProfile(new MetaDataModel.fromMap({
+          if (_gStoreListManagement.storesModelOfJuhaProfile.id.toString() ==
+              storeModel.id.toString()) {
+            _gStoreListManagement
+                .changeStoreImgForJuhaProfile(new MetaDataModel.fromMap({
               "filename": Filename,
               "mime": FileMIME,
               "filesize": FileSize,
             }).toJson());
           }
-        }else {
-
+        } else {
           myUsersApp_Provider.setUserAppImageAvatar(new MetaDataModel.fromMap({
             "filename": Filename,
             "mime": FileMIME,
@@ -304,17 +293,16 @@ class _ButtonChangeImageGeneraleProfileState extends State<ButtonChangeImageGene
           }).toJson());
 
           //
-          if(_gStoreListManagement.userOfJuhaProfile.id.toString()== myUsersApp_Provider.userApp.id.toString()){
-            _gStoreListManagement.changeAvataImgForJuhaProfile(new MetaDataModel.fromMap({
+          if (_gStoreListManagement.userOfJuhaProfile.id.toString() ==
+              myUsersApp_Provider.userApp.id.toString()) {
+            _gStoreListManagement
+                .changeAvataImgForJuhaProfile(new MetaDataModel.fromMap({
               "filename": Filename,
               "mime": FileMIME,
               "filesize": FileSize,
             }).toJson());
           }
         }
-
-
-
       }
       setState(() {
         editInfo = false;

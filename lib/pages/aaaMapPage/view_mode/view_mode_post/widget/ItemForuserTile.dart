@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:intl/intl.dart' as Fintil;
 import 'package:juhacar/FunServices/AddADSFunServicesG.dart';
 import 'package:juhacar/FunServices/ArabicDateView.dart';
 import 'package:juhacar/FunServices/checkOwner.dart';
@@ -26,9 +25,8 @@ import 'package:http/http.dart' as http;
 
 import 'dart:convert';
 
-
 class ItemForuserTile extends StatelessWidget {
-  final  MyUsersApp_Provider myUsersApp_Provider;
+  final MyUsersApp_Provider myUsersApp_Provider;
   final CoreMainModel coreMainModel;
   final int index;
   final VoidCallback onRemove;
@@ -42,7 +40,6 @@ class ItemForuserTile extends StatelessWidget {
   final Key? key;
 
   ItemForuserTile({
-
     required this.coreMainModel,
     required this.index,
     required this.onRemove,
@@ -59,26 +56,27 @@ class ItemForuserTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: (){
+      onTap: () {
         //open core core
-          incrementViews( coreMainModel.id.toString(),context);
+        incrementViews(coreMainModel.id.toString(), context);
 
-        if(myUsersApp_Provider.userApp.role.toString() == 'user' || myUsersApp_Provider.userApp.role.toString()=='store'){
+        if (myUsersApp_Provider.userApp.role.toString() == 'user' ||
+            myUsersApp_Provider.userApp.role.toString() == 'store') {
           Navigator.of(context).push(MaterialPageRoute(
-            builder: (context) => PostDetailsScreen(CoreId: coreMainModel.id.toString(),),
+            builder: (context) => PostDetailsScreen(
+              CoreId: coreMainModel.id.toString(),
+            ),
           ));
-        }else{
-
+        } else {
           //هذا علمود الادمن
           print(coreMainModel.id.toString());
           // print('after M');
           // SelectedIndexCoreToReviweProvider selectedIndexCoreToReviweProvider =   Provider.of<SelectedIndexCoreToReviweProvider>(context, listen: false);
           // selectedIndexCoreToReviweProvider.setSelectedIndexPVWitToMain(0,0);
-          GeneralProvider_provider generalProvider_provider =   Provider.of<GeneralProvider_provider>(context, listen: false);
+          GeneralProvider_provider generalProvider_provider =
+              Provider.of<GeneralProvider_provider>(context, listen: false);
           generalProvider_provider.setCoreMainModel(coreMainModel);
         }
-
-
       },
       child: Container(
         // height: MediaQuery.of(context).size.height * 0.49,
@@ -101,15 +99,18 @@ class ItemForuserTile extends StatelessWidget {
 
             // Divider(),
             //myUsersApp_Provider.userApp.role.toString(),myUsersApp_Provider.userApp.id.toString(),myUsersApp_Provider.userApp.StoreID.toString(),coreMainModel.UserId.toString(),coreMainModel.StoreId.toString())
-            if( checkOwner.checkOwnerByIDForCore(myUsersApp_Provider.userApp,coreMainModel) && coreMainModel.ActionBackOffice.toString() ==  'reject')//
+            if (checkOwner.checkOwnerByIDForCore(
+                    myUsersApp_Provider.userApp, coreMainModel) &&
+                coreMainModel.ActionBackOffice.toString() == 'reject') //
               _buildStatusOfBackOffice(context),
-            SizedBox(height: 8,)
+            SizedBox(
+              height: 8,
+            )
           ],
         ),
       ),
     );
   }
-
 
   Widget _buildHeader(BuildContext context) {
     // bool showAction=false;
@@ -121,12 +122,13 @@ class ItemForuserTile extends StatelessWidget {
     // }
     String URlAvataOwner = '';
     String NameOwner = '';
-    if(coreMainModel.UserId.toString().trim()==coreMainModel.StoreId.toString().trim()){
+    if (coreMainModel.UserId.toString().trim() ==
+        coreMainModel.StoreId.toString().trim()) {
       URlAvataOwner = coreMainModel.UserImg!.filename.toString();
-      NameOwner     = coreMainModel.UserName.toString();
-    }else{
+      NameOwner = coreMainModel.UserName.toString();
+    } else {
       URlAvataOwner = coreMainModel.StoreImgLogo!.filename.toString();
-      NameOwner     = coreMainModel.StoreName.toString();
+      NameOwner = coreMainModel.StoreName.toString();
     }
     return Container(
       // margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
@@ -134,19 +136,16 @@ class ItemForuserTile extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.end,
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-
-          Expanded(child: Row(
+          Expanded(
+              child: Row(
             mainAxisAlignment: MainAxisAlignment.start,
             children: [
-              checkOwner.checkOwnerByIDForCore(myUsersApp_Provider.userApp,coreMainModel)?
-              _buildPopupMenu(context)
-              :
-              BuildPopupMenuForFeedBack(context, coreMainModel)
-              ,
+              checkOwner.checkOwnerByIDForCore(
+                      myUsersApp_Provider.userApp, coreMainModel)
+                  ? _buildPopupMenu(context)
+                  : BuildPopupMenuForFeedBack(context, coreMainModel),
             ],
-          ))
-
-          ,//ShowAction
+          )), //ShowAction
 
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 2.0),
@@ -158,66 +157,65 @@ class ItemForuserTile extends StatelessWidget {
                   textDirection: TextDirection.rtl,
                   style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12),
                 ),
-                SizedBox(height: 4,),
+                SizedBox(
+                  height: 4,
+                ),
                 Text(
                   //Fintil.DateFormat.yMMMMEEEEd().format(coreMainModel.DateCreated!)
                   formatDate(coreMainModel.DateCreated!.toLocal()) +
-                      ' | ' + coreMainModel.Index.toString(),
+                      ' | ' +
+                      coreMainModel.Index.toString(),
                   textDirection: TextDirection.rtl,
-                  style: TextStyle(color: ColorsConstant.graniteGray2, height: 1.2, fontSize: 11),
+                  style: TextStyle(
+                      color: ColorsConstant.graniteGray2,
+                      height: 1.2,
+                      fontSize: 11),
                 ),
               ],
             ),
-          ) ,
+          ),
           // SizedBox(width: 8),
           Padding(
-            padding: const EdgeInsets.symmetric(vertical: 4.0,horizontal: 6),
+            padding: const EdgeInsets.symmetric(vertical: 4.0, horizontal: 6),
             child: CircleAvatar(
               backgroundColor: Colors.grey,
               radius: 28,
-
-
-              backgroundImage:
-
-              URlAvataOwner.isNotEmpty?
-              Image.network(
-                //userApp.urlImageAvatar!['filename'].toString()
-                // '$imageload${"thumbnail"+cart.userApp.urlImageAvatar!['filename'].toString()}',
-                '$imageload${URlAvataOwner.toString()}',
-                loadingBuilder: (BuildContext context, Widget child,
-                    ImageChunkEvent? loadingProgress) {
-                  if (loadingProgress == null) {
-                    return child;
-                  }
-                  return Center(
-                    child: CircularProgressIndicator(
-                      value: loadingProgress.expectedTotalBytes != null
-                          ? loadingProgress.cumulativeBytesLoaded /
-                          loadingProgress.expectedTotalBytes!
-                          : null,
-                    ),
-                  );
-                },
-                fit: BoxFit.fitHeight,
-                errorBuilder: (context, exception, stackTrack) => Icon(
-                  Icons.error,
-                  size: 32,
-                ),
-                height: 32,
-                width: 32,
-                // loadingBuilder: (context, exception, stackTrack) => CircularProgressIndicator(),
-                headers: {
-                  'Content-Type': 'application/json; charset=UTF-8',
-                  'x-auth-token': token.toString(),
-                },
-
-
-
-              ).image
-                  :
-              Image.asset("assets/icons/gallery.png").image ,
+              backgroundImage: URlAvataOwner.isNotEmpty
+                  ? Image.network(
+                      //userApp.urlImageAvatar!['filename'].toString()
+                      // '$imageload${"thumbnail"+cart.userApp.urlImageAvatar!['filename'].toString()}',
+                      '$imageload${URlAvataOwner.toString()}',
+                      loadingBuilder: (BuildContext context, Widget child,
+                          ImageChunkEvent? loadingProgress) {
+                        if (loadingProgress == null) {
+                          return child;
+                        }
+                        return Center(
+                          child: CircularProgressIndicator(
+                            value: loadingProgress.expectedTotalBytes != null
+                                ? loadingProgress.cumulativeBytesLoaded /
+                                    loadingProgress.expectedTotalBytes!
+                                : null,
+                          ),
+                        );
+                      },
+                      fit: BoxFit.fitHeight,
+                      errorBuilder: (context, exception, stackTrack) => Icon(
+                        Icons.error,
+                        size: 32,
+                      ),
+                      height: 32,
+                      width: 32,
+                      // loadingBuilder: (context, exception, stackTrack) => CircularProgressIndicator(),
+                      headers: {
+                        'Content-Type': 'application/json; charset=UTF-8',
+                        'x-auth-token': token.toString(),
+                      },
+                    ).image
+                  : Image.asset("assets/icons/gallery.png").image,
               child: URlAvataOwner.isEmpty
-                  ? Icon(Icons.error, size: 32) // Display an icon when image URL is empty
+                  ? Icon(Icons.error,
+                      size: 32) // Display an icon when image URL is empty
                   : null,
             ),
           ),
@@ -234,11 +232,11 @@ class ItemForuserTile extends StatelessWidget {
         } else if (value == 'Delete') {
           _showDeleteDialog(context);
         } else if (value == 'report') {
-
           Navigator.push(
             context,
             MaterialPageRoute(
-              builder: (context) => CoreMainReportPage(coreMainModel: coreMainModel),
+              builder: (context) =>
+                  CoreMainReportPage(coreMainModel: coreMainModel),
             ),
           );
         }
@@ -253,7 +251,8 @@ class ItemForuserTile extends StatelessWidget {
     );
   }
 
-  PopupMenuItem<String> _buildPopupMenuItem(String value, IconData icon, String text) {
+  PopupMenuItem<String> _buildPopupMenuItem(
+      String value, IconData icon, String text) {
     return PopupMenuItem(
       value: value,
       child: Row(
@@ -295,7 +294,6 @@ class ItemForuserTile extends StatelessWidget {
     );
   }
 
-
   Widget _buildMEdiaOfCoreSection(BuildContext context) {
     return Stack(
       children: [
@@ -310,10 +308,10 @@ class ItemForuserTile extends StatelessWidget {
               topRight: Radius.circular(10),
               topLeft: Radius.circular(10),
             ),
-            child:
-            Image.network(
+            child: Image.network(
               '$imageload${imagePath.toString()}',
-              loadingBuilder: (BuildContext context, Widget child, ImageChunkEvent? loadingProgress) {
+              loadingBuilder: (BuildContext context, Widget child,
+                  ImageChunkEvent? loadingProgress) {
                 if (loadingProgress == null) {
                   return child;
                 }
@@ -321,7 +319,7 @@ class ItemForuserTile extends StatelessWidget {
                   child: CircularProgressIndicator(
                     value: loadingProgress.expectedTotalBytes != null
                         ? loadingProgress.cumulativeBytesLoaded /
-                        loadingProgress.expectedTotalBytes!
+                            loadingProgress.expectedTotalBytes!
                         : null,
                   ),
                 );
@@ -346,7 +344,10 @@ class ItemForuserTile extends StatelessWidget {
           child: GestureDetector(
             onTap: () {
               Navigator.of(context).push(MaterialPageRoute(
-                builder: (context) => Vertical_Viewer_Media(itsComeFromDetails:false,coreMainModel: coreMainModel, startIndex: 0),
+                builder: (context) => Vertical_Viewer_Media(
+                    itsComeFromDetails: false,
+                    coreMainModel: coreMainModel,
+                    startIndex: 0),
               ));
             },
             child: Container(
@@ -362,21 +363,19 @@ class ItemForuserTile extends StatelessWidget {
         Positioned(
           top: 50,
           right: 10,
-          child:
-        Column(
-          children: _buildMediaIcons(),
-        ),),
-        checkOwner.checkOwnerByIDForCore(myUsersApp_Provider.userApp,coreMainModel)?
-        Positioned(
-          top: 10,
-          left: 10,
-         child:  _buildStatsShow(context)
-          ,)
-            :
-            Positioned(
-                bottom: 10,
+          child: Column(
+            children: _buildMediaIcons(),
+          ),
+        ),
+        checkOwner.checkOwnerByIDForCore(
+                myUsersApp_Provider.userApp, coreMainModel)
+            ? Positioned(
+                top: 10,
                 left: 10,
-                child:_buildContactAction(context))
+                child: _buildStatsShow(context),
+              )
+            : Positioned(
+                bottom: 10, left: 10, child: _buildContactAction(context))
 
         //_buildContactAction
       ],
@@ -388,14 +387,12 @@ class ItemForuserTile extends StatelessWidget {
       margin: const EdgeInsets.symmetric(horizontal: 10),
       alignment: Alignment.centerRight,
       child: ExpandableText(
-      text:  coreMainModel.Title.toString(),
-        numberLine: 1,
-        isExpanded: true,
-        color: Colors.black,
-        fontSize: 12,
-        fontWeight: FontWeight.bold
-
-      ),
+          text: coreMainModel.Title.toString(),
+          numberLine: 1,
+          isExpanded: true,
+          color: Colors.black,
+          fontSize: 12,
+          fontWeight: FontWeight.bold),
     );
   }
 
@@ -409,7 +406,10 @@ class ItemForuserTile extends StatelessWidget {
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
         softWrap: false,
-        style: TextStyle(color: ColorsConstant.graniteGray, fontSize: 12, fontWeight: FontWeight.normal),
+        style: TextStyle(
+            color: ColorsConstant.graniteGray,
+            fontSize: 12,
+            fontWeight: FontWeight.normal),
       ),
     );
   }
@@ -432,7 +432,10 @@ class ItemForuserTile extends StatelessWidget {
       child: Text(
         text,
         textDirection: TextDirection.rtl,
-        style: TextStyle(color: ColorsConstant.graniteGray, fontSize: 12, fontWeight: FontWeight.normal),
+        style: TextStyle(
+            color: ColorsConstant.graniteGray,
+            fontSize: 12,
+            fontWeight: FontWeight.normal),
       ),
     );
   }
@@ -448,9 +451,12 @@ class ItemForuserTile extends StatelessWidget {
             margin: const EdgeInsets.symmetric(horizontal: 10),
             alignment: Alignment.centerRight,
             child: Text(
-              coreMainModel.Governorate.toString() ,
+              coreMainModel.Governorate.toString(),
               textDirection: TextDirection.rtl,
-              style: TextStyle(color: ColorsConstant.graniteGray, fontSize: 12, fontWeight: FontWeight.normal),
+              style: TextStyle(
+                  color: ColorsConstant.graniteGray,
+                  fontSize: 12,
+                  fontWeight: FontWeight.normal),
             ),
           ),
           Text('|'),
@@ -458,17 +464,20 @@ class ItemForuserTile extends StatelessWidget {
             margin: const EdgeInsets.symmetric(horizontal: 10),
             alignment: Alignment.centerRight,
             child: Text(
-              coreMainModel.PriceVal != null &&  coreMainModel.PriceVal!>0?
-              coreMainModel.ShowPrice.toString() == 'private' ? 'السعر خاص' : '${coreMainModel.PriceVal != null ?coreMainModel.PriceVal!>0? coreMainModel.PriceVal!.toInt().toString():'':''}'+' '+'${coreMainModel.currencyType.toString()}'
-                  :
-              'السعر خاص'
-              ,
+              coreMainModel.PriceVal != null && coreMainModel.PriceVal! > 0
+                  ? coreMainModel.ShowPrice.toString() == 'private'
+                      ? 'السعر خاص'
+                      : '${coreMainModel.PriceVal != null ? coreMainModel.PriceVal! > 0 ? coreMainModel.PriceVal!.toInt().toString() : '' : ''}' +
+                          ' ' +
+                          '${coreMainModel.currencyType.toString()}'
+                  : 'السعر خاص',
               textDirection: TextDirection.rtl,
-              style: TextStyle(color: ColorsConstant.appRed, fontSize: 13, fontWeight: FontWeight.normal),
+              style: TextStyle(
+                  color: ColorsConstant.appRed,
+                  fontSize: 13,
+                  fontWeight: FontWeight.normal),
             ),
           ),
-
-
         ],
       ),
     );
@@ -477,15 +486,21 @@ class ItemForuserTile extends StatelessWidget {
   List<Widget> _buildMediaIcons() {
     List<Widget> icons = [];
 
-    if (coreMainModel.ListMedia!.where((element) => element.ViewerType == 'Panorama').isNotEmpty) {
+    if (coreMainModel.ListMedia!
+        .where((element) => element.ViewerType == 'Panorama')
+        .isNotEmpty) {
       icons.add(_buildMediaIcon(ImageLinksConstant.v360CamIcon, 'Panorama'));
     }
 
-    if (coreMainModel.ListMedia!.where((element) => element.ViewerType == 'Reels').isNotEmpty) {
+    if (coreMainModel.ListMedia!
+        .where((element) => element.ViewerType == 'Reels')
+        .isNotEmpty) {
       icons.add(_buildMediaIcon(ImageLinksConstant.videoPlay, 'Reels'));
     }
 
-    if (coreMainModel.ListMedia!.where((element) => element.ViewerType == 'Video').isNotEmpty) {
+    if (coreMainModel.ListMedia!
+        .where((element) => element.ViewerType == 'Video')
+        .isNotEmpty) {
       icons.add(_buildMediaIcon(ImageLinksConstant.videoRecIcon, 'Video'));
     }
 
@@ -501,7 +516,9 @@ class ItemForuserTile extends StatelessWidget {
         width: 42,
         height: 36,
         alignment: Alignment.center,
-        decoration: BoxDecoration(color: ColorsConstant.graniteGray.withOpacity(0.5), borderRadius: BorderRadius.circular(4)),
+        decoration: BoxDecoration(
+            color: ColorsConstant.graniteGray.withOpacity(0.5),
+            borderRadius: BorderRadius.circular(4)),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
@@ -516,16 +533,20 @@ class ItemForuserTile extends StatelessWidget {
               ),
             ),
             Text(
-              coreMainModel.ListMedia!.where((element) => element.ViewerType == viewerType).length.toString(),
-              style: TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.bold),
+              coreMainModel.ListMedia!
+                  .where((element) => element.ViewerType == viewerType)
+                  .length
+                  .toString(),
+              style: TextStyle(
+                  color: Colors.white,
+                  fontSize: 12,
+                  fontWeight: FontWeight.bold),
             ),
           ],
         ),
       ),
     );
   }
-
-
 
   Widget _buildStatusOfBackOffice(BuildContext context) {
     return Padding(
@@ -535,14 +556,22 @@ class ItemForuserTile extends StatelessWidget {
         child: Container(
           height: 25,
           width: MediaQuery.of(context).size.width,
-          color: coreMainModel.ActionBackOffice.toString()=='accept'? Colors.green : coreMainModel.ActionBackOffice.toString()=='pending'?Colors.amber:Colors.redAccent,
+          color: coreMainModel.ActionBackOffice.toString() == 'accept'
+              ? Colors.green
+              : coreMainModel.ActionBackOffice.toString() == 'pending'
+                  ? Colors.amber
+                  : Colors.redAccent,
           child: Row(
             children: [
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 8.0),
                 child: Text(
-                    // coreMainModel.ActionBackOffice.toString().toUpperCase()
-                  coreMainModel.ActionBackOffice.toString()=='accept'? "مقبول" : coreMainModel.ActionBackOffice.toString()=='pending'?"قيد المراجعة":"مرفوض",
+                  // coreMainModel.ActionBackOffice.toString().toUpperCase()
+                  coreMainModel.ActionBackOffice.toString() == 'accept'
+                      ? "مقبول"
+                      : coreMainModel.ActionBackOffice.toString() == 'pending'
+                          ? "قيد المراجعة"
+                          : "مرفوض",
                 ),
               ),
               Text(' : '),
@@ -554,79 +583,85 @@ class ItemForuserTile extends StatelessWidget {
     );
   }
 
- String  getStatusString(){
-    String str="";
-    if(coreMainModel.Status_Show.toString()     ==  'online' &&  coreMainModel.ActionBackOffice.toString()!=  'reject'){
-      str= 'مرئي';
-    }else if (coreMainModel.Status_Show.toString() ==  'draft'){
-      str= 'مسودة';
-    }else if (coreMainModel.Status_Show.toString() ==  'expired'){
-      str= "مُنقضٍ";
-    }else if (coreMainModel.ActionBackOffice.toString() ==  'reject'){
-      str= 'مرفوض';
-    }
-
-    return str;
-  }
- String  getStatusAssest(){
-    String str="";
-    if(coreMainModel.Status_Show.toString()     ==  'online' &&  coreMainModel.ActionBackOffice.toString()!=  'reject'){
-      str=   ImageLinksConstant.online;
-    }else if (coreMainModel.Status_Show.toString() ==  'draft'){
-      str=   ImageLinksConstant.draft;
-    }else if (coreMainModel.Status_Show.toString() ==  'expired'){
-      str=   ImageLinksConstant.expired;
-    }else if (coreMainModel.ActionBackOffice.toString() ==  'reject'){
-      str= ImageLinksConstant.expired;
-    }
-
-    return str;
-  }
-  String  getStatus_ShowForDialog(){
-    String str="";
-    if(coreMainModel.Status_Show.toString()     ==  'online' ){
-      str= 'مرئي';
-    }else if (coreMainModel.Status_Show.toString() ==  'draft'){
-      str= 'مسودة';
-    }else if (coreMainModel.Status_Show.toString() ==  'expired'){
-      str= "مُنقضٍ";
-    }
-
-    return str;
-  }
-  String  getActionBackOfficeForDialog(){
-    String str="";
-    if(coreMainModel.ActionBackOffice.toString()     ==  'accept' ){
-      str= 'مقبول';
-    }else if (coreMainModel.ActionBackOffice.toString() ==  'pending'){
-      str= 'قيد المراجعة';
-    }else if (coreMainModel.ActionBackOffice.toString() ==  'reject'){
-      str= " مرفوض للاسباب الاتية ${coreMainModel.ActionBOMessage.toString()}";
+  String getStatusString() {
+    String str = "";
+    if (coreMainModel.Status_Show.toString() == 'online' &&
+        coreMainModel.ActionBackOffice.toString() != 'reject') {
+      str = 'مرئي';
+    } else if (coreMainModel.Status_Show.toString() == 'draft') {
+      str = 'مسودة';
+    } else if (coreMainModel.Status_Show.toString() == 'expired') {
+      str = "مُنقضٍ";
+    } else if (coreMainModel.ActionBackOffice.toString() == 'reject') {
+      str = 'مرفوض';
     }
 
     return str;
   }
 
-  String  getStatus_ShowAssestForDialog(){
-    String str="";
-    if(coreMainModel.Status_Show.toString()     ==  'online' ){
-      str=   ImageLinksConstant.online;
-    }else if (coreMainModel.Status_Show.toString() ==  'draft'){
-      str=   ImageLinksConstant.draft;
-    }else if (coreMainModel.Status_Show.toString() ==  'expired'){
-      str=   ImageLinksConstant.expired;
+  String getStatusAssest() {
+    String str = "";
+    if (coreMainModel.Status_Show.toString() == 'online' &&
+        coreMainModel.ActionBackOffice.toString() != 'reject') {
+      str = ImageLinksConstant.online;
+    } else if (coreMainModel.Status_Show.toString() == 'draft') {
+      str = ImageLinksConstant.draft;
+    } else if (coreMainModel.Status_Show.toString() == 'expired') {
+      str = ImageLinksConstant.expired;
+    } else if (coreMainModel.ActionBackOffice.toString() == 'reject') {
+      str = ImageLinksConstant.expired;
     }
 
     return str;
   }
-  String  getActionBackOfficeAssestForDialog(){
-    String str="";
-    if( coreMainModel.ActionBackOffice.toString()==  'accept'){
-      str=   ImageLinksConstant.online;
-    }else if (coreMainModel.ActionBackOffice.toString() ==  'pending'){
-      str=   ImageLinksConstant.draft;
-    }else if (coreMainModel.ActionBackOffice.toString()==  'reject'){
-      str=   ImageLinksConstant.expired;
+
+  String getStatus_ShowForDialog() {
+    String str = "";
+    if (coreMainModel.Status_Show.toString() == 'online') {
+      str = 'مرئي';
+    } else if (coreMainModel.Status_Show.toString() == 'draft') {
+      str = 'مسودة';
+    } else if (coreMainModel.Status_Show.toString() == 'expired') {
+      str = "مُنقضٍ";
+    }
+
+    return str;
+  }
+
+  String getActionBackOfficeForDialog() {
+    String str = "";
+    if (coreMainModel.ActionBackOffice.toString() == 'accept') {
+      str = 'مقبول';
+    } else if (coreMainModel.ActionBackOffice.toString() == 'pending') {
+      str = 'قيد المراجعة';
+    } else if (coreMainModel.ActionBackOffice.toString() == 'reject') {
+      str = " مرفوض للاسباب الاتية ${coreMainModel.ActionBOMessage.toString()}";
+    }
+
+    return str;
+  }
+
+  String getStatus_ShowAssestForDialog() {
+    String str = "";
+    if (coreMainModel.Status_Show.toString() == 'online') {
+      str = ImageLinksConstant.online;
+    } else if (coreMainModel.Status_Show.toString() == 'draft') {
+      str = ImageLinksConstant.draft;
+    } else if (coreMainModel.Status_Show.toString() == 'expired') {
+      str = ImageLinksConstant.expired;
+    }
+
+    return str;
+  }
+
+  String getActionBackOfficeAssestForDialog() {
+    String str = "";
+    if (coreMainModel.ActionBackOffice.toString() == 'accept') {
+      str = ImageLinksConstant.online;
+    } else if (coreMainModel.ActionBackOffice.toString() == 'pending') {
+      str = ImageLinksConstant.draft;
+    } else if (coreMainModel.ActionBackOffice.toString() == 'reject') {
+      str = ImageLinksConstant.expired;
     }
 
     return str;
@@ -637,13 +672,15 @@ class ItemForuserTile extends StatelessWidget {
       // width: 60,
       margin: const EdgeInsets.symmetric(horizontal: 0),
       child: Column(
-
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _buildStatContainer(context,coreMainModel.Number_Like.toString(), ImageLinksConstant.heartIcon, Colors.red, () { }),
-          _buildStatContainer(context,coreMainModel.Number_Views.toString(), ImageLinksConstant.viewIcon, Colors.deepPurple, () { }),
-          _buildStatContainer(context,getStatusString(),getStatusAssest(), Colors.green, () {
+          _buildStatContainer(context, coreMainModel.Number_Like.toString(),
+              ImageLinksConstant.heartIcon, Colors.red, () {}),
+          _buildStatContainer(context, coreMainModel.Number_Views.toString(),
+              ImageLinksConstant.viewIcon, Colors.deepPurple, () {}),
+          _buildStatContainer(
+              context, getStatusString(), getStatusAssest(), Colors.green, () {
             showDialog(
               context: context,
               builder: (BuildContext context) {
@@ -659,7 +696,8 @@ class ItemForuserTile extends StatelessWidget {
                         Row(
                           children: [
                             Padding(
-                              padding: const EdgeInsets.symmetric(horizontal: 4.0),
+                              padding:
+                                  const EdgeInsets.symmetric(horizontal: 4.0),
                               child: SvgPicture.asset(
                                 getStatus_ShowAssestForDialog(),
                                 fit: BoxFit.fitHeight,
@@ -675,7 +713,8 @@ class ItemForuserTile extends StatelessWidget {
                         Row(
                           children: [
                             Padding(
-                              padding: const EdgeInsets.symmetric(horizontal: 4.0),
+                              padding:
+                                  const EdgeInsets.symmetric(horizontal: 4.0),
                               child: SvgPicture.asset(
                                 getActionBackOfficeAssestForDialog(),
                                 fit: BoxFit.fitHeight,
@@ -688,7 +727,8 @@ class ItemForuserTile extends StatelessWidget {
                               child: Text(
                                 'الإجراء من الادارة: ${getActionBackOfficeForDialog()}',
                                 style: TextStyle(color: Colors.black),
-                                overflow: TextOverflow.ellipsis, // Handles text overflow gracefully
+                                overflow: TextOverflow
+                                    .ellipsis, // Handles text overflow gracefully
                               ),
                             ),
                           ],
@@ -708,14 +748,18 @@ class ItemForuserTile extends StatelessWidget {
               },
             );
           }),
-          _buildStatContainer(context,coreMainModel.Number_Conversations.toString(), ImageLinksConstant.messageIcon, ColorsConstant.appBlue, () {
-            MyUsersApp_Provider userProviderTst = Provider.of<MyUsersApp_Provider>(context, listen: false);
-            if(userProviderTst.userApp.id.toString().isEmpty){
+          _buildStatContainer(
+              context,
+              coreMainModel.Number_Conversations.toString(),
+              ImageLinksConstant.messageIcon,
+              ColorsConstant.appBlue, () {
+            MyUsersApp_Provider userProviderTst =
+                Provider.of<MyUsersApp_Provider>(context, listen: false);
+            if (userProviderTst.userApp.id.toString().isEmpty) {
               navigateGeustUserToLoginOrCreateAccount(context);
-            }else {
+            } else {
               ToWhereListOrRoomFromIneerOurOuter(coreMainModel.id.toString());
             }
-
           }),
           // _buildCloudContainer(context),
         ],
@@ -723,7 +767,8 @@ class ItemForuserTile extends StatelessWidget {
     );
   }
 
-  Widget _buildStatContainer(BuildContext context,String text, String asset, Color CusColor, Function onTap) {
+  Widget _buildStatContainer(BuildContext context, String text, String asset,
+      Color CusColor, Function onTap) {
     return InkWell(
       onTap: () => onTap(),
       child: Container(
@@ -732,9 +777,11 @@ class ItemForuserTile extends StatelessWidget {
         height: 40,
         margin: const EdgeInsets.all(2),
         // padding:const EdgeInsets.all(2),
-        decoration: BoxDecoration(color: ColorsConstant.graniteGray.withOpacity(0.5),
+        decoration: BoxDecoration(
+          color: ColorsConstant.graniteGray.withOpacity(0.5),
           border: Border.all(color: Colors.grey),
-          borderRadius: BorderRadius.circular(10),),
+          borderRadius: BorderRadius.circular(10),
+        ),
         // decoration: BoxDecoration(
         //   border: Border.all(color: Colors.grey),
         //   borderRadius: BorderRadius.circular(10),
@@ -748,7 +795,10 @@ class ItemForuserTile extends StatelessWidget {
                   padding: const EdgeInsets.symmetric(horizontal: 2.0),
                   child: Text(
                     text,
-                    style: TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.bold),
+                    style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 12,
+                        fontWeight: FontWeight.bold),
                   ),
                 ),
               ),
@@ -763,7 +813,6 @@ class ItemForuserTile extends StatelessWidget {
                 // color: CusColor,
               ),
             ),
-
           ],
         ),
       ),
@@ -774,12 +823,14 @@ class ItemForuserTile extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 0),
       child: Row(
-
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           Likewidget(coreMainModel: coreMainModel),
-          ContactWid(coreMainModel: coreMainModel,parentWidth: 400,)
+          ContactWid(
+            coreMainModel: coreMainModel,
+            parentWidth: 400,
+          )
           // _buildContactActionContainer(context,1,coreMainModel.Phone_Contact.toString(), ImageLinksConstant.phoneIcon, Colors.green, () { }),
           //
           // // _buildContactActionContainer(context,coreMainModel.Number_Views.toString(), ImageLinksConstant.viewIcon, Colors.deepPurple, () { }),
@@ -793,37 +844,35 @@ class ItemForuserTile extends StatelessWidget {
     );
   }
 
-  Widget _buildContactActionContainer(BuildContext context,int indexbunton,String textStr, String asset, Color color, Function onTap) {
-    return
-      InkWell(
-        onTap: () => onTap(),
-        child: Container(
-          // width: MediaQuery.of(context).size.width * 0.20,
-          height: 46,
-          margin: const EdgeInsets.all(5),
-          decoration: BoxDecoration(
-            border: Border.all(color: Colors.grey),
-            borderRadius: BorderRadius.circular(10),
-          ),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.end,
-            children: [
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 4.0),
-                child: SvgPicture.asset(
-                  asset,
-                  fit: BoxFit.fitHeight,
-                  height: 40,
-                  width: 40,
-                  color: color,
-                ),
-              ),
-
-            ],
-          ),
+  Widget _buildContactActionContainer(BuildContext context, int indexbunton,
+      String textStr, String asset, Color color, Function onTap) {
+    return InkWell(
+      onTap: () => onTap(),
+      child: Container(
+        // width: MediaQuery.of(context).size.width * 0.20,
+        height: 46,
+        margin: const EdgeInsets.all(5),
+        decoration: BoxDecoration(
+          border: Border.all(color: Colors.grey),
+          borderRadius: BorderRadius.circular(10),
         ),
-      );
-
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.end,
+          children: [
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 4.0),
+              child: SvgPicture.asset(
+                asset,
+                fit: BoxFit.fitHeight,
+                height: 40,
+                width: 40,
+                color: color,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
   }
   // await basicInfo.updateDocFun(CoreMainModel.staticNameCollection(),coreMainModelFromData.id.toString(),coreMainModelFromData.toJsonWithoutElements(),myUsersApp_Provider.userApp.token.toString() ,context);
   // Future<void> incrementViews(String itemId,BuildContext context) async {
@@ -884,7 +933,8 @@ class ItemForuserTile extends StatelessWidget {
         // Successfully updated views
         print('update view');
 
-        final socketService = Provider.of<SocketService>(context, listen: false);
+        final socketService =
+            Provider.of<SocketService>(context, listen: false);
         print('update');
         socketService.socket.emit('updateCoreForAll', {
           'collection': CoreMainModel.staticNameCollection(),

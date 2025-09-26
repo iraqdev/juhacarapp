@@ -1,4 +1,3 @@
-
 import 'package:juhacar/MyToFromServer/MDbBasicInfo.dart';
 
 import 'package:flutter/material.dart';
@@ -25,12 +24,10 @@ import 'package:juhacar/model/juhacarModels/SettingOperationModel.dart';
 import 'package:juhacar/model/juhacarModels/SettingSchemaModel.dart';
 import 'package:juhacar/model/juhacarModels/StoresModel.dart';
 import 'package:juhacar/model/juhacarModels/SubLinkModel.dart';
-import 'package:juhacar/model/juhacarModels/Updatelogtable.dart';
 import 'package:flutter/widgets.dart';
 import 'package:juhacar/model/juhacarModels/UserFeedbackOnCore.dart';
 
 class GeneralProvider_provider extends ChangeNotifier {
-
   String _searchToken = "";
 
   String get SearchToken => _searchToken;
@@ -39,7 +36,6 @@ class GeneralProvider_provider extends ChangeNotifier {
     this._searchToken = st;
     notifyListeners();
   }
-
 
   int _Max_OrganizationModel = 1;
 
@@ -58,8 +54,8 @@ class GeneralProvider_provider extends ChangeNotifier {
 
   int get gridListViewOrganizationModel => _gridListViewOrganizationModel;
 
-  OrganizationModel _OrganizationModel = new OrganizationModel.fromMapID(
-      '', OrganizationModel.staticToJsonID());
+  OrganizationModel _OrganizationModel =
+      new OrganizationModel.fromMapID('', OrganizationModel.staticToJsonID());
 
   OrganizationModel get organizationModel => _OrganizationModel;
 
@@ -79,13 +75,11 @@ class GeneralProvider_provider extends ChangeNotifier {
     notifyListeners();
   }
 
-
   deleteOrganizationModel(OrganizationModel organizationModel, String token,
       BuildContext context) async {
     this._OrganizationModel = organizationModel;
     this._OrganizationModel.isBusyForDelete = true;
     notifyListeners();
-
 
     // await FirebaseStorage.instance.refFromURL(organizationModel.logoOrganization.toString()).delete();
     //
@@ -101,18 +95,16 @@ class GeneralProvider_provider extends ChangeNotifier {
         organizationModel.id.toString(), token, listimage, context);
 
     this._OrganizationModel =
-    new OrganizationModel.fromMapID('', OrganizationModel.staticToJsonID());
+        new OrganizationModel.fromMapID('', OrganizationModel.staticToJsonID());
     notifyListeners();
   }
 
-
-  getNodeOrganizationModel(OrganizationModel organizationModel,
-      bool isBusyForDelete) async {
+  getNodeOrganizationModel(
+      OrganizationModel organizationModel, bool isBusyForDelete) async {
     this._OrganizationModel = organizationModel;
     this._OrganizationModel.isBusyForDelete = isBusyForDelete;
     notifyListeners();
   }
-
 
   //  import 'package:juhacar/model/juhacarModels/AValuePropertyForAllAppModel.dart';
 
@@ -137,15 +129,15 @@ class GeneralProvider_provider extends ChangeNotifier {
   int get gridListViewAValuePropertyForAllAppModel =>
       _gridListViewAValuePropertyForAllAppModel;
 
-  AValuePropertyForAllAppModel _AValuePropertyForAllAppModel = new AValuePropertyForAllAppModel
-      .fromMapID('', AValuePropertyForAllAppModel.staticToJsonID());
+  AValuePropertyForAllAppModel _AValuePropertyForAllAppModel =
+      new AValuePropertyForAllAppModel.fromMapID(
+          '', AValuePropertyForAllAppModel.staticToJsonID());
 
   AValuePropertyForAllAppModel get aValuePropertyForAllAppModel =>
       _AValuePropertyForAllAppModel;
 
-
-  setViewAValuePropertyForAllAppModelAddEdit(int v,
-      AValuePropertyForAllAppModel aValuePropertyForAllAppModel) {
+  setViewAValuePropertyForAllAppModelAddEdit(
+      int v, AValuePropertyForAllAppModel aValuePropertyForAllAppModel) {
     this._viewAValuePropertyForAllAppModelAddEdit = v;
     this._AValuePropertyForAllAppModel = aValuePropertyForAllAppModel;
     notifyListeners();
@@ -164,13 +156,11 @@ class GeneralProvider_provider extends ChangeNotifier {
     notifyListeners();
   }
 
-
   deleteAValuePropertyForAllAppModel(
       AValuePropertyForAllAppModel aValuePropertyForAllAppModel) async {
     this._AValuePropertyForAllAppModel = aValuePropertyForAllAppModel;
     this._AValuePropertyForAllAppModel.isBusyForDelete = true;
     notifyListeners();
-
 
     // this._AValuePropertyForAllAppModel.AValueLogo!.forEach((elementUrl) async {
     //   try {
@@ -188,8 +178,8 @@ class GeneralProvider_provider extends ChangeNotifier {
     //     .delete();
 
     this._AValuePropertyForAllAppModel =
-    new AValuePropertyForAllAppModel.fromMapID(
-        '', AValuePropertyForAllAppModel.staticToJsonID());
+        new AValuePropertyForAllAppModel.fromMapID(
+            '', AValuePropertyForAllAppModel.staticToJsonID());
     notifyListeners();
   }
 
@@ -225,7 +215,6 @@ class GeneralProvider_provider extends ChangeNotifier {
     notifyListeners();
   }
 
-
   getNodeAValuePropertyForAllAppModel(
       AValuePropertyForAllAppModel aValuePropertyForAllAppModel,
       bool isBusyForDelete) async {
@@ -235,7 +224,6 @@ class GeneralProvider_provider extends ChangeNotifier {
   }
 
 // end AValuePropertyForAllAppModel
-
 
 /*
      SearchDynModel sdm =   addToTextExpr(
@@ -276,20 +264,22 @@ class GeneralProvider_provider extends ChangeNotifier {
   int get gridListViewATitlePropertyForAllAppModel =>
       _gridListViewATitlePropertyForAllAppModel;
 
-  ATitlePropertyForAllAppModel _ATitlePropertyForAllAppModel = new ATitlePropertyForAllAppModel
-      .fromMapID('', ATitlePropertyForAllAppModel.staticToJsonID());
+  ATitlePropertyForAllAppModel _ATitlePropertyForAllAppModel =
+      new ATitlePropertyForAllAppModel.fromMapID(
+          '', ATitlePropertyForAllAppModel.staticToJsonID());
 
   ATitlePropertyForAllAppModel get aTitlePropertyForAllAppModel =>
       _ATitlePropertyForAllAppModel;
 
-  setViewATitlePropertyForAllAppModelAddEdit(int v,
-      ATitlePropertyForAllAppModel aTitlePropertyForAllAppModel) {
+  setViewATitlePropertyForAllAppModelAddEdit(
+      int v, ATitlePropertyForAllAppModel aTitlePropertyForAllAppModel) {
     this._viewATitlePropertyForAllAppModelAddEdit = v;
     this._ATitlePropertyForAllAppModel = aTitlePropertyForAllAppModel;
     notifyListeners();
   }
 
-  setViewATitleWithValuePropertyForAllAppModelAddEdit(int v,
+  setViewATitleWithValuePropertyForAllAppModelAddEdit(
+      int v,
       ATitlePropertyForAllAppModel aTitlePropertyForAllAppModel,
       AValuePropertyForAllAppModel aValuePropertyForAllAppModel) {
     this._viewATitlePropertyForAllAppModelAddEdit = v;
@@ -311,13 +301,11 @@ class GeneralProvider_provider extends ChangeNotifier {
     notifyListeners();
   }
 
-
   deleteATitlePropertyForAllAppModel(
       ATitlePropertyForAllAppModel aTitlePropertyForAllAppModel) async {
     this._ATitlePropertyForAllAppModel = aTitlePropertyForAllAppModel;
     this._ATitlePropertyForAllAppModel.isBusyForDelete = true;
     notifyListeners();
-
 
     // this._ATitlePropertyForAllAppModel.ATitlePropertyLogo!.forEach((elementUrl) async {
     //   try {
@@ -335,8 +323,8 @@ class GeneralProvider_provider extends ChangeNotifier {
     //     .delete();
 
     this._ATitlePropertyForAllAppModel =
-    new ATitlePropertyForAllAppModel.fromMapID(
-        '', ATitlePropertyForAllAppModel.staticToJsonID());
+        new ATitlePropertyForAllAppModel.fromMapID(
+            '', ATitlePropertyForAllAppModel.staticToJsonID());
     notifyListeners();
   }
 
@@ -372,7 +360,6 @@ class GeneralProvider_provider extends ChangeNotifier {
     notifyListeners();
   }
 
-
   getNodeATitlePropertyForAllAppModel(
       ATitlePropertyForAllAppModel aTitlePropertyForAllAppModel,
       bool isBusyForDelete) async {
@@ -382,7 +369,6 @@ class GeneralProvider_provider extends ChangeNotifier {
   }
 
 // end ATitlePropertyForAllAppModel
-
 
 /*
      SearchDynModel sdm =   addToTextExpr(
@@ -399,7 +385,6 @@ class GeneralProvider_provider extends ChangeNotifier {
                               textExpr!.add(sdm);
                             });
    */
-
 
 // begin MyVehicleModel
 
@@ -420,8 +405,8 @@ class GeneralProvider_provider extends ChangeNotifier {
 
   int get gridListViewMyVehicleModel => _gridListViewMyVehicleModel;
 
-  MyVehicleModel _MyVehicleModel = new MyVehicleModel.fromMapID(
-      '', MyVehicleModel.staticToJsonID());
+  MyVehicleModel _MyVehicleModel =
+      new MyVehicleModel.fromMapID('', MyVehicleModel.staticToJsonID());
 
   MyVehicleModel get myVehicleModel => _MyVehicleModel;
 
@@ -441,12 +426,10 @@ class GeneralProvider_provider extends ChangeNotifier {
     notifyListeners();
   }
 
-
   deleteMyVehicleModel(MyVehicleModel myVehicleModel) async {
     this._MyVehicleModel = myVehicleModel;
     this._MyVehicleModel.isBusyForDelete = true;
     notifyListeners();
-
 
     // this._MyVehicleModel.GalleryOfImages!.forEach((elementUrl) async {
     //   try {
@@ -463,7 +446,7 @@ class GeneralProvider_provider extends ChangeNotifier {
     //     .delete();
 
     this._MyVehicleModel =
-    new MyVehicleModel.fromMapID('', MyVehicleModel.staticToJsonID());
+        new MyVehicleModel.fromMapID('', MyVehicleModel.staticToJsonID());
     notifyListeners();
   }
 
@@ -499,16 +482,14 @@ class GeneralProvider_provider extends ChangeNotifier {
     notifyListeners();
   }
 
-
-  getNodeMyVehicleModel(MyVehicleModel myVehicleModel,
-      bool isBusyForDelete) async {
+  getNodeMyVehicleModel(
+      MyVehicleModel myVehicleModel, bool isBusyForDelete) async {
     this._MyVehicleModel = myVehicleModel;
     this._MyVehicleModel.isBusyForDelete = isBusyForDelete;
     notifyListeners();
   }
 
 // end MyVehicleModel
-
 
 /*
      SearchDynModel sdm =   addToTextExpr(
@@ -546,8 +527,9 @@ class GeneralProvider_provider extends ChangeNotifier {
   int get gridListViewHierarchyPropertyModel =>
       _gridListViewHierarchyPropertyModel;
 
-  HierarchyPropertyModel _HierarchyPropertyModel = new HierarchyPropertyModel
-      .fromMapID('', HierarchyPropertyModel.staticToJsonID());
+  HierarchyPropertyModel _HierarchyPropertyModel =
+      new HierarchyPropertyModel.fromMapID(
+          '', HierarchyPropertyModel.staticToJsonID());
 
   HierarchyPropertyModel get hierarchyPropertyModel => _HierarchyPropertyModel;
 
@@ -562,9 +544,8 @@ class GeneralProvider_provider extends ChangeNotifier {
     notifyListeners();
   }
 
-
-  setViewHierarchyPropertyModelAddEdit(int v,
-      HierarchyPropertyModel hierarchyPropertyModel) {
+  setViewHierarchyPropertyModelAddEdit(
+      int v, HierarchyPropertyModel hierarchyPropertyModel) {
     this._viewHierarchyPropertyModelAddEdit = v;
     this._HierarchyPropertyModel = hierarchyPropertyModel;
     notifyListeners();
@@ -582,13 +563,11 @@ class GeneralProvider_provider extends ChangeNotifier {
     notifyListeners();
   }
 
-
   deleteHierarchyPropertyModel(
       HierarchyPropertyModel hierarchyPropertyModel) async {
     this._HierarchyPropertyModel = hierarchyPropertyModel;
     this._HierarchyPropertyModel.isBusyForDelete = true;
     notifyListeners();
-
 
     // this._HierarchyPropertyModel.ImagePath!.forEach((elementUrl) async {
     //   try {
@@ -642,7 +621,6 @@ class GeneralProvider_provider extends ChangeNotifier {
   //   notifyListeners();
   // }
 
-
   getNodeHierarchyPropertyModel(HierarchyPropertyModel hierarchyPropertyModel,
       bool isBusyForDelete) async {
     this._HierarchyPropertyModel = hierarchyPropertyModel;
@@ -651,7 +629,6 @@ class GeneralProvider_provider extends ChangeNotifier {
   }
 
 // end HierarchyPropertyModel
-
 
 /*
      SearchDynModel sdm =   addToTextExpr(
@@ -669,10 +646,8 @@ class GeneralProvider_provider extends ChangeNotifier {
                             });
    */
 
-
 //  import 'package:juhacar/model/juhacarModels/SubLinkModel.dart';
 //between link and AValue table
-
 
   List<ATitlePropertyForAllAppModel> _listAllATitlePropertyForAllAppModel = [];
 
@@ -686,7 +661,6 @@ class GeneralProvider_provider extends ChangeNotifier {
     notifyListeners();
   }
 
-
   List<AValuePropertyForAllAppModel> _listAllAValuePropertyForAllAppModel = [];
 
   List<AValuePropertyForAllAppModel> get ListAllAValuePropertyForAllAppModel =>
@@ -698,7 +672,6 @@ class GeneralProvider_provider extends ChangeNotifier {
         listAValuePropertyForAllAppModel;
     notifyListeners();
   }
-
 
   List<SubLinkModel> _listAllSubLinkModel = [];
 
@@ -728,8 +701,8 @@ class GeneralProvider_provider extends ChangeNotifier {
 
   int get gridListViewSubLinkModel => _gridListViewSubLinkModel;
 
-  SubLinkModel _SubLinkModel = new SubLinkModel.fromMapID(
-      '', SubLinkModel.staticToJsonID());
+  SubLinkModel _SubLinkModel =
+      new SubLinkModel.fromMapID('', SubLinkModel.staticToJsonID());
 
   SubLinkModel get subLinkModel => _SubLinkModel;
 
@@ -749,12 +722,10 @@ class GeneralProvider_provider extends ChangeNotifier {
     notifyListeners();
   }
 
-
   deleteSubLinkModel(SubLinkModel subLinkModel) async {
     this._SubLinkModel = subLinkModel;
     this._SubLinkModel.isBusyForDelete = true;
     notifyListeners();
-
 
     //
     //
@@ -766,10 +737,9 @@ class GeneralProvider_provider extends ChangeNotifier {
     //     .delete();
 
     this._SubLinkModel =
-    new SubLinkModel.fromMapID('', SubLinkModel.staticToJsonID());
+        new SubLinkModel.fromMapID('', SubLinkModel.staticToJsonID());
     notifyListeners();
   }
-
 
   getNodeSubLinkModel(SubLinkModel subLinkModel, bool isBusyForDelete) async {
     this._SubLinkModel = subLinkModel;
@@ -778,7 +748,6 @@ class GeneralProvider_provider extends ChangeNotifier {
   }
 
 // end SubLinkModel
-
 
 //  import 'package:juhacar/model/juhacarModels/ATypePropertyModel.dart';
 
@@ -801,13 +770,13 @@ class GeneralProvider_provider extends ChangeNotifier {
 
   int get gridListViewATypePropertyModel => _gridListViewATypePropertyModel;
 
-  ATypePropertyModel _ATypePropertyModel = new ATypePropertyModel.fromMapID(
-      '', ATypePropertyModel.staticToJsonID());
+  ATypePropertyModel _ATypePropertyModel =
+      new ATypePropertyModel.fromMapID('', ATypePropertyModel.staticToJsonID());
 
   ATypePropertyModel get aTypePropertyModel => _ATypePropertyModel;
 
-  setViewATypePropertyModelAddEdit(int v,
-      ATypePropertyModel aTypePropertyModel) {
+  setViewATypePropertyModelAddEdit(
+      int v, ATypePropertyModel aTypePropertyModel) {
     this._viewATypePropertyModelAddEdit = v;
     this._ATypePropertyModel = aTypePropertyModel;
     notifyListeners();
@@ -823,28 +792,24 @@ class GeneralProvider_provider extends ChangeNotifier {
     notifyListeners();
   }
 
-
   deleteATypePropertyModel(ATypePropertyModel aTypePropertyModel) async {
     this._ATypePropertyModel = aTypePropertyModel;
     this._ATypePropertyModel.isBusyForDelete = true;
     notifyListeners();
 
-
-    this._ATypePropertyModel =
-    new ATypePropertyModel.fromMapID('', ATypePropertyModel.staticToJsonID());
+    this._ATypePropertyModel = new ATypePropertyModel.fromMapID(
+        '', ATypePropertyModel.staticToJsonID());
     notifyListeners();
   }
 
-
-  getNodeATypePropertyModel(ATypePropertyModel aTypePropertyModel,
-      bool isBusyForDelete) async {
+  getNodeATypePropertyModel(
+      ATypePropertyModel aTypePropertyModel, bool isBusyForDelete) async {
     this._ATypePropertyModel = aTypePropertyModel;
     this._ATypePropertyModel.isBusyForDelete = isBusyForDelete;
     notifyListeners();
   }
 
 // end ATypePropertyModel
-
 
 //  import 'package:juhacar/model/juhacarModels/SettingOperationModel.dart';
 
@@ -868,13 +833,14 @@ class GeneralProvider_provider extends ChangeNotifier {
   int get gridListViewSettingOperationModel =>
       _gridListViewSettingOperationModel;
 
-  SettingOperationModel _SettingOperationModel = new SettingOperationModel
-      .fromMapID('', SettingOperationModel.staticToJsonID());
+  SettingOperationModel _SettingOperationModel =
+      new SettingOperationModel.fromMapID(
+          '', SettingOperationModel.staticToJsonID());
 
   SettingOperationModel get settingOperationModel => _SettingOperationModel;
 
-  setViewSettingOperationModelAddEdit(int v,
-      SettingOperationModel settingOperationModel) {
+  setViewSettingOperationModelAddEdit(
+      int v, SettingOperationModel settingOperationModel) {
     this._viewSettingOperationModelAddEdit = v;
     this._SettingOperationModel = settingOperationModel;
     notifyListeners();
@@ -890,13 +856,11 @@ class GeneralProvider_provider extends ChangeNotifier {
     notifyListeners();
   }
 
-
   deleteSettingOperationModel(
       SettingOperationModel settingOperationModel) async {
     this._SettingOperationModel = settingOperationModel;
     this._SettingOperationModel.isBusyForDelete = true;
     notifyListeners();
-
 
     // await FirebaseFirestore.instance
     //     .collection(SettingOperationModel.staticNameCollection())
@@ -908,16 +872,14 @@ class GeneralProvider_provider extends ChangeNotifier {
     notifyListeners();
   }
 
-
-  getNodeSettingOperationModel(SettingOperationModel settingOperationModel,
-      bool isBusyForDelete) async {
+  getNodeSettingOperationModel(
+      SettingOperationModel settingOperationModel, bool isBusyForDelete) async {
     this._SettingOperationModel = settingOperationModel;
     this._SettingOperationModel.isBusyForDelete = isBusyForDelete;
     notifyListeners();
   }
 
 // end SettingOperationModel
-
 
 /*
      SearchDynModel sdm =   addToTextExpr(
@@ -934,7 +896,6 @@ class GeneralProvider_provider extends ChangeNotifier {
                               textExpr!.add(sdm);
                             });
    */
-
 
 //  import 'package:juhacar/model/juhacarModels/SettingDepartmentModel.dart';
 
@@ -959,13 +920,14 @@ class GeneralProvider_provider extends ChangeNotifier {
   int get gridListViewSettingDepartmentModel =>
       _gridListViewSettingDepartmentModel;
 
-  SettingDepartmentModel _SettingDepartmentModel = new SettingDepartmentModel
-      .fromMapID('', SettingDepartmentModel.staticToJsonID());
+  SettingDepartmentModel _SettingDepartmentModel =
+      new SettingDepartmentModel.fromMapID(
+          '', SettingDepartmentModel.staticToJsonID());
 
   SettingDepartmentModel get settingDepartmentModel => _SettingDepartmentModel;
 
-  setViewSettingDepartmentModelAddEdit(int v,
-      SettingDepartmentModel settingDepartmentModel) {
+  setViewSettingDepartmentModelAddEdit(
+      int v, SettingDepartmentModel settingDepartmentModel) {
     this._viewSettingDepartmentModelAddEdit = v;
     this._SettingDepartmentModel = settingDepartmentModel;
     notifyListeners();
@@ -983,13 +945,11 @@ class GeneralProvider_provider extends ChangeNotifier {
     notifyListeners();
   }
 
-
   deleteSettingDepartmentModel(
       SettingDepartmentModel settingDepartmentModel) async {
     this._SettingDepartmentModel = settingDepartmentModel;
     this._SettingDepartmentModel.isBusyForDelete = true;
     notifyListeners();
-
 
     // await FirebaseFirestore.instance
     //     .collection(SettingDepartmentModel.staticNameCollection())
@@ -1001,7 +961,6 @@ class GeneralProvider_provider extends ChangeNotifier {
     notifyListeners();
   }
 
-
   getNodeSettingDepartmentModel(SettingDepartmentModel settingDepartmentModel,
       bool isBusyForDelete) async {
     this._SettingDepartmentModel = settingDepartmentModel;
@@ -1010,7 +969,6 @@ class GeneralProvider_provider extends ChangeNotifier {
   }
 
 // end SettingDepartmentModel
-
 
 /*
      SearchDynModel sdm =   addToTextExpr(
@@ -1051,13 +1009,14 @@ class GeneralProvider_provider extends ChangeNotifier {
   int get gridListViewSettingActivitiesModel =>
       _gridListViewSettingActivitiesModel;
 
-  SettingActivitiesModel _SettingActivitiesModel = new SettingActivitiesModel
-      .fromMapID('', SettingActivitiesModel.staticToJsonID());
+  SettingActivitiesModel _SettingActivitiesModel =
+      new SettingActivitiesModel.fromMapID(
+          '', SettingActivitiesModel.staticToJsonID());
 
   SettingActivitiesModel get settingActivitiesModel => _SettingActivitiesModel;
 
-  setViewSettingActivitiesModelAddEdit(int v,
-      SettingActivitiesModel settingActivitiesModel) {
+  setViewSettingActivitiesModelAddEdit(
+      int v, SettingActivitiesModel settingActivitiesModel) {
     this._viewSettingActivitiesModelAddEdit = v;
     this._SettingActivitiesModel = settingActivitiesModel;
     notifyListeners();
@@ -1075,13 +1034,11 @@ class GeneralProvider_provider extends ChangeNotifier {
     notifyListeners();
   }
 
-
   deleteSettingActivitiesModel(
       SettingActivitiesModel settingActivitiesModel) async {
     this._SettingActivitiesModel = settingActivitiesModel;
     this._SettingActivitiesModel.isBusyForDelete = true;
     notifyListeners();
-
 
     // await FirebaseFirestore.instance
     //     .collection(SettingActivitiesModel.staticNameCollection())
@@ -1093,7 +1050,6 @@ class GeneralProvider_provider extends ChangeNotifier {
     notifyListeners();
   }
 
-
   getNodeSettingActivitiesModel(SettingActivitiesModel settingActivitiesModel,
       bool isBusyForDelete) async {
     this._SettingActivitiesModel = settingActivitiesModel;
@@ -1102,7 +1058,6 @@ class GeneralProvider_provider extends ChangeNotifier {
   }
 
 // end SettingActivitiesModel
-
 
 //  import 'package:juhacar/model/juhacarModels/SettingCategoriesModel.dart';
 
@@ -1127,13 +1082,14 @@ class GeneralProvider_provider extends ChangeNotifier {
   int get gridListViewSettingCategoriesModel =>
       _gridListViewSettingCategoriesModel;
 
-  SettingCategoriesModel _SettingCategoriesModel = new SettingCategoriesModel
-      .fromMapID('', SettingCategoriesModel.staticToJsonID());
+  SettingCategoriesModel _SettingCategoriesModel =
+      new SettingCategoriesModel.fromMapID(
+          '', SettingCategoriesModel.staticToJsonID());
 
   SettingCategoriesModel get settingCategoriesModel => _SettingCategoriesModel;
 
-  setViewSettingCategoriesModelAddEdit(int v,
-      SettingCategoriesModel settingCategoriesModel) {
+  setViewSettingCategoriesModelAddEdit(
+      int v, SettingCategoriesModel settingCategoriesModel) {
     this._viewSettingCategoriesModelAddEdit = v;
     this._SettingCategoriesModel = settingCategoriesModel;
     notifyListeners();
@@ -1151,13 +1107,11 @@ class GeneralProvider_provider extends ChangeNotifier {
     notifyListeners();
   }
 
-
   deleteSettingCategoriesModel(
       SettingCategoriesModel settingCategoriesModel) async {
     this._SettingCategoriesModel = settingCategoriesModel;
     this._SettingCategoriesModel.isBusyForDelete = true;
     notifyListeners();
-
 
     // this._SettingCategoriesModel.CategoriesLogoMain!.forEach((elementUrl) async {
     //   try {
@@ -1169,7 +1123,6 @@ class GeneralProvider_provider extends ChangeNotifier {
     //     await FirebaseStorage.instance.refFromURL(elementUrl.toString()).delete();
     //   } catch (exp) {}
     // });
-
 
     // await FirebaseFirestore.instance
     //     .collection(SettingCategoriesModel.staticNameCollection())
@@ -1213,7 +1166,6 @@ class GeneralProvider_provider extends ChangeNotifier {
     notifyListeners();
   }
 
-
   getNodeSettingCategoriesModel(SettingCategoriesModel settingCategoriesModel,
       bool isBusyForDelete) async {
     this._SettingCategoriesModel = settingCategoriesModel;
@@ -1222,7 +1174,6 @@ class GeneralProvider_provider extends ChangeNotifier {
   }
 
 // end SettingCategoriesModel
-
 
 /*
      SearchDynModel sdm =   addToTextExpr(
@@ -1261,19 +1212,20 @@ class GeneralProvider_provider extends ChangeNotifier {
 
   int get gridListViewSettingSchemaModel => _gridListViewSettingSchemaModel;
 
-  SettingSchemaModel _SettingSchemaModel = new SettingSchemaModel.fromMapID(
-      '', SettingSchemaModel.staticToJsonID());
+  SettingSchemaModel _SettingSchemaModel =
+      new SettingSchemaModel.fromMapID('', SettingSchemaModel.staticToJsonID());
 
   SettingSchemaModel get settingSchemaModel => _SettingSchemaModel;
 
-  setViewSettingSchemaModelAddEdit(int v,
-      SettingSchemaModel settingSchemaModel) {
+  setViewSettingSchemaModelAddEdit(
+      int v, SettingSchemaModel settingSchemaModel) {
     this._viewSettingSchemaModelAddEdit = v;
     this._SettingSchemaModel = settingSchemaModel;
     notifyListeners();
   }
 
-  setViewSettingSchemaModelWithCategoriesAddEdit(int v,
+  setViewSettingSchemaModelWithCategoriesAddEdit(
+      int v,
       SettingSchemaModel settingSchemaModel,
       SettingCategoriesModel settingCategoriesModeltmp) {
     this._SettingCategoriesModel = settingCategoriesModeltmp;
@@ -1292,12 +1244,10 @@ class GeneralProvider_provider extends ChangeNotifier {
     notifyListeners();
   }
 
-
   deleteSettingSchemaModel(SettingSchemaModel settingSchemaModel) async {
     this._SettingSchemaModel = settingSchemaModel;
     this._SettingSchemaModel.isBusyForDelete = true;
     notifyListeners();
-
 
     //
     // await FirebaseFirestore.instance
@@ -1305,21 +1255,19 @@ class GeneralProvider_provider extends ChangeNotifier {
     //     .doc(settingSchemaModel.id)
     //     .delete();
 
-    this._SettingSchemaModel =
-    new SettingSchemaModel.fromMapID('', SettingSchemaModel.staticToJsonID());
+    this._SettingSchemaModel = new SettingSchemaModel.fromMapID(
+        '', SettingSchemaModel.staticToJsonID());
     notifyListeners();
   }
 
-
-  getNodeSettingSchemaModel(SettingSchemaModel settingSchemaModel,
-      bool isBusyForDelete) async {
+  getNodeSettingSchemaModel(
+      SettingSchemaModel settingSchemaModel, bool isBusyForDelete) async {
     this._SettingSchemaModel = settingSchemaModel;
     this._SettingSchemaModel.isBusyForDelete = isBusyForDelete;
     notifyListeners();
   }
 
 // end SettingSchemaModel
-
 
 /*
      SearchDynModel sdm =   addToTextExpr(
@@ -1336,7 +1284,6 @@ class GeneralProvider_provider extends ChangeNotifier {
                               textExpr!.add(sdm);
                             });
    */
-
 
 //  import 'package:juhacar/model/juhacarModels/StoresModel.dart';
 
@@ -1359,8 +1306,8 @@ class GeneralProvider_provider extends ChangeNotifier {
 
   int get gridListViewStoresModel => _gridListViewStoresModel;
 
-  StoresModel _StoresModel = new StoresModel.fromMapID(
-      '', StoresModel.staticToJsonID());
+  StoresModel _StoresModel =
+      new StoresModel.fromMapID('', StoresModel.staticToJsonID());
 
   StoresModel get storesModel => _StoresModel;
 
@@ -1379,7 +1326,6 @@ class GeneralProvider_provider extends ChangeNotifier {
     this._gridListViewStoresModel = gridListViewStoresModel;
     notifyListeners();
   }
-
 
   deleteStoresModel(StoresModel storesModel) async {
     // this._StoresModel=storesModel;
@@ -1412,7 +1358,7 @@ class GeneralProvider_provider extends ChangeNotifier {
     //     .delete();
 
     this._StoresModel =
-    new StoresModel.fromMapID('', StoresModel.staticToJsonID());
+        new StoresModel.fromMapID('', StoresModel.staticToJsonID());
     notifyListeners();
   }
 
@@ -1448,7 +1394,6 @@ class GeneralProvider_provider extends ChangeNotifier {
     notifyListeners();
   }
 
-
   getNodeStoresModel(StoresModel storesModel, bool isBusyForDelete) async {
     this._StoresModel = storesModel;
     this._StoresModel.isBusyForDelete = isBusyForDelete;
@@ -1456,7 +1401,6 @@ class GeneralProvider_provider extends ChangeNotifier {
   }
 
 // end StoresModel
-
 
 /*
      SearchDynModel sdm =   addToTextExpr(
@@ -1474,7 +1418,6 @@ class GeneralProvider_provider extends ChangeNotifier {
                             });
    */
 //  import 'package:juhacar/model/juhacarModels/CoreMainModel.dart';
-
 
 //  import 'package:juhacar/model/juhacarModels/CoreMainModel.dart';
 
@@ -1497,8 +1440,8 @@ class GeneralProvider_provider extends ChangeNotifier {
 
   int get gridListViewCoreMainModel => _gridListViewCoreMainModel;
 
-  CoreMainModel _CoreMainModel = new CoreMainModel.fromMapID(
-      '', CoreMainModel.staticToJsonID());
+  CoreMainModel _CoreMainModel =
+      new CoreMainModel.fromMapID('', CoreMainModel.staticToJsonID());
 
   CoreMainModel get coreMainModel => _CoreMainModel;
 
@@ -1559,8 +1502,8 @@ class GeneralProvider_provider extends ChangeNotifier {
     notifyListeners();
   }
 
-  CoreMainModel _CoreMainModelFix = new CoreMainModel.fromMapID(
-      '', CoreMainModel.staticToJsonID());
+  CoreMainModel _CoreMainModelFix =
+      new CoreMainModel.fromMapID('', CoreMainModel.staticToJsonID());
 
   CoreMainModel get coreMainModelFix => _CoreMainModelFix;
 
@@ -1570,8 +1513,8 @@ class GeneralProvider_provider extends ChangeNotifier {
     notifyListeners();
   }
 
-  setViewCoreMainModelEdit(int v, CoreMainModel coreMainModel,
-      CoreMainModel coreMainModelfix) {
+  setViewCoreMainModelEdit(
+      int v, CoreMainModel coreMainModel, CoreMainModel coreMainModelfix) {
     this._viewCoreMainModelAddEdit = v;
 
     this._CoreMainModel = coreMainModel;
@@ -1590,7 +1533,6 @@ class GeneralProvider_provider extends ChangeNotifier {
     this._gridListViewCoreMainModel = gridListViewCoreMainModel;
     notifyListeners();
   }
-
 
   deleteCoreMainModel(CoreMainModel coreMainModel) async {
     this._CoreMainModel = coreMainModel;
@@ -1613,7 +1555,7 @@ class GeneralProvider_provider extends ChangeNotifier {
     //     .delete();
 
     this._CoreMainModel =
-    new CoreMainModel.fromMapID('', CoreMainModel.staticToJsonID());
+        new CoreMainModel.fromMapID('', CoreMainModel.staticToJsonID());
     notifyListeners();
   }
 
@@ -1649,16 +1591,14 @@ class GeneralProvider_provider extends ChangeNotifier {
     notifyListeners();
   }
 
-
-  getNodeCoreMainModel(CoreMainModel coreMainModel,
-      bool isBusyForDelete) async {
+  getNodeCoreMainModel(
+      CoreMainModel coreMainModel, bool isBusyForDelete) async {
     this._CoreMainModel = coreMainModel;
     this._CoreMainModel.isBusyForDelete = isBusyForDelete;
     notifyListeners();
   }
 
 // end CoreMainModel
-
 
 /*
      SearchDynModel sdm =   addToTextExpr(
@@ -1685,7 +1625,6 @@ class GeneralProvider_provider extends ChangeNotifier {
     notifyListeners();
   }
 
-
 //  import 'package:juhacar/model/juhacarModels/CoreReactUserModel.dart';
 
 // begin CoreReactUserModel
@@ -1707,13 +1646,13 @@ class GeneralProvider_provider extends ChangeNotifier {
 
   int get gridListViewCoreReactUserModel => _gridListViewCoreReactUserModel;
 
-  CoreReactUserModel _CoreReactUserModel = new CoreReactUserModel.fromMapID(
-      '', CoreReactUserModel.staticToJsonID());
+  CoreReactUserModel _CoreReactUserModel =
+      new CoreReactUserModel.fromMapID('', CoreReactUserModel.staticToJsonID());
 
   CoreReactUserModel get coreReactUserModel => _CoreReactUserModel;
 
-  setViewCoreReactUserModelAddEdit(int v,
-      CoreReactUserModel coreReactUserModel) {
+  setViewCoreReactUserModelAddEdit(
+      int v, CoreReactUserModel coreReactUserModel) {
     this._viewCoreReactUserModelAddEdit = v;
     this._CoreReactUserModel = coreReactUserModel;
     notifyListeners();
@@ -1729,26 +1668,23 @@ class GeneralProvider_provider extends ChangeNotifier {
     notifyListeners();
   }
 
-
   deleteCoreReactUserModel(CoreReactUserModel coreReactUserModel) async {
     this._CoreReactUserModel = coreReactUserModel;
     this._CoreReactUserModel.isBusyForDelete = true;
     notifyListeners();
-
 
     // await FirebaseFirestore.instance
     //     .collection(CoreReactUserModel.staticNameCollection())
     //     .doc(coreReactUserModel.id)
     //     .delete();
 
-    this._CoreReactUserModel =
-    new CoreReactUserModel.fromMapID('', CoreReactUserModel.staticToJsonID());
+    this._CoreReactUserModel = new CoreReactUserModel.fromMapID(
+        '', CoreReactUserModel.staticToJsonID());
     notifyListeners();
   }
 
-
-  getNodeCoreReactUserModel(CoreReactUserModel coreReactUserModel,
-      bool isBusyForDelete) async {
+  getNodeCoreReactUserModel(
+      CoreReactUserModel coreReactUserModel, bool isBusyForDelete) async {
     this._CoreReactUserModel = coreReactUserModel;
     this._CoreReactUserModel.isBusyForDelete = isBusyForDelete;
     notifyListeners();
@@ -1775,13 +1711,13 @@ class GeneralProvider_provider extends ChangeNotifier {
 
   int get gridListViewConversationsModel => _gridListViewConversationsModel;
 
-  ConversationsModel _ConversationsModel = new ConversationsModel.fromMapID(
-      '', ConversationsModel.staticToJsonID());
+  ConversationsModel _ConversationsModel =
+      new ConversationsModel.fromMapID('', ConversationsModel.staticToJsonID());
 
   ConversationsModel get conversationsModel => _ConversationsModel;
 
-  setViewConversationsModelAddEdit(int v,
-      ConversationsModel conversationsModel) {
+  setViewConversationsModelAddEdit(
+      int v, ConversationsModel conversationsModel) {
     this._viewConversationsModelAddEdit = v;
     this._ConversationsModel = conversationsModel;
     notifyListeners();
@@ -1797,12 +1733,10 @@ class GeneralProvider_provider extends ChangeNotifier {
     notifyListeners();
   }
 
-
   deleteConversationsModel(ConversationsModel conversationsModel) async {
     this._ConversationsModel = conversationsModel;
     this._ConversationsModel.isBusyForDelete = true;
     notifyListeners();
-
 
     //
     // await FirebaseFirestore.instance
@@ -1810,14 +1744,13 @@ class GeneralProvider_provider extends ChangeNotifier {
     //     .doc(conversationsModel.id)
     //     .delete();
 
-    this._ConversationsModel =
-    new ConversationsModel.fromMapID('', ConversationsModel.staticToJsonID());
+    this._ConversationsModel = new ConversationsModel.fromMapID(
+        '', ConversationsModel.staticToJsonID());
     notifyListeners();
   }
 
-
-  getNodeConversationsModel(ConversationsModel conversationsModel,
-      bool isBusyForDelete) async {
+  getNodeConversationsModel(
+      ConversationsModel conversationsModel, bool isBusyForDelete) async {
     this._ConversationsModel = conversationsModel;
     this._ConversationsModel.isBusyForDelete = isBusyForDelete;
     notifyListeners();
@@ -1846,8 +1779,8 @@ class GeneralProvider_provider extends ChangeNotifier {
 
   int get gridListViewConvMessageModel => _gridListViewConvMessageModel;
 
-  ConvMessageModel _ConvMessageModel = new ConvMessageModel.fromMapID(
-      '', ConvMessageModel.staticToJsonID());
+  ConvMessageModel _ConvMessageModel =
+      new ConvMessageModel.fromMapID('', ConvMessageModel.staticToJsonID());
 
   ConvMessageModel get convMessageModel => _ConvMessageModel;
 
@@ -1867,28 +1800,24 @@ class GeneralProvider_provider extends ChangeNotifier {
     notifyListeners();
   }
 
-
   deleteConvMessageModel(ConvMessageModel convMessageModel) async {
     this._ConvMessageModel = convMessageModel;
     this._ConvMessageModel.isBusyForDelete = true;
     notifyListeners();
 
-
     this._ConvMessageModel =
-    new ConvMessageModel.fromMapID('', ConvMessageModel.staticToJsonID());
+        new ConvMessageModel.fromMapID('', ConvMessageModel.staticToJsonID());
     notifyListeners();
   }
 
-
-  getNodeConvMessageModel(ConvMessageModel convMessageModel,
-      bool isBusyForDelete) async {
+  getNodeConvMessageModel(
+      ConvMessageModel convMessageModel, bool isBusyForDelete) async {
     this._ConvMessageModel = convMessageModel;
     this._ConvMessageModel.isBusyForDelete = isBusyForDelete;
     notifyListeners();
   }
 
 // end ConvMessageModel
-
 
 //  import 'package:juhacar/model/juhacarModels/BannerItemModel.dart';
 
@@ -1911,8 +1840,8 @@ class GeneralProvider_provider extends ChangeNotifier {
 
   int get gridListViewBannerItemModel => _gridListViewBannerItemModel;
 
-  BannerItemModel _BannerItemModel = new BannerItemModel.fromMapID(
-      '', BannerItemModel.staticToJsonID());
+  BannerItemModel _BannerItemModel =
+      new BannerItemModel.fromMapID('', BannerItemModel.staticToJsonID());
 
   BannerItemModel get bannerItemModel => _BannerItemModel;
 
@@ -1932,28 +1861,24 @@ class GeneralProvider_provider extends ChangeNotifier {
     notifyListeners();
   }
 
-
   deleteBannerItemModel(BannerItemModel bannerItemModel) async {
     this._BannerItemModel = bannerItemModel;
     this._BannerItemModel.isBusyForDelete = true;
     notifyListeners();
 
-
     this._BannerItemModel =
-    new BannerItemModel.fromMapID('', BannerItemModel.staticToJsonID());
+        new BannerItemModel.fromMapID('', BannerItemModel.staticToJsonID());
     notifyListeners();
   }
 
-
-  getNodeBannerItemModel(BannerItemModel bannerItemModel,
-      bool isBusyForDelete) async {
+  getNodeBannerItemModel(
+      BannerItemModel bannerItemModel, bool isBusyForDelete) async {
     this._BannerItemModel = bannerItemModel;
     this._BannerItemModel.isBusyForDelete = isBusyForDelete;
     notifyListeners();
   }
 
 // end BannerItemModel
-
 
 /*
      SearchDynModel sdm =   addToTextExpr(
@@ -1970,7 +1895,6 @@ class GeneralProvider_provider extends ChangeNotifier {
                               textExpr!.add(sdm);
                             });
    */
-
 
 // begin BubbleItemModel
 
@@ -1991,8 +1915,8 @@ class GeneralProvider_provider extends ChangeNotifier {
 
   int get gridListViewBubbleItemModel => _gridListViewBubbleItemModel;
 
-  BubbleItemModel _BubbleItemModel = new BubbleItemModel.fromMapID(
-      '', BubbleItemModel.staticToJsonID());
+  BubbleItemModel _BubbleItemModel =
+      new BubbleItemModel.fromMapID('', BubbleItemModel.staticToJsonID());
 
   BubbleItemModel get bubbleItemModel => _BubbleItemModel;
 
@@ -2012,15 +1936,13 @@ class GeneralProvider_provider extends ChangeNotifier {
     notifyListeners();
   }
 
-
   deleteBubbleItemModel(BubbleItemModel bubbleItemModel) async {
     this._BubbleItemModel = bubbleItemModel;
     this._BubbleItemModel.isBusyForDelete = true;
     notifyListeners();
 
-
     this._BubbleItemModel =
-    new BubbleItemModel.fromMapID('', BubbleItemModel.staticToJsonID());
+        new BubbleItemModel.fromMapID('', BubbleItemModel.staticToJsonID());
     notifyListeners();
   }
 
@@ -2056,16 +1978,14 @@ class GeneralProvider_provider extends ChangeNotifier {
     notifyListeners();
   }
 
-
-  getNodeBubbleItemModel(BubbleItemModel bubbleItemModel,
-      bool isBusyForDelete) async {
+  getNodeBubbleItemModel(
+      BubbleItemModel bubbleItemModel, bool isBusyForDelete) async {
     this._BubbleItemModel = bubbleItemModel;
     this._BubbleItemModel.isBusyForDelete = isBusyForDelete;
     notifyListeners();
   }
 
 // end BubbleItemModel
-
 
 /*
      SearchDynModel sdm =   addToTextExpr(
@@ -2082,7 +2002,6 @@ class GeneralProvider_provider extends ChangeNotifier {
                               textExpr!.add(sdm);
                             });
    */
-
 
 // begin Updatelogtable
 
@@ -2145,7 +2064,6 @@ class GeneralProvider_provider extends ChangeNotifier {
 
 // end Updatelogtable
 
-
 /*
      SearchDynModel sdm =   addToTextExpr(
                               nameF: GenerateMod.staticParintID(),
@@ -2161,7 +2079,6 @@ class GeneralProvider_provider extends ChangeNotifier {
                               textExpr!.add(sdm);
                             });
    */
-
 
 //  import 'package:juhacar/model/juhacarModels/UserFeedbackOnCore.dart';
 
@@ -2184,13 +2101,13 @@ class GeneralProvider_provider extends ChangeNotifier {
 
   int get gridListViewUserFeedbackOnCore => _gridListViewUserFeedbackOnCore;
 
-  UserFeedbackOnCore _UserFeedbackOnCore = new UserFeedbackOnCore.fromMapID(
-      '', UserFeedbackOnCore.staticToJsonID());
+  UserFeedbackOnCore _UserFeedbackOnCore =
+      new UserFeedbackOnCore.fromMapID('', UserFeedbackOnCore.staticToJsonID());
 
   UserFeedbackOnCore get userFeedbackOnCore => _UserFeedbackOnCore;
 
-  setViewUserFeedbackOnCoreAddEdit(int v,
-      UserFeedbackOnCore userFeedbackOnCore) {
+  setViewUserFeedbackOnCoreAddEdit(
+      int v, UserFeedbackOnCore userFeedbackOnCore) {
     this._viewUserFeedbackOnCoreAddEdit = v;
     this._UserFeedbackOnCore = userFeedbackOnCore;
     notifyListeners();
@@ -2206,28 +2123,24 @@ class GeneralProvider_provider extends ChangeNotifier {
     notifyListeners();
   }
 
-
   deleteUserFeedbackOnCore(UserFeedbackOnCore userFeedbackOnCore) async {
     this._UserFeedbackOnCore = userFeedbackOnCore;
     this._UserFeedbackOnCore.isBusyForDelete = true;
     notifyListeners();
 
-
-    this._UserFeedbackOnCore =
-    new UserFeedbackOnCore.fromMapID('', UserFeedbackOnCore.staticToJsonID());
+    this._UserFeedbackOnCore = new UserFeedbackOnCore.fromMapID(
+        '', UserFeedbackOnCore.staticToJsonID());
     notifyListeners();
   }
 
-
-  getNodeUserFeedbackOnCore(UserFeedbackOnCore userFeedbackOnCore,
-      bool isBusyForDelete) async {
+  getNodeUserFeedbackOnCore(
+      UserFeedbackOnCore userFeedbackOnCore, bool isBusyForDelete) async {
     this._UserFeedbackOnCore = userFeedbackOnCore;
     this._UserFeedbackOnCore.isBusyForDelete = isBusyForDelete;
     notifyListeners();
   }
 
 // end UserFeedbackOnCore
-
 
 /*
      SearchDynModel sdm =   addToTextExpr(
@@ -2244,7 +2157,6 @@ class GeneralProvider_provider extends ChangeNotifier {
                               textExpr!.add(sdm);
                             });
    */
-
 
 //  import 'package:juhacar/model/juhacarModels/MainTableFeedback.dart';
 
@@ -2267,8 +2179,8 @@ class GeneralProvider_provider extends ChangeNotifier {
 
   int get gridListViewMainTableFeedback => _gridListViewMainTableFeedback;
 
-  MainTableFeedback _MainTableFeedback = new MainTableFeedback.fromMapID(
-      '', MainTableFeedback.staticToJsonID());
+  MainTableFeedback _MainTableFeedback =
+      new MainTableFeedback.fromMapID('', MainTableFeedback.staticToJsonID());
 
   MainTableFeedback get mainTableFeedback => _MainTableFeedback;
 
@@ -2288,23 +2200,18 @@ class GeneralProvider_provider extends ChangeNotifier {
     notifyListeners();
   }
 
-
   deleteMainTableFeedback(MainTableFeedback mainTableFeedback) async {
     this._MainTableFeedback = mainTableFeedback;
     this._MainTableFeedback.isBusyForDelete = true;
     notifyListeners();
 
-
-
-
     this._MainTableFeedback =
-    new MainTableFeedback.fromMapID('', MainTableFeedback.staticToJsonID());
+        new MainTableFeedback.fromMapID('', MainTableFeedback.staticToJsonID());
     notifyListeners();
   }
 
-
-  getNodeMainTableFeedback(MainTableFeedback mainTableFeedback,
-      bool isBusyForDelete) async {
+  getNodeMainTableFeedback(
+      MainTableFeedback mainTableFeedback, bool isBusyForDelete) async {
     this._MainTableFeedback = mainTableFeedback;
     this._MainTableFeedback.isBusyForDelete = isBusyForDelete;
     notifyListeners();
@@ -2312,7 +2219,6 @@ class GeneralProvider_provider extends ChangeNotifier {
 
 // end MainTableFeedback
 
-
 /*
      SearchDynModel sdm =   addToTextExpr(
                               nameF: GenerateMod.staticParintID(),
@@ -2328,71 +2234,63 @@ class GeneralProvider_provider extends ChangeNotifier {
                               textExpr!.add(sdm);
                             });
    */
-
-
 
 //  import 'package:juhacar/model/juhacarModels/NotificationModel.dart';
 
 // begin NotificationModel
 
-  int _Max_NotificationModel =1;
+  int _Max_NotificationModel = 1;
   int get Max_NotificationModel => _Max_NotificationModel;
 
-  setMax_NotificationModel(int max){
-    this._Max_NotificationModel=max;
+  setMax_NotificationModel(int max) {
+    this._Max_NotificationModel = max;
     notifyListeners();
   }
 
-  int _viewNotificationModelAddEdit =0;
+  int _viewNotificationModelAddEdit = 0;
   int get viewNotificationModelAddEdit => _viewNotificationModelAddEdit;
 
-  int _gridListViewNotificationModel=1;
+  int _gridListViewNotificationModel = 1;
   int get gridListViewNotificationModel => _gridListViewNotificationModel;
 
-  NotificationModel _NotificationModel = new NotificationModel.fromMapID('', NotificationModel.staticToJsonID());
+  NotificationModel _NotificationModel =
+      new NotificationModel.fromMapID('', NotificationModel.staticToJsonID());
   NotificationModel get notificationModel => _NotificationModel;
 
-  setViewNotificationModelAddEdit(int v,NotificationModel notificationModel){
-    this._viewNotificationModelAddEdit=v;
-    this._NotificationModel=notificationModel;
+  setViewNotificationModelAddEdit(int v, NotificationModel notificationModel) {
+    this._viewNotificationModelAddEdit = v;
+    this._NotificationModel = notificationModel;
     notifyListeners();
   }
 
-  setNotificationModel(NotificationModel notificationModel){
-    this._NotificationModel=notificationModel;
+  setNotificationModel(NotificationModel notificationModel) {
+    this._NotificationModel = notificationModel;
     notifyListeners();
   }
 
-  setgridListViewNotificationModel(int gridListViewNotificationModel){
-    this._gridListViewNotificationModel=gridListViewNotificationModel;
+  setgridListViewNotificationModel(int gridListViewNotificationModel) {
+    this._gridListViewNotificationModel = gridListViewNotificationModel;
     notifyListeners();
   }
 
-
-
-
-  deleteNotificationModel(NotificationModel notificationModel) async{
-
-    this._NotificationModel=notificationModel;
-    this._NotificationModel.isBusyForDelete=true;
+  deleteNotificationModel(NotificationModel notificationModel) async {
+    this._NotificationModel = notificationModel;
+    this._NotificationModel.isBusyForDelete = true;
     notifyListeners();
 
-
-    this._NotificationModel= new NotificationModel.fromMapID('', NotificationModel.staticToJsonID());
+    this._NotificationModel =
+        new NotificationModel.fromMapID('', NotificationModel.staticToJsonID());
     notifyListeners();
   }
 
-
-
-  getNodeNotificationModel(NotificationModel notificationModel,bool isBusyForDelete) async{
-    this._NotificationModel=notificationModel;
-    this._NotificationModel.isBusyForDelete=isBusyForDelete;
+  getNodeNotificationModel(
+      NotificationModel notificationModel, bool isBusyForDelete) async {
+    this._NotificationModel = notificationModel;
+    this._NotificationModel.isBusyForDelete = isBusyForDelete;
     notifyListeners();
-
   }
 
 // end NotificationModel
-
 
 /*
      SearchDynModel sdm =   addToTextExpr(
@@ -2409,5 +2307,4 @@ class GeneralProvider_provider extends ChangeNotifier {
                               textExpr!.add(sdm);
                             });
    */
-
 }

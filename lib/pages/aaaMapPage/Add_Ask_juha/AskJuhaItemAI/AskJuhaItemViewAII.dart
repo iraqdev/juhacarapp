@@ -1,8 +1,5 @@
 import 'package:flutter/material.dart';
 
-import 'QuestionCard.dart';
- 
-
 class AskJuhaItemViewAI extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
@@ -12,20 +9,21 @@ class AskJuhaItemViewAI extends StatelessWidget {
         backgroundColor: Colors.white,
         elevation: 0,
         leadingWidth: 150,
-        leading: Row(children: [
-          IconButton(
-          icon: Icon(Icons.tune, color: Colors.black),
-          onPressed: () {},
+        leading: Row(
+          children: [
+            IconButton(
+              icon: Icon(Icons.tune, color: Colors.black),
+              onPressed: () {},
+            ),
+            // IconButton(
+            //   icon: Icon(Icons.search, color: Colors.black),
+            //   onPressed: () {},
+            // ),
+          ],
         ),
-          // IconButton(
-          //   icon: Icon(Icons.search, color: Colors.black),
-          //   onPressed: () {},
-          // ),
-        ],),
-        title:Text('اسال جحا'),
+        title: Text('اسال جحا'),
         centerTitle: true,
         actions: [
-
           IconButton(
             icon: Icon(Icons.arrow_forward_rounded, color: Colors.black),
             onPressed: () {
@@ -36,7 +34,6 @@ class AskJuhaItemViewAI extends StatelessWidget {
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16.0),
-
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -63,8 +60,7 @@ class AskJuhaItemViewAI extends StatelessWidget {
             Row(
               children: [
                 Expanded(
-                  child:
-                  ElevatedButton(
+                  child: ElevatedButton(
                     onPressed: () {},
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.black,
@@ -77,7 +73,7 @@ class AskJuhaItemViewAI extends StatelessWidget {
                       children: [
                         Text(
                           "الأسئلة الموجهة لك",
-                          style: TextStyle(color: Colors.white,fontSize: 11),
+                          style: TextStyle(color: Colors.white, fontSize: 11),
                           textAlign: TextAlign.center,
                         ),
                         SizedBox(width: 5),
@@ -103,8 +99,6 @@ class AskJuhaItemViewAI extends StatelessWidget {
                     ),
                   ),
                 ),
-
-
               ],
             ),
             SizedBox(height: 20),
@@ -116,7 +110,8 @@ class AskJuhaItemViewAI extends StatelessWidget {
         onPressed: () {},
         label: Text(
           "اسال",
-          style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold,color: Colors.white),
+          style: TextStyle(
+              fontSize: 18, fontWeight: FontWeight.bold, color: Colors.white),
         ),
         backgroundColor: Colors.pinkAccent,
         icon: Icon(Icons.add, color: Colors.white),
@@ -129,5 +124,3 @@ class AskJuhaItemViewAI extends StatelessWidget {
     );
   }
 }
-
-

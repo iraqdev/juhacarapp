@@ -1,6 +1,4 @@
-
 import 'package:flutter/material.dart';
-import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:juhacar/MyToFromServer/addQuery.dart';
 import 'package:juhacar/constants/global_variables.dart';
@@ -13,11 +11,9 @@ import 'package:juhacar/ramiwork/app_constants/colorsConstant.dart';
 import 'package:juhacar/ramiwork/app_constants/image_links_constant.dart';
 import 'package:juhacar/ramiwork/provider/markets/markets_provider.dart';
 import 'package:juhacar/responsive.dart';
-import 'package:pluto_grid/pluto_grid.dart';
 import 'package:provider/provider.dart';
 
 import 'package:flutter_keyboard_visibility/flutter_keyboard_visibility.dart';
-
 
 class MarketsScreen extends StatefulWidget {
   const MarketsScreen({Key? key}) : super(key: key);
@@ -27,21 +23,21 @@ class MarketsScreen extends StatefulWidget {
 }
 
 class _MarketsScreenState extends State<MarketsScreen> {
-
-
-  String token='';
+  String token = '';
   bool isKeyboardOpen = false;
   String _selectedStore = '';
   bool _isLoading = false;
   late MyUsersApp_Provider myUsersApp_Provider;
-  GStoreListManagement_provider _gStoreListManagement = GStoreListManagement_provider();
+  GStoreListManagement_provider _gStoreListManagement =
+      GStoreListManagement_provider();
 
   String dateTimeKey = DateTime.now().millisecondsSinceEpoch.toString();
 
   @override
   void initState() {
     super.initState();
-    myUsersApp_Provider = Provider.of<MyUsersApp_Provider>(context, listen: false);
+    myUsersApp_Provider =
+        Provider.of<MyUsersApp_Provider>(context, listen: false);
     token = myUsersApp_Provider.userApp.token.toString();
 
     var keyboardVisibilityController = KeyboardVisibilityController();
@@ -56,26 +52,26 @@ class _MarketsScreenState extends State<MarketsScreen> {
     });
   }
 
-
-  getLikeData(String textSearch){
+  getLikeData(String textSearch) {
     if (textSearch.isNotEmpty) {
       SearchDynModel sdm = addToTextExpr(
         nameF: StoresModel.TitleStoreFN(), // Filter by store title
         typeF: 'string',
         haveRange: false,
         opr1: 'SIMILARITY', // Use LIKE operator to find matching titles
-        valueF1: '$textSearch', // Match any store title containing the search text
+        valueF1:
+            '$textSearch', // Match any store title containing the search text
         opr2: '',
         valueF2: '',
       );
 //SIMILARITY
       //opr1: 'LIKE', // Use LIKE operator to find matching titles
       //           valueF1: '%$textSearch%',
-      _gStoreListManagement.getData(context, "", false, "", [sdm], [], [], 'ASC');
-    }else{
+      _gStoreListManagement.getData(
+          context, "", false, "", [sdm], [], [], 'ASC');
+    } else {
       _gStoreListManagement.getData(context, "", false, "", [], [], [], 'ASC');
     }
-
   }
 
   //  // Use the GStoreListManagement_provider provider to fetch stores
@@ -90,9 +86,11 @@ class _MarketsScreenState extends State<MarketsScreen> {
         title: Text('المتاجر'),
         automaticallyImplyLeading: false,
         actions: [
-          IconButton(onPressed: (){
-            Navigator.of(context).pop();
-          }, icon: Icon(Icons.arrow_forward_rounded))
+          IconButton(
+              onPressed: () {
+                Navigator.of(context).pop();
+              },
+              icon: Icon(Icons.arrow_forward_rounded))
         ],
       ),
       body: SingleChildScrollView(
@@ -105,9 +103,9 @@ class _MarketsScreenState extends State<MarketsScreen> {
             // Use Consumer to listen to GStoreListManagement_provider changes
             Consumer<GStoreListManagement_provider>(
               builder: (context, storeListManager, child) {
-
                 if (storeListManager.isLoading) {
-                  return Center(child: Padding(
+                  return Center(
+                      child: Padding(
                     padding: const EdgeInsets.all(8.0),
                     child: const CircularProgressIndicator(),
                   ));
@@ -116,7 +114,7 @@ class _MarketsScreenState extends State<MarketsScreen> {
                 return ItemGroupListView(
                   key: ValueKey(dateTimeKey),
                   token: token,
-                   isLoading:storeListManager.isLoading,
+                  isLoading: storeListManager.isLoading,
                   storesList: storeListManager.localDataStoresModel,
                 );
               },
@@ -127,9 +125,6 @@ class _MarketsScreenState extends State<MarketsScreen> {
     );
   }
 }
-
-
-
 
 class SearchMarketsWidget extends StatefulWidget {
   final Function(String)? onSearch; // Add a callback function for search
@@ -149,7 +144,6 @@ class _SearchMarketsWidgetState extends State<SearchMarketsWidget> {
     super.dispose();
   }
 
-
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -165,7 +159,8 @@ class _SearchMarketsWidgetState extends State<SearchMarketsWidget> {
             color: Colors.white,
           ),
           child: TextFormField(
-            controller: _searchController, // Link the controller to the text field
+            controller:
+                _searchController, // Link the controller to the text field
             decoration: InputDecoration(
               enabled: true,
               border: InputBorder.none,
@@ -174,7 +169,8 @@ class _SearchMarketsWidgetState extends State<SearchMarketsWidget> {
               contentPadding: const EdgeInsets.symmetric(vertical: 8),
               prefixIcon: Container(
                 padding: const EdgeInsets.all(10),
-                child: SvgPicture.asset(ImageLinksConstant.storeIcon, fit: BoxFit.fitHeight),
+                child: SvgPicture.asset(ImageLinksConstant.storeIcon,
+                    fit: BoxFit.fitHeight),
               ),
               suffixIcon: GestureDetector(
                 onTap: () {
@@ -185,7 +181,8 @@ class _SearchMarketsWidgetState extends State<SearchMarketsWidget> {
                 },
                 child: Container(
                   padding: const EdgeInsets.all(10),
-                  child: SvgPicture.asset(ImageLinksConstant.searchIcon, fit: BoxFit.fitHeight),
+                  child: SvgPicture.asset(ImageLinksConstant.searchIcon,
+                      fit: BoxFit.fitHeight),
                 ),
               ),
             ),
@@ -195,8 +192,6 @@ class _SearchMarketsWidgetState extends State<SearchMarketsWidget> {
     );
   }
 }
-
-
 
 class FeaturedStores extends StatelessWidget {
   const FeaturedStores({Key? key}) : super(key: key);
@@ -388,15 +383,21 @@ class MarketsTabBar extends StatelessWidget {
     );
   }
 }
+
 class ItemGroupListView extends StatelessWidget {
   final String token;
   final List<StoresModel> storesList;
   final bool isLoading;
-  ItemGroupListView({Key? key, required this.storesList, required this.token, required this.isLoading}) : super(key: key);
+  ItemGroupListView(
+      {Key? key,
+      required this.storesList,
+      required this.token,
+      required this.isLoading})
+      : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    final canLoadMore =  storesList.isNotEmpty &&  storesList.length % 20 == 0;
+    final canLoadMore = storesList.isNotEmpty && storesList.length % 20 == 0;
     final provider = context.read<GStoreListManagement_provider>();
 
     return SizedBox(
@@ -408,251 +409,264 @@ class ItemGroupListView extends StatelessWidget {
         itemCount: storesList.length + 1,
         physics: const NeverScrollableScrollPhysics(),
         itemBuilder: (context, index) {
-          return
-            index<storesList.length?
-            GestureDetector(
-            onTap: (){
-              print('asd');
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (context) => JuhaProfilePage(StoreIdOut: storesList[index].id.toString(), UserIdOut: '', typeObjectComT: 'store',)), // Replace YourNextPage with the page you want to navigate to
-              );
-            },
-            child: Card(
-              elevation: 5,
-              shadowColor: Colors.black26,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(15),
-              ),
-              margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
-              child: Container(
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(15),
-                  gradient: LinearGradient(
-                    colors: [
-                      Colors.white,
-                      Colors.grey[100]!,
-                    ],
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                  ),
-                ),
-                child:
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.end,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    // Expanded(
-                    //   child: Row(
-                    //     mainAxisAlignment: MainAxisAlignment.start,
-                    //     crossAxisAlignment: CrossAxisAlignment.start,
-                    //     children: [
-                    //       Column(
-                    //
-                    //         children: [
-                    //
-                    //           Padding(
-                    //             padding: const EdgeInsets.all(8.0),
-                    //             child: SizedBox(
-                    //                 height:20,
-                    //                 width: 20,
-                    //                 child: Image.asset('assets/icons/crownslore.png')),
-                    //           ),
-                    //         ],
-                    //       ),
-                    //     ],
-                    //   ),
-                    // ),
-                    Expanded(
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        crossAxisAlignment: CrossAxisAlignment.end,
+          return index < storesList.length
+              ? GestureDetector(
+                  onTap: () {
+                    print('asd');
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                          builder: (context) => JuhaProfilePage(
+                                StoreIdOut: storesList[index].id.toString(),
+                                UserIdOut: '',
+                                typeObjectComT: 'store',
+                              )), // Replace YourNextPage with the page you want to navigate to
+                    );
+                  },
+                  child: Card(
+                    elevation: 5,
+                    shadowColor: Colors.black26,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(15),
+                    ),
+                    margin: const EdgeInsets.symmetric(
+                        horizontal: 10, vertical: 10),
+                    child: Container(
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(15),
+                        gradient: LinearGradient(
+                          colors: [
+                            Colors.white,
+                            Colors.grey[100]!,
+                          ],
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
+                        ),
+                      ),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.end,
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
+                          // Expanded(
+                          //   child: Row(
+                          //     mainAxisAlignment: MainAxisAlignment.start,
+                          //     crossAxisAlignment: CrossAxisAlignment.start,
+                          //     children: [
+                          //       Column(
+                          //
+                          //         children: [
+                          //
+                          //           Padding(
+                          //             padding: const EdgeInsets.all(8.0),
+                          //             child: SizedBox(
+                          //                 height:20,
+                          //                 width: 20,
+                          //                 child: Image.asset('assets/icons/crownslore.png')),
+                          //           ),
+                          //         ],
+                          //       ),
+                          //     ],
+                          //   ),
+                          // ),
+                          Expanded(
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              crossAxisAlignment: CrossAxisAlignment.end,
+                              children: [
+                                Padding(
+                                  padding: const EdgeInsets.only(top: 8.0),
+                                  child: Text(
+                                    storesList[index].TitleStore.toString(),
+                                    style: TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 18,
+                                      color: ColorsConstant.blue,
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(height: 5),
+                                Text(
+                                  "${storesList[index].DepartmentActive.toString()}",
+                                  style: TextStyle(
+                                    fontSize: 14,
+                                    color: Colors.grey[600],
+                                  ),
+                                ),
+                                const SizedBox(height: 5),
+                                Text(
+                                  "${storesList[index].StoreGovernorate.toString()}",
+                                  style: TextStyle(
+                                    fontSize: 14,
+                                    color: Colors.grey[600],
+                                  ),
+                                ),
+                                // Row(
+                                //   mainAxisAlignment: MainAxisAlignment.start,
+                                //   crossAxisAlignment: CrossAxisAlignment.center,
+                                //   children: [
+                                //     Text(
+                                //       "(234)",
+                                //       textDirection: TextDirection.rtl,
+                                //       style: TextStyle(
+                                //         color: ColorsConstant.graniteGray2,
+                                //         fontSize: 14,
+                                //         fontWeight: FontWeight.w500,
+                                //       ),
+                                //     ),
+                                //     const SizedBox(width: 5),
+                                //     RatingBar.builder(
+                                //       initialRating: 4.5,
+                                //       minRating: 1,
+                                //       direction: Axis.horizontal,
+                                //       allowHalfRating: true,
+                                //       itemCount: 5,
+                                //       itemSize: 20,
+                                //       itemPadding: const EdgeInsets.symmetric(horizontal: 1.0),
+                                //       unratedColor: ColorsConstant.graniteGray3,
+                                //       ignoreGestures: true,
+                                //       itemBuilder: (context, _) => Icon(
+                                //         Icons.star,
+                                //         color: ColorsConstant.yellow,
+                                //       ),
+                                //       onRatingUpdate: (rating) {},
+                                //     ),
+                                //     const SizedBox(width: 5),
+                                //
+                                //
+                                //
+                                //   ],
+                                // ),
+                                // // const SizedBox(height: 5),
+                                // // Text(
+                                // //   "${storesList[index].StoreGovernorate.toString()} . الاعلانات (200)",
+                                // //   style: TextStyle(
+                                // //     fontSize: 14,
+                                // //     color: Colors.grey[600],
+                                // //   ),
+                                // // ),
+                                // // const SizedBox(height: 2),
+                                // // Text(
+                                // //   "الأعضاء (1.060)",
+                                // //   style: TextStyle(
+                                // //     fontSize: 14,
+                                // //     color: Colors.grey[600],
+                                // //   ),
+                                // // ),
+                              ],
+                            ),
+                          ),
 
                           Padding(
-                            padding: const EdgeInsets.only(top: 8.0),
-                            child: Text(
-                              storesList[index].TitleStore.toString(),
-                              style: TextStyle(
-                                fontWeight: FontWeight.bold,
-                                fontSize: 18,
-                                color: ColorsConstant.blue,
+                            padding: const EdgeInsets.all(8.0),
+                            child: Container(
+                              height: 80,
+                              width: 80,
+                              decoration: BoxDecoration(
+                                color: Colors.grey[300],
+                                borderRadius: BorderRadius.circular(10),
+                                boxShadow: [
+                                  BoxShadow(
+                                    color: Colors.black26,
+                                    blurRadius: 8,
+                                    offset: Offset(2, 2),
+                                  ),
+                                ],
+                              ),
+                              child: ClipRRect(
+                                borderRadius: BorderRadius.circular(10),
+                                child: Image.network(
+                                  '$imageload${storesList[index].StroeLogoImg!.filename.toString()}',
+                                  loadingBuilder: (BuildContext context,
+                                      Widget child,
+                                      ImageChunkEvent? loadingProgress) {
+                                    if (loadingProgress == null) {
+                                      return child;
+                                    }
+                                    return Center(
+                                      child: CircularProgressIndicator(
+                                        value: loadingProgress
+                                                    .expectedTotalBytes !=
+                                                null
+                                            ? loadingProgress
+                                                    .cumulativeBytesLoaded /
+                                                loadingProgress
+                                                    .expectedTotalBytes!
+                                            : null,
+                                      ),
+                                    );
+                                  },
+                                  fit: BoxFit.cover,
+                                  errorBuilder:
+                                      (context, exception, stackTrack) => Icon(
+                                    Icons.error,
+                                    size: 32,
+                                  ),
+                                  // height: 114,
+                                  height: 80,
+                                  width: 80,
+                                  // loadingBuilder: (context, exception, stackTrack) => CircularProgressIndicator(),
+                                  headers: {
+                                    'Content-Type':
+                                        'application/json; charset=UTF-8',
+                                    'x-auth-token': token.toString(),
+                                  },
+                                ),
                               ),
                             ),
                           ),
-                          const SizedBox(height: 5),
-                          Text(
-                            "${storesList[index].DepartmentActive.toString()}",
-                            style: TextStyle(
-                              fontSize: 14,
-                              color: Colors.grey[600],
-                            ),
-                          ),
-                          const SizedBox(height: 5),
-                          Text(
-                            "${storesList[index].StoreGovernorate.toString()}",
-                            style: TextStyle(
-                              fontSize: 14,
-                              color: Colors.grey[600],
-                            ),
-                          ),
-                          // Row(
-                          //   mainAxisAlignment: MainAxisAlignment.start,
-                          //   crossAxisAlignment: CrossAxisAlignment.center,
-                          //   children: [
-                          //     Text(
-                          //       "(234)",
-                          //       textDirection: TextDirection.rtl,
-                          //       style: TextStyle(
-                          //         color: ColorsConstant.graniteGray2,
-                          //         fontSize: 14,
-                          //         fontWeight: FontWeight.w500,
-                          //       ),
-                          //     ),
-                          //     const SizedBox(width: 5),
-                          //     RatingBar.builder(
-                          //       initialRating: 4.5,
-                          //       minRating: 1,
-                          //       direction: Axis.horizontal,
-                          //       allowHalfRating: true,
-                          //       itemCount: 5,
-                          //       itemSize: 20,
-                          //       itemPadding: const EdgeInsets.symmetric(horizontal: 1.0),
-                          //       unratedColor: ColorsConstant.graniteGray3,
-                          //       ignoreGestures: true,
-                          //       itemBuilder: (context, _) => Icon(
-                          //         Icons.star,
-                          //         color: ColorsConstant.yellow,
-                          //       ),
-                          //       onRatingUpdate: (rating) {},
-                          //     ),
-                          //     const SizedBox(width: 5),
-                          //
-                          //
-                          //
-                          //   ],
-                          // ),
-                          // // const SizedBox(height: 5),
-                          // // Text(
-                          // //   "${storesList[index].StoreGovernorate.toString()} . الاعلانات (200)",
-                          // //   style: TextStyle(
-                          // //     fontSize: 14,
-                          // //     color: Colors.grey[600],
-                          // //   ),
-                          // // ),
-                          // // const SizedBox(height: 2),
-                          // // Text(
-                          // //   "الأعضاء (1.060)",
-                          // //   style: TextStyle(
-                          // //     fontSize: 14,
-                          // //     color: Colors.grey[600],
-                          // //   ),
-                          // // ),
                         ],
                       ),
                     ),
-
-                    Padding(
-                      padding: const EdgeInsets.all(8.0),
-                      child: Container(
-                        height: 80,
-                        width: 80,
-                        decoration: BoxDecoration(
-                          color: Colors.grey[300],
-                          borderRadius: BorderRadius.circular(10),
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.black26,
-                              blurRadius: 8,
-                              offset: Offset(2, 2),
-                            ),
-                          ],
-                        ),
-                        child: ClipRRect(
-                          borderRadius: BorderRadius.circular(10),
-                          child:
-                          Image.network(
-
-                            '$imageload${storesList[index].StroeLogoImg!.filename.toString()}',
-                            loadingBuilder: (BuildContext context, Widget child,
-                                ImageChunkEvent? loadingProgress) {
-                              if (loadingProgress == null) {
-                                return child;
-                              }
-                              return Center(
-                                child: CircularProgressIndicator(
-                                  value: loadingProgress.expectedTotalBytes != null
-                                      ? loadingProgress.cumulativeBytesLoaded /
-                                      loadingProgress.expectedTotalBytes!
-                                      : null,
-                                ),
-                              );
-                            },
-                            fit: BoxFit.cover,
-                            errorBuilder: (context, exception, stackTrack) => Icon(
-                              Icons.error,
-                              size: 32,
-                            ),
-                            // height: 114,
-                            height:80,
-                            width: 80,
-                            // loadingBuilder: (context, exception, stackTrack) => CircularProgressIndicator(),
-                            headers: {
-                              'Content-Type': 'application/json; charset=UTF-8',
-                              'x-auth-token': token.toString(),
-                            },
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          )
-                :
-            canLoadMore==true?
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: 12.0),
-              child: TextButton(
-                onPressed: isLoading
-                    ? null
-                : () {
-    // if (textSearch.isNotEmpty) {
-    // SearchDynModel sdm = addToTextExpr(
-    // nameF: StoresModel.TitleStoreFN(), // Filter by store title
-    // typeF: 'string',
-    // haveRange: false,
-    // opr1: 'SIMILARITY', // Use LIKE operator to find matching titles
-    // valueF1: '$textSearch', // Match any store title containing the search text
-    // opr2: '',
-    // valueF2: '',
-    // );
-            // هنا نمرر offset = storesList.length
-            provider.loadMoreData(
-              context,
-              "", false, "",
-              1,
-              storesList.length,
-              [], [], [], 'ASC',
-            );
-
-                  print('more');
-                },
-                style: TextButton.styleFrom(
-                  padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
-                ),
-                child: isLoading
-                    ? SizedBox(
-                  width: 16, height: 16,
-                  child: CircularProgressIndicator(strokeWidth: 2),
+                  ),
                 )
-                    : Text('عرض المزيد'),
-              ),
-            )
-                :
-            SizedBox.shrink()
-          ;
+              : canLoadMore == true
+                  ? Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 12.0),
+                      child: TextButton(
+                        onPressed: isLoading
+                            ? null
+                            : () {
+                                // if (textSearch.isNotEmpty) {
+                                // SearchDynModel sdm = addToTextExpr(
+                                // nameF: StoresModel.TitleStoreFN(), // Filter by store title
+                                // typeF: 'string',
+                                // haveRange: false,
+                                // opr1: 'SIMILARITY', // Use LIKE operator to find matching titles
+                                // valueF1: '$textSearch', // Match any store title containing the search text
+                                // opr2: '',
+                                // valueF2: '',
+                                // );
+                                // هنا نمرر offset = storesList.length
+                                provider.loadMoreData(
+                                  context,
+                                  "",
+                                  false,
+                                  "",
+                                  1,
+                                  storesList.length,
+                                  [],
+                                  [],
+                                  [],
+                                  'ASC',
+                                );
+
+                                print('more');
+                              },
+                        style: TextButton.styleFrom(
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 24, vertical: 12),
+                        ),
+                        child: isLoading
+                            ? SizedBox(
+                                width: 16,
+                                height: 16,
+                                child:
+                                    CircularProgressIndicator(strokeWidth: 2),
+                              )
+                            : Text('عرض المزيد'),
+                      ),
+                    )
+                  : SizedBox.shrink();
         },
       ),
     );

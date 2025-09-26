@@ -5,55 +5,51 @@ import 'dart:math';
 import 'CoreMediaTable.dart';
 import 'CoreDetailesModel.dart';
 import 'MetaDataModel.dart';
-import 'MetaDataModel.dart';
 
 class CoreMainModel {
-
   CoreMainModel(
-      [
-        this.id,
-        this.Index,
-        this.DepartmentId,
-        this.CategoryId,
-        this.Operation,
-        this.Title,
-        this.Description,
-        this.ListMedia,
-        this.FullText,
-        this.HaveReels,
-        this.JustReel,
-        this.ListAttributes,
-        this.UserId,
-        this.FromStoreOrUser,
-        this.UserName,
-        this.UserImg,
-        this.StoreId,
-        this.StoreName,
-        this.StoreImgLogo,
-        this.DateCreated,
-        this.DateReleas,
-        this.haveExpired,
-        this.DateExpired,
-        this.Expired,
-        this.Status_Show,
-        this.Number_Views,
-        this.Number_Like,
-        this.Number_Conversations,
-        this.Close_From_How,
-        this.ColserUSer,
-        this.ShowPrice,
-        this.currencyType,
-        this.PriceVal,
-        this.NumberForContant,
-        this.ShowNumber,
-        this.Governorate,
-        this.Address_location,
-        this.Phone_Contact,
-        this.CoreOrAsk,
-        this.UserOrStore,
-        this.ActionBackOffice,
-        this.ActionBOMessage
-      ]);
+      [this.id,
+      this.Index,
+      this.DepartmentId,
+      this.CategoryId,
+      this.Operation,
+      this.Title,
+      this.Description,
+      this.ListMedia,
+      this.FullText,
+      this.HaveReels,
+      this.JustReel,
+      this.ListAttributes,
+      this.UserId,
+      this.FromStoreOrUser,
+      this.UserName,
+      this.UserImg,
+      this.StoreId,
+      this.StoreName,
+      this.StoreImgLogo,
+      this.DateCreated,
+      this.DateReleas,
+      this.haveExpired,
+      this.DateExpired,
+      this.Expired,
+      this.Status_Show,
+      this.Number_Views,
+      this.Number_Like,
+      this.Number_Conversations,
+      this.Close_From_How,
+      this.ColserUSer,
+      this.ShowPrice,
+      this.currencyType,
+      this.PriceVal,
+      this.NumberForContant,
+      this.ShowNumber,
+      this.Governorate,
+      this.Address_location,
+      this.Phone_Contact,
+      this.CoreOrAsk,
+      this.UserOrStore,
+      this.ActionBackOffice,
+      this.ActionBOMessage]);
 
   String? id;
   int? Index;
@@ -99,15 +95,15 @@ class CoreMainModel {
   String? Phone_Contact;
   String? CoreOrAsk;
   String? UserOrStore;
-  String? ActionBackOffice;//حالة موافقة الادمن وتاخذ accept reject pending
-  String? ActionBOMessage;// رسالة حالة قرار الادمن
+  String? ActionBackOffice; //حالة موافقة الادمن وتاخذ accept reject pending
+  String? ActionBOMessage; // رسالة حالة قرار الادمن
   File? photoF;
   Uint8List? datatoUpload;
   Uint8List? thumbaleDatatoUpload;
   String? mime = '';
   int filesize = 0;
   bool isBusyForDelete = false;
-  int AddEditMode=1;
+  int AddEditMode = 1;
   bool checkForDelete = false;
   bool checkForUpdate = false;
 
@@ -122,7 +118,8 @@ class CoreMainModel {
             print('Value: ${int.parse(value.toString())}');
 
             // Ensure that Number_Like is updated and does not go below 0
-            int newValue = (Number_Like ?? 0) + (value != null ? int.parse(value.toString()) : 0);
+            int newValue = (Number_Like ?? 0) +
+                (value != null ? int.parse(value.toString()) : 0);
             Number_Like = max(0, newValue);
 
             print('After update: $Number_Like');
@@ -137,7 +134,8 @@ class CoreMainModel {
             print('Value: ${int.parse(value.toString())}');
 
             // Ensure that Number_Like is updated and does not go below 0
-            int newValue = (Number_Views ?? 0) + (value != null ? int.parse(value.toString()) : 0);
+            int newValue = (Number_Views ?? 0) +
+                (value != null ? int.parse(value.toString()) : 0);
             Number_Views = max(0, newValue);
 
             print('After update: $Number_Views');
@@ -152,7 +150,8 @@ class CoreMainModel {
             print('Value: ${int.parse(value.toString())}');
 
             // Ensure that Number_Like is updated and does not go below 0
-            int newValue = (Number_Conversations ?? 0) + (value != null ? int.parse(value.toString()) : 0);
+            int newValue = (Number_Conversations ?? 0) +
+                (value != null ? int.parse(value.toString()) : 0);
             Number_Conversations = max(0, newValue);
 
             print('After update: $Number_Conversations');
@@ -197,7 +196,8 @@ class CoreMainModel {
           break;
         case 'ListAttributes':
           if (value != null && value is List<dynamic>) {
-            ListAttributes = value.map((e) => CoreDetailesModel.fromMap(e)).toList();
+            ListAttributes =
+                value.map((e) => CoreDetailesModel.fromMap(e)).toList();
           }
           break;
         case 'UserId':
@@ -228,7 +228,7 @@ class CoreMainModel {
         case 'DateCreated':
           DateCreated = value != null ? DateTime.parse(value) : DateCreated;
           break;
-      case 'DateUpdate':
+        case 'DateUpdate':
           DateUpdate = value != null ? DateTime.parse(value) : DateUpdate;
           break;
         case 'DateReleas':
@@ -268,7 +268,8 @@ class CoreMainModel {
           currencyType = value ?? currencyType;
           break;
         case 'PriceVal':
-          PriceVal = value != null ? double.tryParse(value.toString()) : PriceVal ;
+          PriceVal =
+              value != null ? double.tryParse(value.toString()) : PriceVal;
           break;
         case 'NumberForContant':
           NumberForContant = value ?? NumberForContant;
@@ -303,156 +304,189 @@ class CoreMainModel {
     });
   }
 
-
-
   String? AllFieldWantSearchToAdminOffice() {
     return " ";
   }
+
   static String staticNameCollection() {
     return 'CoreMainModel';
   }
 
-  static String  idFN () {
-    return  'id' ;
-  }
-  static String  IndexFN () {
-    return  'Index' ;
-  }
-  static String  DepartmentIdFN () {
-    return  'DepartmentId' ;
-  }
-  static String  CategoryIdFN () {
-    return  'CategoryId' ;
-  }
-  static String  OperationFN () {
-    return  'Operation' ;
-  }
-  static String  TitleFN () {
-    return  'Title' ;
-  }
-  static String  DescriptionFN () {
-    return  'Description' ;
-  }
-  static String  ListMediaFN () {
-    return  'ListMedia' ;
-  }
-  static String  FullTextFN () {
-    return  'FullText' ;
-  }
-  static String  HaveReelsFN () {
-    return  'HaveReels' ;
-  }
-  static String  JustReelFN () {
-    return  'JustReel' ;
+  static String idFN() {
+    return 'id';
   }
 
-  static String  ListAttributesFN () {
-    return  'ListAttributes' ;
-  }
-  static String  UserIdFN () {
-    return  'UserId' ;
-  }
-  static String  FromStoreOrUserFN () {
-    return  'FromStoreOrUser' ;
-  }
-  static String  UserNameFN () {
-    return  'UserName' ;
-  }
-  static String  UserImgFN () {
-    return  'UserImg' ;
-  }
-  static String  StoreIdFN () {
-    return  'StoreId' ;
-  }
-  static String  StoreNameFN () {
-    return  'StoreName' ;
-  }
-  static String  StoreImgLogoFN () {
-    return  'StoreImgLogo' ;
-  }
-  static String  DateCreatedFN () {
-    return  'DateCreated' ;
-  }
-  static String  DateReleasFN () {
-    return  'DateReleas' ;
-  }
-  static String  haveExpiredFN () {
-    return  'haveExpired' ;
-  }
-  static String  DateExpiredFN () {
-    return  'DateExpired' ;
-  }
-  static String  ExpiredFN () {
-    return  'Expired' ;
-  }
-  static String  Status_ShowFN () {
-    return  'Status_Show' ;
-  }
-  static String  Number_ViewsFN () {
-    return  'Number_Views' ;
-  }
-  static String  Number_LikeFN () {
-    return  'Number_Like' ;
-  }
-  static String  Number_ConversationsFN () {
-    return  'Number_Conversations' ;
-  }
-  static String  Close_From_HowFN () {
-    return  'Close_From_How' ;
-  }
-  static String  ColserUSerFN () {
-    return  'ColserUSer' ;
-  }
-  static String  ShowPriceFN () {
-    return  'ShowPrice' ;
-  }
-  static String  currencyTypeFN () {
-    return  'currencyType' ;
-  }
-  static String  PriceValFN () {
-    return  'PriceVal' ;
-  }
-  static String  NumberForContantFN () {
-    return  'NumberForContant' ;
-  }
-  static String  ShowNumberFN () {
-    return  'ShowNumber' ;
-  }
-  static String  GovernorateFN () {
-    return  'Governorate' ;
-  }
-  static String  Address_locationFN () {
-    return  'Address_location' ;
-  }
-  static String  Phone_ContactFN () {
-    return  'Phone_Contact' ;
-  }
-  static String  CoreOrAskFN () {
-    return  'CoreOrAsk' ;
-  }
-  static String  UserOrStoreFN () {
-    return  'UserOrStore' ;
-  }
-  static String  ActionBackOfficeFN () {
-    return  'ActionBackOffice' ;
-  }
-  static String  ActionBOMessageFN () {
-    return  'ActionBOMessage' ;
+  static String IndexFN() {
+    return 'Index';
   }
 
+  static String DepartmentIdFN() {
+    return 'DepartmentId';
+  }
 
+  static String CategoryIdFN() {
+    return 'CategoryId';
+  }
 
+  static String OperationFN() {
+    return 'Operation';
+  }
+
+  static String TitleFN() {
+    return 'Title';
+  }
+
+  static String DescriptionFN() {
+    return 'Description';
+  }
+
+  static String ListMediaFN() {
+    return 'ListMedia';
+  }
+
+  static String FullTextFN() {
+    return 'FullText';
+  }
+
+  static String HaveReelsFN() {
+    return 'HaveReels';
+  }
+
+  static String JustReelFN() {
+    return 'JustReel';
+  }
+
+  static String ListAttributesFN() {
+    return 'ListAttributes';
+  }
+
+  static String UserIdFN() {
+    return 'UserId';
+  }
+
+  static String FromStoreOrUserFN() {
+    return 'FromStoreOrUser';
+  }
+
+  static String UserNameFN() {
+    return 'UserName';
+  }
+
+  static String UserImgFN() {
+    return 'UserImg';
+  }
+
+  static String StoreIdFN() {
+    return 'StoreId';
+  }
+
+  static String StoreNameFN() {
+    return 'StoreName';
+  }
+
+  static String StoreImgLogoFN() {
+    return 'StoreImgLogo';
+  }
+
+  static String DateCreatedFN() {
+    return 'DateCreated';
+  }
+
+  static String DateReleasFN() {
+    return 'DateReleas';
+  }
+
+  static String haveExpiredFN() {
+    return 'haveExpired';
+  }
+
+  static String DateExpiredFN() {
+    return 'DateExpired';
+  }
+
+  static String ExpiredFN() {
+    return 'Expired';
+  }
+
+  static String Status_ShowFN() {
+    return 'Status_Show';
+  }
+
+  static String Number_ViewsFN() {
+    return 'Number_Views';
+  }
+
+  static String Number_LikeFN() {
+    return 'Number_Like';
+  }
+
+  static String Number_ConversationsFN() {
+    return 'Number_Conversations';
+  }
+
+  static String Close_From_HowFN() {
+    return 'Close_From_How';
+  }
+
+  static String ColserUSerFN() {
+    return 'ColserUSer';
+  }
+
+  static String ShowPriceFN() {
+    return 'ShowPrice';
+  }
+
+  static String currencyTypeFN() {
+    return 'currencyType';
+  }
+
+  static String PriceValFN() {
+    return 'PriceVal';
+  }
+
+  static String NumberForContantFN() {
+    return 'NumberForContant';
+  }
+
+  static String ShowNumberFN() {
+    return 'ShowNumber';
+  }
+
+  static String GovernorateFN() {
+    return 'Governorate';
+  }
+
+  static String Address_locationFN() {
+    return 'Address_location';
+  }
+
+  static String Phone_ContactFN() {
+    return 'Phone_Contact';
+  }
+
+  static String CoreOrAskFN() {
+    return 'CoreOrAsk';
+  }
+
+  static String UserOrStoreFN() {
+    return 'UserOrStore';
+  }
+
+  static String ActionBackOfficeFN() {
+    return 'ActionBackOffice';
+  }
+
+  static String ActionBOMessageFN() {
+    return 'ActionBOMessage';
+  }
 
   void setDynVal(String field, dynamic dynVal) {
     switch (field) {
-
-
       case 'id':
         {
           this.id = dynVal;
           break;
         }
-
 
       case 'Index':
         {
@@ -460,13 +494,11 @@ class CoreMainModel {
           break;
         }
 
-
       case 'DepartmentId':
         {
           this.DepartmentId = dynVal;
           break;
         }
-
 
       case 'CategoryId':
         {
@@ -474,13 +506,11 @@ class CoreMainModel {
           break;
         }
 
-
       case 'Operation':
         {
           this.Operation = dynVal;
           break;
         }
-
 
       case 'Title':
         {
@@ -488,13 +518,11 @@ class CoreMainModel {
           break;
         }
 
-
       case 'Description':
         {
           this.Description = dynVal;
           break;
         }
-
 
       case 'ListMedia':
         {
@@ -502,13 +530,11 @@ class CoreMainModel {
           break;
         }
 
-
       case 'FullText':
         {
           this.FullText = dynVal;
           break;
         }
-
 
       case 'HaveReels':
         {
@@ -521,13 +547,11 @@ class CoreMainModel {
           break;
         }
 
-
       case 'ListAttributes':
         {
           this.ListAttributes = dynVal;
           break;
         }
-
 
       case 'UserId':
         {
@@ -535,13 +559,11 @@ class CoreMainModel {
           break;
         }
 
-
       case 'FromStoreOrUser':
         {
           this.FromStoreOrUser = dynVal;
           break;
         }
-
 
       case 'UserName':
         {
@@ -549,13 +571,11 @@ class CoreMainModel {
           break;
         }
 
-
       case 'UserImg':
         {
           this.UserImg = dynVal;
           break;
         }
-
 
       case 'StoreId':
         {
@@ -563,13 +583,11 @@ class CoreMainModel {
           break;
         }
 
-
       case 'StoreName':
         {
           this.StoreName = dynVal;
           break;
         }
-
 
       case 'StoreImgLogo':
         {
@@ -577,13 +595,11 @@ class CoreMainModel {
           break;
         }
 
-
       case 'DateCreated':
         {
           this.DateCreated = dynVal;
           break;
         }
-
 
       case 'DateReleas':
         {
@@ -591,13 +607,11 @@ class CoreMainModel {
           break;
         }
 
-
       case 'haveExpired':
         {
           this.haveExpired = dynVal;
           break;
         }
-
 
       case 'DateExpired':
         {
@@ -605,13 +619,11 @@ class CoreMainModel {
           break;
         }
 
-
       case 'Expired':
         {
           this.Expired = dynVal;
           break;
         }
-
 
       case 'Status_Show':
         {
@@ -619,13 +631,11 @@ class CoreMainModel {
           break;
         }
 
-
       case 'Number_Views':
         {
           this.Number_Views = dynVal;
           break;
         }
-
 
       case 'Number_Like':
         {
@@ -633,13 +643,11 @@ class CoreMainModel {
           break;
         }
 
-
       case 'Number_Conversations':
         {
           this.Number_Conversations = dynVal;
           break;
         }
-
 
       case 'Close_From_How':
         {
@@ -647,13 +655,11 @@ class CoreMainModel {
           break;
         }
 
-
       case 'ColserUSer':
         {
           this.ColserUSer = dynVal;
           break;
         }
-
 
       case 'ShowPrice':
         {
@@ -661,13 +667,11 @@ class CoreMainModel {
           break;
         }
 
-
       case 'currencyType':
         {
           this.currencyType = dynVal;
           break;
         }
-
 
       case 'PriceVal':
         {
@@ -675,13 +679,11 @@ class CoreMainModel {
           break;
         }
 
-
       case 'NumberForContant':
         {
           this.NumberForContant = dynVal;
           break;
         }
-
 
       case 'ShowNumber':
         {
@@ -689,13 +691,11 @@ class CoreMainModel {
           break;
         }
 
-
       case 'Governorate':
         {
           this.Governorate = dynVal;
           break;
         }
-
 
       case 'Address_location':
         {
@@ -703,13 +703,11 @@ class CoreMainModel {
           break;
         }
 
-
       case 'Phone_Contact':
         {
           this.Phone_Contact = dynVal;
           break;
         }
-
 
       case 'CoreOrAsk':
         {
@@ -737,61 +735,50 @@ class CoreMainModel {
 
   dynamic getDynVal(String field) {
     switch (field) {
-
-
       case 'id':
         {
           return this.id;
         }
-
 
       case 'Index':
         {
           return this.Index;
         }
 
-
       case 'DepartmentId':
         {
           return this.DepartmentId;
         }
-
 
       case 'CategoryId':
         {
           return this.CategoryId;
         }
 
-
       case 'Operation':
         {
           return this.Operation;
         }
-
 
       case 'Title':
         {
           return this.Title;
         }
 
-
       case 'Description':
         {
           return this.Description;
         }
-
 
       case 'ListMedia':
         {
           return this.ListMedia;
         }
 
-
       case 'FullText':
         {
           return this.FullText;
         }
-
 
       case 'HaveReels':
         {
@@ -802,168 +789,140 @@ class CoreMainModel {
           return this.JustReel;
         }
 
-
       case 'ListAttributes':
         {
           return this.ListAttributes;
         }
-
 
       case 'UserId':
         {
           return this.UserId;
         }
 
-
       case 'FromStoreOrUser':
         {
           return this.FromStoreOrUser;
         }
-
 
       case 'UserName':
         {
           return this.UserName;
         }
 
-
       case 'UserImg':
         {
           return this.UserImg;
         }
-
 
       case 'StoreId':
         {
           return this.StoreId;
         }
 
-
       case 'StoreName':
         {
           return this.StoreName;
         }
-
 
       case 'StoreImgLogo':
         {
           return this.StoreImgLogo;
         }
 
-
       case 'DateCreated':
         {
           return this.DateCreated;
         }
-
 
       case 'DateReleas':
         {
           return this.DateReleas;
         }
 
-
       case 'haveExpired':
         {
           return this.haveExpired;
         }
-
 
       case 'DateExpired':
         {
           return this.DateExpired;
         }
 
-
       case 'Expired':
         {
           return this.Expired;
         }
-
 
       case 'Status_Show':
         {
           return this.Status_Show;
         }
 
-
       case 'Number_Views':
         {
           return this.Number_Views;
         }
-
 
       case 'Number_Like':
         {
           return this.Number_Like;
         }
 
-
       case 'Number_Conversations':
         {
           return this.Number_Conversations;
         }
-
 
       case 'Close_From_How':
         {
           return this.Close_From_How;
         }
 
-
       case 'ColserUSer':
         {
           return this.ColserUSer;
         }
-
 
       case 'ShowPrice':
         {
           return this.ShowPrice;
         }
 
-
       case 'currencyType':
         {
           return this.currencyType;
         }
-
 
       case 'PriceVal':
         {
           return this.PriceVal;
         }
 
-
       case 'NumberForContant':
         {
           return this.NumberForContant;
         }
-
 
       case 'ShowNumber':
         {
           return this.ShowNumber;
         }
 
-
       case 'Governorate':
         {
           return this.Governorate;
         }
-
 
       case 'Address_location':
         {
           return this.Address_location;
         }
 
-
       case 'Phone_Contact':
         {
           return this.Phone_Contact;
         }
-
 
       case 'CoreOrAsk':
         {
@@ -981,7 +940,6 @@ class CoreMainModel {
         {
           return this.ActionBOMessage;
         }
-
     }
   }
 
@@ -990,62 +948,50 @@ class CoreMainModel {
       case 'en':
         {
           switch (field) {
-
-
-
             case 'id':
               {
                 return '';
               }
-
 
             case 'Index':
               {
                 return '#';
               }
 
-
             case 'DepartmentId':
               {
                 return 'Department';
               }
-
 
             case 'CategoryId':
               {
                 return 'Category';
               }
 
-
             case 'Operation':
               {
                 return 'Operation';
               }
-
 
             case 'Title':
               {
                 return 'عنوان النشر';
               }
 
-
             case 'Description':
               {
                 return 'وصف النشر';
               }
-
 
             case 'ListMedia':
               {
                 return 'List Media';
               }
 
-
             case 'FullText':
               {
                 return 'FullText';
               }
-
 
             case 'HaveReels':
               {
@@ -1061,163 +1007,135 @@ class CoreMainModel {
                 return 'List Attributes';
               }
 
-
             case 'UserId':
               {
                 return 'User Info';
               }
-
 
             case 'FromStoreOrUser':
               {
                 return 'FromStoreOrUser';
               }
 
-
-
             case 'UserName':
               {
                 return 'User Info';
               }
-
 
             case 'UserImg':
               {
                 return 'User Info';
               }
 
-
             case 'StoreId':
               {
                 return 'Store Info';
               }
-
 
             case 'StoreName':
               {
                 return 'Store Info';
               }
 
-
             case 'StoreImgLogo':
               {
                 return 'Store Info';
               }
-
 
             case 'DateCreated':
               {
                 return 'DateCreated';
               }
 
-
             case 'DateReleas':
               {
                 return 'DateReleas';
               }
-
 
             case 'haveExpired':
               {
                 return 'haveExpired';
               }
 
-
             case 'DateExpired':
               {
                 return 'DateExpired';
               }
-
 
             case 'Expired':
               {
                 return 'Expired';
               }
 
-
             case 'Status_Show':
               {
                 return 'Status_Show';
               }
-
 
             case 'Number_Views':
               {
                 return 'Number_Views';
               }
 
-
             case 'Number_Like':
               {
                 return 'Number_Like';
               }
-
 
             case 'Number_Conversations':
               {
                 return 'Number_Conversations';
               }
 
-
             case 'Close_From_How':
               {
                 return 'Close_From_How';
               }
-
 
             case 'ColserUSer':
               {
                 return 'ColserUSer';
               }
 
-
             case 'ShowPrice':
               {
                 return 'ShowPrice';
               }
-
 
             case 'currencyType':
               {
                 return 'currency type';
               }
 
-
             case 'PriceVal':
               {
                 return 'Price';
               }
-
 
             case 'NumberForContant':
               {
                 return '';
               }
 
-
             case 'ShowNumber':
               {
                 return '';
               }
-
 
             case 'Governorate':
               {
                 return 'Governorate';
               }
 
-
             case 'Address_location':
               {
                 return '';
               }
 
-
             case 'Phone_Contact':
               {
                 return 'Phone_Contact';
               }
-
 
             case 'CoreOrAsk':
               {
@@ -1243,62 +1161,50 @@ class CoreMainModel {
       case 'ar':
         {
           switch (field) {
-
-
-
             case 'id':
               {
                 return '';
               }
-
 
             case 'Index':
               {
                 return '#';
               }
 
-
             case 'DepartmentId':
               {
                 return 'Department';
               }
-
 
             case 'CategoryId':
               {
                 return 'Category';
               }
 
-
             case 'Operation':
               {
                 return 'Operation';
               }
-
 
             case 'Title':
               {
                 return 'عنوان النشر';
               }
 
-
             case 'Description':
               {
                 return 'وصف النشر';
               }
-
 
             case 'ListMedia':
               {
                 return 'List Media';
               }
 
-
             case 'FullText':
               {
                 return 'FullText';
               }
-
 
             case 'HaveReels':
               {
@@ -1309,168 +1215,140 @@ class CoreMainModel {
                 return 'JustReel';
               }
 
-
             case 'ListAttributes':
               {
                 return 'قائمة المواصفات';
               }
-
 
             case 'UserId':
               {
                 return 'معلومات المستخدم';
               }
 
-
             case 'FromStoreOrUser':
               {
                 return 'FromStoreOrUser';
               }
-
 
             case 'UserName':
               {
                 return 'معلومات المستخدم';
               }
 
-
             case 'UserImg':
               {
                 return 'معلومات المستخدم';
               }
-
 
             case 'StoreId':
               {
                 return 'معلومات المتجر';
               }
 
-
             case 'StoreName':
               {
                 return 'معلومات المتجر';
               }
-
 
             case 'StoreImgLogo':
               {
                 return 'معلومات المتجر';
               }
 
-
             case 'DateCreated':
               {
                 return 'DateCreated';
               }
-
 
             case 'DateReleas':
               {
                 return 'DateReleas';
               }
 
-
             case 'haveExpired':
               {
                 return 'haveExpired';
               }
-
 
             case 'DateExpired':
               {
                 return 'DateExpired';
               }
 
-
             case 'Expired':
               {
                 return 'Expired';
               }
-
 
             case 'Status_Show':
               {
                 return 'Status_Show';
               }
 
-
             case 'Number_Views':
               {
                 return 'Number_Views';
               }
-
 
             case 'Number_Like':
               {
                 return 'Number_Like';
               }
 
-
             case 'Number_Conversations':
               {
                 return 'Number_Conversations';
               }
-
 
             case 'Close_From_How':
               {
                 return 'Close_From_How';
               }
 
-
             case 'ColserUSer':
               {
                 return 'ColserUSer';
               }
-
 
             case 'ShowPrice':
               {
                 return 'عرض السعر';
               }
 
-
             case 'currencyType':
               {
                 return 'نوع العملة';
               }
-
 
             case 'PriceVal':
               {
                 return 'السعر';
               }
 
-
             case 'NumberForContant':
               {
                 return '';
               }
-
 
             case 'ShowNumber':
               {
                 return '';
               }
 
-
             case 'Governorate':
               {
                 return 'Governorate';
               }
-
 
             case 'Address_location':
               {
                 return '';
               }
 
-
             case 'Phone_Contact':
               {
                 return 'Phone_Contact';
               }
-
 
             case 'CoreOrAsk':
               {
@@ -1495,62 +1373,50 @@ class CoreMainModel {
       case 'kr':
         {
           switch (field) {
-
-
-
             case 'id':
               {
                 return '';
               }
-
 
             case 'Index':
               {
                 return '#';
               }
 
-
             case 'DepartmentId':
               {
                 return 'Department';
               }
-
 
             case 'CategoryId':
               {
                 return 'Category';
               }
 
-
             case 'Operation':
               {
                 return 'Operation';
               }
-
 
             case 'Title':
               {
                 return 'عنوان النشر';
               }
 
-
             case 'Description':
               {
                 return 'وصف النشر';
               }
-
 
             case 'ListMedia':
               {
                 return 'List Media';
               }
 
-
             case 'FullText':
               {
                 return 'FullText';
               }
-
 
             case 'HaveReels':
               {
@@ -1561,177 +1427,149 @@ class CoreMainModel {
                 return 'JustReel';
               }
 
-
             case 'ListAttributes':
               {
                 return 'قائمة المواصفات';
               }
-
 
             case 'UserId':
               {
                 return 'معلومات المستخدم';
               }
 
-
             case 'FromStoreOrUser':
               {
                 return 'FromStoreOrUser';
               }
-
 
             case 'UserName':
               {
                 return 'معلومات المستخدم';
               }
 
-
             case 'UserImg':
               {
                 return 'معلومات المستخدم';
               }
-
 
             case 'StoreId':
               {
                 return 'معلومات المتجر';
               }
 
-
             case 'StoreName':
               {
                 return 'معلومات المتجر';
               }
-
 
             case 'StoreImgLogo':
               {
                 return 'معلومات المتجر';
               }
 
-
             case 'DateCreated':
               {
                 return 'DateCreated';
               }
-
 
             case 'DateReleas':
               {
                 return 'DateReleas';
               }
 
-
             case 'haveExpired':
               {
                 return 'haveExpired';
               }
-
 
             case 'DateExpired':
               {
                 return 'DateExpired';
               }
 
-
             case 'Expired':
               {
                 return 'Expired';
               }
-
 
             case 'Status_Show':
               {
                 return 'Status_Show';
               }
 
-
             case 'Number_Views':
               {
                 return 'Number_Views';
               }
-
 
             case 'Number_Like':
               {
                 return 'Number_Like ';
               }
 
-
             case 'Number_Conversations':
               {
                 return 'Number_Conversations ';
               }
-
 
             case 'Close_From_How':
               {
                 return 'Close_From_How';
               }
 
-
             case 'ColserUSer':
               {
                 return 'ColserUSer';
               }
-
 
             case 'ShowPrice':
               {
                 return 'ShowPrice';
               }
 
-
             case 'currencyType':
               {
                 return 'currency type';
               }
-
 
             case 'PriceVal':
               {
                 return 'السعر';
               }
 
-
             case 'NumberForContant':
               {
                 return '';
               }
-
 
             case 'ShowNumber':
               {
                 return '';
               }
 
-
             case 'Governorate':
               {
                 return 'Governorate';
               }
-
 
             case 'Address_location':
               {
                 return '';
               }
 
-
             case 'Phone_Contact':
               {
                 return 'Phone_Contact';
               }
 
-
             case 'CoreOrAsk':
               {
                 return '';
               }
-          case 'UserOrStore':
-          {
-          return '';
-          }
+            case 'UserOrStore':
+              {
+                return '';
+              }
             case 'ActionBackOffice':
               {
                 return '';
@@ -1796,11 +1634,9 @@ class CoreMainModel {
       'ActionBOMessage',
     ];
   }
+
   static List<String> ListWhoFromLocal() {
-    return [
-
-
-    ];
+    return [];
   }
 
   static Map<String, dynamic> staticToJsonID() {
@@ -1812,21 +1648,21 @@ class CoreMainModel {
       'Operation': '',
       'Title': '',
       'Description': '',
-      'ListMedia':[],
+      'ListMedia': [],
       'FullText': '',
-      'HaveReels':false,
-      'JustReel':false,
-      'ListAttributes':[],
+      'HaveReels': false,
+      'JustReel': false,
+      'ListAttributes': [],
       'UserId': '',
       'FromStoreOrUser': '',
       'UserName': '',
-      'UserImg':null,
+      'UserImg': null,
       'StoreId': '',
       'StoreName': '',
-      'StoreImgLogo':null,
+      'StoreImgLogo': null,
       'DateCreated': DateTime.now().toIso8601String(),
       'DateReleas': DateTime.now().toIso8601String(),
-      'haveExpired':false,
+      'haveExpired': false,
       'DateExpired': DateTime.now().toIso8601String(),
       'Expired': 0,
       'Status_Show': '',
@@ -1837,56 +1673,48 @@ class CoreMainModel {
       'ColserUSer': '',
       'ShowPrice': '',
       'currencyType': '',
-      'PriceVal':0.0,
+      'PriceVal': 0.0,
       'NumberForContant': '',
-      'ShowNumber':false,
+      'ShowNumber': false,
       'Governorate': '',
       'Address_location': '',
       'Phone_Contact': '',
       'CoreOrAsk': '',
-      'UserOrStore':'',
+      'UserOrStore': '',
       'ActionBackOffice': '',
       'ActionBOMessage': '',
     };
   }
 
-
   List<dynamic> toDataToCSV() => _itemToDataToCSV(this);
   List<dynamic> _itemToDataToCSV(CoreMainModel instance) {
-    List<dynamic> ldListMedia=[];
-    try{
+    List<dynamic> ldListMedia = [];
+    try {
       instance.ListMedia!.forEach((elementListMedia) {
         ldListMedia.add(elementListMedia.toJsonID());
       });
-    }catch(exp){
-      ldListMedia=[];
+    } catch (exp) {
+      ldListMedia = [];
     }
 
-
-    List<dynamic> ldListAttributes=[];
-    try{
+    List<dynamic> ldListAttributes = [];
+    try {
       instance.ListAttributes!.forEach((elementListAttributes) {
         ldListAttributes.add(elementListAttributes.toJsonID());
       });
-    }catch(exp){
-      ldListAttributes=[];
+    } catch (exp) {
+      ldListAttributes = [];
     }
 
-
-
-    Map<String,dynamic>? UserImgtmp= null;
-    try{
+    Map<String, dynamic>? UserImgtmp = null;
+    try {
       UserImgtmp = instance.UserImg!.toJsonID();
-    }catch(exp){
+    } catch (exp) {}
 
-    }
-
-    Map<String,dynamic>? StoreImgLogotmp= null;
-    try{
+    Map<String, dynamic>? StoreImgLogotmp = null;
+    try {
       StoreImgLogotmp = instance.StoreImgLogo!.toJsonID();
-    }catch(exp){
-
-    }
+    } catch (exp) {}
 
     return [
       instance.id ?? '',
@@ -1908,10 +1736,14 @@ class CoreMainModel {
       instance.StoreId ?? '',
       instance.StoreName ?? '',
       StoreImgLogotmp,
-      instance.DateCreated != null ? instance.DateCreated!.toIso8601String() : '',
+      instance.DateCreated != null
+          ? instance.DateCreated!.toIso8601String()
+          : '',
       instance.DateReleas != null ? instance.DateReleas!.toIso8601String() : '',
       instance.haveExpired ?? false,
-      instance.DateExpired != null ? instance.DateExpired!.toIso8601String() : '',
+      instance.DateExpired != null
+          ? instance.DateExpired!.toIso8601String()
+          : '',
       instance.Expired ?? 0,
       instance.Status_Show ?? '',
       instance.Number_Views ?? 0,
@@ -1934,177 +1766,173 @@ class CoreMainModel {
     ];
   }
 
-
-  Map<String, dynamic>  toJson ()  => _itemtoJson(this);
-  Map<String, dynamic>  _itemtoJson(CoreMainModel   instance) {
-    List<dynamic> ldListMedia=[];
-    try{
+  Map<String, dynamic> toJson() => _itemtoJson(this);
+  Map<String, dynamic> _itemtoJson(CoreMainModel instance) {
+    List<dynamic> ldListMedia = [];
+    try {
       instance.ListMedia!.forEach((elementListMedia) {
         ldListMedia.add(elementListMedia.toJsonID());
       });
-    }catch(exp){
-      ldListMedia=[];
+    } catch (exp) {
+      ldListMedia = [];
     }
 
-
-    List<dynamic> ldListAttributes=[];
-    try{
+    List<dynamic> ldListAttributes = [];
+    try {
       instance.ListAttributes!.forEach((elementListAttributes) {
         ldListAttributes.add(elementListAttributes.toJsonID());
       });
-    }catch(exp){
-      ldListAttributes=[];
+    } catch (exp) {
+      ldListAttributes = [];
     }
 
-
-
-    Map<String,dynamic>? UserImgtmp= null;
-    try{
+    Map<String, dynamic>? UserImgtmp = null;
+    try {
       UserImgtmp = instance.UserImg!.toJsonID();
-    }catch(exp){
+    } catch (exp) {}
 
-    }
-
-    Map<String,dynamic>? StoreImgLogotmp= null;
-    try{
+    Map<String, dynamic>? StoreImgLogotmp = null;
+    try {
       StoreImgLogotmp = instance.StoreImgLogo!.toJsonID();
-    }catch(exp){
+    } catch (exp) {}
 
-    }
-
-    return  <String, dynamic>{
-
-      'Index':  instance.Index ?? 0,
-      'DepartmentId':  instance.DepartmentId ?? '',
-      'CategoryId':  instance.CategoryId ?? '',
-      'Operation':  instance.Operation ?? '',
-      'Title':  instance.Title ?? '',
-      'Description':  instance.Description ?? '',
+    return <String, dynamic>{
+      'Index': instance.Index ?? 0,
+      'DepartmentId': instance.DepartmentId ?? '',
+      'CategoryId': instance.CategoryId ?? '',
+      'Operation': instance.Operation ?? '',
+      'Title': instance.Title ?? '',
+      'Description': instance.Description ?? '',
       'ListMedia': ldListMedia,
-      'FullText':  instance.FullText ?? '',
-      'HaveReels':  instance.HaveReels ?? false,
+      'FullText': instance.FullText ?? '',
+      'HaveReels': instance.HaveReels ?? false,
       'JustReel': instance.JustReel ?? false,
       'ListAttributes': ldListAttributes,
-      'UserId':  instance.UserId ?? '',
-      'FromStoreOrUser':  instance.FromStoreOrUser ?? '',
-      'UserName':  instance.UserName ?? '',
+      'UserId': instance.UserId ?? '',
+      'FromStoreOrUser': instance.FromStoreOrUser ?? '',
+      'UserName': instance.UserName ?? '',
       'UserImg': UserImgtmp,
-      'StoreId':  instance.StoreId ?? '',
-      'StoreName':  instance.StoreName ?? '',
+      'StoreId': instance.StoreId ?? '',
+      'StoreName': instance.StoreName ?? '',
       'StoreImgLogo': StoreImgLogotmp,
-      'DateCreated': instance.DateCreated != null ? instance.DateCreated!.toIso8601String() : '',
-      'DateReleas': instance.DateReleas != null ? instance.DateReleas!.toIso8601String() : '',
-      'haveExpired':  instance.haveExpired ?? false,
-      'DateExpired': instance.DateExpired != null ? instance.DateExpired!.toIso8601String() : '',
-      'Expired':  instance.Expired ?? 0,
-      'Status_Show':  instance.Status_Show ?? '',
-      'Number_Views':  instance.Number_Views ?? 0,
-      'Number_Like':  instance.Number_Like ?? 0,
-      'Number_Conversations':  instance.Number_Conversations ?? 0,
-      'Close_From_How':  instance.Close_From_How ?? '',
-      'ColserUSer':  instance.ColserUSer ?? '',
-      'ShowPrice':  instance.ShowPrice ?? '',
-      'currencyType':  instance.currencyType ?? '',
-      'PriceVal':  instance.PriceVal ?? 0.0,
-      'NumberForContant':  instance.NumberForContant ?? '',
-      'ShowNumber':  instance.ShowNumber ?? false,
-      'Governorate':  instance.Governorate ?? '',
-      'Address_location':  instance.Address_location ?? '',
-      'Phone_Contact':  instance.Phone_Contact ?? '',
-      'CoreOrAsk':  instance.CoreOrAsk ?? '',
-      'UserOrStore':  instance.UserOrStore ?? '',
-      'ActionBackOffice':  instance.ActionBackOffice ?? '',
-      'ActionBOMessage':  instance.ActionBOMessage ?? '',
+      'DateCreated': instance.DateCreated != null
+          ? instance.DateCreated!.toIso8601String()
+          : '',
+      'DateReleas': instance.DateReleas != null
+          ? instance.DateReleas!.toIso8601String()
+          : '',
+      'haveExpired': instance.haveExpired ?? false,
+      'DateExpired': instance.DateExpired != null
+          ? instance.DateExpired!.toIso8601String()
+          : '',
+      'Expired': instance.Expired ?? 0,
+      'Status_Show': instance.Status_Show ?? '',
+      'Number_Views': instance.Number_Views ?? 0,
+      'Number_Like': instance.Number_Like ?? 0,
+      'Number_Conversations': instance.Number_Conversations ?? 0,
+      'Close_From_How': instance.Close_From_How ?? '',
+      'ColserUSer': instance.ColserUSer ?? '',
+      'ShowPrice': instance.ShowPrice ?? '',
+      'currencyType': instance.currencyType ?? '',
+      'PriceVal': instance.PriceVal ?? 0.0,
+      'NumberForContant': instance.NumberForContant ?? '',
+      'ShowNumber': instance.ShowNumber ?? false,
+      'Governorate': instance.Governorate ?? '',
+      'Address_location': instance.Address_location ?? '',
+      'Phone_Contact': instance.Phone_Contact ?? '',
+      'CoreOrAsk': instance.CoreOrAsk ?? '',
+      'UserOrStore': instance.UserOrStore ?? '',
+      'ActionBackOffice': instance.ActionBackOffice ?? '',
+      'ActionBOMessage': instance.ActionBOMessage ?? '',
       //without id
     };
   }
 
-  Map<String, dynamic>  toJsonID ()  => _itemtoJsonID(this);
-  Map<String, dynamic>  _itemtoJsonID(CoreMainModel   instance) {
-    List<dynamic> ldListMedia=[];
-    try{
+  Map<String, dynamic> toJsonID() => _itemtoJsonID(this);
+  Map<String, dynamic> _itemtoJsonID(CoreMainModel instance) {
+    List<dynamic> ldListMedia = [];
+    try {
       instance.ListMedia!.forEach((elementListMedia) {
         ldListMedia.add(elementListMedia.toJsonID());
       });
-    }catch(exp){
-      ldListMedia=[];
+    } catch (exp) {
+      ldListMedia = [];
     }
 
-
-    List<dynamic> ldListAttributes=[];
-    try{
+    List<dynamic> ldListAttributes = [];
+    try {
       instance.ListAttributes!.forEach((elementListAttributes) {
         ldListAttributes.add(elementListAttributes.toJsonID());
       });
-    }catch(exp){
-      ldListAttributes=[];
+    } catch (exp) {
+      ldListAttributes = [];
     }
 
-
-
-    Map<String,dynamic>? UserImgtmp= null;
-    try{
+    Map<String, dynamic>? UserImgtmp = null;
+    try {
       UserImgtmp = instance.UserImg!.toJsonID();
-    }catch(exp){
+    } catch (exp) {}
 
-    }
-
-    Map<String,dynamic>? StoreImgLogotmp= null;
-    try{
+    Map<String, dynamic>? StoreImgLogotmp = null;
+    try {
       StoreImgLogotmp = instance.StoreImgLogo!.toJsonID();
-    }catch(exp){
+    } catch (exp) {}
 
-    }
-
-    return  <String, dynamic>{
-      'id':  instance.id ?? '',
-      'Index':  instance.Index ?? 0,
-      'DepartmentId':  instance.DepartmentId ?? '',
-      'CategoryId':  instance.CategoryId ?? '',
-      'Operation':  instance.Operation ?? '',
-      'Title':  instance.Title ?? '',
-      'Description':  instance.Description ?? '',
+    return <String, dynamic>{
+      'id': instance.id ?? '',
+      'Index': instance.Index ?? 0,
+      'DepartmentId': instance.DepartmentId ?? '',
+      'CategoryId': instance.CategoryId ?? '',
+      'Operation': instance.Operation ?? '',
+      'Title': instance.Title ?? '',
+      'Description': instance.Description ?? '',
       'ListMedia': ldListMedia,
-      'FullText':  instance.FullText ?? '',
-      'HaveReels':  instance.HaveReels ?? false,
-      'JustReel' : instance.JustReel ??false,
+      'FullText': instance.FullText ?? '',
+      'HaveReels': instance.HaveReels ?? false,
+      'JustReel': instance.JustReel ?? false,
       'ListAttributes': ldListAttributes,
-      'UserId':  instance.UserId ?? '',
-      'FromStoreOrUser':  instance.FromStoreOrUser ?? '',
-      'UserName':  instance.UserName ?? '',
+      'UserId': instance.UserId ?? '',
+      'FromStoreOrUser': instance.FromStoreOrUser ?? '',
+      'UserName': instance.UserName ?? '',
       'UserImg': UserImgtmp,
-      'StoreId':  instance.StoreId ?? '',
-      'StoreName':  instance.StoreName ?? '',
+      'StoreId': instance.StoreId ?? '',
+      'StoreName': instance.StoreName ?? '',
       'StoreImgLogo': StoreImgLogotmp,
-      'DateCreated': instance.DateCreated != null ? instance.DateCreated!.toIso8601String() : '',
-      'DateReleas': instance.DateReleas != null ? instance.DateReleas!.toIso8601String() : '',
-      'haveExpired':  instance.haveExpired ?? false,
-      'DateExpired': instance.DateExpired != null ? instance.DateExpired!.toIso8601String() : '',
-      'Expired':  instance.Expired ?? 0,
-      'Status_Show':  instance.Status_Show ?? '',
-      'Number_Views':  instance.Number_Views ?? 0,
-      'Number_Like':  instance.Number_Like ?? 0,
-      'Number_Conversations':  instance.Number_Conversations ?? 0,
-      'Close_From_How':  instance.Close_From_How ?? '',
-      'ColserUSer':  instance.ColserUSer ?? '',
-      'ShowPrice':  instance.ShowPrice ?? '',
-      'currencyType':  instance.currencyType ?? '',
-      'PriceVal':  instance.PriceVal ?? 0.0,
-      'NumberForContant':  instance.NumberForContant ?? '',
-      'ShowNumber':  instance.ShowNumber ?? false,
-      'Governorate':  instance.Governorate ?? '',
-      'Address_location':  instance.Address_location ?? '',
-      'Phone_Contact':  instance.Phone_Contact ?? '',
-      'CoreOrAsk':  instance.CoreOrAsk ?? '',
-      'UserOrStore':  instance.UserOrStore ?? '',
-      'ActionBackOffice':  instance.ActionBackOffice ?? '',
-      'ActionBOMessage':  instance.ActionBOMessage ?? '',
+      'DateCreated': instance.DateCreated != null
+          ? instance.DateCreated!.toIso8601String()
+          : '',
+      'DateReleas': instance.DateReleas != null
+          ? instance.DateReleas!.toIso8601String()
+          : '',
+      'haveExpired': instance.haveExpired ?? false,
+      'DateExpired': instance.DateExpired != null
+          ? instance.DateExpired!.toIso8601String()
+          : '',
+      'Expired': instance.Expired ?? 0,
+      'Status_Show': instance.Status_Show ?? '',
+      'Number_Views': instance.Number_Views ?? 0,
+      'Number_Like': instance.Number_Like ?? 0,
+      'Number_Conversations': instance.Number_Conversations ?? 0,
+      'Close_From_How': instance.Close_From_How ?? '',
+      'ColserUSer': instance.ColserUSer ?? '',
+      'ShowPrice': instance.ShowPrice ?? '',
+      'currencyType': instance.currencyType ?? '',
+      'PriceVal': instance.PriceVal ?? 0.0,
+      'NumberForContant': instance.NumberForContant ?? '',
+      'ShowNumber': instance.ShowNumber ?? false,
+      'Governorate': instance.Governorate ?? '',
+      'Address_location': instance.Address_location ?? '',
+      'Phone_Contact': instance.Phone_Contact ?? '',
+      'CoreOrAsk': instance.CoreOrAsk ?? '',
+      'UserOrStore': instance.UserOrStore ?? '',
+      'ActionBackOffice': instance.ActionBackOffice ?? '',
+      'ActionBOMessage': instance.ActionBOMessage ?? '',
       //all
     };
   }
 
-  Map<String, dynamic>  toJsonWithOutImage ()  => _itemtoJsonWithOutImage(this);
-  Map<String, dynamic>  _itemtoJsonWithOutImage(CoreMainModel   instance) {
+  Map<String, dynamic> toJsonWithOutImage() => _itemtoJsonWithOutImage(this);
+  Map<String, dynamic> _itemtoJsonWithOutImage(CoreMainModel instance) {
     // List<dynamic> ldListMedia=[];
     // try{
     //   instance.ListMedia!.forEach((elementListMedia) {
@@ -2114,306 +1942,298 @@ class CoreMainModel {
     //   ldListMedia=[];
     // }
 
-
-    List<dynamic> ldListAttributes=[];
-    try{
+    List<dynamic> ldListAttributes = [];
+    try {
       instance.ListAttributes!.forEach((elementListAttributes) {
         ldListAttributes.add(elementListAttributes.toJsonID());
       });
-    }catch(exp){
-      ldListAttributes=[];
+    } catch (exp) {
+      ldListAttributes = [];
     }
 
-
-
-    Map<String,dynamic>? UserImgtmp= null;
-    try{
+    Map<String, dynamic>? UserImgtmp = null;
+    try {
       UserImgtmp = instance.UserImg!.toJsonID();
-    }catch(exp){
+    } catch (exp) {}
 
-    }
-
-    Map<String,dynamic>? StoreImgLogotmp= null;
-    try{
+    Map<String, dynamic>? StoreImgLogotmp = null;
+    try {
       StoreImgLogotmp = instance.StoreImgLogo!.toJsonID();
-    }catch(exp){
+    } catch (exp) {}
 
-    }
-
-    return  <String, dynamic>{
-
-      'Index':  instance.Index ?? 0,
-      'DepartmentId':  instance.DepartmentId ?? '',
-      'CategoryId':  instance.CategoryId ?? '',
-      'Operation':  instance.Operation ?? '',
-      'Title':  instance.Title ?? '',
-      'Description':  instance.Description ?? '',
+    return <String, dynamic>{
+      'Index': instance.Index ?? 0,
+      'DepartmentId': instance.DepartmentId ?? '',
+      'CategoryId': instance.CategoryId ?? '',
+      'Operation': instance.Operation ?? '',
+      'Title': instance.Title ?? '',
+      'Description': instance.Description ?? '',
       // 'ListMedia': ldListMedia,
-      'FullText':  instance.FullText ?? '',
-      'HaveReels':  instance.HaveReels ?? false,
+      'FullText': instance.FullText ?? '',
+      'HaveReels': instance.HaveReels ?? false,
       'JustReel': instance.JustReel ?? false,
       'ListAttributes': ldListAttributes,
-      'UserId':  instance.UserId ?? '',
-      'FromStoreOrUser':  instance.FromStoreOrUser ?? '',
-      'UserName':  instance.UserName ?? '',
+      'UserId': instance.UserId ?? '',
+      'FromStoreOrUser': instance.FromStoreOrUser ?? '',
+      'UserName': instance.UserName ?? '',
       'UserImg': UserImgtmp,
-      'StoreId':  instance.StoreId ?? '',
-      'StoreName':  instance.StoreName ?? '',
+      'StoreId': instance.StoreId ?? '',
+      'StoreName': instance.StoreName ?? '',
       'StoreImgLogo': StoreImgLogotmp,
-      'DateCreated': instance.DateCreated != null ? instance.DateCreated!.toIso8601String() : '',
-      'DateReleas': instance.DateReleas != null ? instance.DateReleas!.toIso8601String() : '',
-      'haveExpired':  instance.haveExpired ?? false,
-      'DateExpired': instance.DateExpired != null ? instance.DateExpired!.toIso8601String() : '',
-      'Expired':  instance.Expired ?? 0,
-      'Status_Show':  instance.Status_Show ?? '',
-      'Number_Views':  instance.Number_Views ?? 0,
-      'Number_Like':  instance.Number_Like ?? 0,
-      'Number_Conversations':  instance.Number_Conversations ?? 0,
-      'Close_From_How':  instance.Close_From_How ?? '',
-      'ColserUSer':  instance.ColserUSer ?? '',
-      'ShowPrice':  instance.ShowPrice ?? '',
-      'currencyType':  instance.currencyType ?? '',
-      'PriceVal':  instance.PriceVal ?? 0.0,
-      'NumberForContant':  instance.NumberForContant ?? '',
-      'ShowNumber':  instance.ShowNumber ?? false,
-      'Governorate':  instance.Governorate ?? '',
-      'Address_location':  instance.Address_location ?? '',
-      'Phone_Contact':  instance.Phone_Contact ?? '',
-      'CoreOrAsk':  instance.CoreOrAsk ?? '',
-      'UserOrStore':  instance.UserOrStore ?? '',
-      'ActionBackOffice':  instance.ActionBackOffice ?? '',
-      'ActionBOMessage':  instance.ActionBOMessage ?? '',
+      'DateCreated': instance.DateCreated != null
+          ? instance.DateCreated!.toIso8601String()
+          : '',
+      'DateReleas': instance.DateReleas != null
+          ? instance.DateReleas!.toIso8601String()
+          : '',
+      'haveExpired': instance.haveExpired ?? false,
+      'DateExpired': instance.DateExpired != null
+          ? instance.DateExpired!.toIso8601String()
+          : '',
+      'Expired': instance.Expired ?? 0,
+      'Status_Show': instance.Status_Show ?? '',
+      'Number_Views': instance.Number_Views ?? 0,
+      'Number_Like': instance.Number_Like ?? 0,
+      'Number_Conversations': instance.Number_Conversations ?? 0,
+      'Close_From_How': instance.Close_From_How ?? '',
+      'ColserUSer': instance.ColserUSer ?? '',
+      'ShowPrice': instance.ShowPrice ?? '',
+      'currencyType': instance.currencyType ?? '',
+      'PriceVal': instance.PriceVal ?? 0.0,
+      'NumberForContant': instance.NumberForContant ?? '',
+      'ShowNumber': instance.ShowNumber ?? false,
+      'Governorate': instance.Governorate ?? '',
+      'Address_location': instance.Address_location ?? '',
+      'Phone_Contact': instance.Phone_Contact ?? '',
+      'CoreOrAsk': instance.CoreOrAsk ?? '',
+      'UserOrStore': instance.UserOrStore ?? '',
+      'ActionBackOffice': instance.ActionBackOffice ?? '',
+      'ActionBOMessage': instance.ActionBOMessage ?? '',
       //without upload_fields and id
     };
   }
 
-  Map<String, dynamic>  toJsonToUpload ()  => _itemtoJsonToUpload(this);
-  Map<String, dynamic>  _itemtoJsonToUpload(CoreMainModel   instance) {
-    List<dynamic> ldListMedia=[];
-    try{
+  Map<String, dynamic> toJsonToUpload() => _itemtoJsonToUpload(this);
+  Map<String, dynamic> _itemtoJsonToUpload(CoreMainModel instance) {
+    List<dynamic> ldListMedia = [];
+    try {
       instance.ListMedia!.forEach((elementListMedia) {
         ldListMedia.add(elementListMedia.toJsonID());
       });
-    }catch(exp){
-      ldListMedia=[];
+    } catch (exp) {
+      ldListMedia = [];
     }
 
-
-    List<dynamic> ldListAttributes=[];
-    try{
+    List<dynamic> ldListAttributes = [];
+    try {
       instance.ListAttributes!.forEach((elementListAttributes) {
         ldListAttributes.add(elementListAttributes.toJsonID());
       });
-    }catch(exp){
-      ldListAttributes=[];
+    } catch (exp) {
+      ldListAttributes = [];
     }
 
-
-
-    Map<String,dynamic>? UserImgtmp= null;
-    try{
+    Map<String, dynamic>? UserImgtmp = null;
+    try {
       UserImgtmp = instance.UserImg!.toJsonID();
-    }catch(exp){
+    } catch (exp) {}
 
-    }
-
-    Map<String,dynamic>? StoreImgLogotmp= null;
-    try{
+    Map<String, dynamic>? StoreImgLogotmp = null;
+    try {
       StoreImgLogotmp = instance.StoreImgLogo!.toJsonID();
-    }catch(exp){
+    } catch (exp) {}
 
-    }
-
-    return  <String, dynamic>{
-
-      'Index':  instance.Index ?? 0,
-      'DepartmentId':  instance.DepartmentId ?? '',
-      'CategoryId':  instance.CategoryId ?? '',
-      'Operation':  instance.Operation ?? '',
-      'Title':  instance.Title ?? '',
-      'Description':  instance.Description ?? '',
+    return <String, dynamic>{
+      'Index': instance.Index ?? 0,
+      'DepartmentId': instance.DepartmentId ?? '',
+      'CategoryId': instance.CategoryId ?? '',
+      'Operation': instance.Operation ?? '',
+      'Title': instance.Title ?? '',
+      'Description': instance.Description ?? '',
       'ListMedia': ldListMedia,
-      'FullText':  instance.FullText ?? '',
-      'HaveReels':  instance.HaveReels ?? false,
-      'JustReel': instance.JustReel??false,
+      'FullText': instance.FullText ?? '',
+      'HaveReels': instance.HaveReels ?? false,
+      'JustReel': instance.JustReel ?? false,
       'ListAttributes': ldListAttributes,
-      'UserId':  instance.UserId ?? '',
-      'FromStoreOrUser':  instance.FromStoreOrUser ?? '',
-      'UserName':  instance.UserName ?? '',
+      'UserId': instance.UserId ?? '',
+      'FromStoreOrUser': instance.FromStoreOrUser ?? '',
+      'UserName': instance.UserName ?? '',
       'UserImg': UserImgtmp,
-      'StoreId':  instance.StoreId ?? '',
-      'StoreName':  instance.StoreName ?? '',
+      'StoreId': instance.StoreId ?? '',
+      'StoreName': instance.StoreName ?? '',
       'StoreImgLogo': StoreImgLogotmp,
-      'DateCreated': instance.DateCreated != null ? instance.DateCreated!.toIso8601String() : '',
-      'DateReleas': instance.DateReleas != null ? instance.DateReleas!.toIso8601String() : '',
-      'haveExpired':  instance.haveExpired ?? false,
-      'DateExpired': instance.DateExpired != null ? instance.DateExpired!.toIso8601String() : '',
-      'Expired':  instance.Expired ?? 0,
-      'Status_Show':  instance.Status_Show ?? '',
-      'Number_Views':  instance.Number_Views ?? 0,
-      'Number_Like':  instance.Number_Like ?? 0,
-      'Number_Conversations':  instance.Number_Conversations ?? 0,
-      'Close_From_How':  instance.Close_From_How ?? '',
-      'ColserUSer':  instance.ColserUSer ?? '',
-      'ShowPrice':  instance.ShowPrice ?? '',
-      'currencyType':  instance.currencyType ?? '',
-      'PriceVal':  instance.PriceVal ?? 0.0,
-      'NumberForContant':  instance.NumberForContant ?? '',
-      'ShowNumber':  instance.ShowNumber ?? false,
-      'Governorate':  instance.Governorate ?? '',
-      'Address_location':  instance.Address_location ?? '',
-      'Phone_Contact':  instance.Phone_Contact ?? '',
-      'CoreOrAsk':  instance.CoreOrAsk ?? '',
-      'UserOrStore':  instance.UserOrStore ?? '',
-      'ActionBackOffice':  instance.ActionBackOffice ?? '',
-      'ActionBOMessage':  instance.ActionBOMessage ?? '',
-      'isBusyForDelete'  : instance.isBusyForDelete ??  false ,
+      'DateCreated': instance.DateCreated != null
+          ? instance.DateCreated!.toIso8601String()
+          : '',
+      'DateReleas': instance.DateReleas != null
+          ? instance.DateReleas!.toIso8601String()
+          : '',
+      'haveExpired': instance.haveExpired ?? false,
+      'DateExpired': instance.DateExpired != null
+          ? instance.DateExpired!.toIso8601String()
+          : '',
+      'Expired': instance.Expired ?? 0,
+      'Status_Show': instance.Status_Show ?? '',
+      'Number_Views': instance.Number_Views ?? 0,
+      'Number_Like': instance.Number_Like ?? 0,
+      'Number_Conversations': instance.Number_Conversations ?? 0,
+      'Close_From_How': instance.Close_From_How ?? '',
+      'ColserUSer': instance.ColserUSer ?? '',
+      'ShowPrice': instance.ShowPrice ?? '',
+      'currencyType': instance.currencyType ?? '',
+      'PriceVal': instance.PriceVal ?? 0.0,
+      'NumberForContant': instance.NumberForContant ?? '',
+      'ShowNumber': instance.ShowNumber ?? false,
+      'Governorate': instance.Governorate ?? '',
+      'Address_location': instance.Address_location ?? '',
+      'Phone_Contact': instance.Phone_Contact ?? '',
+      'CoreOrAsk': instance.CoreOrAsk ?? '',
+      'UserOrStore': instance.UserOrStore ?? '',
+      'ActionBackOffice': instance.ActionBackOffice ?? '',
+      'ActionBOMessage': instance.ActionBOMessage ?? '',
+      'isBusyForDelete': instance.isBusyForDelete ?? false,
     };
   }
 
-
-  Map<String, dynamic>  toJsonWithoutElements ()  => _itemtoJsonWithoutElements(this);
-  Map<String, dynamic>  _itemtoJsonWithoutElements(CoreMainModel   instance) {
-    return  <String, dynamic>{
-
-      'Index':  instance.Index ?? 0,
-      'DepartmentId':  instance.DepartmentId ?? '',
-      'CategoryId':  instance.CategoryId ?? '',
-      'Title':  instance.Title ?? '',
-      'Operation':  instance.Operation ?? '',
-      'Description':  instance.Description ?? '',
-      'HaveReels':  instance.HaveReels ?? false,
-      'JustReel':instance.JustReel ?? false,
-      'FullText':  instance.FullText ?? '',
-      'UserId':  instance.UserId ?? '',
-      'FromStoreOrUser':  instance.FromStoreOrUser ?? '',
-      'UserName':  instance.UserName ?? '',
-      'StoreId':  instance.StoreId ?? '',
-      'StoreName':  instance.StoreName ?? '',
-      'DateCreated': instance.DateCreated != null ? instance.DateCreated!.toIso8601String() : '',
-      'DateReleas': instance.DateReleas != null ? instance.DateReleas!.toIso8601String() : '',
-      'haveExpired':  instance.haveExpired ?? false,
-      'DateExpired': instance.DateExpired != null ? instance.DateExpired!.toIso8601String() : '',
-      'Expired':  instance.Expired ?? 0,
-      'Status_Show':  instance.Status_Show ?? '',
-      'Number_Views':  instance.Number_Views ?? 0,
-      'Number_Like':  instance.Number_Like ?? 0,
-      'Number_Conversations':  instance.Number_Conversations ?? 0,
-      'Close_From_How':  instance.Close_From_How ?? '',
-      'ColserUSer':  instance.ColserUSer ?? '',
-      'ShowPrice':  instance.ShowPrice ?? '',
-      'currencyType':  instance.currencyType ?? '',
-      'PriceVal':  instance.PriceVal ?? 0.0,
-      'NumberForContant':  instance.NumberForContant ?? '',
-      'ShowNumber':  instance.ShowNumber ?? false,
-      'Governorate':  instance.Governorate ?? '',
-      'Address_location':  instance.Address_location ?? '',
-      'Phone_Contact':  instance.Phone_Contact ?? '',
-      'ActionBackOffice':  instance.ActionBackOffice ?? '',
-      'ActionBOMessage':  instance.ActionBOMessage ?? '',
+  Map<String, dynamic> toJsonWithoutElements() =>
+      _itemtoJsonWithoutElements(this);
+  Map<String, dynamic> _itemtoJsonWithoutElements(CoreMainModel instance) {
+    return <String, dynamic>{
+      'Index': instance.Index ?? 0,
+      'DepartmentId': instance.DepartmentId ?? '',
+      'CategoryId': instance.CategoryId ?? '',
+      'Title': instance.Title ?? '',
+      'Operation': instance.Operation ?? '',
+      'Description': instance.Description ?? '',
+      'HaveReels': instance.HaveReels ?? false,
+      'JustReel': instance.JustReel ?? false,
+      'FullText': instance.FullText ?? '',
+      'UserId': instance.UserId ?? '',
+      'FromStoreOrUser': instance.FromStoreOrUser ?? '',
+      'UserName': instance.UserName ?? '',
+      'StoreId': instance.StoreId ?? '',
+      'StoreName': instance.StoreName ?? '',
+      'DateCreated': instance.DateCreated != null
+          ? instance.DateCreated!.toIso8601String()
+          : '',
+      'DateReleas': instance.DateReleas != null
+          ? instance.DateReleas!.toIso8601String()
+          : '',
+      'haveExpired': instance.haveExpired ?? false,
+      'DateExpired': instance.DateExpired != null
+          ? instance.DateExpired!.toIso8601String()
+          : '',
+      'Expired': instance.Expired ?? 0,
+      'Status_Show': instance.Status_Show ?? '',
+      'Number_Views': instance.Number_Views ?? 0,
+      'Number_Like': instance.Number_Like ?? 0,
+      'Number_Conversations': instance.Number_Conversations ?? 0,
+      'Close_From_How': instance.Close_From_How ?? '',
+      'ColserUSer': instance.ColserUSer ?? '',
+      'ShowPrice': instance.ShowPrice ?? '',
+      'currencyType': instance.currencyType ?? '',
+      'PriceVal': instance.PriceVal ?? 0.0,
+      'NumberForContant': instance.NumberForContant ?? '',
+      'ShowNumber': instance.ShowNumber ?? false,
+      'Governorate': instance.Governorate ?? '',
+      'Address_location': instance.Address_location ?? '',
+      'Phone_Contact': instance.Phone_Contact ?? '',
+      'ActionBackOffice': instance.ActionBackOffice ?? '',
+      'ActionBOMessage': instance.ActionBOMessage ?? '',
       //without id
     };
   }
-  Map<String, dynamic>  toJsonSpecifiedElement ()  => _itemToJsonSpecifiedElement(this);
-  Map<String, dynamic>  _itemToJsonSpecifiedElement(CoreMainModel   instance) {
 
-
-
-    List<dynamic> ldListAttributes=[];
-    try{
+  Map<String, dynamic> toJsonSpecifiedElement() =>
+      _itemToJsonSpecifiedElement(this);
+  Map<String, dynamic> _itemToJsonSpecifiedElement(CoreMainModel instance) {
+    List<dynamic> ldListAttributes = [];
+    try {
       instance.ListAttributes!.forEach((elementListAttributes) {
         ldListAttributes.add(elementListAttributes.toJsonID());
       });
-    }catch(exp){
-      ldListAttributes=[];
+    } catch (exp) {
+      ldListAttributes = [];
     }
 
-
-
-    return  <String, dynamic>{
-
-      'FullText':  instance.FullText ?? '',
+    return <String, dynamic>{
+      'FullText': instance.FullText ?? '',
       'ListAttributes': ldListAttributes,
-
     };
   }
 
-
   CoreMainModel.fromMap(Map<String, dynamic> mapData) {
     this.id = mapData['id'] ?? '';
-    this.Index = int.parse(mapData['Index']!=null? mapData['Index'].toString(): "0") ;
+    this.Index =
+        int.parse(mapData['Index'] != null ? mapData['Index'].toString() : "0");
     this.DepartmentId = mapData['DepartmentId'] ?? '';
     this.CategoryId = mapData['CategoryId'] ?? '';
     this.Operation = mapData['Operation'] ?? '';
     this.Title = mapData['Title'] ?? '';
     this.Description = mapData['Description'] ?? '';
-    try{
-      this.ListMedia =[];
-      if(mapData['ListMedia']!=null){
-
-        if(mapData['ListMedia'].runtimeType == List<dynamic>)
-        {
+    try {
+      this.ListMedia = [];
+      if (mapData['ListMedia'] != null) {
+        if (mapData['ListMedia'].runtimeType == List<dynamic>) {
           //print('not else ListMedia');
           List<dynamic> ld = mapData['ListMedia'];
 
-          List<Map<String,dynamic>>? lmd=[];
+          List<Map<String, dynamic>>? lmd = [];
           ld.forEach((element) {
-            if(element !=null ){
+            if (element != null) {
               lmd.add(element);
             }
           });
-          List<CoreMediaTable>? ListMediatmp=[];
+          List<CoreMediaTable>? ListMediatmp = [];
           lmd.forEach((element) {
-            CoreMediaTable coremediatabletmp = new CoreMediaTable.fromMap(element);
+            CoreMediaTable coremediatabletmp =
+                new CoreMediaTable.fromMap(element);
             ListMediatmp.add(coremediatabletmp);
           });
-          this.ListMedia =ListMediatmp.toList();
-        }else{
+          this.ListMedia = ListMediatmp.toList();
+        } else {
           print('else ListMedia');
-          this.ListMedia =mapData['ListMedia'];
+          this.ListMedia = mapData['ListMedia'];
         }
-
-      }else{
-        this.ListMedia =[];
+      } else {
+        this.ListMedia = [];
       }
-    }catch(exp){
-      this.ListMedia =[];
+    } catch (exp) {
+      this.ListMedia = [];
     }
 
     this.FullText = mapData['FullText'] ?? '';
     this.HaveReels = mapData['HaveReels'] ?? false;
     this.JustReel = mapData['JustReel'] ?? false;
-    try{
-      this.ListAttributes =[];
-      if(mapData['ListAttributes']!=null){
-
-        if(mapData['ListAttributes'].runtimeType == List<dynamic>)
-        {
+    try {
+      this.ListAttributes = [];
+      if (mapData['ListAttributes'] != null) {
+        if (mapData['ListAttributes'].runtimeType == List<dynamic>) {
           //print('not else ListAttributes');
           List<dynamic> ld = mapData['ListAttributes'];
 
-          List<Map<String,dynamic>>? lmd=[];
+          List<Map<String, dynamic>>? lmd = [];
           ld.forEach((element) {
-            if(element !=null ){
+            if (element != null) {
               lmd.add(element);
             }
           });
-          List<CoreDetailesModel>? ListAttributestmp=[];
+          List<CoreDetailesModel>? ListAttributestmp = [];
           lmd.forEach((element) {
-            CoreDetailesModel coredetailesmodeltmp = new CoreDetailesModel.fromMap(element);
+            CoreDetailesModel coredetailesmodeltmp =
+                new CoreDetailesModel.fromMap(element);
             ListAttributestmp.add(coredetailesmodeltmp);
           });
-          this.ListAttributes =ListAttributestmp.toList();
-        }else{
+          this.ListAttributes = ListAttributestmp.toList();
+        } else {
           print('else ListAttributes');
-          this.ListAttributes =mapData['ListAttributes'];
+          this.ListAttributes = mapData['ListAttributes'];
         }
-
-      }else{
-        this.ListAttributes =[];
+      } else {
+        this.ListAttributes = [];
       }
-    }catch(exp){
-      this.ListAttributes =[];
+    } catch (exp) {
+      this.ListAttributes = [];
     }
 
     this.UserId = mapData['UserId'] ?? '';
@@ -2441,7 +2261,6 @@ class CoreMainModel {
       this.UserImg = MetaDataModel.fromMap(userImgJson);
     } else {
       this.UserImg = MetaDataModel.fromMap(MetaDataModel.staticToJsonID());
-
     }
     //this.StoreImgLogo = (mapData['StoreImgLogo'] != null  && mapData['StoreImgLogo'] !='')?MetaDataModel.fromMap(mapData['StoreImgLogo']): MetaDataModel.fromMap(MetaDataModel.staticToJsonID()) ;
 
@@ -2466,17 +2285,23 @@ class CoreMainModel {
       this.StoreImgLogo = MetaDataModel.fromMap(storeImgLogoJson);
     } else {
       this.StoreImgLogo = MetaDataModel.fromMap(MetaDataModel.staticToJsonID());
-
     }
     this.StoreId = mapData['StoreId'] ?? '';
     this.StoreName = mapData['StoreName'] ?? '';
 
-    
-    this.DateCreated = mapData['DateCreated'] == null ? null : DateTime.parse(mapData['DateCreated']);
-    this.DateUpdate= mapData['DateCreated'] == null ? null : DateTime.parse(mapData['DateCreated']);
-    this.DateReleas = mapData['DateReleas'] == null ? null : DateTime.parse(mapData['DateReleas']);
+    this.DateCreated = mapData['DateCreated'] == null
+        ? null
+        : DateTime.parse(mapData['DateCreated']);
+    this.DateUpdate = mapData['DateCreated'] == null
+        ? null
+        : DateTime.parse(mapData['DateCreated']);
+    this.DateReleas = mapData['DateReleas'] == null
+        ? null
+        : DateTime.parse(mapData['DateReleas']);
     this.haveExpired = mapData['haveExpired'] ?? false;
-    this.DateExpired = mapData['DateExpired'] == null ? null : DateTime.parse(mapData['DateExpired']);
+    this.DateExpired = mapData['DateExpired'] == null
+        ? null
+        : DateTime.parse(mapData['DateExpired']);
     this.Expired = mapData['Expired'] ?? 0;
     this.Status_Show = mapData['Status_Show'] ?? '';
     this.Number_Views = mapData['Number_Views'] ?? 0;
@@ -2486,7 +2311,7 @@ class CoreMainModel {
     this.ColserUSer = mapData['ColserUSer'] ?? '';
     this.ShowPrice = mapData['ShowPrice'] ?? '';
     this.currencyType = mapData['currencyType'] ?? '';
-    this.PriceVal = double.parse(mapData['PriceVal'].toString())  ?? 0.0;
+    this.PriceVal = double.parse(mapData['PriceVal'].toString()) ?? 0.0;
     this.NumberForContant = mapData['NumberForContant'] ?? '';
     this.ShowNumber = mapData['ShowNumber'] ?? false;
     this.Governorate = mapData['Governorate'] ?? '';
@@ -2496,84 +2321,80 @@ class CoreMainModel {
     this.UserOrStore = mapData['UserOrStore'] ?? '';
     this.ActionBackOffice = mapData['ActionBackOffice'] ?? '';
     this.ActionBOMessage = mapData['ActionBOMessage'] ?? '';
-
   }
 
   CoreMainModel.fromMapID(String? did, Map<String, dynamic> mapData) {
     this.id = did;
-    this.Index = int.parse(mapData['Index']!=null? mapData['Index'].toString(): "0") ;
+    this.Index =
+        int.parse(mapData['Index'] != null ? mapData['Index'].toString() : "0");
     this.DepartmentId = mapData['DepartmentId'] ?? '';
     this.CategoryId = mapData['CategoryId'] ?? '';
     this.Operation = mapData['Operation'] ?? '';
     this.Title = mapData['Title'] ?? '';
     this.Description = mapData['Description'] ?? '';
-    try{
-      this.ListMedia =[];
-      if(mapData['ListMedia']!=null){
-
-        if(mapData['ListMedia'].runtimeType == List<dynamic>)
-        {
+    try {
+      this.ListMedia = [];
+      if (mapData['ListMedia'] != null) {
+        if (mapData['ListMedia'].runtimeType == List<dynamic>) {
           //print('not else ListMedia');
           List<dynamic> ld = mapData['ListMedia'];
 
-          List<Map<String,dynamic>>? lmd=[];
+          List<Map<String, dynamic>>? lmd = [];
           ld.forEach((element) {
-            if(element !=null ){
+            if (element != null) {
               lmd.add(element);
             }
           });
-          List<CoreMediaTable>? ListMediatmp=[];
+          List<CoreMediaTable>? ListMediatmp = [];
           lmd.forEach((element) {
-            CoreMediaTable coremediatabletmp = new CoreMediaTable.fromMap(element);
+            CoreMediaTable coremediatabletmp =
+                new CoreMediaTable.fromMap(element);
             ListMediatmp.add(coremediatabletmp);
           });
-          this.ListMedia =ListMediatmp.toList();
-        }else{
+          this.ListMedia = ListMediatmp.toList();
+        } else {
           print('else ListMedia');
-          this.ListMedia =mapData['ListMedia'];
+          this.ListMedia = mapData['ListMedia'];
         }
-
-      }else{
-        this.ListMedia =[];
+      } else {
+        this.ListMedia = [];
       }
-    }catch(exp){
-      this.ListMedia =[];
+    } catch (exp) {
+      this.ListMedia = [];
     }
 
     this.FullText = mapData['FullText'] ?? '';
     this.HaveReels = mapData['HaveReels'] ?? false;
     this.JustReel = mapData['JustReel'] ?? false;
-    try{
-      this.ListAttributes =[];
-      if(mapData['ListAttributes']!=null){
-
-        if(mapData['ListAttributes'].runtimeType == List<dynamic>)
-        {
+    try {
+      this.ListAttributes = [];
+      if (mapData['ListAttributes'] != null) {
+        if (mapData['ListAttributes'].runtimeType == List<dynamic>) {
           //print('not else ListAttributes');
           List<dynamic> ld = mapData['ListAttributes'];
 
-          List<Map<String,dynamic>>? lmd=[];
+          List<Map<String, dynamic>>? lmd = [];
           ld.forEach((element) {
-            if(element !=null ){
+            if (element != null) {
               lmd.add(element);
             }
           });
-          List<CoreDetailesModel>? ListAttributestmp=[];
+          List<CoreDetailesModel>? ListAttributestmp = [];
           lmd.forEach((element) {
-            CoreDetailesModel coredetailesmodeltmp = new CoreDetailesModel.fromMap(element);
+            CoreDetailesModel coredetailesmodeltmp =
+                new CoreDetailesModel.fromMap(element);
             ListAttributestmp.add(coredetailesmodeltmp);
           });
-          this.ListAttributes =ListAttributestmp.toList();
-        }else{
+          this.ListAttributes = ListAttributestmp.toList();
+        } else {
           print('else ListAttributes');
-          this.ListAttributes =mapData['ListAttributes'];
+          this.ListAttributes = mapData['ListAttributes'];
         }
-
-      }else{
-        this.ListAttributes =[];
+      } else {
+        this.ListAttributes = [];
       }
-    }catch(exp){
-      this.ListAttributes =[];
+    } catch (exp) {
+      this.ListAttributes = [];
     }
 
     this.UserId = mapData['UserId'] ?? '';
@@ -2603,7 +2424,6 @@ class CoreMainModel {
       this.UserImg = MetaDataModel.fromMap(userImgJson);
     } else {
       this.UserImg = MetaDataModel.fromMap(MetaDataModel.staticToJsonID());
-
     }
     //this.StoreImgLogo = (mapData['StoreImgLogo'] != null  && mapData['StoreImgLogo'] !='')?MetaDataModel.fromMap(mapData['StoreImgLogo']): MetaDataModel.fromMap(MetaDataModel.staticToJsonID()) ;
 
@@ -2628,16 +2448,23 @@ class CoreMainModel {
       this.StoreImgLogo = MetaDataModel.fromMap(storeImgLogoJson);
     } else {
       this.StoreImgLogo = MetaDataModel.fromMap(MetaDataModel.staticToJsonID());
-
     }
     this.StoreId = mapData['StoreId'] ?? '';
     this.StoreName = mapData['StoreName'] ?? '';
-   // this.StoreImgLogo = (mapData['StoreImgLogo'] != null  && mapData['StoreImgLogo'] !='')?MetaDataModel.fromMap(mapData['StoreImgLogo']): MetaDataModel.fromMap(MetaDataModel.staticToJsonID()) ;
-    this.DateCreated = mapData['DateCreated'] == null ? null : DateTime.parse(mapData['DateCreated']);
-    this.DateUpdate= mapData['DateCreated'] == null ? null : DateTime.parse(mapData['DateCreated']);
-    this.DateReleas = mapData['DateReleas'] == null ? null : DateTime.parse(mapData['DateReleas']);
+    // this.StoreImgLogo = (mapData['StoreImgLogo'] != null  && mapData['StoreImgLogo'] !='')?MetaDataModel.fromMap(mapData['StoreImgLogo']): MetaDataModel.fromMap(MetaDataModel.staticToJsonID()) ;
+    this.DateCreated = mapData['DateCreated'] == null
+        ? null
+        : DateTime.parse(mapData['DateCreated']);
+    this.DateUpdate = mapData['DateCreated'] == null
+        ? null
+        : DateTime.parse(mapData['DateCreated']);
+    this.DateReleas = mapData['DateReleas'] == null
+        ? null
+        : DateTime.parse(mapData['DateReleas']);
     this.haveExpired = mapData['haveExpired'] ?? false;
-    this.DateExpired = mapData['DateExpired'] == null ? null : DateTime.parse(mapData['DateExpired']);
+    this.DateExpired = mapData['DateExpired'] == null
+        ? null
+        : DateTime.parse(mapData['DateExpired']);
     this.Expired = mapData['Expired'] ?? 0;
     this.Status_Show = mapData['Status_Show'] ?? '';
     this.Number_Views = mapData['Number_Views'] ?? 0;
@@ -2647,7 +2474,7 @@ class CoreMainModel {
     this.ColserUSer = mapData['ColserUSer'] ?? '';
     this.ShowPrice = mapData['ShowPrice'] ?? '';
     this.currencyType = mapData['currencyType'] ?? '';
-    this.PriceVal = double.parse(mapData['PriceVal'].toString())  ?? 0.0;
+    this.PriceVal = double.parse(mapData['PriceVal'].toString()) ?? 0.0;
     this.NumberForContant = mapData['NumberForContant'] ?? '';
     this.ShowNumber = mapData['ShowNumber'] ?? false;
     this.Governorate = mapData['Governorate'] ?? '';
@@ -2657,91 +2484,84 @@ class CoreMainModel {
     this.UserOrStore = mapData['UserOrStore'] ?? '';
     this.ActionBackOffice = mapData['ActionBackOffice'] ?? '';
     this.ActionBOMessage = mapData['ActionBOMessage'] ?? '';
-
   }
 
   CoreMainModel.fromMapFromUpload(String? did, Map<String, dynamic> mapData) {
-
     this.id = did;
-    this.Index = int.parse(mapData['Index']!=null? mapData['Index'].toString(): "0") ;
+    this.Index =
+        int.parse(mapData['Index'] != null ? mapData['Index'].toString() : "0");
     this.DepartmentId = mapData['DepartmentId'] ?? '';
     this.CategoryId = mapData['CategoryId'] ?? '';
     this.Operation = mapData['Operation'] ?? '';
     this.Title = mapData['Title'] ?? '';
     this.Description = mapData['Description'] ?? '';
-    try{
-      this.ListMedia =[];
-      if(mapData['ListMedia']!=null){
-
-        if(mapData['ListMedia'].runtimeType == List<dynamic>)
-        {
+    try {
+      this.ListMedia = [];
+      if (mapData['ListMedia'] != null) {
+        if (mapData['ListMedia'].runtimeType == List<dynamic>) {
           //print('not else ListMedia');
           List<dynamic> ld = mapData['ListMedia'];
 
-          List<Map<String,dynamic>>? lmd=[];
+          List<Map<String, dynamic>>? lmd = [];
           ld.forEach((element) {
-            if(element !=null ){
+            if (element != null) {
               lmd.add(element);
             }
           });
-          List<CoreMediaTable>? ListMediatmp=[];
+          List<CoreMediaTable>? ListMediatmp = [];
           lmd.forEach((element) {
-            CoreMediaTable coremediatabletmp = new CoreMediaTable.fromMap(element);
+            CoreMediaTable coremediatabletmp =
+                new CoreMediaTable.fromMap(element);
             ListMediatmp.add(coremediatabletmp);
           });
-          this.ListMedia =ListMediatmp.toList();
-        }else{
+          this.ListMedia = ListMediatmp.toList();
+        } else {
           print('else ListMedia');
-          this.ListMedia =mapData['ListMedia'];
+          this.ListMedia = mapData['ListMedia'];
         }
-
-      }else{
-        this.ListMedia =[];
+      } else {
+        this.ListMedia = [];
       }
-    }catch(exp){
-      this.ListMedia =[];
+    } catch (exp) {
+      this.ListMedia = [];
     }
 
     this.FullText = mapData['FullText'] ?? '';
     this.HaveReels = mapData['HaveReels'] ?? false;
     this.JustReel = mapData['JustReel'] ?? false;
-    try{
-      this.ListAttributes =[];
-      if(mapData['ListAttributes']!=null){
-
-        if(mapData['ListAttributes'].runtimeType == List<dynamic>)
-        {
-
+    try {
+      this.ListAttributes = [];
+      if (mapData['ListAttributes'] != null) {
+        if (mapData['ListAttributes'].runtimeType == List<dynamic>) {
           List<dynamic> ld = mapData['ListAttributes'];
 
-          List<Map<String,dynamic>>? lmd=[];
+          List<Map<String, dynamic>>? lmd = [];
           ld.forEach((element) {
-            if(element !=null ){
+            if (element != null) {
               lmd.add(element);
             }
           });
-          List<CoreDetailesModel>? ListAttributestmp=[];
+          List<CoreDetailesModel>? ListAttributestmp = [];
           lmd.forEach((element) {
-            CoreDetailesModel coredetailesmodeltmp = new CoreDetailesModel.fromMap(element);
+            CoreDetailesModel coredetailesmodeltmp =
+                new CoreDetailesModel.fromMap(element);
             ListAttributestmp.add(coredetailesmodeltmp);
           });
-          this.ListAttributes =ListAttributestmp.toList();
-        }else{
-
-          this.ListAttributes =mapData['ListAttributes'];
+          this.ListAttributes = ListAttributestmp.toList();
+        } else {
+          this.ListAttributes = mapData['ListAttributes'];
         }
-
-      }else{
-        this.ListAttributes =[];
+      } else {
+        this.ListAttributes = [];
       }
-    }catch(exp){
-      this.ListAttributes =[];
+    } catch (exp) {
+      this.ListAttributes = [];
     }
 
     this.UserId = mapData['UserId'] ?? '';
     this.FromStoreOrUser = mapData['FromStoreOrUser'] ?? '';
     this.UserName = mapData['UserName'] ?? '';
-   // this.UserImg = (mapData['UserImg'] != null  && mapData['UserImg'] !='')?MetaDataModel.fromMap(mapData['UserImg']): MetaDataModel.fromMap(MetaDataModel.staticToJsonID()) ;
+    // this.UserImg = (mapData['UserImg'] != null  && mapData['UserImg'] !='')?MetaDataModel.fromMap(mapData['UserImg']): MetaDataModel.fromMap(MetaDataModel.staticToJsonID()) ;
     // this.UserImg = (mapData['UserImg'] != null  && mapData['UserImg'] !='')?MetaDataModel.fromMap(mapData['UserImg']): MetaDataModel.fromMap(MetaDataModel.staticToJsonID()) ;
     final rawUserImg = mapData['UserImg'];
     Map<String, dynamic>? userImgJson;
@@ -2764,7 +2584,6 @@ class CoreMainModel {
       this.UserImg = MetaDataModel.fromMap(userImgJson);
     } else {
       this.UserImg = MetaDataModel.fromMap(MetaDataModel.staticToJsonID());
-
     }
     //this.StoreImgLogo = (mapData['StoreImgLogo'] != null  && mapData['StoreImgLogo'] !='')?MetaDataModel.fromMap(mapData['StoreImgLogo']): MetaDataModel.fromMap(MetaDataModel.staticToJsonID()) ;
 
@@ -2789,15 +2608,20 @@ class CoreMainModel {
       this.StoreImgLogo = MetaDataModel.fromMap(storeImgLogoJson);
     } else {
       this.StoreImgLogo = MetaDataModel.fromMap(MetaDataModel.staticToJsonID());
-
     }
     this.StoreId = mapData['StoreId'] ?? '';
     this.StoreName = mapData['StoreName'] ?? '';
     //this.StoreImgLogo = (mapData['StoreImgLogo'] != null  && mapData['StoreImgLogo'] !='')?MetaDataModel.fromMap(mapData['StoreImgLogo']): MetaDataModel.fromMap(MetaDataModel.staticToJsonID()) ;
-    this.DateCreated = mapData['DateCreated'] == null ? null : DateTime.parse(mapData['DateCreated']);
-    this.DateReleas = mapData['DateReleas'] == null ? null : DateTime.parse(mapData['DateReleas']);
+    this.DateCreated = mapData['DateCreated'] == null
+        ? null
+        : DateTime.parse(mapData['DateCreated']);
+    this.DateReleas = mapData['DateReleas'] == null
+        ? null
+        : DateTime.parse(mapData['DateReleas']);
     this.haveExpired = mapData['haveExpired'] ?? false;
-    this.DateExpired = mapData['DateExpired'] == null ? null : DateTime.parse(mapData['DateExpired']);
+    this.DateExpired = mapData['DateExpired'] == null
+        ? null
+        : DateTime.parse(mapData['DateExpired']);
     this.Expired = mapData['Expired'] ?? 0;
     this.Status_Show = mapData['Status_Show'] ?? '';
     this.Number_Views = mapData['Number_Views'] ?? 0;
@@ -2807,7 +2631,7 @@ class CoreMainModel {
     this.ColserUSer = mapData['ColserUSer'] ?? '';
     this.ShowPrice = mapData['ShowPrice'] ?? '';
     this.currencyType = mapData['currencyType'] ?? '';
-    this.PriceVal = double.parse(mapData['PriceVal'].toString())  ?? 0.0;
+    this.PriceVal = double.parse(mapData['PriceVal'].toString()) ?? 0.0;
     this.NumberForContant = mapData['NumberForContant'] ?? '';
     this.ShowNumber = mapData['ShowNumber'] ?? false;
     this.Governorate = mapData['Governorate'] ?? '';
@@ -2818,9 +2642,7 @@ class CoreMainModel {
     this.ActionBackOffice = mapData['ActionBackOffice'] ?? '';
     this.ActionBOMessage = mapData['ActionBOMessage'] ?? '';
 
-    this.datatoUpload  = mapData['datatoUpload'] ;
-    this.thumbaleDatatoUpload  = mapData['thumbaleDatatoUpload'] ;
-
-
+    this.datatoUpload = mapData['datatoUpload'];
+    this.thumbaleDatatoUpload = mapData['thumbaleDatatoUpload'];
   }
 }

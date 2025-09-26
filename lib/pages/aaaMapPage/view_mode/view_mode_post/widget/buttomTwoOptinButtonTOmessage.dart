@@ -1,23 +1,17 @@
-
-
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:juhacar/FunServices/sendWhatsAppMessage.dart';
 import 'package:juhacar/model/juhacarModels/CoreMainModel.dart';
-import 'package:juhacar/model/juhacarModels/CoreMediaTable.dart';
-import 'package:juhacar/pages/aaaMapPage/message/toWhere.dart';
 import 'package:juhacar/ramiwork/app_constants/image_links_constant.dart';
-
 
 typedef OnJuhaCarTap = void Function(String id);
 typedef OnWhatsAppTap = void Function(CoreMainModel coreMainModel);
 
 void showBottomSheetTBH(
-    BuildContext context,
-    CoreMainModel coreMainModel,
-    OnJuhaCarTap onJuhaCarTap,
-    OnWhatsAppTap onWhatsAppTap,
-    ) {
+  BuildContext context,
+  CoreMainModel coreMainModel,
+  OnJuhaCarTap onJuhaCarTap,
+  OnWhatsAppTap onWhatsAppTap,
+) {
   showModalBottomSheet(
     context: context,
     builder: (BuildContext context) {
@@ -52,7 +46,8 @@ void showBottomSheetTBH(
                             padding: const EdgeInsets.all(16.0),
                             child: SvgPicture.asset(
                               ImageLinksConstant.messageIcon,
-                              fit: BoxFit.contain, // SVG will fit within the container
+                              fit: BoxFit
+                                  .contain, // SVG will fit within the container
                             ),
                           ),
                         ),
@@ -84,7 +79,8 @@ void showBottomSheetTBH(
                               ImageLinksConstant.whatsappnew,
                               color: Colors.white,
 
-                              fit: BoxFit.contain, // SVG will fit within the container
+                              fit: BoxFit
+                                  .contain, // SVG will fit within the container
                             ),
                           ),
                         ),

@@ -1,18 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:juhacar/FunServices/AddASKFunServicesG.dart';
-import 'package:juhacar/model/juhacarModels/CoreMainModel.dart';
-import 'package:juhacar/pages/aaaMapPage/Add_Ask_juha/ask_user/ask_user_chat_screen.dart';
 import 'package:juhacar/ramiwork/app_constants/image_links_constant.dart';
-class AskJuhaMainContainer extends StatelessWidget {
 
+class AskJuhaMainContainer extends StatelessWidget {
   const AskJuhaMainContainer({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return InkWell(
-      onTap: (){
-
+      onTap: () {
         Navigator.of(context).pushNamed('/ASKStage');
 
         // CoreMainModel coreMainModel = new CoreMainModel.fromMap(CoreMainModel.staticToJsonID());
@@ -24,7 +20,7 @@ class AskJuhaMainContainer extends StatelessWidget {
       child: Container(
         alignment: Alignment.center,
         height: 32,
-        width: (MediaQuery.of(context).size.width/2)-10,
+        width: (MediaQuery.of(context).size.width / 2) - 10,
         margin: const EdgeInsets.all(5),
         // margin: const EdgeInsets.only(left: 18, right: 18, top: 24, bottom: 29),
         decoration: BoxDecoration(
@@ -69,4 +65,3 @@ class AskJuhaMainContainer extends StatelessWidget {
     );
   }
 }
-

@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 
-import 'package:flutter/material.dart';
-
 class GovernorateSelectionSheet extends StatelessWidget {
   final List<String> governorates = [
     'بغداد',
@@ -32,5 +30,3 @@ class GovernorateSelectionSheet extends StatelessWidget {
     );
   }
 }
-
-

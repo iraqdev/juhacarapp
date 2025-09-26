@@ -5,14 +5,9 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:juhacar/FunServices/AddADSFunServicesG.dart';
 import 'package:juhacar/SocketServices/socket.dart';
-import 'package:juhacar/hayderWid/AddCoreMainContainer.dart';
-import 'package:juhacar/hayderWid/AskJuhaMainContainer.dart';
-import 'package:juhacar/main.dart';
 import 'package:juhacar/model/juhacarModels/CoreMainModel.dart';
 import 'package:juhacar/model/juhacarModels/StoresModel.dart';
 import 'package:juhacar/pages/aaaMapPage/ANavBarMain/MyNavBar.dart';
-import 'package:juhacar/pages/aaaMapPage/AddStore/WidgetStore/UpgradeToStoreMainContainer.dart';
-import 'package:juhacar/pages/aaaMapPage/authPages/CompleteRegistration.dart';
 import 'package:juhacar/pages/aaaMapPage/profile/EditProfile/EditProfileScreen.dart';
 import 'package:juhacar/provider/GAChatListenerAndRoomId.dart';
 import 'package:juhacar/provider/GSpecialLocalData_Provider.dart';
@@ -31,9 +26,6 @@ import 'package:juhacar/ramiwork/app_constants/image_links_constant.dart';
 
 import 'home_widget/slider_ads_widget.dart';
 
-
-
-
 class MainHomeScreen extends StatefulWidget {
   const MainHomeScreen({Key? key}) : super(key: key);
 
@@ -41,34 +33,42 @@ class MainHomeScreen extends StatefulWidget {
   State<MainHomeScreen> createState() => _MainHomeScreenState();
 }
 
-class _MainHomeScreenState extends State<MainHomeScreen> with WidgetsBindingObserver{
+class _MainHomeScreenState extends State<MainHomeScreen>
+    with WidgetsBindingObserver {
   static const Key homeScreenKey = Key('MainHomeScreenKey');
 
-
-  late  MyUsersApp_Provider myUsersApp_Provider ;
-  late  GSpecialLocalDataProvider  gSpecialLocalDataProvider;
-  late  StoresModel storeModel;
-  late GeneralProvider_provider   generalProvider;// = Provider.of<GeneralProvider_provider>(context, listen: false);
+  late MyUsersApp_Provider myUsersApp_Provider;
+  late GSpecialLocalDataProvider gSpecialLocalDataProvider;
+  late StoresModel storeModel;
+  late GeneralProvider_provider
+      generalProvider; // = Provider.of<GeneralProvider_provider>(context, listen: false);
   // Socket initialization
-  late SocketService socketServiceInt = Provider.of<SocketService>(context, listen: false);
+  late SocketService socketServiceInt =
+      Provider.of<SocketService>(context, listen: false);
   // AppLifecycleState? _appLifecycleState;
   @override
   void initState() {
     super.initState();
     Random random = Random();
-    int randomNumber = random.nextInt(100); // Generates a number between 0 and 99
+    int randomNumber =
+        random.nextInt(100); // Generates a number between 0 and 99
     print('home screen number${randomNumber}');
-    myUsersApp_Provider = Provider.of<MyUsersApp_Provider>(context, listen: false);
-    gSpecialLocalDataProvider = Provider.of<GSpecialLocalDataProvider>(context, listen: false);
-    generalProvider = Provider.of<GeneralProvider_provider>(context, listen: false);
+    myUsersApp_Provider =
+        Provider.of<MyUsersApp_Provider>(context, listen: false);
+    gSpecialLocalDataProvider =
+        Provider.of<GSpecialLocalDataProvider>(context, listen: false);
+    generalProvider =
+        Provider.of<GeneralProvider_provider>(context, listen: false);
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      Map<String, dynamic>? urlImageAvatar = myUsersApp_Provider.userApp.urlImageAvatar;
+      Map<String, dynamic>? urlImageAvatar =
+          myUsersApp_Provider.userApp.urlImageAvatar;
       String? nameUser = myUsersApp_Provider.userApp.NameUser;
       String? regionCode = myUsersApp_Provider.userApp.RegionCode;
       bool itsMostEditInfo = false;
 
-      if (urlImageAvatar == null || urlImageAvatar['filename'].toString().isEmpty) {
+      if (urlImageAvatar == null ||
+          urlImageAvatar['filename'].toString().isEmpty) {
         print('No urlImageAvatar');
         itsMostEditInfo = true;
       }
@@ -82,12 +82,18 @@ class _MainHomeScreenState extends State<MainHomeScreen> with WidgetsBindingObse
       }
 
       if (itsMostEditInfo) {
-        Navigator.of(context).push(MaterialPageRoute(builder: (context) => EditProfileScreen(itsMostEditInfo: true,NameUser:nameUser.toString() ,FileName: '',)));
+        Navigator.of(context).push(MaterialPageRoute(
+            builder: (context) => EditProfileScreen(
+                  itsMostEditInfo: true,
+                  NameUser: nameUser.toString(),
+                  FileName: '',
+                )));
       }
     });
 
     socketServiceInt = Provider.of<SocketService>(context, listen: false);
-    socketServiceInt.connect( myUsersApp_Provider.userApp.token.toString(), myUsersApp_Provider.userApp.tokenFMC.toString());
+    socketServiceInt.connect(myUsersApp_Provider.userApp.token.toString(),
+        myUsersApp_Provider.userApp.tokenFMC.toString());
     WidgetsBinding.instance.addObserver(this);
     // _verifyVersion();
   }
@@ -161,6 +167,7 @@ class _MainHomeScreenState extends State<MainHomeScreen> with WidgetsBindingObse
     // socketServiceInt.dispose();
     super.dispose();
   }
+
   AppLifecycleState? _lastState;
   void handleAppPaused() {
     print('App is paused. Disconnecting socket...');
@@ -171,19 +178,23 @@ class _MainHomeScreenState extends State<MainHomeScreen> with WidgetsBindingObse
     print('App is resumed. Reconnecting socket...');
     connectSocket();
   }
+
   void disconnectSocket() {
     // Add your socket disconnection logic here
     print('Socket disconnected.');
     print('GroupJuhaUsers disconnect else');
-    final SocketService socketService = Provider.of<SocketService>(context, listen: false);
-    GAChatListenerAndRoomId gaChatListenerAndRoomId = Provider.of<GAChatListenerAndRoomId>(context, listen: false);
-    if(gaChatListenerAndRoomId.roomIdChat.isNotEmpty){
+    final SocketService socketService =
+        Provider.of<SocketService>(context, listen: false);
+    GAChatListenerAndRoomId gaChatListenerAndRoomId =
+        Provider.of<GAChatListenerAndRoomId>(context, listen: false);
+    if (gaChatListenerAndRoomId.roomIdChat.isNotEmpty) {
       print('not empty disconnect from chat room');
       socketService.socket.off('online_status');
-      socketService.socket.emit('leave_room', gaChatListenerAndRoomId.roomIdChat);
+      socketService.socket
+          .emit('leave_room', gaChatListenerAndRoomId.roomIdChat);
     }
-    Future.delayed(Duration(milliseconds: 500),(){
-    socketService.disconnect();
+    Future.delayed(Duration(milliseconds: 500), () {
+      socketService.disconnect();
     });
   }
 
@@ -191,20 +202,22 @@ class _MainHomeScreenState extends State<MainHomeScreen> with WidgetsBindingObse
     // Add your socket reconnection logic here
     print('Socket connected.');
     // Future.delayed(Duration(milliseconds: 500),(){
-    final myUsersApp_Provider = Provider.of<MyUsersApp_Provider>(context, listen: false);
-    final SocketService socketService = Provider.of<SocketService>(context, listen: false);
-    socketService.connect( myUsersApp_Provider.userApp.token.toString(),
-        myUsersApp_Provider.userApp.tokenFMC.toString()
-    );
-    GAChatListenerAndRoomId gaChatListenerAndRoomId = Provider.of<GAChatListenerAndRoomId>(context, listen: false);
-    if(gaChatListenerAndRoomId.roomIdChat.isNotEmpty){
+    final myUsersApp_Provider =
+        Provider.of<MyUsersApp_Provider>(context, listen: false);
+    final SocketService socketService =
+        Provider.of<SocketService>(context, listen: false);
+    socketService.connect(myUsersApp_Provider.userApp.token.toString(),
+        myUsersApp_Provider.userApp.tokenFMC.toString());
+    GAChatListenerAndRoomId gaChatListenerAndRoomId =
+        Provider.of<GAChatListenerAndRoomId>(context, listen: false);
+    if (gaChatListenerAndRoomId.roomIdChat.isNotEmpty) {
       print('not empty  connect to chat room');
 
-
-      socketService.socket.emit('join_room', gaChatListenerAndRoomId.roomIdChat);
-
+      socketService.socket
+          .emit('join_room', gaChatListenerAndRoomId.roomIdChat);
     }
   }
+
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     super.didChangeAppLifecycleState(state);
@@ -226,37 +239,35 @@ class _MainHomeScreenState extends State<MainHomeScreen> with WidgetsBindingObse
 
     print('state state');
     print(state);
-
-
-
   }
+
   @override
   Widget build(BuildContext context) {
-    MyUsersApp_Provider userProvider = Provider.of<MyUsersApp_Provider>(context, listen: false);
+    MyUsersApp_Provider userProvider =
+        Provider.of<MyUsersApp_Provider>(context, listen: false);
     GoToASK() async {
-
       Navigator.of(context).pushNamed('/ASKStage');
     }
-    return
-      UpgradeAlert(
-        // canDismissDialog: false, // يمنع المستخدم من إغلاق الإشعار
-        // dialogStyle: UpgradeDialogStyle.material,
-        // showIgnore: false,       // يمنع زر التجاهل
-        // showLater: false,
+
+    return UpgradeAlert(
+      // canDismissDialog: false, // يمنع المستخدم من إغلاق الإشعار
+      // dialogStyle: UpgradeDialogStyle.material,
+      // showIgnore: false,       // يمنع زر التجاهل
+      // showLater: false,
       child: Scaffold(
         key: homeScreenKey,
         backgroundColor: ColorsConstant.background,
         floatingActionButton:
-        // userProvider.userApp.role=='store'?
-        // MakeAdsFloatButton(myUsersApp_Provider: myUsersApp_Provider, gSpecialLocalDataProvider: gSpecialLocalDataProvider, storeModel: storeModel, generalProvider: generalProvider,)
-        //     :
-        AskJuhaFloatButton(onTap: (){
-          GoToASK();
-        },),
-
+            // userProvider.userApp.role=='store'?
+            // MakeAdsFloatButton(myUsersApp_Provider: myUsersApp_Provider, gSpecialLocalDataProvider: gSpecialLocalDataProvider, storeModel: storeModel, generalProvider: generalProvider,)
+            //     :
+            AskJuhaFloatButton(
+          onTap: () {
+            GoToASK();
+          },
+        ),
         floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
-        body:
-        Stack(
+        body: Stack(
           children: [
             Column(
               children: [
@@ -271,46 +282,45 @@ class _MainHomeScreenState extends State<MainHomeScreen> with WidgetsBindingObse
                 // ),
                 Expanded(
                     child: ListView(
-                      physics: const BouncingScrollPhysics(),
-                      padding: EdgeInsets.zero,
-                      children:   [
-                        // SearchBarJuha(),
+                  physics: const BouncingScrollPhysics(),
+                  padding: EdgeInsets.zero,
+                  children: [
+                    // SearchBarJuha(),
 
-                        ShortVideos(DepartmentId: '',CategoryId: '',),
-                        SliderWithAds(),
-                        // AskJuhaButton(),
+                    ShortVideos(
+                      DepartmentId: '',
+                      CategoryId: '',
+                    ),
+                    SliderWithAds(),
+                    // AskJuhaButton(),
 
-                        // Padding(
-                        //   padding: const EdgeInsets.symmetric(horizontal: 16.0,vertical: 8),
-                        //   child:
-                        //   SizedBox(
-                        //     child: AskJuhaHalfButton(
-                        //       onTap: GoToASK,
-                        //     ),
-                        //   )
-                        //
-                        // ),
+                    // Padding(
+                    //   padding: const EdgeInsets.symmetric(horizontal: 16.0,vertical: 8),
+                    //   child:
+                    //   SizedBox(
+                    //     child: AskJuhaHalfButton(
+                    //       onTap: GoToASK,
+                    //     ),
+                    //   )
+                    //
+                    // ),
 
-                        SellContainer(),
-                        SizedBox(
-                          height: 120,
-                        ),
-                      ],
-                    ))
+                    SellContainer(),
+                    SizedBox(
+                      height: 120,
+                    ),
+                  ],
+                ))
               ],
             ),
-            Positioned(
-                bottom:0,
-                left: 0,
-                right: 0,
-                child: MyNavBar())
-          ]
-          ,
+            Positioned(bottom: 0, left: 0, right: 0, child: MyNavBar())
+          ],
         ),
       ),
     );
   }
 }
+
 class AskJuhaFloatButton extends StatelessWidget {
   final VoidCallback onTap;
   const AskJuhaFloatButton({Key? key, required this.onTap}) : super(key: key);
@@ -321,12 +331,16 @@ class AskJuhaFloatButton extends StatelessWidget {
     double screenWidth = MediaQuery.of(context).size.width;
     double redContainerSize = screenWidth * 0.20; // Increase red container size
     double iconSize = screenWidth * 0.10; // Increase icon size
-    double fontSize = screenWidth * 0.045; // Keep the font size smaller for balance
+    double fontSize =
+        screenWidth * 0.045; // Keep the font size smaller for balance
 
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        height: redContainerSize + ( Responsive.isTablet(context)?67:60), // Space for the label below the red container
+        height: redContainerSize +
+            (Responsive.isTablet(context)
+                ? 67
+                : 60), // Space for the label below the red container
         width: redContainerSize, // Red container width
         child: Column(
           mainAxisAlignment: MainAxisAlignment.end,
@@ -357,13 +371,17 @@ class AskJuhaFloatButton extends StatelessWidget {
               textAlign: TextAlign.center,
               style: TextStyle(
                 color: Color(0xFFFF4343),
-                fontSize:Responsive.isMobile(context)? fontSize:fontSize-8,
+                fontSize:
+                    Responsive.isMobile(context) ? fontSize : fontSize - 8,
                 fontFamily: 'Cairo',
                 fontWeight: FontWeight.w700,
                 height: 1.12,
               ),
             ),
-            SizedBox(height: Platform.isAndroid ? 12 : 4), // 12px for Android, 4px for iOS
+            SizedBox(
+                height: Platform.isAndroid
+                    ? 12
+                    : 4), // 12px for Android, 4px for iOS
           ],
         ),
       ),
@@ -436,53 +454,62 @@ class AskJuhaFloatButton extends StatelessWidget {
 //   }
 // }
 
-
 class MakeAdsFloatButton extends StatelessWidget {
-  final  MyUsersApp_Provider myUsersApp_Provider ;
-  final  GSpecialLocalDataProvider  gSpecialLocalDataProvider;
-  final  StoresModel storeModel;
-  final GeneralProvider_provider   generalProvider;//
-  const MakeAdsFloatButton({Key? key, required this.myUsersApp_Provider, required this.gSpecialLocalDataProvider, required this.storeModel, required this.generalProvider}) : super(key: key);
+  final MyUsersApp_Provider myUsersApp_Provider;
+  final GSpecialLocalDataProvider gSpecialLocalDataProvider;
+  final StoresModel storeModel;
+  final GeneralProvider_provider generalProvider; //
+  const MakeAdsFloatButton(
+      {Key? key,
+      required this.myUsersApp_Provider,
+      required this.gSpecialLocalDataProvider,
+      required this.storeModel,
+      required this.generalProvider})
+      : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     double screenHeight = MediaQuery.of(context).size.height;
     double screenWidth = MediaQuery.of(context).size.width;
     double navBarHeight = screenHeight * 0.1; // 12% of the screen height
-    double iconSize = screenWidth * 0.08; // Icon size as a percentage of screen width
-    double fontSize = screenWidth * 0.035; // Font size as a percentage of screen width
+    double iconSize =
+        screenWidth * 0.08; // Icon size as a percentage of screen width
+    double fontSize =
+        screenWidth * 0.035; // Font size as a percentage of screen width
     double sidePadding = screenWidth * 0.04; // 5% of the screen width
     double bottomPadding = screenHeight * 0.02; // 2.5% of the screen height
-    return  Column(
+    return Column(
       mainAxisAlignment: MainAxisAlignment.end,
       children: [
         FloatingActionButton(
           backgroundColor: Colors.transparent,
           onPressed: () {
-            CoreMainModel coreMainModel = new CoreMainModel.fromMap(CoreMainModel.staticToJsonID());
-            AddADSFunServicesG(context,1,coreMainModel,false);
+            CoreMainModel coreMainModel =
+                new CoreMainModel.fromMap(CoreMainModel.staticToJsonID());
+            AddADSFunServicesG(context, 1, coreMainModel, false);
           },
           child: Container(
             padding: const EdgeInsets.all(8),
-
             decoration: BoxDecoration(
-
               boxShadow: const [
                 BoxShadow(
                     color: Color(0xFFFF817F),
                     blurRadius: 15,
-                    offset: Offset(0,4)
-                )
+                    offset: Offset(0, 4))
               ],
               color: Colors.red, // Change the background color as needed
               borderRadius: BorderRadius.circular(18),
             ),
-            child:  SvgPicture.asset(ImageLinksConstant.megaphoneIcon),
-
+            child: SvgPicture.asset(ImageLinksConstant.megaphoneIcon),
           ),
         ),
-        Text("أعلن",style: TextStyle(fontSize: fontSize,fontWeight: FontWeight.bold,color: ColorsConstant.appRed),),
-
+        Text(
+          "أعلن",
+          style: TextStyle(
+              fontSize: fontSize,
+              fontWeight: FontWeight.bold,
+              color: ColorsConstant.appRed),
+        ),
       ],
     );
   }

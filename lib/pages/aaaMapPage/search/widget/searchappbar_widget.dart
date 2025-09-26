@@ -1,8 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
-import 'package:juhacar/pages/aaaMapPage/search/fillter_search/filter_search_screen.dart';
 import 'package:juhacar/ramiwork/app_constants/colorsConstant.dart';
-import 'package:juhacar/ramiwork/app_constants/image_links_constant.dart';
 
 class SearchAppBar extends StatelessWidget {
   const SearchAppBar({Key? key}) : super(key: key);

@@ -31,26 +31,20 @@ class LanguageSwitchWidget extends StatelessWidget {
     final localeEn = Locale('en'); // ?? Locale('en');
     final localeAr = Locale('ar'); // ?? Locale('en');
 
-    return
-      Switch(
-        value: locale==localeEn?false:true,
-        activeColor: Styles.defaultBlueColor,
-        inactiveTrackColor: Styles.defaultGreenColor,
-        inactiveThumbColor: Styles.defaultGreenColor,
-        onChanged: (value) {
-          print('Switch');
-          print(value);
-          if(value==false){
-
-
-            provider.setLocale(localeEn);
-          }else{
-
-            provider.setLocale(localeAr);
-          }
-        },
-
-      );
-
+    return Switch(
+      value: locale == localeEn ? false : true,
+      activeThumbColor: Styles.defaultBlueColor,
+      inactiveTrackColor: Styles.defaultGreenColor,
+      inactiveThumbColor: Styles.defaultGreenColor,
+      onChanged: (value) {
+        print('Switch');
+        print(value);
+        if (value == false) {
+          provider.setLocale(localeEn);
+        } else {
+          provider.setLocale(localeAr);
+        }
+      },
+    );
   }
 }

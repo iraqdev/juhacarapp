@@ -1,16 +1,12 @@
-
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:juhacar/MyConfigFCM/FCMTokenManager.dart';
 import 'package:juhacar/MyToFromServer/auth_service.dart';
-import 'package:juhacar/main.dart';
 import 'package:juhacar/model/userapp.dart';
-import 'package:juhacar/pages/aaaMapPage/HomeScreen/HomeScreenPage.dart';
 import 'package:juhacar/provider/GSpecialLocalData_Provider.dart';
 import 'package:juhacar/provider/MyUsersApp_Provider.dart';
 import 'package:juhacar/ramiwork/app_constants/image_links_constant.dart';
-import 'package:lottie/lottie.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:provider/provider.dart';
 import 'dart:async';
@@ -24,8 +20,8 @@ class SplashIntro extends StatefulWidget {
   State<SplashIntro> createState() => _SplashIntroState();
 }
 
-class _SplashIntroState extends State<SplashIntro>  with SingleTickerProviderStateMixin{
-
+class _SplashIntroState extends State<SplashIntro>
+    with SingleTickerProviderStateMixin {
   String version = '';
   String buildNumber = '';
 // This function retrieves the app version.
@@ -36,6 +32,7 @@ class _SplashIntroState extends State<SplashIntro>  with SingleTickerProviderSta
       buildNumber = info.buildNumber;
     });
   }
+
   @override
   void initState() {
     super.initState();
@@ -43,35 +40,34 @@ class _SplashIntroState extends State<SplashIntro>  with SingleTickerProviderSta
     getTokenAndCheck();
   }
 
-  Future<void> getTokenAndCheck() async{
+  Future<void> getTokenAndCheck() async {
     // await FirebaseApi().initNotification();
     print('SplashPage');
     AuthService authService = AuthService();
     bool check = await authService.getUserData(context);
     loginOrNotCheck(check);
-
   }
 
-  loginOrNotCheck(bool IsAlreadyAuthenticated){
+  loginOrNotCheck(bool IsAlreadyAuthenticated) {
     // Provider.of<MyUsersApp_Provider>(context, listen: false)
     //     .
-    IsAlreadyAuthenticated ==true?
-    getDataFuture()
-        :
-    kIsWeb == true?
-    Navigator.of(context).pushNamedAndRemoveUntil('/login', (route) => false)
-        :
-    Navigator.of(context).pushNamedAndRemoveUntil('/login', (route) => false);
-
+    IsAlreadyAuthenticated == true
+        ? getDataFuture()
+        : kIsWeb == true
+            ? Navigator.of(context)
+                .pushNamedAndRemoveUntil('/login', (route) => false)
+            : Navigator.of(context)
+                .pushNamedAndRemoveUntil('/login', (route) => false);
   }
-
 
   // final MyFCMManager _fcmService = MyFCMManager();
   final fcmTokenManager = FCMTokenManager();
   getDataFuture() async {
-    MyUsersApp_Provider userProvider = Provider.of<MyUsersApp_Provider>(context, listen: false);
+    MyUsersApp_Provider userProvider =
+        Provider.of<MyUsersApp_Provider>(context, listen: false);
 
-    fcmTokenManager.initializeFCM(context,userProvider.userApp.tokenFMC.toString());
+    fcmTokenManager.initializeFCM(
+        context, userProvider.userApp.tokenFMC.toString());
 
     // _fcmService.initializeFCM(context);
 
@@ -89,45 +85,44 @@ class _SplashIntroState extends State<SplashIntro>  with SingleTickerProviderSta
     // final backgroundNotificationHandler = BackgroundNotificationHandler(flutterLocalNotificationsPlugin);
     // backgroundNotificationHandler.setupBackgroundNotificationHandler();
     // //end new fcm
-    GSpecialLocalDataProvider gSpecialLocalDataProvider = Provider.of<GSpecialLocalDataProvider>(context, listen: false);
-    await gSpecialLocalDataProvider.getDataFuture(userProvider.userApp.role.toString(), userProvider.userApp.token.toString(),userProvider.userApp.id.toString());
+    GSpecialLocalDataProvider gSpecialLocalDataProvider =
+        Provider.of<GSpecialLocalDataProvider>(context, listen: false);
+    await gSpecialLocalDataProvider.getDataFuture(
+        userProvider.userApp.role.toString(),
+        userProvider.userApp.token.toString(),
+        userProvider.userApp.id.toString());
 
     goToPage();
   }
 
-  goToPage(){
-
-    MyUsersApp_Provider userProvider = Provider.of<MyUsersApp_Provider>(context, listen: false);
-    UserApp userApp =   userProvider.userApp;
+  goToPage() {
+    MyUsersApp_Provider userProvider =
+        Provider.of<MyUsersApp_Provider>(context, listen: false);
+    UserApp userApp = userProvider.userApp;
     String role = userApp.role.toString();
     if (role == 'developer') {
-      Navigator.of(context).pushNamedAndRemoveUntil('/homedeveloper', (route) => false);
-    }
-    else  if (role == 'FullAdmin') {
+      Navigator.of(context)
+          .pushNamedAndRemoveUntil('/homedeveloper', (route) => false);
+    } else if (role == 'FullAdmin') {
       Navigator.of(context).pushNamedAndRemoveUntil('/home', (route) => false);
-    }
-    else  if (role == 'store') {
+    } else if (role == 'store') {
       print('store');
       Navigator.of(context).pushNamedAndRemoveUntil('/home', (route) => false);
       // Navigator.of(MyApp.navigatorKey.currentContext!).pushReplacement(
       //   MaterialPageRoute(builder: (context) => MainHomeScreen()),
       // );
-    }
-    else  if (role == 'user') {
+    } else if (role == 'user') {
       Navigator.of(context).pushNamedAndRemoveUntil('/home', (route) => false);
-    }
-    else {
+    } else {
       Navigator.of(context).pushNamedAndRemoveUntil('/login', (route) => false);
     }
-
-
   }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: LayoutBuilder(
         builder: (context, constraints) {
-
           double screenWidth = constraints.maxWidth;
           double screenHeight = constraints.maxHeight;
 
@@ -138,55 +133,81 @@ class _SplashIntroState extends State<SplashIntro>  with SingleTickerProviderSta
           double bottomTextSpacing = screenHeight * 0.03;
 
           // Calculate a scale factor based on screen size
-          double scaleFactor = Mathc.min(screenWidth / 414, screenHeight / 896); // Assuming 414x896 is your base design size
+          double scaleFactor = Mathc.min(screenWidth / 414,
+              screenHeight / 896); // Assuming 414x896 is your base design size
 
           // Responsive font sizes (scaled)
-          double headingFontSize = 32.0 * scaleFactor * MediaQuery.of(context).textScaleFactor;
-          double subheadingFontSize = 16.0 * scaleFactor * MediaQuery.of(context).textScaleFactor;
-          double buttonFontSize = 16.0 * scaleFactor * MediaQuery.of(context).textScaleFactor;
+          double headingFontSize =
+              32.0 * scaleFactor * MediaQuery.of(context).textScaleFactor;
+          double subheadingFontSize =
+              16.0 * scaleFactor * MediaQuery.of(context).textScaleFactor;
+          double buttonFontSize =
+              16.0 * scaleFactor * MediaQuery.of(context).textScaleFactor;
 
           // Detect screen type
           bool isMobile = MediaQuery.of(context).size.shortestSide < 600;
 
           // Get the width of the strertEffectPage widget (scaled)
-          double strertEffectPageWidth = ((MediaQuery.of(context).size.width/10)+50) * scaleFactor; // Replace with the actual width, also scaled
+          double strertEffectPageWidth =
+              ((MediaQuery.of(context).size.width / 10) + 50) *
+                  scaleFactor; // Replace with the actual width, also scaled
 
           return Container(
-            width: screenWidth,
-            height: screenHeight,
-            clipBehavior: Clip.antiAlias,
-            decoration: ShapeDecoration(
-              color: Colors.white,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(18 * scaleFactor), // Scale border radius
+              width: screenWidth,
+              height: screenHeight,
+              clipBehavior: Clip.antiAlias,
+              decoration: ShapeDecoration(
+                color: Colors.white,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(
+                      18 * scaleFactor), // Scale border radius
+                ),
               ),
-            ),
-            child:  Column(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Column(
-                  children: [
-                    SizedBox(height: MediaQuery.of(context).size.height*0.3,),
-                    SvgPicture.asset(ImageLinksConstant.Frame_3900,width: MediaQuery.of(context).size.width*0.8,height: MediaQuery.of(context).size.height*0.3,),
-                    // Lottie.asset('assets/icons/animatio/juhalogo.json'),
-                    Directionality(textDirection:TextDirection.rtl,child: Text('مع جحا كار... ابداً لا تحتار',style: TextStyle(fontSize: 22),)),
-                    SizedBox(height: 30,),
-                    Container(height: 50,width:50,child: CircularProgressIndicator(color: Colors.black,),),
-                  ],
-                ),
-                Padding(
-                  padding: const EdgeInsets.all(8.0),
-                  child: Container(
-                    child:   Text("Version ${version}+${buildNumber}",style:   TextStyle(fontSize: 12,color: Colors.grey),),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Column(
+                    children: [
+                      SizedBox(
+                        height: MediaQuery.of(context).size.height * 0.3,
+                      ),
+                      SvgPicture.asset(
+                        ImageLinksConstant.Frame_3900,
+                        width: MediaQuery.of(context).size.width * 0.8,
+                        height: MediaQuery.of(context).size.height * 0.3,
+                      ),
+                      // Lottie.asset('assets/icons/animatio/juhalogo.json'),
+                      Directionality(
+                          textDirection: TextDirection.rtl,
+                          child: Text(
+                            'مع جحا كار... ابداً لا تحتار',
+                            style: TextStyle(fontSize: 22),
+                          )),
+                      SizedBox(
+                        height: 30,
+                      ),
+                      Container(
+                        height: 50,
+                        width: 50,
+                        child: CircularProgressIndicator(
+                          color: Colors.black,
+                        ),
+                      ),
+                    ],
                   ),
-                ),
-              ],
-            )
-          );
+                  Padding(
+                    padding: const EdgeInsets.all(8.0),
+                    child: Container(
+                      child: Text(
+                        "Version ${version}+${buildNumber}",
+                        style: TextStyle(fontSize: 12, color: Colors.grey),
+                      ),
+                    ),
+                  ),
+                ],
+              ));
         },
       ),
     );
   }
-
-
 }

@@ -1,11 +1,8 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:juhacar/model/juhacarModels/CoreMainModel.dart';
 import 'package:juhacar/ramiwork/app_constants/colorsConstant.dart';
 import 'package:juhacar/ramiwork/app_constants/image_links_constant.dart';
-
-
 
 class TopDataInfo extends StatelessWidget {
   final CoreMainModel coreMainModel;
@@ -23,7 +20,9 @@ class TopDataInfo extends StatelessWidget {
               Container(
                 alignment: Alignment.centerRight,
                 child: Text(
-                  coreMainModel.ShowPrice.toString()=='private'?'السعر خاص':coreMainModel.PriceVal.toString(),
+                  coreMainModel.ShowPrice.toString() == 'private'
+                      ? 'السعر خاص'
+                      : coreMainModel.PriceVal.toString(),
                   textDirection: TextDirection.rtl,
                   style: TextStyle(
                       color: ColorsConstant.appRed,
@@ -44,7 +43,9 @@ class TopDataInfo extends StatelessWidget {
                           fontWeight: FontWeight.bold),
                     ),
                   ),
-                  const SizedBox(width: 10,),
+                  const SizedBox(
+                    width: 10,
+                  ),
                   const Icon(
                     Icons.location_on_rounded,
                     color: Colors.blueAccent,
@@ -55,7 +56,7 @@ class TopDataInfo extends StatelessWidget {
           ),
         ),
         Container(
-          margin: const EdgeInsets.only(left: 20,right: 20,bottom: 15),
+          margin: const EdgeInsets.only(left: 20, right: 20, bottom: 15),
           alignment: Alignment.centerRight,
           child: Text(
             coreMainModel.Title.toString(),
@@ -127,19 +128,18 @@ class TopDataInfo extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.end,
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 2),
-                        child: Text(
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 2),
+                      child: Text(
                         coreMainModel.Phone_Contact.toString(),
                         overflow: TextOverflow.ellipsis,
                         maxLines: 1,
-
                         style: TextStyle(
                             fontWeight: FontWeight.w600,
                             color: Colors.black,
                             fontSize: 14),
-                                            ),
                       ),
+                    ),
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 6),
                       child: SvgPicture.asset(

@@ -1,19 +1,13 @@
-import 'dart:math';
-
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
-import 'package:juhacar/FunServices/AddRLSFunServicesG.dart';
 import 'package:juhacar/MyToFromServer/MDbBasicInfo.dart';
 import 'package:juhacar/constants/global_variables.dart';
 import 'package:juhacar/constants/utils.dart';
 import 'package:juhacar/model/generateMOd/searchDynModel.dart';
-import 'package:juhacar/model/juhacarModels/BannerItemModel.dart'; 
+import 'package:juhacar/model/juhacarModels/BannerItemModel.dart';
 import 'package:juhacar/provider/GRefreshWidget_provider.dart';
 import 'package:juhacar/provider/GeneralProvider_provider.dart';
 import 'package:juhacar/provider/MyUsersApp_Provider.dart';
 import 'package:juhacar/provider/dataBaseProvider.dart';
-import 'package:juhacar/ramiwork/app_constants/colorsConstant.dart';
-import 'package:juhacar/ramiwork/app_constants/image_links_constant.dart'; 
 import 'package:provider/provider.dart';
 
 class ListBannerItem extends StatefulWidget {
@@ -24,159 +18,167 @@ class ListBannerItem extends StatefulWidget {
 }
 
 class _ListBannerItemState extends State<ListBannerItem> {
- 
-
-  int indexSelect = 0; 
+  int indexSelect = 0;
   late MyUsersApp_Provider userProvider;
-  List<BannerItemModel>  lBannerItemMode =[];
-  String token='';
+  List<BannerItemModel> lBannerItemMode = [];
+  String token = '';
   @override
   void initState() {
     super.initState();
     userProvider = Provider.of<MyUsersApp_Provider>(context, listen: false);
     token = userProvider.userApp.token.toString();
-     getDataAllBanner(userProvider.userApp.token.toString(),0,20,[]);
+    getDataAllBanner(userProvider.userApp.token.toString(), 0, 20, []);
   }
 
   /// API for testing Banner
-  Future<void> getDataAllBanner(String token,int page , int limit,List<SearchDynModel>? textExpr) async {
-    try{
+  Future<void> getDataAllBanner(
+      String token, int page, int limit, List<SearchDynModel>? textExpr) async {
+    try {
       List<BannerItemModel> lt = [];
-      final mres = await dataBaseProvider().getBannerItemModelServiceFutureListDynNextPrev('\"Index\" DESC ',page, limit, '', textExpr, token,[]);
+      final mres = await dataBaseProvider()
+          .getBannerItemModelServiceFutureListDynNextPrev(
+              '\"Index\" DESC ', page, limit, '', textExpr, token, []);
 
-      List<BannerItemModel>? lbannerItemModeltmp =   mres["lu"];
-      if (lbannerItemModeltmp!.length>0) {
+      List<BannerItemModel>? lbannerItemModeltmp = mres["lu"];
+      if (lbannerItemModeltmp!.length > 0) {
         lt = lbannerItemModeltmp;
 
         lt.forEach((element) {
           element.AddEditMode = 2;
-
         });
-        lBannerItemMode =  lt;
+        lBannerItemMode = lt;
       } else {
-        lBannerItemMode =  lt;
+        lBannerItemMode = lt;
       }
-
-    }catch(exp){ lBannerItemMode =  [];}finally{
-      setState(() {
-
-      });
+    } catch (exp) {
+      lBannerItemMode = [];
+    } finally {
+      setState(() {});
     }
-
   }
-
 
   @override
   Widget build(BuildContext context) {
-   
-     
-    return  
+    return Container(
+      height: MediaQuery.of(context).size.height - 200,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.end,
+        children: [
           Container(
-            height: MediaQuery.of(context).size.height-200,
-            child: Column(
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: [
+            margin: const EdgeInsets.only(left: 14, right: 14, top: 10),
+            height: 60,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.end,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    ElevatedButton(
+                        onPressed: () async {
+                          try {
+                            final providerAddEditBufferProvider =
+                                Provider.of<GeneralProvider_provider>(context,
+                                    listen: false);
 
-              Container(
-                      margin: const EdgeInsets.only(left: 14, right: 14, top: 10),
-                      height: 60,
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.end,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Row(
-                            children: [
-                                ElevatedButton(
-                      onPressed: () async {
-
-                         try{
-                           final providerAddEditBufferProvider =   Provider.of<GeneralProvider_provider>(context, listen: false);
-
-                           BannerItemModel bannerItemModel= new BannerItemModel.fromMapID('', BannerItemModel.staticToJsonID());
-                           bannerItemModel.Index = providerAddEditBufferProvider.Max_BannerItemModel;
-                           providerAddEditBufferProvider.setViewBannerItemModelAddEdit(1,bannerItemModel);
-                           print('added');
-                         }catch(exp){
-print(exp.toString());
-                         }
-          }, child: Text('Add Banner'))
-                            ],
-                          )
-                        ],
-                      ),
-                    ) ,
-
-              Container(
-                width: 600,
-                height: 250,
-                child: ListView.builder(
-                  scrollDirection: Axis.horizontal, // Set horizontal scrolling
-                  itemCount: lBannerItemMode.length, // Replace with the actual number of items
-                  itemBuilder: (context, index) {
-                    return ItemSliderAds(
-                        indexRemove:indexRemove,
-                        index:index,
-                      filename: lBannerItemMode[index].FullMedia!.filename.toString(), // Pass appropriate data
-                      token: token, // Pass token if required
-                      onRemove: ()async {
-                        await removeItem(context,lBannerItemMode[index],index);
-                        // Define your close button action here, e.g., removing an ad from the carousel
-                        print('onRemove button pressed!');
-                      },
-                    );
+                            BannerItemModel bannerItemModel =
+                                new BannerItemModel.fromMapID(
+                                    '', BannerItemModel.staticToJsonID());
+                            bannerItemModel.Index =
+                                providerAddEditBufferProvider
+                                    .Max_BannerItemModel;
+                            providerAddEditBufferProvider
+                                .setViewBannerItemModelAddEdit(
+                                    1, bannerItemModel);
+                            print('added');
+                          } catch (exp) {
+                            print(exp.toString());
+                          }
+                        },
+                        child: Text('Add Banner'))
+                  ],
+                )
+              ],
+            ),
+          ),
+          Container(
+            width: 600,
+            height: 250,
+            child: ListView.builder(
+              scrollDirection: Axis.horizontal, // Set horizontal scrolling
+              itemCount: lBannerItemMode
+                  .length, // Replace with the actual number of items
+              itemBuilder: (context, index) {
+                return ItemSliderAds(
+                  indexRemove: indexRemove,
+                  index: index,
+                  filename: lBannerItemMode[index]
+                      .FullMedia!
+                      .filename
+                      .toString(), // Pass appropriate data
+                  token: token, // Pass token if required
+                  onRemove: () async {
+                    await removeItem(context, lBannerItemMode[index], index);
+                    // Define your close button action here, e.g., removing an ad from the carousel
+                    print('onRemove button pressed!');
                   },
-                ),
-              ),
-            ],
-                    ),
-          ); 
+                );
+              },
+            ),
+          ),
+        ],
+      ),
+    );
   }
 
-int indexRemove=-1;
-  Future<void> removeItem(BuildContext context,BannerItemModel bannerItemModel, int index) async {
-    try{
-      indexRemove=index;
-      setState(() {
-        
-      });
+  int indexRemove = -1;
+  Future<void> removeItem(
+      BuildContext context, BannerItemModel bannerItemModel, int index) async {
+    try {
+      indexRemove = index;
+      setState(() {});
       MDbBasicInfoFun mDbBasicInfoFun = MDbBasicInfoFun();
-      List<String> lImagePath=[];
+      List<String> lImagePath = [];
       lBannerItemMode.removeAt(index);
-      if(bannerItemModel.FullMedia !=null && bannerItemModel.FullMedia!.filename.toString().isNotEmpty){
+      if (bannerItemModel.FullMedia != null &&
+          bannerItemModel.FullMedia!.filename.toString().isNotEmpty) {
         lImagePath.add(bannerItemModel.FullMedia!.filename.toString());
       }
 
-      bool IsRemove = await mDbBasicInfoFun.deleteDocFun(BannerItemModel.staticNameCollection(),bannerItemModel.id.toString(),token.toString(),lImagePath,context);
+      bool IsRemove = await mDbBasicInfoFun.deleteDocFun(
+          BannerItemModel.staticNameCollection(),
+          bannerItemModel.id.toString(),
+          token.toString(),
+          lImagePath,
+          context);
 
-      if(IsRemove==true){
+      if (IsRemove == true) {
         print('remove it');
-      }else{
+      } else {
         showSnackBar(
           context,
           'Model select is empty',
         );
       }
-    }catch(exp){
+    } catch (exp) {
       showSnackBar(
-        context,'${exp.toString()}',
+        context,
+        '${exp.toString()}',
       );
-    }finally{
-      indexRemove=-1;
-      setState(() {
-        
-      });
+    } finally {
+      indexRemove = -1;
+      setState(() {});
     }
-
   }
-  Widget _buildPopupMenu(BuildContext context,BannerItemModel bannerItemModel,int dataIndex) {
+
+  Widget _buildPopupMenu(
+      BuildContext context, BannerItemModel bannerItemModel, int dataIndex) {
     return PopupMenuButton<String>(
       padding: const EdgeInsets.all(0),
       icon: Icon(Icons.more_horiz),
       onSelected: (String value) {
         if (value == 'Edit') {
-
         } else if (value == 'Delete') {
-          _showDeleteDialog(context,dataIndex);
+          _showDeleteDialog(context, dataIndex);
         }
       },
       itemBuilder: (BuildContext context) {
@@ -188,7 +190,8 @@ int indexRemove=-1;
     );
   }
 
-  PopupMenuItem<String> _buildPopupMenuItem( String value, IconData icon, String text) {
+  PopupMenuItem<String> _buildPopupMenuItem(
+      String value, IconData icon, String text) {
     return PopupMenuItem(
       value: value,
       child: Row(
@@ -203,7 +206,7 @@ int indexRemove=-1;
     );
   }
 
-  void _showDeleteDialog(BuildContext context,int dataIndex) {
+  void _showDeleteDialog(BuildContext context, int dataIndex) {
     showDialog(
       context: context,
       builder: (BuildContext context) {
@@ -220,12 +223,13 @@ int indexRemove=-1;
                 child: Text('تراجع'),
               ),
               TextButton(
-                onPressed:(){
-        GRefreshWidget_provider gRefreshWidget_providerProv =
-        Provider.of<GRefreshWidget_provider>(context, listen: false);
-        gRefreshWidget_providerProv.removeItem(context,true, dataIndex);
-
-        }  ,
+                onPressed: () {
+                  GRefreshWidget_provider gRefreshWidget_providerProv =
+                      Provider.of<GRefreshWidget_provider>(context,
+                          listen: false);
+                  gRefreshWidget_providerProv.removeItem(
+                      context, true, dataIndex);
+                },
                 child: Text('حذف', style: TextStyle(color: Colors.redAccent)),
               ),
             ],
@@ -235,8 +239,8 @@ int indexRemove=-1;
     );
   }
 }
-class ItemSliderAds extends StatelessWidget {
 
+class ItemSliderAds extends StatelessWidget {
   const ItemSliderAds({
     Key? key,
     required this.indexRemove,
@@ -254,7 +258,7 @@ class ItemSliderAds extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return  Stack(
+    return Stack(
       children: [
         Padding(
           padding: const EdgeInsets.all(5),
@@ -265,7 +269,7 @@ class ItemSliderAds extends StatelessWidget {
               // color: containerColor,
               borderRadius: BorderRadius.circular(20),
             ),
-            child:  Image.network(
+            child: Image.network(
               '$imageload${filename.toString()}',
               loadingBuilder: (BuildContext context, Widget child,
                   ImageChunkEvent? loadingProgress) {
@@ -276,7 +280,7 @@ class ItemSliderAds extends StatelessWidget {
                   child: CircularProgressIndicator(
                     value: loadingProgress.expectedTotalBytes != null
                         ? loadingProgress.cumulativeBytesLoaded /
-                        loadingProgress.expectedTotalBytes!
+                            loadingProgress.expectedTotalBytes!
                         : null,
                   ),
                 );
@@ -292,7 +296,7 @@ class ItemSliderAds extends StatelessWidget {
               // loadingBuilder: (context, exception, stackTrack) => CircularProgressIndicator(),
               headers: {
                 'Content-Type': 'application/json; charset=UTF-8',
-                'x-auth-token':  token.toString(),
+                'x-auth-token': token.toString(),
               },
             ),
           ),
@@ -300,14 +304,20 @@ class ItemSliderAds extends StatelessWidget {
         Positioned(
             top: 10,
             left: 10,
-            child:
-    index == indexRemove?
-        Container(child: 
-          Image.asset('assets/loader.gif',height: 20,width: 50,),)
-    :
-            GestureDetector(
-                onTap: onRemove,
-                child: Container(color: Colors.redAccent,child: Icon(Icons.close),)))
+            child: index == indexRemove
+                ? Container(
+                    child: Image.asset(
+                      'assets/loader.gif',
+                      height: 20,
+                      width: 50,
+                    ),
+                  )
+                : GestureDetector(
+                    onTap: onRemove,
+                    child: Container(
+                      color: Colors.redAccent,
+                      child: Icon(Icons.close),
+                    )))
       ],
     );
   }

@@ -1,21 +1,13 @@
-import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:juhacar/FunServices/CentralGetCOREWithTypeFilter.dart';
-import 'package:juhacar/FunServices/CompareTwoJson.dart';
-import 'package:juhacar/MyToFromServer/addQuery.dart';
 import 'package:juhacar/PermissionHelper/PermissionScreen.dart';
 import 'package:juhacar/PermissionHelper/permission_helper.dart';
-import 'package:juhacar/model/generateMOd/AnyListModel.dart';
-import 'package:juhacar/model/generateMOd/searchDynModel.dart';
-import 'package:juhacar/model/juhacarModels/ATitlePropertyForAllAppModel.dart';
 import 'package:juhacar/model/juhacarModels/AValuePropertyForAllAppModel.dart';
 import 'package:juhacar/model/juhacarModels/CoreDetailesModel.dart';
 import 'package:juhacar/model/juhacarModels/SettingCategoriesModel.dart';
-import 'package:juhacar/model/juhacarModels/SettingSchemaDetailsModel.dart';
 import 'package:juhacar/model/juhacarModels/SettingSchemaModel.dart';
 import 'package:juhacar/model/juhacarModels/StoresModel.dart';
-import 'package:juhacar/model/juhacarModels/SubLinkModel.dart';
 import 'package:juhacar/pages/aaaMapPage/addpost/textWidToAdsAdd.dart';
 import 'package:juhacar/pages/aaaMapPage/search/widget/categroy_search_widget.dart';
 import 'package:juhacar/provider/CountAllTypeProvider.dart';
@@ -25,7 +17,6 @@ import 'package:juhacar/provider/GStoreListManagement.dart';
 import 'package:juhacar/ramiwork/app_constants/colorsConstant.dart';
 import 'package:juhacar/ramiwork/app_constants/image_links_constant.dart';
 
-
 import 'dart:async';
 import 'package:juhacar/model/juhacarModels/CoreMainModel.dart';
 import 'package:juhacar/model/juhacarModels/SettingDepartmentModel.dart';
@@ -33,12 +24,7 @@ import 'package:juhacar/provider/GSpecialLocalData_Provider.dart';
 import 'package:juhacar/provider/GeneralProvider_provider.dart';
 import 'package:juhacar/provider/GlobalKeyStatusForm_Provider.dart';
 import 'package:juhacar/provider/MyUsersApp_Provider.dart';
-import 'package:juhacar/widgets/builderSchemaDetailesForm/MultiChoose.dart';
-import 'package:juhacar/widgets/builderSchemaDetailesForm/SingleChoose.dart';
-import 'package:juhacar/widgets/builderSchemaDetailesForm/bottomsheetFromAnyWhere.dart';
 import 'package:provider/provider.dart';
-
-
 
 import 'dart:io';
 import 'package:image_picker/image_picker.dart';
@@ -50,7 +36,6 @@ import 'package:juhacar/pages/aaaMapPage/addpost/MediaOfCore/ListViewMedia.dart'
 import 'dart:ui';
 import 'package:uuid/uuid.dart';
 
-
 class ADdJustReels extends StatefulWidget {
   const ADdJustReels({Key? key}) : super(key: key);
 
@@ -59,155 +44,168 @@ class ADdJustReels extends StatefulWidget {
 }
 
 class _ADdJustReelsState extends State<ADdJustReels> {
-  late CoreMainModel coreMainModelFromData ;
-  final TextEditingController _DepartmentSelected=TextEditingController();
-  final TextEditingController _CategoriesSelected=TextEditingController();
-  final TextEditingController _CoreTitle=TextEditingController();
-  final TextEditingController _CoreShowPrice=TextEditingController();
-  final TextEditingController _CorePrice=TextEditingController();
-  String pageKey='reelsStage';
+  late CoreMainModel coreMainModelFromData;
+  final TextEditingController _DepartmentSelected = TextEditingController();
+  final TextEditingController _CategoriesSelected = TextEditingController();
+  final TextEditingController _CoreTitle = TextEditingController();
+  final TextEditingController _CoreShowPrice = TextEditingController();
+  final TextEditingController _CorePrice = TextEditingController();
+  String pageKey = 'reelsStage';
 
-  List<SettingDepartmentModel> ListDepartment =[];
-  List<SettingCategoriesModel> ListCategories =[];
-
-
+  List<SettingDepartmentModel> ListDepartment = [];
+  List<SettingCategoriesModel> ListCategories = [];
 
   final GlobalKey<FormState> keyFS = GlobalKey<FormState>();
   late MyUsersApp_Provider myUsersApp_Provider;
   late GeneralProvider_provider generalProvider;
-  late GlobalKeyStatusForm_Provider globalKeyStatusForm_Provider ;
+  late GlobalKeyStatusForm_Provider globalKeyStatusForm_Provider;
   late GSpecialLocalDataProvider gSpecialLocalDataProvider;
   // late StoresModel storeModel = StoresModel.fromMap(StoresModel.staticToJsonID());
-  late SettingSchemaModel settingSchemaModel;// = SettingSchemaModel.fromMap(SettingSchemaModel.staticToJsonID());
+  late SettingSchemaModel
+      settingSchemaModel; // = SettingSchemaModel.fromMap(SettingSchemaModel.staticToJsonID());
 
   late GCoreMainProvider gCoreMainProvider;
-  int ind=0;
+  int ind = 0;
   int AddEditMode = 0;
-  String token='';
-  late StoresModel storeModel = StoresModel.fromMap(StoresModel.staticToJsonID());
-  late GRefreshWidget_provider gRefreshWidget_providerProv ;
+  String token = '';
+  late StoresModel storeModel =
+      StoresModel.fromMap(StoresModel.staticToJsonID());
+  late GRefreshWidget_provider gRefreshWidget_providerProv;
   @override
   void initState() {
     super.initState();
     print('.initState()');
-    myUsersApp_Provider = Provider.of<MyUsersApp_Provider>(context, listen: false);
+    myUsersApp_Provider =
+        Provider.of<MyUsersApp_Provider>(context, listen: false);
     token = myUsersApp_Provider.userApp.token.toString();
-    generalProvider = Provider.of<GeneralProvider_provider>(context, listen: false);
-    gRefreshWidget_providerProv = Provider.of<GRefreshWidget_provider>(context, listen: false);
-    coreMainModelFromData         = new CoreMainModel.fromMap(generalProvider.coreMainModel.toJsonID());
+    generalProvider =
+        Provider.of<GeneralProvider_provider>(context, listen: false);
+    gRefreshWidget_providerProv =
+        Provider.of<GRefreshWidget_provider>(context, listen: false);
+    coreMainModelFromData =
+        new CoreMainModel.fromMap(generalProvider.coreMainModel.toJsonID());
     print('_CategoriesSelected' + _CategoriesSelected.text);
-    if(myUsersApp_Provider.userApp.role.toString()=='Store'){
-      storeModel = StoresModel.fromMap(gSpecialLocalDataProvider.storesModel.toJsonID());
+    if (myUsersApp_Provider.userApp.role.toString() == 'Store') {
+      storeModel =
+          StoresModel.fromMap(gSpecialLocalDataProvider.storesModel.toJsonID());
     }
     AddEditMode = generalProvider.viewCoreMainModelAddEdit;
-    coreMainModelFromData.AddEditMode=AddEditMode;
-    coreMainModelFromData.ListMedia!.forEach((action){
-      action.AddEditMode=AddEditMode;
+    coreMainModelFromData.AddEditMode = AddEditMode;
+    coreMainModelFromData.ListMedia!.forEach((action) {
+      action.AddEditMode = AddEditMode;
     });
-    if(AddEditMode==1){
-      coreMainModelFromData.Governorate = myUsersApp_Provider.userApp.role.toString()=='store'?storeModel.StoreGovernorate.toString():myUsersApp_Provider.userApp.RegionCode.toString();
-      coreMainModelFromData.Address_location='';
-      coreMainModelFromData.Phone_Contact=myUsersApp_Provider.userApp.role.toString()=='store'?storeModel.StoreMob1WhatsApp.toString():myUsersApp_Provider.userApp.MobileUser.toString();
-
+    if (AddEditMode == 1) {
+      coreMainModelFromData.Governorate =
+          myUsersApp_Provider.userApp.role.toString() == 'store'
+              ? storeModel.StoreGovernorate.toString()
+              : myUsersApp_Provider.userApp.RegionCode.toString();
+      coreMainModelFromData.Address_location = '';
+      coreMainModelFromData.Phone_Contact =
+          myUsersApp_Provider.userApp.role.toString() == 'store'
+              ? storeModel.StoreMob1WhatsApp.toString()
+              : myUsersApp_Provider.userApp.MobileUser.toString();
     }
 
-    gSpecialLocalDataProvider = Provider.of<GSpecialLocalDataProvider>(context, listen: false);
-    globalKeyStatusForm_Provider = Provider.of<GlobalKeyStatusForm_Provider>(context, listen: false);
-    ListDepartment = gSpecialLocalDataProvider.listSettingDepartmentModel.toList();
+    gSpecialLocalDataProvider =
+        Provider.of<GSpecialLocalDataProvider>(context, listen: false);
+    globalKeyStatusForm_Provider =
+        Provider.of<GlobalKeyStatusForm_Provider>(context, listen: false);
+    ListDepartment =
+        gSpecialLocalDataProvider.listSettingDepartmentModel.toList();
     gCoreMainProvider = Provider.of<GCoreMainProvider>(context, listen: false);
 
+    _CoreTitle.text = coreMainModelFromData.Title.toString();
 
+    gSpecialLocalDataProvider =
+        Provider.of<GSpecialLocalDataProvider>(context, listen: false);
+    globalKeyStatusForm_Provider =
+        Provider.of<GlobalKeyStatusForm_Provider>(context, listen: false);
+    ListDepartment =
+        gSpecialLocalDataProvider.listSettingDepartmentModel.toList();
 
-    _CoreTitle.text          = coreMainModelFromData.Title.toString();
-
-    gSpecialLocalDataProvider = Provider.of<GSpecialLocalDataProvider>(context, listen: false);
-    globalKeyStatusForm_Provider = Provider.of<GlobalKeyStatusForm_Provider>(context, listen: false);
-    ListDepartment = gSpecialLocalDataProvider.listSettingDepartmentModel.toList();
-
-
-    SettingDepartmentModel settingDepartmentModel =ListDepartment.firstWhere((test)=>test.Department.toString().trim()==coreMainModelFromData.DepartmentId.toString(),orElse: ()=>new SettingDepartmentModel.fromMap(SettingDepartmentModel.staticToJsonID()));
+    SettingDepartmentModel settingDepartmentModel = ListDepartment.firstWhere(
+        (test) =>
+            test.Department.toString().trim() ==
+            coreMainModelFromData.DepartmentId.toString(),
+        orElse: () => new SettingDepartmentModel.fromMap(
+            SettingDepartmentModel.staticToJsonID()));
     _DepartmentSelected.text = settingDepartmentModel.DepartmentAr.toString();
     print('settingDepartmentModel.Department.toString()');
     print(settingDepartmentModel.Department.toString());
 
-    ListCategories = gSpecialLocalDataProvider.ListSettingCategoriesModel.where((Categorie) => Categorie.DepartmentId.toString().trim()==settingDepartmentModel.Department.toString()).toList();
+    ListCategories = gSpecialLocalDataProvider.ListSettingCategoriesModel.where(
+        (Categorie) =>
+            Categorie.DepartmentId.toString().trim() ==
+            settingDepartmentModel.Department.toString()).toList();
     print(ListCategories.length);
 
     //String Ct = ListCategories.firstWhere((element) => element.Categories.toString()==coreMainModelFromData.CategoryId.toString(),orElse: ()=>new SettingCategoriesModel.fromMap(SettingDepartmentModel.staticToJsonID())).CategoriesAr.toString();
     String selectedCategory = ListCategories.firstWhere(
           (element) => element.Categories == coreMainModelFromData.CategoryId,
-      orElse: () => SettingCategoriesModel.fromMap(SettingDepartmentModel.staticToJsonID()),
-    ).CategoriesAr ?? '';
+          orElse: () => SettingCategoriesModel.fromMap(
+              SettingDepartmentModel.staticToJsonID()),
+        ).CategoriesAr ??
+        '';
 
-    _CategoriesSelected.text =  selectedCategory.toString();
-
-
-
+    _CategoriesSelected.text = selectedCategory.toString();
 
     checkStatus();
     // checkStatusElement();
-
   }
-
-
-
-
-
-
 
   List<Widget> ListFieldWidget = [];
 
-
-
-
-  Future<void> checkStatus()async {
-    Future.delayed(Duration(milliseconds: 500),(){
+  Future<void> checkStatus() async {
+    Future.delayed(Duration(milliseconds: 500), () {
       // globalKeyStatusForm_Provider.setKeyFormStateGK(true);
-      if(
-      // _CategoriesSelected.text.isNotEmpty &&
-      coreMainModelFromData.CategoryId.toString().isNotEmpty &&
-          coreMainModelFromData.Title.toString().isNotEmpty
-      //&&   coreMainModelFromData.Description.toString().isNotEmpty
+      if (
+          // _CategoriesSelected.text.isNotEmpty &&
+          coreMainModelFromData.CategoryId.toString().isNotEmpty &&
+              coreMainModelFromData.Title.toString().isNotEmpty
+          //&&   coreMainModelFromData.Description.toString().isNotEmpty
 
-
-      ){
+          ) {
         globalKeyStatusForm_Provider.setKeyFormStateGK(true);
-      }else{
+      } else {
         globalKeyStatusForm_Provider.setKeyFormStateGK(false);
       }
       // globalKeyStatusForm_Provider.setKeyFormStateGK(keyFS.currentState!.validate());
     });
-
   }
-  bool checkStatusElement(){
-  /// Form Validation التحقق من القيم المختاره تتطابق مع المطلوب ، عدا ذلك لامكن الانتقال
-  int lenghtImage = coreMainModelFromData.ListMedia?.where((element) => element.ViewerType=='Image').toList().length??0;
-  int lenghtReels = coreMainModelFromData.ListMedia?.where((element) => element.ViewerType=='Reels').toList().length??0;
-  if(keyFS.currentState!.validate() && lenghtReels==1 && lenghtImage==1){// && checkField
-    statusButtonColor=2;
-  }else{
-    statusButtonColor=1;
-  }
-    setState(() {
 
-    });
-  return statusButtonColor==2;
-}
-  Future<void> setStatusElement(bool checkField)async {
-    Future.delayed(Duration(milliseconds: 500),(){
-      if(checkField==true){
+  bool checkStatusElement() {
+    /// Form Validation التحقق من القيم المختاره تتطابق مع المطلوب ، عدا ذلك لامكن الانتقال
+    int lenghtImage = coreMainModelFromData.ListMedia?.where(
+            (element) => element.ViewerType == 'Image').toList().length ??
+        0;
+    int lenghtReels = coreMainModelFromData.ListMedia?.where(
+            (element) => element.ViewerType == 'Reels').toList().length ??
+        0;
+    if (keyFS.currentState!.validate() &&
+        lenghtReels == 1 &&
+        lenghtImage == 1) {
+      // && checkField
+      statusButtonColor = 2;
+    } else {
+      statusButtonColor = 1;
+    }
+    setState(() {});
+    return statusButtonColor == 2;
+  }
+
+  Future<void> setStatusElement(bool checkField) async {
+    Future.delayed(Duration(milliseconds: 500), () {
+      if (checkField == true) {
         globalKeyStatusForm_Provider.setKeyFormStateGK(true);
-      }else{
+      } else {
         globalKeyStatusForm_Provider.setKeyFormStateGK(false);
       }
     });
-
   }
 
   @override
   void dispose() {
-
-    if(ListMediaForRemove.length>0){
+    if (ListMediaForRemove.length > 0) {
       coreMainModelFromData.ListMedia!.addAll(ListMediaForRemove.toList());
     }
     print('dispose');
@@ -275,42 +273,42 @@ class _ADdJustReelsState extends State<ADdJustReels> {
       _MyLReelsInCoreMainModel = [];
     }
    */
-  Future<void> getDataMyShort(String token,String AddEditStr,String idStringOFCore) async {
-
-
-
-    if(AddEditStr=='Edit') {
+  Future<void> getDataMyShort(
+      String token, String AddEditStr, String idStringOFCore) async {
+    if (AddEditStr == 'Edit') {
       print('InEdit');
 
-
-      final _gStoreListManagement = Provider.of<GStoreListManagement_provider>(context, listen: false);
-      if ((myUsersApp_Provider.userApp.StoreID.toString() == _gStoreListManagement.storesModelOfJuhaProfile.id.toString()) || (myUsersApp_Provider.userApp.id.toString() == _gStoreListManagement.userOfJuhaProfile.id.toString())) {
+      final _gStoreListManagement =
+          Provider.of<GStoreListManagement_provider>(context, listen: false);
+      if ((myUsersApp_Provider.userApp.StoreID.toString() ==
+              _gStoreListManagement.storesModelOfJuhaProfile.id.toString()) ||
+          (myUsersApp_Provider.userApp.id.toString() ==
+              _gStoreListManagement.userOfJuhaProfile.id.toString())) {
         print('updateItem Edit');
-        gCoreMainProvider.updateItem(context, 'reelsProfile',coreMainModelFromData);
+        gCoreMainProvider.updateItem(
+            context, 'reelsProfile', coreMainModelFromData);
       }
-      gRefreshWidget_providerProv.updateItemFromProfile(context,idStringOFCore, coreMainModelFromData);
-    }else if(AddEditStr=='Add'){
+      gRefreshWidget_providerProv.updateItemFromProfile(
+          context, idStringOFCore, coreMainModelFromData);
+    } else if (AddEditStr == 'Add') {
+      CoreMainModel coreMainModelForUpdateProfileAdd =
+          generalProvider.coreMainModel;
 
-      CoreMainModel  coreMainModelForUpdateProfileAdd  = generalProvider.coreMainModel;
-
-
-
-          final _gStoreListManagement = Provider.of<GStoreListManagement_provider>(context, listen: false);
-          if(myUsersApp_Provider.userApp.StoreID.toString() ==_gStoreListManagement.storesModelOfJuhaProfile.id.toString() || myUsersApp_Provider.userApp.id.toString() ==_gStoreListManagement.userOfJuhaProfile.id.toString()){
-            gCoreMainProvider.addItem(context, 'reelsProfile', coreMainModelForUpdateProfileAdd);
-            gRefreshWidget_providerProv.set_ItemToReelsInCoreMainModel(coreMainModelForUpdateProfileAdd);
-          }
-
+      final _gStoreListManagement =
+          Provider.of<GStoreListManagement_provider>(context, listen: false);
+      if (myUsersApp_Provider.userApp.StoreID.toString() ==
+              _gStoreListManagement.storesModelOfJuhaProfile.id.toString() ||
+          myUsersApp_Provider.userApp.id.toString() ==
+              _gStoreListManagement.userOfJuhaProfile.id.toString()) {
+        gCoreMainProvider.addItem(
+            context, 'reelsProfile', coreMainModelForUpdateProfileAdd);
+        gRefreshWidget_providerProv
+            .set_ItemToReelsInCoreMainModel(coreMainModelForUpdateProfileAdd);
       }
-
-
-
+    }
   }
 
   List<Widget> get BuildDepartmentWid {
-
-
-
     List<Widget> LWb = [];
     // ListDepartment.length>0?
     ListDepartment.forEach((element) {
@@ -320,15 +318,19 @@ class _ADdJustReelsState extends State<ADdJustReels> {
           setState(() {
             _DepartmentSelected.text = element.DepartmentAr.toString();
             coreMainModelFromData.DepartmentId = element.Department;
-            ListCategories = gSpecialLocalDataProvider.ListSettingCategoriesModel.where((Categorie) => Categorie.DepartmentId.toString().trim()==coreMainModelFromData.DepartmentId).toList();
+            ListCategories =
+                gSpecialLocalDataProvider.ListSettingCategoriesModel.where(
+                    (Categorie) =>
+                        Categorie.DepartmentId.toString().trim() ==
+                        coreMainModelFromData.DepartmentId).toList();
             Navigator.pop(context);
           });
         },
         child: MyDepartmentContainer(
             text: element.DepartmentAr.toString(),
-            itsSelect: element.DepartmentAr.toString()==_DepartmentSelected.text.toString(),
-            icon:'./assets/'+element.AssetsImg.toString()
-        ),
+            itsSelect: element.DepartmentAr.toString() ==
+                _DepartmentSelected.text.toString(),
+            icon: './assets/' + element.AssetsImg.toString()),
       );
       LWb.add(Wb);
     });
@@ -337,10 +339,10 @@ class _ADdJustReelsState extends State<ADdJustReels> {
     // ;
     return LWb;
   }
-  List<Widget> get BuildCategoriesWid {
 
-print('BuildCategoriesWid');
-print(ListCategories.length.toString());
+  List<Widget> get BuildCategoriesWid {
+    print('BuildCategoriesWid');
+    print(ListCategories.length.toString());
     List<Widget> LWb = [];
     ListCategories.forEach((element) {
       // print(element.AssetsImg.toString());
@@ -349,57 +351,55 @@ print(ListCategories.length.toString());
           setState(() {
             _CategoriesSelected.text = element.CategoriesAr.toString();
             coreMainModelFromData.CategoryId = element.Categories;
-            print( coreMainModelFromData.ShowPrice);
+            print(coreMainModelFromData.ShowPrice);
             Navigator.pop(context);
           });
         },
         child: MyCategoryContainer(
             text: element.CategoriesAr.toString(),
-            itsSelect: element.CategoriesAr.toString()==_CategoriesSelected.text.toString(),
-            icon:element.CategoriesLogoMain!.filename.toString(),
-
+            itsSelect: element.CategoriesAr.toString() ==
+                _CategoriesSelected.text.toString(),
+            icon: element.CategoriesLogoMain!.filename.toString(),
             token: myUsersApp_Provider.userApp.token.toString()),
       );
       LWb.add(Wb);
     });
     return LWb;
   }
- int statusButtonColor=0;
- String statusofBackOffice(String stringOfStatus){
-    String strRet='';
-    switch(stringOfStatus)
-    {
+
+  int statusButtonColor = 0;
+  String statusofBackOffice(String stringOfStatus) {
+    String strRet = '';
+    switch (stringOfStatus) {
       case 'accept':
-        strRet='موافقة ';
+        strRet = 'موافقة ';
         break;
       case 'reject':
-        strRet='رفض : ';
+        strRet = 'رفض : ';
         break;
       case 'pending':
-        strRet='انتظار : ';
+        strRet = 'انتظار : ';
         break;
-default:strRet='غير محدد';
+      default:
+        strRet = 'غير محدد';
     }
     return strRet;
   }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor:Colors.white,
+      backgroundColor: Colors.white,
       appBar: AppBar(
         automaticallyImplyLeading: false,
-        backgroundColor:Colors.white,
+        backgroundColor: Colors.white,
         elevation: 0.5,
-        title:  const
-        Text(
+        title: const Text(
           "قالب رييلز",
           style: TextStyle(
-              color: Colors.black,
-              fontSize: 26,
-              fontWeight: FontWeight.bold),
+              color: Colors.black, fontSize: 26, fontWeight: FontWeight.bold),
         ),
         actions: [
-
           IconButton(
             onPressed: () {
               Navigator.of(context).pop();
@@ -413,16 +413,13 @@ default:strRet='غير محدد';
         ],
       ),
       floatingActionButton: GestureDetector(
-
-        onTap: (){
-          if(checkStatusElement()  ){
+        onTap: () {
+          if (checkStatusElement()) {
             _doRegister();
-          }else{
-              print('else _doRegister');
+          } else {
+            print('else _doRegister');
           }
-
         },
-
         child: Container(
           margin: const EdgeInsets.only(left: 10, right: 10),
           height: 56,
@@ -432,133 +429,135 @@ default:strRet='غير محدد';
             color: statusButtonColor == 2
                 ? ColorsConstant.appGreen
                 : statusButtonColor == 1
-                ? ColorsConstant.appRed
-                : Colors.grey.withOpacity(0.4),
+                    ? ColorsConstant.appRed
+                    : Colors.grey.withOpacity(0.4),
             borderRadius: BorderRadius.circular(10),
           ),
           child: beginSave
               ? CircularProgressIndicator(
-            valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
-          )
+                  valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+                )
               : const Text(
-            "ارسال",
-            textDirection: TextDirection.rtl,
-            style: TextStyle(color: Colors.white, fontSize: 25),
-          ),
+                  "ارسال",
+                  textDirection: TextDirection.rtl,
+                  style: TextStyle(color: Colors.white, fontSize: 25),
+                ),
         ),
       ),
-      floatingActionButtonLocation: FloatingActionButtonLocation.miniCenterDocked,
+      floatingActionButtonLocation:
+          FloatingActionButtonLocation.miniCenterDocked,
       body: Form(
         onChanged: () {
           setState(() {
             print('from form ${keyFS.currentState!.validate()}');
 
             coreMainModelFromData.Title = _CoreTitle.text;
-            if(AddEditMode==1){
+            if (AddEditMode == 1) {
               // storeModel.photoF = generalProvider.storesModel.photoF;
-
             }
-            globalKeyStatusForm_Provider.setKeyFormStateGK(checkStatusElement());
-            generalProvider.setViewCoreMainModelAddEdit(AddEditMode, coreMainModelFromData);
+            globalKeyStatusForm_Provider
+                .setKeyFormStateGK(checkStatusElement());
+            generalProvider.setViewCoreMainModelAddEdit(
+                AddEditMode, coreMainModelFromData);
           });
         },
         // <-- Add this widget. (Don't forget to close it!)
-        autovalidateMode: AutovalidateMode.onUserInteraction, // <-- Add this line
+        autovalidateMode:
+            AutovalidateMode.onUserInteraction, // <-- Add this line
         key: keyFS, //
 
-        child:
-        SingleChildScrollView(
+        child: SingleChildScrollView(
           child: Column(
             mainAxisAlignment: MainAxisAlignment.start,
-            children:   [
+            children: [
               //القسم
               TextFieldContainerGPT(
-                inputType:'String',
+                inputType: 'String',
                 maxLines: 1,
                 maxLength: 80,
                 isRequired: true,
                 title: "القسم",
                 isReadOnly: true,
                 controller: _DepartmentSelected,
-                label: ""
-                ,onTap: (){
-                // showModalBottomSheet(
-                //   isDismissible: true,
-                //   shape: RoundedRectangleBorder(
-                //     borderRadius: BorderRadius.circular(20.0),
-                //   ),
-                //   context: context,
-                //   builder: (context) {
-                //     return FractionallySizedBox(
-                //       heightFactor: 0.8,
-                //       child: Wrap(
-                //         alignment: WrapAlignment.center,
-                //         children: [
-                //           Container(
-                //             margin: const EdgeInsets.symmetric(vertical: 5),
-                //             width: 30,
-                //             height: 5,
-                //             decoration: BoxDecoration(
-                //                 color: Colors.grey,
-                //                 borderRadius: BorderRadius.circular(10)),
-                //           ),
-                //           Row(
-                //             mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                //             children: [
-                //               SizedBox(
-                //                 width:
-                //                 MediaQuery.of(context).size.width * 0.10,
-                //               ),
-                //               const Text(
-                //                 "مالذي ترغب بعرضه",
-                //                 style: TextStyle(
-                //                     fontWeight: FontWeight.bold,
-                //                     fontSize: 16),
-                //               ),
-                //               IconButton(
-                //                   onPressed: () {
-                //                     Navigator.pop(context);
-                //                   },
-                //                   icon:
-                //                   const Icon(Icons.arrow_forward_rounded))
-                //             ],
-                //           ),
-                //           const Divider(
-                //             thickness: 1,
-                //           ),
-                //           const SizedBox(
-                //             height: 32,
-                //           ),
-                //           Column(
-                //             crossAxisAlignment: CrossAxisAlignment.center,
-                //             mainAxisAlignment: MainAxisAlignment.center,
-                //             children:BuildDepartmentWid,
-                //           ),
-                //           Container(
-                //             height: MediaQuery.of(context).size.height * 0.4,
-                //           ),
-                //
-                //
-                //         ],
-                //       ),
-                //     );
-                //   },
-                //   isScrollControlled: true,
-                // );
-              },),
+                label: "",
+                onTap: () {
+                  // showModalBottomSheet(
+                  //   isDismissible: true,
+                  //   shape: RoundedRectangleBorder(
+                  //     borderRadius: BorderRadius.circular(20.0),
+                  //   ),
+                  //   context: context,
+                  //   builder: (context) {
+                  //     return FractionallySizedBox(
+                  //       heightFactor: 0.8,
+                  //       child: Wrap(
+                  //         alignment: WrapAlignment.center,
+                  //         children: [
+                  //           Container(
+                  //             margin: const EdgeInsets.symmetric(vertical: 5),
+                  //             width: 30,
+                  //             height: 5,
+                  //             decoration: BoxDecoration(
+                  //                 color: Colors.grey,
+                  //                 borderRadius: BorderRadius.circular(10)),
+                  //           ),
+                  //           Row(
+                  //             mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  //             children: [
+                  //               SizedBox(
+                  //                 width:
+                  //                 MediaQuery.of(context).size.width * 0.10,
+                  //               ),
+                  //               const Text(
+                  //                 "مالذي ترغب بعرضه",
+                  //                 style: TextStyle(
+                  //                     fontWeight: FontWeight.bold,
+                  //                     fontSize: 16),
+                  //               ),
+                  //               IconButton(
+                  //                   onPressed: () {
+                  //                     Navigator.pop(context);
+                  //                   },
+                  //                   icon:
+                  //                   const Icon(Icons.arrow_forward_rounded))
+                  //             ],
+                  //           ),
+                  //           const Divider(
+                  //             thickness: 1,
+                  //           ),
+                  //           const SizedBox(
+                  //             height: 32,
+                  //           ),
+                  //           Column(
+                  //             crossAxisAlignment: CrossAxisAlignment.center,
+                  //             mainAxisAlignment: MainAxisAlignment.center,
+                  //             children:BuildDepartmentWid,
+                  //           ),
+                  //           Container(
+                  //             height: MediaQuery.of(context).size.height * 0.4,
+                  //           ),
+                  //
+                  //
+                  //         ],
+                  //       ),
+                  //     );
+                  //   },
+                  //   isScrollControlled: true,
+                  // );
+                },
+              ),
 
               //الفرعي Categories
               TextFieldContainerGPT(
-                  inputType:'String',
-                  maxLines:  1,
+                  inputType: 'String',
+                  maxLines: 1,
                   maxLength: 80,
-                  title: "القسم الفرعي",isReadOnly: true,
+                  title: "القسم الفرعي",
+                  isReadOnly: true,
                   controller: _CategoriesSelected,
                   label: "القسم الفرعي",
                   isRequired: true,
-                  onTap: (){
-
-
+                  onTap: () {
                     showModalBottomSheet(
                       isDismissible: true,
                       shape: RoundedRectangleBorder(
@@ -580,11 +579,12 @@ default:strRet='غير محدد';
                                     borderRadius: BorderRadius.circular(10)),
                               ),
                               Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
                                 children: [
                                   SizedBox(
-                                    width:
-                                    MediaQuery.of(context).size.width * 0.10,
+                                    width: MediaQuery.of(context).size.width *
+                                        0.10,
                                   ),
                                   const Text(
                                     "مالذي ترغب بعرضه",
@@ -596,8 +596,8 @@ default:strRet='غير محدد';
                                       onPressed: () {
                                         Navigator.pop(context);
                                       },
-                                      icon:
-                                      const Icon(Icons.arrow_forward_rounded))
+                                      icon: const Icon(
+                                          Icons.arrow_forward_rounded))
                                 ],
                               ),
                               const Divider(
@@ -609,10 +609,11 @@ default:strRet='غير محدد';
                               Column(
                                 crossAxisAlignment: CrossAxisAlignment.center,
                                 mainAxisAlignment: MainAxisAlignment.center,
-                                children:BuildCategoriesWid,
+                                children: BuildCategoriesWid,
                               ),
                               Container(
-                                height: MediaQuery.of(context).size.height * 0.4,
+                                height:
+                                    MediaQuery.of(context).size.height * 0.4,
                               ),
                             ],
                           ),
@@ -620,21 +621,19 @@ default:strRet='غير محدد';
                       },
                       isScrollControlled: true,
                     );
-
                   }),
-
 
               //الوصف
               TextFieldContainerGPT(
-                  inputType:'String',
-                  maxLines:  1,
+                  inputType: 'String',
+                  maxLines: 1,
                   title: "العنوان",
                   isReadOnly: true,
                   controller: _CoreTitle,
                   label: 'عنوان المقطع',
                   isRequired: true,
                   maxLength: 100, // Add this line here as well
-                  onTap: (){
+                  onTap: () {
                     showModalBottomSheet(
                       isDismissible: true,
                       shape: RoundedRectangleBorder(
@@ -656,11 +655,12 @@ default:strRet='غير محدد';
                                     borderRadius: BorderRadius.circular(10)),
                               ),
                               Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
                                 children: [
                                   SizedBox(
-                                    width:
-                                    MediaQuery.of(context).size.width * 0.10,
+                                    width: MediaQuery.of(context).size.width *
+                                        0.10,
                                   ),
                                   const Text(
                                     "وصف المقطع",
@@ -672,8 +672,7 @@ default:strRet='غير محدد';
                                       onPressed: () {
                                         Navigator.pop(context);
                                       },
-                                      icon:
-                                      const Icon(Icons.close))
+                                      icon: const Icon(Icons.close))
                                 ],
                               ),
                               const Divider(
@@ -687,20 +686,22 @@ default:strRet='غير محدد';
                                   Padding(
                                     padding: const EdgeInsets.all(8.0),
                                     child: TextFieldContainerGPT(
-                                      inputType:'String',maxLines:  1,
+                                      inputType: 'String',
+                                      maxLines: 1,
                                       maxLength: 100,
                                       title: "وصف المقطع",
                                       isReadOnly: false,
                                       controller: _CoreTitle,
                                       label: 'وصف مقطع الريليز',
                                       isRequired: false,
-                                      onTap: (){},
+                                      onTap: () {},
                                     ),
                                   ),
                                 ],
                               ),
                               Container(
-                                height: MediaQuery.of(context).size.height * 0.4,
+                                height:
+                                    MediaQuery.of(context).size.height * 0.4,
                               ),
                             ],
                           ),
@@ -710,50 +711,64 @@ default:strRet='غير محدد';
                     );
                   }),
 
-              ListViewMedia(length_media: 2, coreMainModelFormData: coreMainModelFromData,onClear: (CoreMediaTable coreMediaTable)async {
-
-                await   RemoveMediaFromWidget(coreMediaTable);
-
-              }),
+              ListViewMedia(
+                  length_media: 2,
+                  coreMainModelFormData: coreMainModelFromData,
+                  onClear: (CoreMediaTable coreMediaTable) async {
+                    await RemoveMediaFromWidget(coreMediaTable);
+                  }),
               Row(
                 children: [
-
-                  InkWell(onTap:()async{
-
-
-                    bool granted =await PermissionHelper.requestPhotosPermission(context);
-                    if(granted){
-                      int lenghtImg = coreMainModelFromData.ListMedia!.where((element) => element.ViewerType=='Image').toList().length;
-                      if(lenghtImg==0)  MypickImage(context,'Image','Image');
-                      checkStatusElement();
-
-                    }else{
-                      Navigator.of(context).push(MaterialPageRoute(builder: (context)=>  PermissionAndroidPage()));
-                    }
-
-                  },child: AddImageButtons(lengthType: coreMainModelFromData.ListMedia!.where((element) => element.ViewerType=='Image').toList().length,)),
-
-
-                  InkWell(onTap:() async {
-                    bool granted =await PermissionHelper.requestPhotosPermission(context);
-                     if(granted){
-                       if(coreMainModelFromData.ListMedia!.where((element) => element.ViewerType=='Reels').toList().length==0)
-                         MypickImage(context,'Video','Reels');
-                       checkStatusElement();
-
-                     }else{
-                       Navigator.of(context).push(MaterialPageRoute(builder: (context)=>  PermissionAndroidPage()));
-                     }
-
-
-
-                  },
-                      child: AddReelsButtons(lengthType: coreMainModelFromData.ListMedia!.where((element) => element.ViewerType=='Reels').toList().length,)),
-
-
+                  InkWell(
+                      onTap: () async {
+                        bool granted =
+                            await PermissionHelper.requestPhotosPermission(
+                                context);
+                        if (granted) {
+                          int lenghtImg = coreMainModelFromData.ListMedia!
+                              .where((element) => element.ViewerType == 'Image')
+                              .toList()
+                              .length;
+                          if (lenghtImg == 0)
+                            MypickImage(context, 'Image', 'Image');
+                          checkStatusElement();
+                        } else {
+                          Navigator.of(context).push(MaterialPageRoute(
+                              builder: (context) => PermissionAndroidPage()));
+                        }
+                      },
+                      child: AddImageButtons(
+                        lengthType: coreMainModelFromData.ListMedia!
+                            .where((element) => element.ViewerType == 'Image')
+                            .toList()
+                            .length,
+                      )),
+                  InkWell(
+                      onTap: () async {
+                        bool granted =
+                            await PermissionHelper.requestPhotosPermission(
+                                context);
+                        if (granted) {
+                          if (coreMainModelFromData.ListMedia!
+                                  .where((element) =>
+                                      element.ViewerType == 'Reels')
+                                  .toList()
+                                  .length ==
+                              0) MypickImage(context, 'Video', 'Reels');
+                          checkStatusElement();
+                        } else {
+                          Navigator.of(context).push(MaterialPageRoute(
+                              builder: (context) => PermissionAndroidPage()));
+                        }
+                      },
+                      child: AddReelsButtons(
+                        lengthType: coreMainModelFromData.ListMedia!
+                            .where((element) => element.ViewerType == 'Reels')
+                            .toList()
+                            .length,
+                      )),
                 ],
               ),
-
 
               Row(
                 mainAxisAlignment: MainAxisAlignment.end,
@@ -765,21 +780,26 @@ default:strRet='غير محدد';
                 ],
               ),
 
-
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 16),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 8.0, vertical: 16),
                 child: Directionality(
                   textDirection: TextDirection.rtl,
                   child: Container(
                     height: 50,
                     decoration: BoxDecoration(
-                      border: Border.all(color: Colors.blue, width: 1.2), // Adds a border
-                      borderRadius: BorderRadius.circular(12), // Rounded corners
-                      color: coreMainModelFromData.ActionBackOffice.toString() == 'accept'
+                      border: Border.all(
+                          color: Colors.blue, width: 1.2), // Adds a border
+                      borderRadius:
+                          BorderRadius.circular(12), // Rounded corners
+                      color: coreMainModelFromData.ActionBackOffice
+                                  .toString() ==
+                              'accept'
                           ? Colors.green
-                          : coreMainModelFromData.ActionBackOffice.toString() == 'pending'
-                          ? Colors.amber
-                          : Colors.redAccent,
+                          : coreMainModelFromData.ActionBackOffice.toString() ==
+                                  'pending'
+                              ? Colors.amber
+                              : Colors.redAccent,
                     ),
                     width: MediaQuery.of(context).size.width,
                     child: Row(
@@ -787,21 +807,28 @@ default:strRet='غير محدد';
                         Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 8.0),
                           child: Text(
-                            statusofBackOffice(coreMainModelFromData.ActionBackOffice.toString().toLowerCase()),
+                            statusofBackOffice(coreMainModelFromData
+                                    .ActionBackOffice.toString()
+                                .toLowerCase()),
                             maxLines: 1,
-                            overflow: TextOverflow.ellipsis, // Use ellipsis for better truncation
+                            overflow: TextOverflow
+                                .ellipsis, // Use ellipsis for better truncation
                             softWrap: false,
                           ),
                         ),
                         Expanded(
                           child: Text(
-                            coreMainModelFromData.ActionBackOffice.toString() == 'pending'
+                            coreMainModelFromData.ActionBackOffice.toString() ==
+                                    'pending'
                                 ? coreMainModelFromData.AddEditMode == 1
-                                ? 'سيتم نشره ومراجعته من قبل مشرف النظام'
-                                : 'بانتظار موافقة ادارة التطبيق'
-                                : coreMainModelFromData.ActionBOMessage.toString(),
-                            maxLines: 1, // Ensures the text does not exceed one line
-                            overflow: TextOverflow.ellipsis, // Use ellipsis for better truncation
+                                    ? 'سيتم نشره ومراجعته من قبل مشرف النظام'
+                                    : 'بانتظار موافقة ادارة التطبيق'
+                                : coreMainModelFromData.ActionBOMessage
+                                    .toString(),
+                            maxLines:
+                                1, // Ensures the text does not exceed one line
+                            overflow: TextOverflow
+                                .ellipsis, // Use ellipsis for better truncation
                             softWrap: false,
                           ),
                         ),
@@ -820,235 +847,229 @@ default:strRet='غير محدد';
               //     ),
               //   ],
               // ),
-              SizedBox(height: 150,),
-
+              SizedBox(
+                height: 150,
+              ),
             ],
           ),
         ),
       ),
     );
   }
+
   final picker = ImagePicker();
-  int loaderTest=0;
-  Future MypickImage(BuildContext context,String MediaType,String ViewerType) async {
+  int loaderTest = 0;
+  Future MypickImage(
+      BuildContext context, String MediaType, String ViewerType) async {
     setState(() {
-      loaderTest=1;
+      loaderTest = 1;
     });
     print('loaderTest 1');
     print(DateTime.now());
     print(loaderTest);
-    late var  pickedFile;
+    late var pickedFile;
 
-    try{
-      if(MediaType=='Video'){
-        pickedFile = await picker.pickVideo(source: ImageSource.gallery);//panorama
-
-      }else{
-        if(ViewerType=='Panorama'){
-          pickedFile = await picker.pickImage(source: ImageSource.gallery);//panorama
-        }else{
+    try {
+      if (MediaType == 'Video') {
+        pickedFile =
+            await picker.pickVideo(source: ImageSource.gallery); //panorama
+      } else {
+        if (ViewerType == 'Panorama') {
+          pickedFile =
+              await picker.pickImage(source: ImageSource.gallery); //panorama
+        } else {
           pickedFile = await picker.pickImage(
               source: ImageSource.gallery,
               imageQuality: 100, // To set quality of images
-              maxHeight: 1280, // To set maxheight of images that you want in your app
-              maxWidth: 1280);//panorama
+              maxHeight:
+                  1280, // To set maxheight of images that you want in your app
+              maxWidth: 1280); //panorama
         }
       }
 
-
       if (pickedFile != null) {
         setState(() {
-          loaderTest=2;
+          loaderTest = 2;
         });
         _showOverlay();
-        if(MediaType=='Image'  && ViewerType=='Image'){
-
-
-
-              final MetaDataModel metaDataModel = await getImageMetadata(context,pickedFile.path);
-              if(metaDataModel.checkAspectRatio==1){
-                await selectedMedia(context,MediaType,ViewerType, pickedFile.path,metaDataModel);
-              }else{
-                ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('بعض الصور غير صحيحة')));
-              }
-
-
-
-
-        }else if(ViewerType=='Panorama'){
-
+        if (MediaType == 'Image' && ViewerType == 'Image') {
+          final MetaDataModel metaDataModel =
+              await getImageMetadata(context, pickedFile.path);
+          if (metaDataModel.checkAspectRatio == 1) {
+            await selectedMedia(
+                context, MediaType, ViewerType, pickedFile.path, metaDataModel);
+          } else {
+            ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(content: Text('بعض الصور غير صحيحة')));
+          }
+        } else if (ViewerType == 'Panorama') {
           ///add check
-          final MetaDataModel metaDataModel = await getImageMetadata(context,pickedFile.path);
-          if(metaDataModel.checkAspectRatio==2){
-
-
-            await  selectedMedia(context,MediaType,ViewerType,pickedFile.path,metaDataModel);
-          }else{
+          final MetaDataModel metaDataModel =
+              await getImageMetadata(context, pickedFile.path);
+          if (metaDataModel.checkAspectRatio == 2) {
+            await selectedMedia(
+                context, MediaType, ViewerType, pickedFile.path, metaDataModel);
+          } else {
             ScaffoldMessenger.of(context).showSnackBar(
                 const SnackBar(content: Text('الصورة ليست بانوراما')));
           }
+        } else {
+          final MetaDataModel metaDataModel =
+              await getVideoMetadata(pickedFile.path);
 
+          if (metaDataModel.checkAspectRatio == 0) return;
 
-        }else{
-
-          final MetaDataModel metaDataModel = await getVideoMetadata(pickedFile.path);
-
-          if(metaDataModel.checkAspectRatio==0) return;
-
-          if(ViewerType=='Video' && metaDataModel.checkAspectRatio!=1) {
+          if (ViewerType == 'Video' && metaDataModel.checkAspectRatio != 1) {
             ScaffoldMessenger.of(context).showSnackBar(
                 const SnackBar(content: Text('لم تقم باختيار فديو')));
             return;
           }
-          if(ViewerType=='Reels' && metaDataModel.checkAspectRatio!=2) {
+          if (ViewerType == 'Reels' && metaDataModel.checkAspectRatio != 2) {
             ScaffoldMessenger.of(context).showSnackBar(
                 const SnackBar(content: Text('لم تقم باختيار رييلز')));
             return;
           }
-          await  selectedMedia(context,MediaType,ViewerType,pickedFile.path,metaDataModel);
+          await selectedMedia(
+              context, MediaType, ViewerType, pickedFile.path, metaDataModel);
         }
-
-
       } else {
-        ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('لم تقم باختيار شئ')));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(const SnackBar(content: Text('لم تقم باختيار شئ')));
       }
-    }catch(exp){
-      ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(exp.toString())));
-    }finally{
+    } catch (exp) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(exp.toString())));
+    } finally {
       setState(() {
-        loaderTest=0;
+        loaderTest = 0;
       });
       _removeOverlay();
       checkStatusElement();
     }
-
-
-
   }
 
-  Future<void> selectedMedia(BuildContext context,String MediaType,String ViewerType,String pathFS, MetaDataModel metaDataModel)  async{
-
-
-    try{
+  Future<void> selectedMedia(BuildContext context, String MediaType,
+      String ViewerType, String pathFS, MetaDataModel metaDataModel) async {
+    try {
       File? _photo = File(pathFS);
 
       var uuid = Uuid();
 
-
       ind++;
-      CoreMediaTable coreMediaTable = new CoreMediaTable.fromMap(CoreMediaTable.staticToJsonID());
+      CoreMediaTable coreMediaTable =
+          new CoreMediaTable.fromMap(CoreMediaTable.staticToJsonID());
       coreMediaTable.id = uuid.v4();
-      coreMediaTable.UserId=coreMainModelFromData.UserId;//edit for current user
-      coreMediaTable.StoreId=coreMainModelFromData.StoreId;
-      coreMediaTable.CoreId=coreMainModelFromData.id;
-      coreMediaTable.Index=ind;
+      coreMediaTable.UserId =
+          coreMainModelFromData.UserId; //edit for current user
+      coreMediaTable.StoreId = coreMainModelFromData.StoreId;
+      coreMediaTable.CoreId = coreMainModelFromData.id;
+      coreMediaTable.Index = ind;
       coreMediaTable.Title = coreMainModelFromData.Title.toString();
       coreMediaTable.Description = coreMainModelFromData.Description.toString();
-      coreMediaTable.MediaPath =  metaDataModel;
+      coreMediaTable.MediaPath = metaDataModel;
 
-      coreMediaTable.Repeat =0 ;
-      coreMediaTable.MediaType = MediaType;//'Video';//Image,Video
-      coreMediaTable.ViewerType =ViewerType;// 'Video';//Image,Video,Reels,panorama_viewer
+      coreMediaTable.Repeat = 0;
+      coreMediaTable.MediaType = MediaType; //'Video';//Image,Video
+      coreMediaTable.ViewerType =
+          ViewerType; // 'Video';//Image,Video,Reels,panorama_viewer
 
-      coreMediaTable.aspectRatio =metaDataModel.aspectRatio;
-      coreMediaTable.heightMedia=metaDataModel.heightMedia;
-      coreMediaTable.widthMedia=metaDataModel.widthMedia;
-      coreMediaTable.durationMedia=metaDataModel.durationMedia;
-      coreMediaTable.sizeMedia=metaDataModel.sizeMedia;
+      coreMediaTable.aspectRatio = metaDataModel.aspectRatio;
+      coreMediaTable.heightMedia = metaDataModel.heightMedia;
+      coreMediaTable.widthMedia = metaDataModel.widthMedia;
+      coreMediaTable.durationMedia = metaDataModel.durationMedia;
+      coreMediaTable.sizeMedia = metaDataModel.sizeMedia;
 
-      coreMediaTable.DateUpload =DateTime.now() ;
-      coreMediaTable.DateReleas =DateTime.now() ;
-      coreMediaTable.DateExpired =DateTime.now() ;
-      coreMediaTable.Status_Show ='Offline' ;//Online//
-      coreMediaTable.Number_Views =0 ;
-      coreMediaTable.Number_Like = 0 ;
+      coreMediaTable.DateUpload = DateTime.now();
+      coreMediaTable.DateReleas = DateTime.now();
+      coreMediaTable.DateExpired = DateTime.now();
+      coreMediaTable.Status_Show = 'Offline'; //Online//
+      coreMediaTable.Number_Views = 0;
+      coreMediaTable.Number_Like = 0;
       // if(AddEditMode==1) {
-        coreMediaTable.photoF = _photo;
-        coreMediaTable.AddEditMode = 1;
-        coreMainModelFromData.ListMedia!.add(coreMediaTable);
+      coreMediaTable.photoF = _photo;
+      coreMediaTable.AddEditMode = 1;
+      coreMainModelFromData.ListMedia!.add(coreMediaTable);
 
       // }else{
-      if(AddEditMode==2) {
+      if (AddEditMode == 2) {
         // coreMediaTable.photoF = null;
         // coreMediaTable.AddEditMode = 1;
 
-        lImageDataToSendToServer.add(
-            {
-              "blop":coreMediaTable.MediaPath!.mainBase64,
-              "blopthumbnail": coreMediaTable.MediaPath!.thumbnailBase64,
-              "filename": coreMediaTable.MediaPath!.filename,
-              "mime": coreMediaTable.MediaPath!.mime,
-              "filesize": coreMediaTable.MediaPath!.filesize,
-              "ViewerType":coreMediaTable.ViewerType,
-              'coreornot':true
-            }
-        );
-
-
-
+        lImageDataToSendToServer.add({
+          "blop": coreMediaTable.MediaPath!.mainBase64,
+          "blopthumbnail": coreMediaTable.MediaPath!.thumbnailBase64,
+          "filename": coreMediaTable.MediaPath!.filename,
+          "mime": coreMediaTable.MediaPath!.mime,
+          "filesize": coreMediaTable.MediaPath!.filesize,
+          "ViewerType": coreMediaTable.ViewerType,
+          'coreornot': true
+        });
       }
-
-
-
-    }catch(exp){
-      ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(exp.toString())));
-    }finally{
+    } catch (exp) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(exp.toString())));
+    } finally {
       setState(() {
-        loaderTest=0;
+        loaderTest = 0;
       });
-
     }
-
   }
 
-  List<CoreMediaTable> ListMediaForRemove =[];
-  List<Map<String,dynamic>>   lImageDataToSendToServer=[];
-    RemoveMediaFromWidget(CoreMediaTable coreMediaTable)  {
-    try{
+  List<CoreMediaTable> ListMediaForRemove = [];
+  List<Map<String, dynamic>> lImageDataToSendToServer = [];
+  RemoveMediaFromWidget(CoreMediaTable coreMediaTable) {
+    try {
       setState(() {
-        loaderTest=2;
+        loaderTest = 2;
       });
 
-      lImageDataToSendToServer.removeWhere((ImgData)=> coreMediaTable.MediaPath!.filename.toString() == ImgData['filename'].toString());
+      lImageDataToSendToServer.removeWhere((ImgData) =>
+          coreMediaTable.MediaPath!.filename.toString() ==
+          ImgData['filename'].toString());
       //     .forEach((ImgData) async {
       //   CoreMediaTable coreMediaTable = coreMainModelFromData.ListMedia!.firstWhere((test)=>test.MediaPath!.filename.toString() == ImgData['filename'].toString(),orElse: ()=>CoreMediaTable.fromMap(CoreMediaTable.staticToJsonID()));
       // });
-      if(coreMediaTable.AddEditMode==2){
-          ListMediaForRemove.add(coreMediaTable);
+      if (coreMediaTable.AddEditMode == 2) {
+        ListMediaForRemove.add(coreMediaTable);
       }
       // bool itsRemove = coreMainModelFromData.ListMedia!.remove(coreMediaTable);
-      coreMainModelFromData.ListMedia!.removeWhere((ImgDataC)=> coreMediaTable.MediaPath!.filename.toString() == ImgDataC.MediaPath!.filename.toString());
-
-    }catch(exp){
+      coreMainModelFromData.ListMedia!.removeWhere((ImgDataC) =>
+          coreMediaTable.MediaPath!.filename.toString() ==
+          ImgDataC.MediaPath!.filename.toString());
+    } catch (exp) {
       print(exp.toString());
-    }finally{
+    } finally {
       checkStatusElement();
       setState(() {
-        loaderTest=0;
+        loaderTest = 0;
       });
     }
-  }//end remove media from widget
+  } //end remove media from widget
 
   Future<void> RemoveMediaFromServer() async {
-
-      print('remove from serve');
-      bool IsRemove=false;
-    ListMediaForRemove.forEach((coreMediaTableElement) async{
-      List<String> lImagePath=[];
+    print('remove from serve');
+    bool IsRemove = false;
+    ListMediaForRemove.forEach((coreMediaTableElement) async {
+      List<String> lImagePath = [];
       lImagePath.add(coreMediaTableElement.MediaPath!.filename.toString());
-      IsRemove =await mDbBasicInfoFun.removeElementsToDocFun(CoreMainModel.staticNameCollection(), coreMainModelFromData.id.toString(),CoreMainModel.ListMediaFN(),coreMediaTableElement.toJsonID(),token,lImagePath,context,2);
-
+      IsRemove = await mDbBasicInfoFun.removeElementsToDocFun(
+          CoreMainModel.staticNameCollection(),
+          coreMainModelFromData.id.toString(),
+          CoreMainModel.ListMediaFN(),
+          coreMediaTableElement.toJsonID(),
+          token,
+          lImagePath,
+          context,
+          2);
     });
 // bool IsRemoveList = coreMainModelFromData.ListMedia!.remove(coreMediaTable);
 
-    if(IsRemove){
-      ListMediaForRemove.forEach((action){
+    if (IsRemove) {
+      ListMediaForRemove.forEach((action) {
         print(action.MediaPath!.filename);
-        coreMainModelFromData.ListMedia!.removeWhere((ImgDataC)=> action.MediaPath!.filename.toString() == ImgDataC.MediaPath!.filename.toString());
+        coreMainModelFromData.ListMedia!.removeWhere((ImgDataC) =>
+            action.MediaPath!.filename.toString() ==
+            ImgDataC.MediaPath!.filename.toString());
       });
       ListMediaForRemove.clear();
       // checkStatusElement();
@@ -1057,52 +1078,56 @@ default:strRet='غير محدد';
     // coreMainModelFromData.ListMedia.removeWhere(test)
     // generalProvider.setViewCoreMainModelEdit(AddEditMode, coreMainModelFromData,CoreMainModel.fromMap(coreMainModelFromData.toJsonID()));
     // ListMediaForRemove.clear();
-
   }
 
-
   Future<void> SendNewImageToServer(String msg) async {
-      print(msg);
-    try{
+    print(msg);
+    try {
       setState(() {
-        loaderTest=2;
+        loaderTest = 2;
       });
 
       lImageDataToSendToServer.forEach((ImgData) async {
-
         //filename
-        CoreMediaTable coreMediaTable = coreMainModelFromData.ListMedia!.firstWhere((test)=>test.MediaPath!.filename.toString() == ImgData['filename'].toString(),orElse: ()=>CoreMediaTable.fromMap(CoreMediaTable.staticToJsonID()));
-        bool IsAdded=false;
-        if(coreMediaTable.id.toString().isNotEmpty)
-          IsAdded =await mDbBasicInfoFun.addElementsToDocFun(CoreMainModel.staticNameCollection(), coreMainModelFromData.id.toString(),CoreMainModel.ListMediaFN(),coreMediaTable.toJsonID(),token,[ImgData],context,2);
-        if(IsAdded){
-          coreMediaTable.AddEditMode=2;
-          lImageDataToSendToServer.forEach((action){
+        CoreMediaTable coreMediaTable = coreMainModelFromData.ListMedia!
+            .firstWhere(
+                (test) =>
+                    test.MediaPath!.filename.toString() ==
+                    ImgData['filename'].toString(),
+                orElse: () =>
+                    CoreMediaTable.fromMap(CoreMediaTable.staticToJsonID()));
+        bool IsAdded = false;
+        if (coreMediaTable.id.toString().isNotEmpty)
+          IsAdded = await mDbBasicInfoFun.addElementsToDocFun(
+              CoreMainModel.staticNameCollection(),
+              coreMainModelFromData.id.toString(),
+              CoreMainModel.ListMediaFN(),
+              coreMediaTable.toJsonID(),
+              token,
+              [ImgData],
+              context,
+              2);
+        if (IsAdded) {
+          coreMediaTable.AddEditMode = 2;
+          lImageDataToSendToServer.forEach((action) {
             print(action['filename']);
           });
           coreMainModelFromData.ListMedia!.add(coreMediaTable);
           // gCoreMainProvider.updateItem(context,pageKey, coreMainModelFromData);
-
         }
       });
 
       lImageDataToSendToServer.clear();
       // generalProvider.setViewCoreMainModelEdit(AddEditMode, coreMainModelFromData,CoreMainModel.fromMap(coreMainModelFromData.toJsonID()));
-
-
-
-    }catch(exp){
+    } catch (exp) {
       print(exp.toString());
-    }finally{
+    } finally {
       setState(() {
-        loaderTest=0;
+        loaderTest = 0;
       });
       lImageDataToSendToServer.clear();
     }
   }
-
-
-
 
   OverlayEntry? _overlayEntry;
 
@@ -1136,7 +1161,6 @@ default:strRet='غير محدد';
     );
   }
 
-
   void _showOverlay() {
     if (_overlayEntry != null) {
       _overlayEntry?.remove();
@@ -1144,119 +1168,122 @@ default:strRet='غير محدد';
     _overlayEntry = _createOverlayEntry();
     Overlay.of(context).insert(_overlayEntry!);
   }
-  MDbBasicInfoFun mDbBasicInfoFun = new  MDbBasicInfoFun();
+
+  MDbBasicInfoFun mDbBasicInfoFun = new MDbBasicInfoFun();
   void _removeOverlay() {
     _overlayEntry?.remove();
     _overlayEntry = null;
   }
 
-  bool beginSave=false;
+  bool beginSave = false;
 
   Future _doRegister() async {
     if (beginSave) return; // Prevent multiple clicks
     print('beginSave $beginSave');
     //CREATE INDEX idx_list_attributes ON public."CoreMainModel" USING GIN ("ListAttributes");
     setState(() {
-      beginSave=true;
-    }); 
-    try{
+      beginSave = true;
+    });
+    try {
       if (AddEditMode == 1) {
         print('t 1');
         // if (coreMainModelFromData.ListMedia!.length==0) return;
         // if (coreMainModelFromData.ListAttributes!.length==0) return;
         setState(() {
-          beginSave=true;
+          beginSave = true;
         });
-        final myUsersApp_Provider = Provider.of<MyUsersApp_Provider>(context, listen: false);
-        List<Map<String,dynamic>> listImage = [];
+        final myUsersApp_Provider =
+            Provider.of<MyUsersApp_Provider>(context, listen: false);
+        List<Map<String, dynamic>> listImage = [];
         coreMainModelFromData.ListMedia!.forEach((elementListMedia) {
-          listImage.add(
-              { "blop":elementListMedia.MediaPath!.mainBase64,
-                "blopthumbnail": elementListMedia.MediaPath!.thumbnailBase64,
-                "filename": elementListMedia.MediaPath!.filename,
-                "mime": elementListMedia.MediaPath!.mime,
-                "filesize": elementListMedia.MediaPath!.filesize,
-                "ViewerType":elementListMedia.ViewerType,
-                'coreornot':true
-              }
-          );
+          listImage.add({
+            "blop": elementListMedia.MediaPath!.mainBase64,
+            "blopthumbnail": elementListMedia.MediaPath!.thumbnailBase64,
+            "filename": elementListMedia.MediaPath!.filename,
+            "mime": elementListMedia.MediaPath!.mime,
+            "filesize": elementListMedia.MediaPath!.filesize,
+            "ViewerType": elementListMedia.ViewerType,
+            'coreornot': true
+          });
           print(elementListMedia.ViewerType);
         });
         print('t 2');
 
-
-        coreMainModelFromData.FullText =  CentralGetCOREWithTypeFilter().getValueInfoForFullText(context,'core',coreMainModelFromData, gSpecialLocalDataProvider);
+        coreMainModelFromData.FullText = CentralGetCOREWithTypeFilter()
+            .getValueInfoForFullText(context, 'core', coreMainModelFromData,
+                gSpecialLocalDataProvider);
         print('FullText');
         print(coreMainModelFromData.FullText);
-        Map<String,dynamic> objRet =   await mDbBasicInfoFun.addAnyDocWithRetObjFun(CoreMainModel.staticNameCollection(),coreMainModelFromData.toJson(),myUsersApp_Provider.userApp.token.toString(),listImage,context,2);
-        if (objRet['id']!=null && objRet['id'].toString().isNotEmpty){
-
+        Map<String, dynamic> objRet =
+            await mDbBasicInfoFun.addAnyDocWithRetObjFun(
+                CoreMainModel.staticNameCollection(),
+                coreMainModelFromData.toJson(),
+                myUsersApp_Provider.userApp.token.toString(),
+                listImage,
+                context,
+                2);
+        if (objRet['id'] != null && objRet['id'].toString().isNotEmpty) {
           CoreMainModel coreMainModelreturn = CoreMainModel.fromMap(objRet);
-          coreMainModelreturn.AddEditMode=2;
-          for(int j=0;j< coreMainModelreturn.ListMedia!.length;++j){
-            coreMainModelreturn.ListMedia![j].AddEditMode=2;
+          coreMainModelreturn.AddEditMode = 2;
+          for (int j = 0; j < coreMainModelreturn.ListMedia!.length; ++j) {
+            coreMainModelreturn.ListMedia![j].AddEditMode = 2;
           }
           //gCoreMainProvider.addItem(context,  coreMainModelreturn);
         }
-        Provider.of<CountAllTypeProvider>(context, listen: false).addRemoveReels(context, 1);
+        Provider.of<CountAllTypeProvider>(context, listen: false)
+            .addRemoveReels(context, 1);
 
         print('end save');
-        await getDataMyShort(token,'Add',objRet['id']);
-      }else{
-
+        await getDataMyShort(token, 'Add', objRet['id']);
+      } else {
         setState(() {
-          beginSave=true;
+          beginSave = true;
         });
         print('beginEdit coreMainModelFromData');
 
-        coreMainModelFromData.FullText =  CentralGetCOREWithTypeFilter().getValueInfoForFullText(context,'core',coreMainModelFromData, gSpecialLocalDataProvider);
+        coreMainModelFromData.FullText = CentralGetCOREWithTypeFilter()
+            .getValueInfoForFullText(context, 'core', coreMainModelFromData,
+                gSpecialLocalDataProvider);
 
-        await mDbBasicInfoFun.updateDocFun(CoreMainModel.staticNameCollection(),coreMainModelFromData.id.toString(),coreMainModelFromData.toJsonWithoutElements(),myUsersApp_Provider.userApp.token.toString() ,context);
+        await mDbBasicInfoFun.updateDocFun(
+            CoreMainModel.staticNameCollection(),
+            coreMainModelFromData.id.toString(),
+            coreMainModelFromData.toJsonWithoutElements(),
+            myUsersApp_Provider.userApp.token.toString(),
+            context);
 
-        if(ListMediaForRemove.length>0 && lImageDataToSendToServer.length>0){
+        if (ListMediaForRemove.length > 0 &&
+            lImageDataToSendToServer.length > 0) {
           //ListMediaForRemove
           // lImageDataToSendToServer
           await RemoveMediaFromServer();
           await SendNewImageToServer('Send to server after delete');
-          await getDataMyShort(token,'Edit',coreMainModelFromData.id.toString());
-
-
-
+          await getDataMyShort(
+              token, 'Edit', coreMainModelFromData.id.toString());
         }
 
-
         setState(() {
-          beginSave=false;
+          beginSave = false;
         });
       }
-
-
-    }catch(exp){
+    } catch (exp) {
       print(exp.toString());
       print('error');
-    }finally{
-
-
+    } finally {
       await Future.delayed(Duration(microseconds: 500));
 
       // Check if the widget is still mounted before popping
       // setState(() {
-        beginSave=false;
+      beginSave = false;
       // });
-      if (  Navigator.of(context).canPop()) {
+      if (Navigator.of(context).canPop()) {
         Navigator.of(context).pop();
-        generalProvider.setViewCoreMainModelAddEdit(0,  CoreMainModel.fromMapID('', CoreMainModel.staticToJsonID()));
+        generalProvider.setViewCoreMainModelAddEdit(
+            0, CoreMainModel.fromMapID('', CoreMainModel.staticToJsonID()));
       }
     }
-
   }
-
 }
-
-
-
-
-
 
 class AddVideoButtons extends StatelessWidget {
   final int lengthType;
@@ -1264,8 +1291,8 @@ class AddVideoButtons extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return
-      Column(children: [
+    return Column(
+      children: [
         Container(
           width: double.infinity,
           height: 48,
@@ -1280,10 +1307,10 @@ class AddVideoButtons extends StatelessWidget {
                 Color(0xFF9930BE),
               ],
             ),
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+            shape:
+                RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
           ),
-          child:
-          Row(
+          child: Row(
             mainAxisSize: MainAxisSize.min,
             mainAxisAlignment: MainAxisAlignment.end,
             crossAxisAlignment: CrossAxisAlignment.center,
@@ -1305,8 +1332,10 @@ class AddVideoButtons extends StatelessWidget {
                 height: 32,
                 // clipBehavior: Clip.antiAlias,
                 // decoration: BoxDecoration(),
-                child: SvgPicture.asset(ImageLinksConstant.videoRecIcon,fit: BoxFit.cover,),//addVideo2Icon
-
+                child: SvgPicture.asset(
+                  ImageLinksConstant.videoRecIcon,
+                  fit: BoxFit.cover,
+                ), //addVideo2Icon
               ),
             ],
           ),
@@ -1320,7 +1349,8 @@ class AddVideoButtons extends StatelessWidget {
             ),
           ],
         ),
-      ],);
+      ],
+    );
   }
 }
 
@@ -1330,13 +1360,13 @@ class AddReelsButtons extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return
-      Column(children: [
+    return Column(
+      children: [
         Container(
-          width: (MediaQuery.of(context).size.width/2)-24,
+          width: (MediaQuery.of(context).size.width / 2) - 24,
           height: 48,
           padding: const EdgeInsets.symmetric(horizontal: 12),
-          margin: const EdgeInsets.symmetric(horizontal: 10,vertical: 10),
+          margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
           decoration: ShapeDecoration(
             gradient: LinearGradient(
               end: Alignment(-0.99, -0.11),
@@ -1346,10 +1376,10 @@ class AddReelsButtons extends StatelessWidget {
                 Color(0xFFDF0C7A),
               ],
             ),
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+            shape:
+                RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
           ),
-          child:
-          Row(
+          child: Row(
             mainAxisSize: MainAxisSize.min,
             mainAxisAlignment: MainAxisAlignment.end,
             crossAxisAlignment: CrossAxisAlignment.center,
@@ -1371,14 +1401,17 @@ class AddReelsButtons extends StatelessWidget {
                 height: 32,
                 // clipBehavior: Clip.antiAlias,
                 // decoration: BoxDecoration(),
-                child: SvgPicture.asset(ImageLinksConstant.recordIcon,color: Colors.white,fit: BoxFit.cover,),
-
+                child: SvgPicture.asset(
+                  ImageLinksConstant.recordIcon,
+                  color: Colors.white,
+                  fit: BoxFit.cover,
+                ),
               ),
             ],
           ),
         ),
-
-      ],);
+      ],
+    );
   }
 }
 
@@ -1388,10 +1421,10 @@ class AddImageButtons extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return
-      Column(children: [
+    return Column(
+      children: [
         Container(
-          width: (MediaQuery.of(context).size.width/2)-24,
+          width: (MediaQuery.of(context).size.width / 2) - 24,
           height: 48,
           padding: const EdgeInsets.symmetric(horizontal: 12),
           margin: const EdgeInsets.symmetric(horizontal: 10),
@@ -1434,7 +1467,7 @@ class AddImageButtons extends StatelessWidget {
               )
             ],
           ),
-          child:   Row(
+          child: Row(
             mainAxisSize: MainAxisSize.min,
             mainAxisAlignment: MainAxisAlignment.end,
             crossAxisAlignment: CrossAxisAlignment.center,
@@ -1456,16 +1489,17 @@ class AddImageButtons extends StatelessWidget {
                 height: 32,
                 // clipBehavior: Clip.antiAlias,
                 // decoration: BoxDecoration(),
-                child: SvgPicture.asset(ImageLinksConstant.addImageslist,color: Colors.green, fit: BoxFit.cover,),
-
+                child: SvgPicture.asset(
+                  ImageLinksConstant.addImageslist,
+                  color: Colors.green,
+                  fit: BoxFit.cover,
+                ),
               ),
             ],
           ),
-
         ),
-
-
-      ],);
+      ],
+    );
   }
 }
 
@@ -1477,26 +1511,29 @@ class AddImageContainer extends StatelessWidget {
     return Column(
       children: [
         Container(
-        height: 200,
-        width: double.infinity,
-        margin: const EdgeInsets.symmetric(horizontal: 18,vertical: 8),
-        decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(10),
-            color: ColorsConstant.whiteWithGray
+          height: 200,
+          width: double.infinity,
+          margin: const EdgeInsets.symmetric(horizontal: 18, vertical: 8),
+          decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(10),
+              color: ColorsConstant.whiteWithGray),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              SvgPicture.asset(ImageLinksConstant.addImageIcon),
+              Text(
+                "العناصر المضافة سوف تظهر هنا",
+                style: TextStyle(color: ColorsConstant.graniteGray),
+              )
+            ],
+          ),
         ),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            SvgPicture.asset(ImageLinksConstant.addImageIcon ),
-            Text("العناصر المضافة سوف تظهر هنا",style: TextStyle(color: ColorsConstant.graniteGray),)
-          ],
-        ),
-      ),
         Container(
           alignment: Alignment.centerRight,
           margin: const EdgeInsets.symmetric(horizontal: 20),
-          child:  Text("الصور: 0/10",style: TextStyle(color: ColorsConstant.graniteGray)),
+          child: Text("الصور: 0/10",
+              style: TextStyle(color: ColorsConstant.graniteGray)),
         )
       ],
     );
@@ -1512,11 +1549,11 @@ class BigTextFiledQuestionContainer extends StatelessWidget {
       children: [
         Container(
           height: 140,
-          margin: const EdgeInsets.symmetric(horizontal: 10,vertical: 10),
+          margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
           decoration: BoxDecoration(
-              border: Border.all(color: ColorsConstant.graniteGray3,width: 1.2),
-              borderRadius: BorderRadius.circular(10)
-          ),
+              border:
+                  Border.all(color: ColorsConstant.graniteGray3, width: 1.2),
+              borderRadius: BorderRadius.circular(10)),
           child: Directionality(
             textDirection: TextDirection.rtl,
             child: TextFormField(
@@ -1528,13 +1565,9 @@ class BigTextFiledQuestionContainer extends StatelessWidget {
                   borderRadius: BorderRadius.circular(10.0),
                 ),
 
-
                 focusedBorder: const OutlineInputBorder(
                   borderSide: BorderSide.none,
-
-
                 ),
-
 
                 hintText: "اكتب سؤالك هنا ...",
 
@@ -1542,12 +1575,8 @@ class BigTextFiledQuestionContainer extends StatelessWidget {
                 hintStyle: const TextStyle(
                   color: Colors.grey,
                   fontSize: 16,
-
                   fontWeight: FontWeight.w400,
                 ),
-
-
-
               ),
             ),
           ),
@@ -1555,44 +1584,57 @@ class BigTextFiledQuestionContainer extends StatelessWidget {
         Container(
           alignment: Alignment.topRight,
           margin: const EdgeInsets.symmetric(horizontal: 10),
-          child:  Text("اكتب سؤالك بوضوح تام لكي تتم الإجابة عنه بدقة من قبل المختصين",textDirection: TextDirection.rtl,style: TextStyle(fontSize: 12,color: ColorsConstant.graniteGray2)),
+          child: Text(
+              "اكتب سؤالك بوضوح تام لكي تتم الإجابة عنه بدقة من قبل المختصين",
+              textDirection: TextDirection.rtl,
+              style:
+                  TextStyle(fontSize: 12, color: ColorsConstant.graniteGray2)),
         ),
-
       ],
     );
   }
 }
 
-
 class MyCustomTextFiled extends StatelessWidget {
   final String? title;
- final String? hint;
- final TextEditingController? controller;
+  final String? hint;
+  final TextEditingController? controller;
 
-  const MyCustomTextFiled({Key? key,this.title,this.hint,this.controller}) : super(key: key);
+  const MyCustomTextFiled({Key? key, this.title, this.hint, this.controller})
+      : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    return  Column(
+    return Column(
       children: [
-        const SizedBox(height: 10,),
+        const SizedBox(
+          height: 10,
+        ),
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            (false)?   Row(
-              children: [
-                Container(
-
-                  margin: const EdgeInsets.only(left: 10),
-                  child:  Text(" يرجى ملى هذا الحقل",textDirection: TextDirection.rtl,style: TextStyle(fontSize: 14,color: ColorsConstant.appRed)),
-                ),
-                SvgPicture.asset(ImageLinksConstant.wrongIcon),
-              ],
-            ):const SizedBox(),
+            (false)
+                ? Row(
+                    children: [
+                      Container(
+                        margin: const EdgeInsets.only(left: 10),
+                        child: Text(" يرجى ملى هذا الحقل",
+                            textDirection: TextDirection.rtl,
+                            style: TextStyle(
+                                fontSize: 14, color: ColorsConstant.appRed)),
+                      ),
+                      SvgPicture.asset(ImageLinksConstant.wrongIcon),
+                    ],
+                  )
+                : const SizedBox(),
             Container(
-
               margin: const EdgeInsets.symmetric(horizontal: 10),
-              child:    Text(title.toString(),textDirection: TextDirection.rtl,style: TextStyle(fontSize: 14,fontWeight: FontWeight.bold,color: Colors.black)),
+              child: Text(title.toString(),
+                  textDirection: TextDirection.rtl,
+                  style: TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.black)),
             ),
           ],
         ),
@@ -1600,9 +1642,9 @@ class MyCustomTextFiled extends StatelessWidget {
           height: 46,
           margin: const EdgeInsets.symmetric(horizontal: 10),
           decoration: BoxDecoration(
-              border: Border.all(color: ColorsConstant.graniteGray3,width: 1.2),
-              borderRadius: BorderRadius.circular(10)
-          ),
+              border:
+                  Border.all(color: ColorsConstant.graniteGray3, width: 1.2),
+              borderRadius: BorderRadius.circular(10)),
           child: Directionality(
             textDirection: TextDirection.rtl,
             child: TextFormField(
@@ -1613,13 +1655,13 @@ class MyCustomTextFiled extends StatelessWidget {
                   borderSide: BorderSide.none,
                   borderRadius: BorderRadius.circular(10.0),
                 ),
-                suffixIcon: const Icon(Icons.arrow_forward_ios,color: Colors.black,),
+                suffixIcon: const Icon(
+                  Icons.arrow_forward_ios,
+                  color: Colors.black,
+                ),
                 focusedBorder: const OutlineInputBorder(
                   borderSide: BorderSide.none,
-
-
                 ),
-
 
                 hintText: hint.toString(),
 
@@ -1630,9 +1672,6 @@ class MyCustomTextFiled extends StatelessWidget {
                   height: 1.2,
                   fontWeight: FontWeight.w400,
                 ),
-
-
-
               ),
             ),
           ),
@@ -1640,14 +1679,15 @@ class MyCustomTextFiled extends StatelessWidget {
       ],
     );
   }
-
 }
+
 class SingleTitleCustomTextFiled extends StatelessWidget {
   final bool Requered;
   final String? value;
   final String? title;
 
-  const SingleTitleCustomTextFiled({Key? key, this.title, this.value, required this.Requered})
+  const SingleTitleCustomTextFiled(
+      {Key? key, this.title, this.value, required this.Requered})
       : super(key: key);
 
   @override
@@ -1657,45 +1697,47 @@ class SingleTitleCustomTextFiled extends StatelessWidget {
         const SizedBox(
           height: 10,
         ),
-
         Container(
             alignment: Alignment.center,
             margin: const EdgeInsets.symmetric(horizontal: 10),
             decoration: BoxDecoration(
                 border:
-                Border.all(color: ColorsConstant.graniteGray3, width: 1.2),
+                    Border.all(color: ColorsConstant.graniteGray3, width: 1.2),
                 borderRadius: BorderRadius.circular(10)),
-            child:
-            Column(
+            child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Container(
-                  margin: const EdgeInsets.only(right: 10,top: 4),
+                  margin: const EdgeInsets.only(right: 10, top: 4),
                   alignment: Alignment.centerRight,
                   width: double.infinity,
-                  child:
-                  Row(
+                  child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-
                       (Requered)
                           ? Row(
-                        children: [
-                          Container(
-                            margin: const EdgeInsets.only(left: 10),
-                            child: Text(" هذا الحقل ضروري ",
-                                textDirection: TextDirection.rtl,
-                                style: TextStyle(
-                                    fontSize: 12, color: ColorsConstant.appRed)),
-                          ),
-                          Icon(Icons.info,size: 16,color: Colors.redAccent,)
-                        ],
-                      )
+                              children: [
+                                Container(
+                                  margin: const EdgeInsets.only(left: 10),
+                                  child: Text(" هذا الحقل ضروري ",
+                                      textDirection: TextDirection.rtl,
+                                      style: TextStyle(
+                                          fontSize: 12,
+                                          color: ColorsConstant.appRed)),
+                                ),
+                                Icon(
+                                  Icons.info,
+                                  size: 16,
+                                  color: Colors.redAccent,
+                                )
+                              ],
+                            )
                           : const SizedBox(),
-
                       Text(
                         title!,
-                        style: const TextStyle(color: Colors.black,  fontWeight: FontWeight.w600,
+                        style: const TextStyle(
+                            color: Colors.black,
+                            fontWeight: FontWeight.w600,
                             fontSize: 14),
                       ),
                     ],
@@ -1715,23 +1757,24 @@ class SingleTitleCustomTextFiled extends StatelessWidget {
                   ),
                 )
               ],
-            )
-
-        ),
-
+            )),
       ],
     );
   }
 }
 
 class MultiTitleCustomTextFiled extends StatelessWidget {
-
   final bool Requered;
   final List<AValuePropertyForAllAppModel> lAValuePropertyForAllAppModel;
   final List<CoreDetailesModel>? value;
   final String? title;
 
-  const MultiTitleCustomTextFiled({Key? key, this.title, this.value, required this.Requered, required this.lAValuePropertyForAllAppModel})
+  const MultiTitleCustomTextFiled(
+      {Key? key,
+      this.title,
+      this.value,
+      required this.Requered,
+      required this.lAValuePropertyForAllAppModel})
       : super(key: key);
 
   @override
@@ -1741,45 +1784,47 @@ class MultiTitleCustomTextFiled extends StatelessWidget {
         const SizedBox(
           height: 10,
         ),
-
         Container(
             alignment: Alignment.center,
             margin: const EdgeInsets.symmetric(horizontal: 10),
             decoration: BoxDecoration(
                 border:
-                Border.all(color: ColorsConstant.graniteGray3, width: 1.2),
+                    Border.all(color: ColorsConstant.graniteGray3, width: 1.2),
                 borderRadius: BorderRadius.circular(10)),
-            child:
-            Column(
+            child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Container(
-                  margin: const EdgeInsets.only(right: 10,top: 4),
+                  margin: const EdgeInsets.only(right: 10, top: 4),
                   alignment: Alignment.centerRight,
                   width: double.infinity,
-                  child:
-                  Row(
+                  child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-
                       (Requered)
                           ? Row(
-                        children: [
-                          Container(
-                            margin: const EdgeInsets.only(left: 10),
-                            child: Text(" هذا الحقل ضروري ",
-                                textDirection: TextDirection.rtl,
-                                style: TextStyle(
-                                    fontSize: 12, color: ColorsConstant.appRed)),
-                          ),
-                          Icon(Icons.info,size: 16,color: Colors.redAccent,)
-                        ],
-                      )
+                              children: [
+                                Container(
+                                  margin: const EdgeInsets.only(left: 10),
+                                  child: Text(" هذا الحقل ضروري ",
+                                      textDirection: TextDirection.rtl,
+                                      style: TextStyle(
+                                          fontSize: 12,
+                                          color: ColorsConstant.appRed)),
+                                ),
+                                Icon(
+                                  Icons.info,
+                                  size: 16,
+                                  color: Colors.redAccent,
+                                )
+                              ],
+                            )
                           : const SizedBox(),
-
                       Text(
                         title!,
-                        style: const TextStyle(color: Colors.black,  fontWeight: FontWeight.w600,
+                        style: const TextStyle(
+                            color: Colors.black,
+                            fontWeight: FontWeight.w600,
                             fontSize: 14),
                       ),
                     ],
@@ -1790,53 +1835,64 @@ class MultiTitleCustomTextFiled extends StatelessWidget {
                   padding: const EdgeInsets.only(right: 10),
                   alignment: Alignment.centerRight,
                   width: double.infinity,
-                  child:  Directionality(textDirection: TextDirection.rtl, child:
-                  SizedBox(height: 40,
-                    child:
-                    ListView.builder(shrinkWrap: false,scrollDirection: Axis.horizontal,padding: const EdgeInsets.only(top: 15),itemCount: value!.length,itemBuilder: (context, index) {
-                      return Container(
-
-                        padding: const EdgeInsets.symmetric(horizontal: 4),
-                        height: 30,
-                        alignment: Alignment.center,
-                        decoration: BoxDecoration(
-                            color: Colors.black,
-                            borderRadius: BorderRadius.circular(8)
-                        ),
-                        margin: const EdgeInsets.symmetric(horizontal:4),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          children:   [
-                            const SizedBox(width: 5,),
-                            Text('${lAValuePropertyForAllAppModel.firstWhere((elementAV) => elementAV.id.toString() == value![index].AValueId.toString()).AValueDescpAr.toString()}' ,style: const TextStyle(
-                                color: Colors.white,fontSize: 12,
-                                fontWeight: FontWeight.bold
-                            ),),
-                            const SizedBox(width: 5,),
-                          ],
-                        ),
-                      );
-                    },),),
+                  child: Directionality(
+                    textDirection: TextDirection.rtl,
+                    child: SizedBox(
+                      height: 40,
+                      child: ListView.builder(
+                        shrinkWrap: false,
+                        scrollDirection: Axis.horizontal,
+                        padding: const EdgeInsets.only(top: 15),
+                        itemCount: value!.length,
+                        itemBuilder: (context, index) {
+                          return Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 4),
+                            height: 30,
+                            alignment: Alignment.center,
+                            decoration: BoxDecoration(
+                                color: Colors.black,
+                                borderRadius: BorderRadius.circular(8)),
+                            margin: const EdgeInsets.symmetric(horizontal: 4),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              crossAxisAlignment: CrossAxisAlignment.center,
+                              children: [
+                                const SizedBox(
+                                  width: 5,
+                                ),
+                                Text(
+                                  '${lAValuePropertyForAllAppModel.firstWhere((elementAV) => elementAV.id.toString() == value![index].AValueId.toString()).AValueDescpAr.toString()}',
+                                  style: const TextStyle(
+                                      color: Colors.white,
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.bold),
+                                ),
+                                const SizedBox(
+                                  width: 5,
+                                ),
+                              ],
+                            ),
+                          );
+                        },
+                      ),
+                    ),
                   ),
                 )
               ],
-            )
-
-        ),
+            )),
         (Requered)
             ? Row(
-          children: [
-            Container(
-              margin: const EdgeInsets.only(left: 10),
-              child: Text(" هذا الحقل ضروري ",
-                  textDirection: TextDirection.rtl,
-                  style: TextStyle(
-                      fontSize: 14, color: ColorsConstant.appRed)),
-            ),
-            SvgPicture.asset(ImageLinksConstant.wrongIcon),
-          ],
-        )
+                children: [
+                  Container(
+                    margin: const EdgeInsets.only(left: 10),
+                    child: Text(" هذا الحقل ضروري ",
+                        textDirection: TextDirection.rtl,
+                        style: TextStyle(
+                            fontSize: 14, color: ColorsConstant.appRed)),
+                  ),
+                  SvgPicture.asset(ImageLinksConstant.wrongIcon),
+                ],
+              )
             : const SizedBox(),
       ],
     );

@@ -28,7 +28,6 @@ class _EditUserInfoPageState extends State<EditUserInfoPage> {
       ),
       body: Directionality(
         textDirection: TextDirection.rtl,
-
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 24.0),
           child: Column(
@@ -45,7 +44,8 @@ class _EditUserInfoPageState extends State<EditUserInfoPage> {
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Icon(Icons.add_a_photo, size: 40, color: Colors.grey[600]),
+                      Icon(Icons.add_a_photo,
+                          size: 40, color: Colors.grey[600]),
                       Text(
                         'انقر لاضافة صورة',
                         style: TextStyle(color: Colors.grey[600]),
@@ -72,28 +72,161 @@ class _EditUserInfoPageState extends State<EditUserInfoPage> {
                   labelText: 'المحافظة',
                 ),
                 items: [
-                  DropdownMenuItem(child: Text('اختيار محافظة', textDirection: TextDirection.rtl,style: TextStyle(fontWeight: FontWeight.w100),), value: 'اختيار محافظة', enabled: false, alignment: Alignment.centerRight),
-                  DropdownMenuItem(child: Text('بغداد', textDirection: TextDirection.rtl,style: TextStyle(fontWeight: FontWeight.bold),), value: 'بغداد', alignment: Alignment.centerRight),
-                  DropdownMenuItem(child: Text('البصرة', textDirection: TextDirection.rtl,style: TextStyle(fontWeight: FontWeight.bold),), value: 'البصرة', alignment: Alignment.centerRight),
-                  DropdownMenuItem(child: Text('نينوى', textDirection: TextDirection.rtl,style: TextStyle(fontWeight: FontWeight.bold),), value: 'نينوى', alignment: Alignment.centerRight),
-                  DropdownMenuItem(child: Text('أربيل', textDirection: TextDirection.rtl,style: TextStyle(fontWeight: FontWeight.bold),), value: 'أربيل', alignment: Alignment.centerRight),
-                  DropdownMenuItem(child: Text('السليمانية', textDirection: TextDirection.rtl,style: TextStyle(fontWeight: FontWeight.bold),), value: 'السليمانية', alignment: Alignment.centerRight),
-                  DropdownMenuItem(child: Text('دهوك', textDirection: TextDirection.rtl,style: TextStyle(fontWeight: FontWeight.bold),), value: 'دهوك', alignment: Alignment.centerRight),
-                  DropdownMenuItem(child: Text('كركوك', textDirection: TextDirection.rtl,style: TextStyle(fontWeight: FontWeight.bold),), value: 'كركوك', alignment: Alignment.centerRight),
-                  DropdownMenuItem(child: Text('صلاح الدين', textDirection: TextDirection.rtl,style: TextStyle(fontWeight: FontWeight.bold),), value: 'صلاح الدين', alignment: Alignment.centerRight),
-                  DropdownMenuItem(child: Text('ديالى', textDirection: TextDirection.rtl,style: TextStyle(fontWeight: FontWeight.bold),), value: 'ديالى', alignment: Alignment.centerRight),
-                  DropdownMenuItem(child: Text('الأنبار', textDirection: TextDirection.rtl,style: TextStyle(fontWeight: FontWeight.bold),), value: 'الأنبار', alignment: Alignment.centerRight),
-                  DropdownMenuItem(child: Text('بابل', textDirection: TextDirection.rtl,style: TextStyle(fontWeight: FontWeight.bold),), value: 'بابل', alignment: Alignment.centerRight),
-                  DropdownMenuItem(child: Text('كربلاء', textDirection: TextDirection.rtl,style: TextStyle(fontWeight: FontWeight.bold),), value: 'كربلاء', alignment: Alignment.centerRight),
-                  DropdownMenuItem(child: Text('النجف', textDirection: TextDirection.rtl,style: TextStyle(fontWeight: FontWeight.bold),), value: 'النجف', alignment: Alignment.centerRight),
-                  DropdownMenuItem(child: Text('القادسية', textDirection: TextDirection.rtl,style: TextStyle(fontWeight: FontWeight.bold),), value: 'القادسية', alignment: Alignment.centerRight),
-                  DropdownMenuItem(child: Text('المثنى', textDirection: TextDirection.rtl,style: TextStyle(fontWeight: FontWeight.bold),), value: 'المثنى', alignment: Alignment.centerRight),
-                  DropdownMenuItem(child: Text('ذي قار', textDirection: TextDirection.rtl,style: TextStyle(fontWeight: FontWeight.bold),), value: 'ذي قار', alignment: Alignment.centerRight),
-                  DropdownMenuItem(child: Text('ميسان', textDirection: TextDirection.rtl,style: TextStyle(fontWeight: FontWeight.bold),), value: 'ميسان', alignment: Alignment.centerRight),
-                  DropdownMenuItem(child: Text('واسط', textDirection: TextDirection.rtl,style: TextStyle(fontWeight: FontWeight.bold),), value: 'واسط', alignment: Alignment.centerRight),
-
+                  DropdownMenuItem(
+                      child: Text(
+                        'اختيار محافظة',
+                        textDirection: TextDirection.rtl,
+                        style: TextStyle(fontWeight: FontWeight.w100),
+                      ),
+                      value: 'اختيار محافظة',
+                      enabled: false,
+                      alignment: Alignment.centerRight),
+                  DropdownMenuItem(
+                      child: Text(
+                        'بغداد',
+                        textDirection: TextDirection.rtl,
+                        style: TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                      value: 'بغداد',
+                      alignment: Alignment.centerRight),
+                  DropdownMenuItem(
+                      child: Text(
+                        'البصرة',
+                        textDirection: TextDirection.rtl,
+                        style: TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                      value: 'البصرة',
+                      alignment: Alignment.centerRight),
+                  DropdownMenuItem(
+                      child: Text(
+                        'نينوى',
+                        textDirection: TextDirection.rtl,
+                        style: TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                      value: 'نينوى',
+                      alignment: Alignment.centerRight),
+                  DropdownMenuItem(
+                      child: Text(
+                        'أربيل',
+                        textDirection: TextDirection.rtl,
+                        style: TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                      value: 'أربيل',
+                      alignment: Alignment.centerRight),
+                  DropdownMenuItem(
+                      child: Text(
+                        'السليمانية',
+                        textDirection: TextDirection.rtl,
+                        style: TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                      value: 'السليمانية',
+                      alignment: Alignment.centerRight),
+                  DropdownMenuItem(
+                      child: Text(
+                        'دهوك',
+                        textDirection: TextDirection.rtl,
+                        style: TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                      value: 'دهوك',
+                      alignment: Alignment.centerRight),
+                  DropdownMenuItem(
+                      child: Text(
+                        'كركوك',
+                        textDirection: TextDirection.rtl,
+                        style: TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                      value: 'كركوك',
+                      alignment: Alignment.centerRight),
+                  DropdownMenuItem(
+                      child: Text(
+                        'صلاح الدين',
+                        textDirection: TextDirection.rtl,
+                        style: TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                      value: 'صلاح الدين',
+                      alignment: Alignment.centerRight),
+                  DropdownMenuItem(
+                      child: Text(
+                        'ديالى',
+                        textDirection: TextDirection.rtl,
+                        style: TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                      value: 'ديالى',
+                      alignment: Alignment.centerRight),
+                  DropdownMenuItem(
+                      child: Text(
+                        'الأنبار',
+                        textDirection: TextDirection.rtl,
+                        style: TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                      value: 'الأنبار',
+                      alignment: Alignment.centerRight),
+                  DropdownMenuItem(
+                      child: Text(
+                        'بابل',
+                        textDirection: TextDirection.rtl,
+                        style: TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                      value: 'بابل',
+                      alignment: Alignment.centerRight),
+                  DropdownMenuItem(
+                      child: Text(
+                        'كربلاء',
+                        textDirection: TextDirection.rtl,
+                        style: TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                      value: 'كربلاء',
+                      alignment: Alignment.centerRight),
+                  DropdownMenuItem(
+                      child: Text(
+                        'النجف',
+                        textDirection: TextDirection.rtl,
+                        style: TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                      value: 'النجف',
+                      alignment: Alignment.centerRight),
+                  DropdownMenuItem(
+                      child: Text(
+                        'القادسية',
+                        textDirection: TextDirection.rtl,
+                        style: TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                      value: 'القادسية',
+                      alignment: Alignment.centerRight),
+                  DropdownMenuItem(
+                      child: Text(
+                        'المثنى',
+                        textDirection: TextDirection.rtl,
+                        style: TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                      value: 'المثنى',
+                      alignment: Alignment.centerRight),
+                  DropdownMenuItem(
+                      child: Text(
+                        'ذي قار',
+                        textDirection: TextDirection.rtl,
+                        style: TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                      value: 'ذي قار',
+                      alignment: Alignment.centerRight),
+                  DropdownMenuItem(
+                      child: Text(
+                        'ميسان',
+                        textDirection: TextDirection.rtl,
+                        style: TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                      value: 'ميسان',
+                      alignment: Alignment.centerRight),
+                  DropdownMenuItem(
+                      child: Text(
+                        'واسط',
+                        textDirection: TextDirection.rtl,
+                        style: TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                      value: 'واسط',
+                      alignment: Alignment.centerRight),
                 ],
-                value: selectedGovernorate,
+                initialValue: selectedGovernorate,
                 onChanged: (value) {
                   setState(() {
                     selectedGovernorate = value;

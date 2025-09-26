@@ -1,27 +1,32 @@
 import 'package:flutter/cupertino.dart';
-import 'package:flutter/scheduler.dart';
 import 'package:juhacar/model/generateMOd/AnyFilterModel.dart';
 import 'package:juhacar/model/generateMOd/searchDynModel.dart';
 import 'package:juhacar/model/juhacarModels/ATitlePropertyForAllAppModel.dart';
 import 'package:juhacar/model/juhacarModels/AValuePropertyForAllAppModel.dart';
 import 'package:juhacar/model/juhacarModels/SettingCategoriesModel.dart';
 import 'package:syncfusion_flutter_sliders/sliders.dart';
+
 class DeclareBasicField {
   int indexProperty;
   String? typeProperty;
   String? idProperty;
   String? titleProperty;
-  bool Lock=false;
+  bool Lock = false;
 
-  DeclareBasicField({this.idProperty, this.titleProperty,this.typeProperty,  this.Lock=false,this.indexProperty=1});
+  DeclareBasicField(
+      {this.idProperty,
+      this.titleProperty,
+      this.typeProperty,
+      this.Lock = false,
+      this.indexProperty = 1});
 
   @override
   String toString() {
     return 'DeclareBasicField{idProperty: $idProperty, titleProperty: $titleProperty, typeProperty: $typeProperty}';
   }
 }
-class FilterProvider extends ChangeNotifier {
 
+class FilterProvider extends ChangeNotifier {
   String _departmentId = '';
   String _categoryId = '';
 
@@ -29,7 +34,8 @@ class FilterProvider extends ChangeNotifier {
   String get categoryId => _categoryId;
 
   // Method to update DepartmentId and CategoryId
-  void updateDepartmentAndCategory(String newDepartmentId, String newCategoryId) {
+  void updateDepartmentAndCategory(
+      String newDepartmentId, String newCategoryId) {
     _departmentId = newDepartmentId;
     _categoryId = newCategoryId;
     print('PHDepartmentIdInner $departmentId');
@@ -39,10 +45,10 @@ class FilterProvider extends ChangeNotifier {
     //   // Directly notify if the scheduler is idle (safe to call)
     //   notifyListeners();
     // } else {
-      // Add a callback to notify once the frame is done building
-      WidgetsFlutterBinding.ensureInitialized().addPostFrameCallback((_) {
-        notifyListeners();
-      });
+    // Add a callback to notify once the frame is done building
+    WidgetsFlutterBinding.ensureInitialized().addPostFrameCallback((_) {
+      notifyListeners();
+    });
     // }
   }
 
@@ -62,25 +68,23 @@ class FilterProvider extends ChangeNotifier {
   List<AnyFilterModel> listAnyListModelSelected = [];
 
   List<String> _words = [];
-  List<String> get words =>_words;
-  setWordList(List<String> _wordsp){
-
-    _words=_wordsp;
+  List<String> get words => _words;
+  setWordList(List<String> _wordsp) {
+    _words = _wordsp;
     notifyListeners();
   }
-  removeItemWordList( int index){
+
+  removeItemWordList(int index) {
     _words.removeAt(index);
     notifyListeners();
   }
 
-  removeItemWordListByText( String textRem){
+  removeItemWordListByText(String textRem) {
     _words.remove(textRem);
     notifyListeners();
   }
 
-
-
-  String storeID='';
+  String storeID = '';
   String get StoreID => storeID;
 
   // setStoreId(String storeIDp,String storeTitle){
@@ -88,31 +92,32 @@ class FilterProvider extends ChangeNotifier {
   //   _listDeclareBasicField.add(new DeclareBasicField(idProperty: storeIDp,titleProperty: storeTitle));
   //   notifyListeners();
   // }
-  setBasicInfoId(String typeProperty,String IDp,String Titlep){
-
-    _listDeclareBasicField.add(new DeclareBasicField(typeProperty:typeProperty,idProperty: IDp,titleProperty: Titlep));
+  setBasicInfoId(String typeProperty, String IDp, String Titlep) {
+    _listDeclareBasicField.add(new DeclareBasicField(
+        typeProperty: typeProperty, idProperty: IDp, titleProperty: Titlep));
     notifyListeners();
   }
-
-
 
   String sortDir = 'DESC';
-  setSortDir(){
-    sortDir = sortDir=='DESC'?'ASC':'DESC';
+  setSortDir() {
+    sortDir = sortDir == 'DESC' ? 'ASC' : 'DESC';
     notifyListeners();
+  }
 
-  }
-  List<DeclareBasicField> _listDeclareBasicField =[];
+  List<DeclareBasicField> _listDeclareBasicField = [];
   List<DeclareBasicField> get listDeclareBasicField => _listDeclareBasicField;
-  List<SettingCategoriesModel> listCategoriesAvailable=[];
-  setListCategoriesAvailable(List<SettingCategoriesModel> listCategoriesAvailableP){
-    listCategoriesAvailable=listCategoriesAvailableP;
+  List<SettingCategoriesModel> listCategoriesAvailable = [];
+  setListCategoriesAvailable(
+      List<SettingCategoriesModel> listCategoriesAvailableP) {
+    listCategoriesAvailable = listCategoriesAvailableP;
     notifyListeners();
   }
-  List<SearchDynModel> _otherExpr =  [];
-  List<SearchDynModel> get  otherExpr => _otherExpr;
-  setOtherExpr(int rebuild ,List<SearchDynModel> otherExprP,List<DeclareBasicField> listDeclareBasicFieldP){
-    if(rebuild==1){
+
+  List<SearchDynModel> _otherExpr = [];
+  List<SearchDynModel> get otherExpr => _otherExpr;
+  setOtherExpr(int rebuild, List<SearchDynModel> otherExprP,
+      List<DeclareBasicField> listDeclareBasicFieldP) {
+    if (rebuild == 1) {
       reBuildFilterAndSearch();
     }
     // _listDeclareBasicField.add(new DeclareBasicField(idProperty: IDp,titleProperty: Titlep));
@@ -120,37 +125,35 @@ class FilterProvider extends ChangeNotifier {
     _otherExpr.addAll(otherExprP);
     notifyListeners();
   }
+
   // setDeclareBasicField( List<SearchDynModel> otherExprP){
   //
   //   _otherExpr.addAll(otherExprP);
   //   notifyListeners();
   // }
-  removeByObject(dynamic objRem){
+  removeByObject(dynamic objRem) {
     if (objRem is String) {
       _words.remove(objRem);
       notifyListeners();
-    }  else if (objRem is SearchDynModel) {
+    } else if (objRem is SearchDynModel) {
       _otherExpr.remove(objRem);
-      _listDeclareBasicField.removeWhere((element)=> element.idProperty==objRem.valueF1);
+      _listDeclareBasicField
+          .removeWhere((element) => element.idProperty == objRem.valueF1);
       notifyListeners();
     } else if (objRem is AnyFilterModel) {
-
       // listAnyListModelSelected.remove(objRem);
       removeSelectedFromList(objRem.idaVAlaue.toString());
-
     }
-
   }
 
-
-
-  removeAllFilterAndSearch(){
+  removeAllFilterAndSearch() {
     reBuildFilterAndSearch();
     notifyListeners();
   }
-  reBuildFilterAndSearch(){
-    _listDeclareBasicField =[];
-    storeID='';
+
+  reBuildFilterAndSearch() {
+    _listDeclareBasicField = [];
+    storeID = '';
     _otherExpr.clear();
     listAnyListModelSelected.clear();
     _words.clear();
@@ -172,18 +175,37 @@ class FilterProvider extends ChangeNotifier {
   List<Map<String, dynamic>> get TabList => _tabList;
 
   // Configuration of tab properties based on input lists
-  void ConfigurationTabProperty(List<ATitlePropertyForAllAppModel> listATitlePropertyForAllAppModelPar, List<AValuePropertyForAllAppModel> lAValuePropertyForAllAppModelPar) {
+  void ConfigurationTabProperty(
+      List<ATitlePropertyForAllAppModel> listATitlePropertyForAllAppModelPar,
+      List<AValuePropertyForAllAppModel> lAValuePropertyForAllAppModelPar) {
     _tabList = [];
-    listATitlePropertyForAllAppModel = listATitlePropertyForAllAppModelPar.toList();
+    listATitlePropertyForAllAppModel =
+        listATitlePropertyForAllAppModelPar.toList();
     lAValuePropertyForAllAppModel = lAValuePropertyForAllAppModelPar.toList();
     listATitlePropertyForAllAppModel.forEach((element) {
-      int length = lAValuePropertyForAllAppModel.where((eleAValueProperty) => eleAValueProperty.parentPropertyID.toString() == element.id).toList().length;
+      int length = lAValuePropertyForAllAppModel
+          .where((eleAValueProperty) =>
+              eleAValueProperty.parentPropertyID.toString() == element.id)
+          .toList()
+          .length;
       if (length > 0) {
-        _tabList.add({'id': element.id, 'ATitleProperty': element.ATitlePropertyDeclareName.toString(), 'name': element.ATitlePropertyValAr.toString(), "isSelected": false, "isActive": true});
+        _tabList.add({
+          'id': element.id,
+          'ATitleProperty': element.ATitlePropertyDeclareName.toString(),
+          'name': element.ATitlePropertyValAr.toString(),
+          "isSelected": false,
+          "isActive": true
+        });
       }
       if (element.ATitlePropertyDeclareName.toString() == 'YearMake') {
         print('YearMake ConfigurationTabProperty');
-        _tabList.add({'id': element.id, 'ATitleProperty': element.ATitlePropertyDeclareName.toString(), 'name': element.ATitlePropertyValAr.toString(), "isSelected": false, "isActive": true});
+        _tabList.add({
+          'id': element.id,
+          'ATitleProperty': element.ATitlePropertyDeclareName.toString(),
+          'name': element.ATitlePropertyValAr.toString(),
+          "isSelected": false,
+          "isActive": true
+        });
       }
     });
 
@@ -219,7 +241,9 @@ class FilterProvider extends ChangeNotifier {
     // If the property is 'YearMake', create a list from the current year back to 1900
     if (_tabList[index]['ATitleProperty'].toString().trim() == 'YearMake') {
       for (int i = DateTime.now().year + 1; i > 1900; i--) {
-        AValuePropertyForAllAppModel aValuePropertyForAllAppModel = AValuePropertyForAllAppModel.fromMap(AValuePropertyForAllAppModel.staticToJsonID());
+        AValuePropertyForAllAppModel aValuePropertyForAllAppModel =
+            AValuePropertyForAllAppModel.fromMap(
+                AValuePropertyForAllAppModel.staticToJsonID());
         aValuePropertyForAllAppModel.id = i.toString();
         aValuePropertyForAllAppModel.Index = i;
         aValuePropertyForAllAppModel.AValueDescp = i.toString();
@@ -230,16 +254,25 @@ class FilterProvider extends ChangeNotifier {
       }
     } else {
       // Otherwise, filter the list based on the parent property ID
-      lAValuePropertyForAllAppModelslice = lAValuePropertyForAllAppModel.where((elementAValue) => elementAValue.parentPropertyID.toString().trim() == _tabList[index]['id'].toString().trim()).toList();
+      lAValuePropertyForAllAppModelslice = lAValuePropertyForAllAppModel
+          .where((elementAValue) =>
+              elementAValue.parentPropertyID.toString().trim() ==
+              _tabList[index]['id'].toString().trim())
+          .toList();
     }
 
     // Create a list of AnyFilterModel based on the filtered values
     lAValuePropertyForAllAppModelslice.forEach((elementAValueSelected) {
-      AnyFilterModel anyListModel = AnyFilterModel.fromMap(AnyFilterModel.staticToJsonID());
+      AnyFilterModel anyListModel =
+          AnyFilterModel.fromMap(AnyFilterModel.staticToJsonID());
       anyListModel.idaVAlaue = elementAValueSelected.id.toString();
       anyListModel.Index = elementAValueSelected.Index;
       anyListModel.ValueTitle = elementAValueSelected.AValueDescpAr;
-      anyListModel.FilterVal = elementAValueSelected.AValueDescpAr.toString() + ' ' + elementAValueSelected.AValueDescp.toString() + ' ' + elementAValueSelected.AValueDescpKr.toString();
+      anyListModel.FilterVal = elementAValueSelected.AValueDescpAr.toString() +
+          ' ' +
+          elementAValueSelected.AValueDescp.toString() +
+          ' ' +
+          elementAValueSelected.AValueDescpKr.toString();
       anyListModel.idProperty = _tabList[index]['id'];
       anyListModel.TitleProperty = _tabList[index]['ATitleProperty'];
       anyListModel.isSelect = isSelect;
@@ -266,21 +299,32 @@ class FilterProvider extends ChangeNotifier {
     if (query.isEmpty) {
       filteredItems = listAnyListModel.toList();
     } else {
-      filteredItems = listAnyListModel.where((item) => item.ValueTitle.toString().toLowerCase().contains(query.toLowerCase())).toList();
+      filteredItems = listAnyListModel
+          .where((item) => item.ValueTitle.toString()
+              .toLowerCase()
+              .contains(query.toLowerCase()))
+          .toList();
     }
     notifyListeners();
   }
 
   // Change the selection value of an item
   void changeSelectValue(int IndexProperty, String idValue, bool selectVal) {
-    listAnyListModel.firstWhere((element) => element.idaVAlaue.toString() == idValue).isSelect = selectVal;
-    filteredItems.firstWhere((element) => element.idaVAlaue.toString() == idValue).isSelect = selectVal;
+    listAnyListModel
+        .firstWhere((element) => element.idaVAlaue.toString() == idValue)
+        .isSelect = selectVal;
+    filteredItems
+        .firstWhere((element) => element.idaVAlaue.toString() == idValue)
+        .isSelect = selectVal;
     if (selectVal == true) {
-      listAnyListModelSelected.removeWhere((element) => element.idaVAlaue.toString() == idValue);
-      listAnyListModelSelected.add(listAnyListModel.firstWhere((element) => element.idaVAlaue.toString() == idValue));
+      listAnyListModelSelected
+          .removeWhere((element) => element.idaVAlaue.toString() == idValue);
+      listAnyListModelSelected.add(listAnyListModel
+          .firstWhere((element) => element.idaVAlaue.toString() == idValue));
       print(listAnyListModelSelected.last.TitleProperty.toString());
     } else {
-      listAnyListModelSelected.removeWhere((element) => element.idaVAlaue.toString() == idValue);
+      listAnyListModelSelected
+          .removeWhere((element) => element.idaVAlaue.toString() == idValue);
     }
     print(listAnyListModelSelected.length);
 
@@ -299,7 +343,8 @@ class FilterProvider extends ChangeNotifier {
         element.isSelect = false;
       }
     });
-    listAnyListModelSelected.removeWhere((element) => element.idaVAlaue.toString() == idValue);
+    listAnyListModelSelected
+        .removeWhere((element) => element.idaVAlaue.toString() == idValue);
 
     notifyListeners();
   }

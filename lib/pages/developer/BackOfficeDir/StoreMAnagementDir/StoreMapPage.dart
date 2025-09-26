@@ -25,16 +25,18 @@ class StoreMapPage extends StatefulWidget {
 class _StoreMapPageState extends State<StoreMapPage> {
   late GoogleMapController _mapController;
   final TextEditingController _searchController = TextEditingController();
-  GStoreListManagement_provider _gStoreListManagement = GStoreListManagement_provider();
+  GStoreListManagement_provider _gStoreListManagement =
+      GStoreListManagement_provider();
   MapType _currentMapType = MapType.normal;
   LatLng? _currentLocation;
   String dateTimeKey = DateTime.now().millisecondsSinceEpoch.toString();
-  String token='';
+  String token = '';
   late MyUsersApp_Provider myUsersApp_Provider;
   @override
   void initState() {
     super.initState();
-    myUsersApp_Provider = Provider.of<MyUsersApp_Provider>(context, listen: false);
+    myUsersApp_Provider =
+        Provider.of<MyUsersApp_Provider>(context, listen: false);
     token = myUsersApp_Provider.userApp.token.toString();
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -45,15 +47,18 @@ class _StoreMapPageState extends State<StoreMapPage> {
 
   Future<void> _getCurrentLocation() async {
     LocationPermission permission = await Geolocator.checkPermission();
-    if (permission == LocationPermission.denied || permission == LocationPermission.deniedForever) {
+    if (permission == LocationPermission.denied ||
+        permission == LocationPermission.deniedForever) {
       permission = await Geolocator.requestPermission();
     }
 
-    if (permission == LocationPermission.whileInUse || permission == LocationPermission.always) {
-      Position position = await Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.high);
+    if (permission == LocationPermission.whileInUse ||
+        permission == LocationPermission.always) {
+      Position position = await Geolocator.getCurrentPosition(
+          desiredAccuracy: LocationAccuracy.high);
       _currentLocation = LatLng(position.latitude, position.longitude);
 
-      if (_mapController != null && _currentLocation != null) {
+      if (_currentLocation != null) {
         _mapController.animateCamera(
           CameraUpdate.newCameraPosition(
             CameraPosition(
@@ -79,7 +84,8 @@ class _StoreMapPageState extends State<StoreMapPage> {
         opr2: '',
         valueF2: '',
       );
-      _gStoreListManagement.getData(context, "", false, "", [sdm], [], [], 'ASC');
+      _gStoreListManagement.getData(
+          context, "", false, "", [sdm], [], [], 'ASC');
     } else {
       _gStoreListManagement.getData(context, "", false, "", [], [], [], 'ASC');
     }
@@ -87,12 +93,14 @@ class _StoreMapPageState extends State<StoreMapPage> {
 
   void _toggleMapType() {
     setState(() {
-      _currentMapType = _currentMapType == MapType.normal ? MapType.satellite : MapType.normal;
+      _currentMapType = _currentMapType == MapType.normal
+          ? MapType.satellite
+          : MapType.normal;
     });
   }
 
   void _goToMyLocation() {
-    if (_currentLocation != null && _mapController != null) {
+    if (_currentLocation != null) {
       _mapController.animateCamera(
         CameraUpdate.newCameraPosition(
           CameraPosition(
@@ -105,24 +113,21 @@ class _StoreMapPageState extends State<StoreMapPage> {
   }
 
   void _goToStoreLocation(LatLng position) {
-    if (_mapController != null) {
-      _mapController.animateCamera(
-        CameraUpdate.newCameraPosition(
-          CameraPosition(
-            target: position,
-            zoom: 15,
-          ),
+    _mapController.animateCamera(
+      CameraUpdate.newCameraPosition(
+        CameraPosition(
+          target: position,
+          zoom: 15,
         ),
-      );
-    }
+      ),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
     return Container(
       height: MediaQuery.of(context).size.height - 200, // Adjust height
-      child:
-      Stack(
+      child: Stack(
         children: [
           GoogleMap(
             onMapCreated: (controller) {
@@ -143,19 +148,19 @@ class _StoreMapPageState extends State<StoreMapPage> {
               zoom: 14,
             ),
             mapType: _currentMapType,
-            markers: _createMarkers(_gStoreListManagement.localDataStoresModel, context),
+            markers: _createMarkers(
+                _gStoreListManagement.localDataStoresModel, context),
             myLocationEnabled: true, // Show user location
             myLocationButtonEnabled: false, // Hide default location button
           ),
           // Positioned search bar at the top
           Positioned(
-            top: 0,
-            left: 0,
-            right: 0,
-            child:
-            SearchMarketsWidget(onSearch: getLikeData ,)
-
-          ),
+              top: 0,
+              left: 0,
+              right: 0,
+              child: SearchMarketsWidget(
+                onSearch: getLikeData,
+              )),
           // Positioned "Go to My Location" button
           Positioned(
             bottom: 20,
@@ -168,29 +173,29 @@ class _StoreMapPageState extends State<StoreMapPage> {
           Positioned(
             left: 0,
             top: 100,
-            child:     Consumer<GStoreListManagement_provider>(
-            builder: (context, storeProvider, child) {
-              if (storeProvider.isLoading) {
-                return const Center(child: CircularProgressIndicator());
-              }
-              // Add the ItemGroupListView here
-              return ItemGroupListView(
-                key: ValueKey(dateTimeKey),
-                token: token,
-                storesList: storeProvider.localDataStoresModel,
-                onStoreTap: (store) {
-                  // When a store card is tapped, go to its location on the map
-                  _goToStoreLocation(LatLng(store.StroeGPSlatitude!, store.StroeGPSlongitude!));
-                },
-              );
-            },
-          ),)
-
+            child: Consumer<GStoreListManagement_provider>(
+              builder: (context, storeProvider, child) {
+                if (storeProvider.isLoading) {
+                  return const Center(child: CircularProgressIndicator());
+                }
+                // Add the ItemGroupListView here
+                return ItemGroupListView(
+                  key: ValueKey(dateTimeKey),
+                  token: token,
+                  storesList: storeProvider.localDataStoresModel,
+                  onStoreTap: (store) {
+                    // When a store card is tapped, go to its location on the map
+                    _goToStoreLocation(LatLng(
+                        store.StroeGPSlatitude!, store.StroeGPSlongitude!));
+                  },
+                );
+              },
+            ),
+          )
         ],
       ),
     );
   }
-
 
   Set<Marker> _createMarkers(List<StoresModel> stores, BuildContext context) {
     return stores.map((store) {
@@ -214,7 +219,8 @@ class _StoreMapPageState extends State<StoreMapPage> {
             children: [
               Text(
                 store.TitleStore ?? "No Title",
-                style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                style:
+                    const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
               ),
               Text(store.StroeAddress ?? "No Address"),
               const SizedBox(height: 10),
@@ -250,7 +256,6 @@ class _SearchMarketsWidgetState extends State<SearchMarketsWidget> {
     super.dispose();
   }
 
-
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -266,7 +271,8 @@ class _SearchMarketsWidgetState extends State<SearchMarketsWidget> {
             color: Colors.white,
           ),
           child: TextFormField(
-            controller: _searchController, // Link the controller to the text field
+            controller:
+                _searchController, // Link the controller to the text field
             decoration: InputDecoration(
               enabled: true,
               border: InputBorder.none,
@@ -275,7 +281,8 @@ class _SearchMarketsWidgetState extends State<SearchMarketsWidget> {
               contentPadding: const EdgeInsets.symmetric(vertical: 8),
               prefixIcon: Container(
                 padding: const EdgeInsets.all(10),
-                child: SvgPicture.asset(ImageLinksConstant.storeIcon, fit: BoxFit.fitHeight),
+                child: SvgPicture.asset(ImageLinksConstant.storeIcon,
+                    fit: BoxFit.fitHeight),
               ),
               suffixIcon: GestureDetector(
                 onTap: () {
@@ -286,7 +293,8 @@ class _SearchMarketsWidgetState extends State<SearchMarketsWidget> {
                 },
                 child: Container(
                   padding: const EdgeInsets.all(10),
-                  child: SvgPicture.asset(ImageLinksConstant.searchIcon, fit: BoxFit.fitHeight),
+                  child: SvgPicture.asset(ImageLinksConstant.searchIcon,
+                      fit: BoxFit.fitHeight),
                 ),
               ),
             ),
@@ -301,7 +309,12 @@ class ItemGroupListView extends StatelessWidget {
   final List<StoresModel> storesList;
   final Function(StoresModel) onStoreTap;
   final String token;
-  ItemGroupListView({Key? key, required this.storesList, required this.onStoreTap, required this.token}) : super(key: key);
+  ItemGroupListView(
+      {Key? key,
+      required this.storesList,
+      required this.onStoreTap,
+      required this.token})
+      : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -319,7 +332,7 @@ class ItemGroupListView extends StatelessWidget {
             onTap: () {
               onStoreTap(store); // Call the callback when tapped
             },
-            child:Card(
+            child: Card(
               elevation: 5,
               shadowColor: Colors.black26,
               shape: RoundedRectangleBorder(
@@ -342,8 +355,7 @@ class ItemGroupListView extends StatelessWidget {
                   children: [
                     Padding(
                       padding: const EdgeInsets.all(8.0),
-                      child:
-                      Row(
+                      child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
@@ -352,12 +364,16 @@ class ItemGroupListView extends StatelessWidget {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               SizedBox(
-                                  height:20,
+                                  height: 20,
                                   width: 20,
-                                  child: Image.asset('assets/icons/crownslore.png')),
-                              SizedBox(height: MediaQuery.of(context).size.height * 0.02),
+                                  child: Image.asset(
+                                      'assets/icons/crownslore.png')),
+                              SizedBox(
+                                  height: MediaQuery.of(context).size.height *
+                                      0.02),
                               Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
                                 crossAxisAlignment: CrossAxisAlignment.center,
                                 children: [
                                   RatingBar.builder(
@@ -367,7 +383,8 @@ class ItemGroupListView extends StatelessWidget {
                                     allowHalfRating: true,
                                     itemCount: 5,
                                     itemSize: 20,
-                                    itemPadding: const EdgeInsets.symmetric(horizontal: 1.0),
+                                    itemPadding: const EdgeInsets.symmetric(
+                                        horizontal: 1.0),
                                     unratedColor: ColorsConstant.graniteGray3,
                                     ignoreGestures: true,
                                     itemBuilder: (context, _) => Icon(
@@ -390,7 +407,6 @@ class ItemGroupListView extends StatelessWidget {
                               ),
                             ],
                           ),
-
                           Container(
                             height: 80,
                             width: 80,
@@ -407,34 +423,40 @@ class ItemGroupListView extends StatelessWidget {
                             ),
                             child: ClipRRect(
                               borderRadius: BorderRadius.circular(10),
-                              child:          Image.network(
-
+                              child: Image.network(
                                 '$imageload${storesList[index].StroeLogoImg!.filename.toString()}',
-                                loadingBuilder: (BuildContext context, Widget child,
+                                loadingBuilder: (BuildContext context,
+                                    Widget child,
                                     ImageChunkEvent? loadingProgress) {
                                   if (loadingProgress == null) {
                                     return child;
                                   }
                                   return Center(
                                     child: CircularProgressIndicator(
-                                      value: loadingProgress.expectedTotalBytes != null
-                                          ? loadingProgress.cumulativeBytesLoaded /
-                                          loadingProgress.expectedTotalBytes!
-                                          : null,
+                                      value:
+                                          loadingProgress.expectedTotalBytes !=
+                                                  null
+                                              ? loadingProgress
+                                                      .cumulativeBytesLoaded /
+                                                  loadingProgress
+                                                      .expectedTotalBytes!
+                                              : null,
                                     ),
                                   );
                                 },
                                 fit: BoxFit.cover,
-                                errorBuilder: (context, exception, stackTrack) => Icon(
+                                errorBuilder:
+                                    (context, exception, stackTrack) => Icon(
                                   Icons.error,
                                   size: 32,
                                 ),
                                 // height: 114,
-                                height:80,
+                                height: 80,
                                 width: 80,
                                 // loadingBuilder: (context, exception, stackTrack) => CircularProgressIndicator(),
                                 headers: {
-                                  'Content-Type': 'application/json; charset=UTF-8',
+                                  'Content-Type':
+                                      'application/json; charset=UTF-8',
                                   'x-auth-token': token.toString(),
                                 },
                               ),
@@ -496,7 +518,6 @@ class ItemGroupListView extends StatelessWidget {
                         ),
                       ),
                     ),
-
                   ],
                 ),
               ),
@@ -507,7 +528,6 @@ class ItemGroupListView extends StatelessWidget {
     );
   }
 }
-
 
 // class ItemGroupListView extends StatelessWidget {
 //   final List<StoresModel> storesList;

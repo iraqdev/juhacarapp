@@ -17,7 +17,6 @@ import 'package:juhacar/model/juhacarModels/StoresModel.dart';
 import 'package:juhacar/model/userapp.dart';
 import 'package:juhacar/pages/aaaMapPage/AddStore/MainCreateMarket.dart';
 import 'package:juhacar/pages/aaaMapPage/FilterStageDir/FilterStagePageMain.dart';
-import 'package:juhacar/pages/aaaMapPage/ZStatistcs/StatisticsPage.dart';
 import 'package:juhacar/pages/aaaMapPage/view_mode/view_mode_post/widget/ItemForuserTile.dart';
 import 'package:juhacar/provider/CountAllTypeProvider.dart';
 import 'package:juhacar/provider/GCoreMainProvider.dart';
@@ -42,9 +41,6 @@ import 'package:path/path.dart' as pathF;
 import 'package:image/image.dart' as myimage;
 import 'package:shimmer/shimmer.dart';
 
-import 'ItemsViweModeDir/ItemForAdminTile.dart';
-
-
 //https://blog.logrocket.com/how-to-add-sliverappbar-to-your-flutter-app/
 class StoreProfileScreen extends StatefulWidget {
   const StoreProfileScreen({Key? key}) : super(key: key);
@@ -65,27 +61,39 @@ class _StoreProfileScreenState extends State<StoreProfileScreen> {
   final ScrollController _scrollController = ScrollController();
   Timer? _debounce;
   Color _textColor = Colors.black54;
-  double offset =150;
-  String pageKey='storeManage';
+  double offset = 150;
+  String pageKey = 'storeManage';
   @override
   void initState() {
     super.initState();
 
-
     _scrollController.addListener(_onScroll);
-    myUsersApp_Provider = Provider.of<MyUsersApp_Provider>(context, listen: false);
-    gSpecialLocalDataProvider = Provider.of<GSpecialLocalDataProvider>(context, listen: false);
-    storeModel = StoresModel.fromMap(gSpecialLocalDataProvider.storesModel.toJsonID());
-    generalProvider = Provider.of<GeneralProvider_provider>(context, listen: false);
+    myUsersApp_Provider =
+        Provider.of<MyUsersApp_Provider>(context, listen: false);
+    gSpecialLocalDataProvider =
+        Provider.of<GSpecialLocalDataProvider>(context, listen: false);
+    storeModel =
+        StoresModel.fromMap(gSpecialLocalDataProvider.storesModel.toJsonID());
+    generalProvider =
+        Provider.of<GeneralProvider_provider>(context, listen: false);
     gCoreMainProvider = Provider.of<GCoreMainProvider>(context, listen: false);
 
-    Future.microtask(() => gCoreMainProvider.getData(context,pageKey,'core',false,gSpecialLocalDataProvider.storesModel.id.toString(),[],[],[],'DESC'));
-
+    Future.microtask(() => gCoreMainProvider.getData(
+        context,
+        pageKey,
+        'core',
+        false,
+        gSpecialLocalDataProvider.storesModel.id.toString(),
+        [],
+        [],
+        [],
+        'DESC'));
   }
 
   double sizeSilver = 250;
   bool get _isSliverAppBarExpanded {
-    return _scrollController.hasClients && _scrollController.offset > (sizeSilver - kToolbarHeight);
+    return _scrollController.hasClients &&
+        _scrollController.offset > (sizeSilver - kToolbarHeight);
   }
 
   bool lastStatus = true;
@@ -93,8 +101,9 @@ class _StoreProfileScreenState extends State<StoreProfileScreen> {
   void _onScroll() {
     print('begin scroll');
     final screenHeight = MediaQuery.of(context).size.height;
-    final offset   = screenHeight * 0.15; // 8% of screen height
-    if (_scrollController.position.pixels >= _scrollController.position.maxScrollExtent +offset) {
+    final offset = screenHeight * 0.15; // 8% of screen height
+    if (_scrollController.position.pixels >=
+        _scrollController.position.maxScrollExtent + offset) {
       print('begin _reloadsearchCorBySubmit');
       _reloadsearchCorBySubmit(context);
     }
@@ -112,27 +121,26 @@ class _StoreProfileScreenState extends State<StoreProfileScreen> {
     _scrollController.dispose();
     super.dispose();
   }
+
   Future<void> getTokenFromFCM() async {
     try {
-
       String? token = await FirebaseMessaging.instance.getToken();
       print(token);
-      final notificationSettings = await FirebaseMessaging.instance.requestPermission(provisional: true);
+      final notificationSettings =
+          await FirebaseMessaging.instance.requestPermission(provisional: true);
 
 // For apple platforms, ensure the APNS token is available before making any FCM plugin API calls
 //       final apnsToken = await FirebaseMessaging.instance.getAPNSToken();
 //       if (apnsToken != null) {
-        // APNS token is available, make FCM plugin API requests...
-        print(await FirebaseMessaging.instance.getToken());
-        // print(aPNS);
+      // APNS token is available, make FCM plugin API requests...
+      print(await FirebaseMessaging.instance.getToken());
+      // print(aPNS);
       // }
-
-
     } on Exception catch (e) {
       // TODO
       print('FirebaseMessaging' + e.toString());
     }
-   /*
+    /*
    import UIKit
 import Flutter
 import FirebaseCore
@@ -155,12 +163,12 @@ import GoogleMaps
 }
     */
   }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: ColorsConstant.background,
-      body:
-      CustomScrollView(
+      body: CustomScrollView(
         controller: _scrollController,
         slivers: <Widget>[
           SliverAppBar(
@@ -169,13 +177,14 @@ import GoogleMaps
             pinned: true,
             floating: false,
             expandedHeight: sizeSilver,
-
             leadingWidth: 120,
             backgroundColor: Colors.black87,
             centerTitle: true,
             leading: Row(
               children: [
-                ButtonChangeImageStore(sttausSilver: lastStatus,),
+                ButtonChangeImageStore(
+                  sttausSilver: lastStatus,
+                ),
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 8.0),
                   child: CircleAvatar(
@@ -189,18 +198,17 @@ import GoogleMaps
                       child: IconButton(
                         icon: Icon(Icons.edit, color: Colors.white, size: 22),
                         onPressed: () async {
-
                           // bool granted =await PermissionHelper.requestLocationPermission(context);
                           // if(granted){
-                            StoresModel storeModel = StoresModel.fromMap(gSpecialLocalDataProvider.storesModel.toJsonID());
-                            generalProvider.setViewStoresModelAddEdit(2, storeModel);
-                            Navigator.of(context).push(MaterialPageRoute(builder: (context) => MainCreateMarket()));
+                          StoresModel storeModel = StoresModel.fromMap(
+                              gSpecialLocalDataProvider.storesModel.toJsonID());
+                          generalProvider.setViewStoresModelAddEdit(
+                              2, storeModel);
+                          Navigator.of(context).push(MaterialPageRoute(
+                              builder: (context) => MainCreateMarket()));
                           // }else{
                           //   Navigator.of(context).push(MaterialPageRoute(builder: (context)=>  PermissionAndroidPage()));
                           // }
-
-
-
                         },
                       ),
                     ),
@@ -208,7 +216,7 @@ import GoogleMaps
                 ),
               ],
             ),
-            title:  Container(
+            title: Container(
               // decoration: BoxDecoration(
               //   gradient: LinearGradient(
               //     colors: [Colors.black.withOpacity(0.7), Colors.transparent],
@@ -237,7 +245,8 @@ import GoogleMaps
             ),
             actions: [
               IconButton(
-                icon: Icon(Icons.arrow_forward_rounded, color: Colors.white, size: 22),
+                icon: Icon(Icons.arrow_forward_rounded,
+                    color: Colors.white, size: 22),
                 onPressed: () {
                   Navigator.pop(context);
                 },
@@ -246,12 +255,14 @@ import GoogleMaps
             flexibleSpace: FlexibleSpaceBar(
               title: Text(
                 storeModel.TitleStore.toString(),
-                style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 14),
+                style: TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.bold,
+                    fontSize: 14),
               ),
               background: StoreImageCover(),
             ),
-            bottom:
-            PreferredSize(
+            bottom: PreferredSize(
               preferredSize: Size.fromHeight(50.0),
               child: Container(
                 color: Colors.grey[200],
@@ -266,8 +277,11 @@ import GoogleMaps
                             icon: ImageLinksConstant.adsIcon,
                             title: 'اضافة اعلان',
                             ontap: () {
-                              CoreMainModel coreMainModel = CoreMainModel.fromMap(CoreMainModel.staticToJsonID());
-                              AddADSFunServicesG(context, 1, coreMainModel, false);
+                              CoreMainModel coreMainModel =
+                                  CoreMainModel.fromMap(
+                                      CoreMainModel.staticToJsonID());
+                              AddADSFunServicesG(
+                                  context, 1, coreMainModel, false);
                             },
                           ),
                           Container(
@@ -301,9 +315,9 @@ import GoogleMaps
                     ),
                     SizedBox(
                       width: 50,
-                      child:
-                      PopupMenuButton<String>(
-                        icon: Icon(Icons.more_vert, color: Colors.black87), // Customize your icon here
+                      child: PopupMenuButton<String>(
+                        icon: Icon(Icons.more_vert,
+                            color: Colors.black87), // Customize your icon here
                         // onSelected: (int result) {
                         //   // Handle your selection
                         //   print(result);
@@ -318,19 +332,20 @@ import GoogleMaps
                               print('Filter selected');
                               _showFilterDialog(context);
                               break;
-                            // case 'statistics':
-                            //   Navigator.push(
-                            //     context,
-                            //     MaterialPageRoute(
-                            //       builder: (context) => CoreMainReportPage(coreMainModel: coreMainModel),
-                            //     ),
-                            //   );
+                              // case 'statistics':
+                              //   Navigator.push(
+                              //     context,
+                              //     MaterialPageRoute(
+                              //       builder: (context) => CoreMainReportPage(coreMainModel: coreMainModel),
+                              //     ),
+                              //   );
                               break;
                             default:
                               break;
                           }
                         },
-                        itemBuilder: (BuildContext context) => <PopupMenuEntry<String>>[
+                        itemBuilder: (BuildContext context) =>
+                            <PopupMenuEntry<String>>[
                           PopupMenuItem<String>(
                             value: 'search',
                             child: ListTile(
@@ -360,189 +375,228 @@ import GoogleMaps
               ),
             ),
           ),
-          if(words.length>0)
-          SliverToBoxAdapter(
-            child: Container(
-              height: 50,
-              color: Colors.grey[200],
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 8.0),
-                    child: Container(
-                      decoration: BoxDecoration(
-                        border: Border(
-                          top: BorderSide(
-                            color: Colors.black87, // Color of the top border
-                            width: 0.5, // Width of the top border
+          if (words.length > 0)
+            SliverToBoxAdapter(
+              child: Container(
+                height: 50,
+                color: Colors.grey[200],
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                      child: Container(
+                        decoration: BoxDecoration(
+                          border: Border(
+                            top: BorderSide(
+                              color: Colors.black87, // Color of the top border
+                              width: 0.5, // Width of the top border
+                            ),
                           ),
-                        ),
-                      ),//
-                      height: 50.0, // Fixed height for the ListView
-                      child: Directionality(
-                        textDirection: TextDirection.rtl,
-                        child: ListView.builder(
-                          scrollDirection: Axis.horizontal,
-                          itemCount: words.length,
-                          itemBuilder: (context, index) {
-                            final word = words[index];
-                            return Padding(
-                              padding: const EdgeInsets.only(right: 8.0),
-                              child: Chip(
-                                label: Text(word),
-                                onDeleted: () {
-                                  setState(() {
-                                    words.removeAt(index);
-                                  });
-                                  _searchCorBySubmit(context);
-                                },
-                              ),
-                            );
-                          },
+                        ), //
+                        height: 50.0, // Fixed height for the ListView
+                        child: Directionality(
+                          textDirection: TextDirection.rtl,
+                          child: ListView.builder(
+                            scrollDirection: Axis.horizontal,
+                            itemCount: words.length,
+                            itemBuilder: (context, index) {
+                              final word = words[index];
+                              return Padding(
+                                padding: const EdgeInsets.only(right: 8.0),
+                                child: Chip(
+                                  label: Text(word),
+                                  onDeleted: () {
+                                    setState(() {
+                                      words.removeAt(index);
+                                    });
+                                    _searchCorBySubmit(context);
+                                  },
+                                ),
+                              );
+                            },
+                          ),
                         ),
                       ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
-          ),
-
-
-
           Consumer<FilterProvider>(
             builder: (context, filterProvider, child) {
-
-
               return SliverToBoxAdapter(
-                child:
-                filterProvider.listAnyListModelSelected.isEmpty?
-                SizedBox.shrink():
-                Container(
-                  height: 50,
-                  color: Colors.grey[200],
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 8.0),
-                        child: Container(
-                          decoration: BoxDecoration(
-                            border: Border(
-                              top: BorderSide(
-                                color: Colors.black87, // Color of the top border
-                                width: 0.5, // Width of the top border
-                              ),
-                            ),
-                          ),//
-                          height: 50.0, // Fixed height f/ Fixed height for the ListView
-                          child: Directionality(
-                            textDirection: TextDirection.rtl,
-                            child: ListView.builder(
-                              scrollDirection: Axis.horizontal,
-                              itemCount: filterProvider.listAnyListModelSelected.length,
-                              itemBuilder: (context, index) {
-                                final word = filterProvider.listAnyListModelSelected[index];
-                                return Padding(
-                                  padding: const EdgeInsets.only(right: 8.0),
-                                  child: Chip(
-                                    label: Text(word.ValueTitle.toString()),
-                                    onDeleted: () {
-                                      setState(() {
-                                        filterProvider.removeSelectedFromList(word.idaVAlaue.toString());
-                                      });
-                                      _searchCorBySubmit(context);
-                                    },
+                child: filterProvider.listAnyListModelSelected.isEmpty
+                    ? SizedBox.shrink()
+                    : Container(
+                        height: 50,
+                        color: Colors.grey[200],
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Padding(
+                              padding:
+                                  const EdgeInsets.symmetric(horizontal: 8.0),
+                              child: Container(
+                                decoration: BoxDecoration(
+                                  border: Border(
+                                    top: BorderSide(
+                                      color: Colors
+                                          .black87, // Color of the top border
+                                      width: 0.5, // Width of the top border
+                                    ),
                                   ),
-                                );
-                              },
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-
-
-              );
-            },
-          ),
-
-
-          Consumer<GCoreMainProvider>(
-            builder: (context, gcProvider, child) {
-              return
-                SliverList(
-                delegate: SliverChildBuilderDelegate(
-                      (context, index) {
-
-
-                    if(gcProvider.getLocalDataCoreMainModel(pageKey).length==0){
-                      return  gcProvider.isLoading ?
-                      // Center(child:
-                      // Container(
-                      //   height: MediaQuery.of(context).size.height * 0.51,
-                      //   width: MediaQuery.of(context).size.width * 0.98,
-                      // )
-                      // )
-                      Center(
-                        child: Shimmer.fromColors(
-                          baseColor: Colors.grey.withOpacity(0.5),
-                          highlightColor: Colors.white.withOpacity(0.7),
-                          child: Container(
-                              height: MediaQuery.of(context).size.height * 0.51,
-                              width: MediaQuery.of(context).size.width * 0.98,
-                            margin: const EdgeInsets.symmetric(vertical: 20, horizontal: 10),
-                            decoration: BoxDecoration(
-                              color: Colors.white.withOpacity(0.2),
-                              borderRadius: BorderRadius.circular(20),
-                              border: Border.all(
-                                color: Colors.white.withOpacity(0.3),
-                              ),
-                            ),
-                            child: ClipRRect(
-                              borderRadius: BorderRadius.circular(20),
-                              child: BackdropFilter(
-                                filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
-                                child: Container(
-                                  decoration: BoxDecoration(
-                                    color: Colors.white.withOpacity(0.1),
+                                ), //
+                                height:
+                                    50.0, // Fixed height f/ Fixed height for the ListView
+                                child: Directionality(
+                                  textDirection: TextDirection.rtl,
+                                  child: ListView.builder(
+                                    scrollDirection: Axis.horizontal,
+                                    itemCount: filterProvider
+                                        .listAnyListModelSelected.length,
+                                    itemBuilder: (context, index) {
+                                      final word = filterProvider
+                                          .listAnyListModelSelected[index];
+                                      return Padding(
+                                        padding:
+                                            const EdgeInsets.only(right: 8.0),
+                                        child: Chip(
+                                          label:
+                                              Text(word.ValueTitle.toString()),
+                                          onDeleted: () {
+                                            setState(() {
+                                              filterProvider
+                                                  .removeSelectedFromList(word
+                                                      .idaVAlaue
+                                                      .toString());
+                                            });
+                                            _searchCorBySubmit(context);
+                                          },
+                                        ),
+                                      );
+                                    },
                                   ),
                                 ),
                               ),
                             ),
-                          ),
+                          ],
                         ),
-                      )
+                      ),
+              );
+            },
+          ),
+          Consumer<GCoreMainProvider>(
+            builder: (context, gcProvider, child) {
+              return SliverList(
+                delegate: SliverChildBuilderDelegate(
+                  (context, index) {
+                    if (gcProvider.getLocalDataCoreMainModel(pageKey).length ==
+                        0) {
+                      return gcProvider.isLoading
+                          ?
+                          // Center(child:
+                          // Container(
+                          //   height: MediaQuery.of(context).size.height * 0.51,
+                          //   width: MediaQuery.of(context).size.width * 0.98,
+                          // )
+                          // )
+                          Center(
+                              child: Shimmer.fromColors(
+                                baseColor: Colors.grey.withOpacity(0.5),
+                                highlightColor: Colors.white.withOpacity(0.7),
+                                child: Container(
+                                  height:
+                                      MediaQuery.of(context).size.height * 0.51,
+                                  width:
+                                      MediaQuery.of(context).size.width * 0.98,
+                                  margin: const EdgeInsets.symmetric(
+                                      vertical: 20, horizontal: 10),
+                                  decoration: BoxDecoration(
+                                    color: Colors.white.withOpacity(0.2),
+                                    borderRadius: BorderRadius.circular(20),
+                                    border: Border.all(
+                                      color: Colors.white.withOpacity(0.3),
+                                    ),
+                                  ),
+                                  child: ClipRRect(
+                                    borderRadius: BorderRadius.circular(20),
+                                    child: BackdropFilter(
+                                      filter: ImageFilter.blur(
+                                          sigmaX: 10, sigmaY: 10),
+                                      child: Container(
+                                        decoration: BoxDecoration(
+                                          color: Colors.white.withOpacity(0.1),
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            )
                           : Center(child: Text('لاتوجد عناصر لعرضها'));
                     }
-                    if (index == gcProvider.getLocalDataCoreMainModel(pageKey).length) {
-                      return gcProvider.isLoading ? Center(child: CircularProgressIndicator()) : SizedBox.shrink();
+                    if (index ==
+                        gcProvider.getLocalDataCoreMainModel(pageKey).length) {
+                      return gcProvider.isLoading
+                          ? Center(child: CircularProgressIndicator())
+                          : SizedBox.shrink();
                     }
 
                     return
-                      //ItemForAdminTile(
-                      ItemForuserTile(
-                        key: ValueKey(gcProvider.getLocalDataCoreMainModel(pageKey)[index].DateUpdate!.millisecondsSinceEpoch.toString()),
-                      coreMainModel: gcProvider.getLocalDataCoreMainModel(pageKey)[index],
+                        //ItemForAdminTile(
+                        ItemForuserTile(
+                      key: ValueKey(gcProvider
+                          .getLocalDataCoreMainModel(pageKey)[index]
+                          .DateUpdate!
+                          .millisecondsSinceEpoch
+                          .toString()),
+                      coreMainModel:
+                          gcProvider.getLocalDataCoreMainModel(pageKey)[index],
                       index: index,
                       onRemove: () {
-                          gcProvider.removeItem(context,pageKey,true, index);
-                          Provider.of<CountAllTypeProvider>(context, listen: false).addRemoveCore(context, -1);
-                          },
-                        token: myUsersApp_Provider.userApp.token.toString(),
-                        imagePath: gcProvider.getLocalDataCoreMainModel(pageKey)[index].ListMedia!.firstWhere((element) => element.ViewerType=='Image',orElse: ()=>CoreMediaTable.fromMap(CoreMediaTable.staticToJsonID())).MediaPath!.filename.toString(),
-                        gSpecialLocalDataProvider: gSpecialLocalDataProvider,
-                        titleValueProperty: CentralGetCOREWithTypeFilter().getValueInfoForTitle(context,'core',gcProvider.getLocalDataCoreMainModel(pageKey)[index], gSpecialLocalDataProvider),
-                        titleDepartment: CentralGetCOREWithTypeFilter().getDepartmentForTitle(context,gcProvider.getLocalDataCoreMainModel(pageKey)[index], gSpecialLocalDataProvider),
-                        titleCategory: CentralGetCOREWithTypeFilter().getCategoriesForTitle(context,gcProvider.getLocalDataCoreMainModel(pageKey)[index], gSpecialLocalDataProvider),
-                        myUsersApp_Provider: myUsersApp_Provider,
-                        //gSpecialLocalDataProvider.ListSettingCategoriesModel.firstWhere((elementDepartment) => elementDepartment.Categories.toString()== coreMainModel.CategoryId.toString(),orElse: ()=> new SettingCategoriesModel.fromMap(SettingCategoriesModel.staticToJsonID())).CategoriesAr.toString()
+                        gcProvider.removeItem(context, pageKey, true, index);
+                        Provider.of<CountAllTypeProvider>(context,
+                                listen: false)
+                            .addRemoveCore(context, -1);
+                      },
+                      token: myUsersApp_Provider.userApp.token.toString(),
+                      imagePath: gcProvider
+                          .getLocalDataCoreMainModel(pageKey)[index]
+                          .ListMedia!
+                          .firstWhere(
+                              (element) => element.ViewerType == 'Image',
+                              orElse: () => CoreMediaTable.fromMap(
+                                  CoreMediaTable.staticToJsonID()))
+                          .MediaPath!
+                          .filename
+                          .toString(),
+                      gSpecialLocalDataProvider: gSpecialLocalDataProvider,
+                      titleValueProperty: CentralGetCOREWithTypeFilter()
+                          .getValueInfoForTitle(
+                              context,
+                              'core',
+                              gcProvider
+                                  .getLocalDataCoreMainModel(pageKey)[index],
+                              gSpecialLocalDataProvider),
+                      titleDepartment: CentralGetCOREWithTypeFilter()
+                          .getDepartmentForTitle(
+                              context,
+                              gcProvider
+                                  .getLocalDataCoreMainModel(pageKey)[index],
+                              gSpecialLocalDataProvider),
+                      titleCategory: CentralGetCOREWithTypeFilter()
+                          .getCategoriesForTitle(
+                              context,
+                              gcProvider
+                                  .getLocalDataCoreMainModel(pageKey)[index],
+                              gSpecialLocalDataProvider),
+                      myUsersApp_Provider: myUsersApp_Provider,
+                      //gSpecialLocalDataProvider.ListSettingCategoriesModel.firstWhere((elementDepartment) => elementDepartment.Categories.toString()== coreMainModel.CategoryId.toString(),orElse: ()=> new SettingCategoriesModel.fromMap(SettingCategoriesModel.staticToJsonID())).CategoriesAr.toString()
                     );
                   },
-                  childCount: gcProvider.getLocalDataCoreMainModel(pageKey).length + 1,
+                  childCount:
+                      gcProvider.getLocalDataCoreMainModel(pageKey).length + 1,
                 ),
               );
             },
@@ -551,7 +605,6 @@ import GoogleMaps
       ),
     );
   }
-
 
   void _showFilterDialog(BuildContext context) {
     words = [];
@@ -598,12 +651,15 @@ import GoogleMaps
     );
   }
 
-
   List<String> words = [];
 
   void SearchCore(String searchTerm, BuildContext context) {
     words.clear();
-    words = searchTerm.trim().split(RegExp(r'\s+')).where((word) => word.isNotEmpty).toList();
+    words = searchTerm
+        .trim()
+        .split(RegExp(r'\s+'))
+        .where((word) => word.isNotEmpty)
+        .toList();
     setState(() {});
     _searchCorBySubmit(context);
   }
@@ -626,16 +682,38 @@ import GoogleMaps
     gCoreMainProvider.clearList(pageKey);
     _showLoadingIndicator();
 
-    FilterProvider filterProvider = Provider.of<FilterProvider>(context, listen: false);
+    FilterProvider filterProvider =
+        Provider.of<FilterProvider>(context, listen: false);
 
-    await Future.microtask(() => gCoreMainProvider.getData(context,pageKey,'core',false, gSpecialLocalDataProvider.storesModel.id.toString(), [],words, filterProvider.listAnyListModelSelected,filterProvider.sortDir));
+    await Future.microtask(() => gCoreMainProvider.getData(
+        context,
+        pageKey,
+        'core',
+        false,
+        gSpecialLocalDataProvider.storesModel.id.toString(),
+        [],
+        words,
+        filterProvider.listAnyListModelSelected,
+        filterProvider.sortDir));
     _hideLoadingIndicator();
   }
 
   void _reloadsearchCorBySubmit(BuildContext context) async {
     _showLoadingIndicator();
-    FilterProvider filterProvider = Provider.of<FilterProvider>(context, listen: false);
-    await Future.microtask(() => gCoreMainProvider.loadMoreData(context,pageKey,'core',false, gSpecialLocalDataProvider.storesModel.id.toString(), 1,gCoreMainProvider.getLocalDataCoreMainModel(pageKey).length,[], words, filterProvider.listAnyListModelSelected,filterProvider.sortDir));
+    FilterProvider filterProvider =
+        Provider.of<FilterProvider>(context, listen: false);
+    await Future.microtask(() => gCoreMainProvider.loadMoreData(
+        context,
+        pageKey,
+        'core',
+        false,
+        gSpecialLocalDataProvider.storesModel.id.toString(),
+        1,
+        gCoreMainProvider.getLocalDataCoreMainModel(pageKey).length,
+        [],
+        words,
+        filterProvider.listAnyListModelSelected,
+        filterProvider.sortDir));
     _hideLoadingIndicator();
   }
 }
@@ -815,7 +893,8 @@ class StoreImageCover extends StatelessWidget {
 
 class ButtonChangeImageStore extends StatefulWidget {
   final bool sttausSilver;
-  const ButtonChangeImageStore({Key? key, required this.sttausSilver}) : super(key: key);
+  const ButtonChangeImageStore({Key? key, required this.sttausSilver})
+      : super(key: key);
 
   @override
   State<ButtonChangeImageStore> createState() => _ButtonChangeImageStoreState();
@@ -825,17 +904,21 @@ class _ButtonChangeImageStoreState extends State<ButtonChangeImageStore> {
   final GlobalKey<FormState> keyFS = GlobalKey<FormState>();
   late MyUsersApp_Provider myUsersApp_Provider;
   late GSpecialLocalDataProvider gSpecialLocalDataProvider;
-  late StoresModel storeModel =  StoresModel.fromMap(StoresModel.staticToJsonID());
+  late StoresModel storeModel =
+      StoresModel.fromMap(StoresModel.staticToJsonID());
 
   // print(widget.keyFGK.currentState!.validate());
   int AddEditMode = 0;
   @override
   void initState() {
     super.initState();
-    myUsersApp_Provider = Provider.of<MyUsersApp_Provider>(context, listen: false);
-    gSpecialLocalDataProvider = Provider.of<GSpecialLocalDataProvider>(context, listen: false);
+    myUsersApp_Provider =
+        Provider.of<MyUsersApp_Provider>(context, listen: false);
+    gSpecialLocalDataProvider =
+        Provider.of<GSpecialLocalDataProvider>(context, listen: false);
 
-    storeModel = StoresModel.fromMap(gSpecialLocalDataProvider.storesModel.toJsonID());
+    storeModel =
+        StoresModel.fromMap(gSpecialLocalDataProvider.storesModel.toJsonID());
 
 //
   }
@@ -843,16 +926,15 @@ class _ButtonChangeImageStoreState extends State<ButtonChangeImageStore> {
   @override
   Widget build(BuildContext context) {
     return InkWell(
-      onTap: () async{
-
-
-        bool granted =await PermissionHelper.requestPhotosPermission(context);
-        if(granted){
+      onTap: () async {
+        bool granted = await PermissionHelper.requestPhotosPermission(context);
+        if (granted) {
           editInfo == true
               ? showSnackBar(context, 'توجد عملية تحديث غير منتهية')
               : MypickImage(context);
-        }else{
-          Navigator.of(context).push(MaterialPageRoute(builder: (context)=>  PermissionAndroidPage()));
+        } else {
+          Navigator.of(context).push(
+              MaterialPageRoute(builder: (context) => PermissionAndroidPage()));
         }
       },
       child: Container(
@@ -860,13 +942,13 @@ class _ButtonChangeImageStoreState extends State<ButtonChangeImageStore> {
             radius: 22,
             backgroundColor: Colors.black.withOpacity(0.5),
             child: editInfo == true
-                ?SizedBox(width: 50,child: Center(child: CircularProgressIndicator()),)
-                :
-
-            Consumer<GSpecialLocalDataProvider>(
+                ? SizedBox(
+                    width: 50,
+                    child: Center(child: CircularProgressIndicator()),
+                  )
+                : Consumer<GSpecialLocalDataProvider>(
                     builder: (context, cart, child) {
-                    return
-                      Container(
+                    return Container(
                       decoration: BoxDecoration(
                         border: Border.all(
                           color:
@@ -876,67 +958,61 @@ class _ButtonChangeImageStoreState extends State<ButtonChangeImageStore> {
                         borderRadius:
                             BorderRadius.circular(50.0), // Round corners
                       ),
-                      child:
-                      widget.sttausSilver==true?
-
-                      ClipRRect(
-                          borderRadius:
-                              const BorderRadius.all(Radius.circular(50)),
-                          child:
-
-                          Image.network(
-                            //userApp.urlImageAvatar!['filename'].toString()
-                            // '$imageload${"thumbnail"+storeModel.StroeLogoImg!['filename'].toString()}',
-                            '${imageload}thumbnail${cart.storesModel.StroeLogoImg!.filename.toString()}',
-                            loadingBuilder: (BuildContext context, Widget child,
-                                ImageChunkEvent? loadingProgress) {
-                              if (loadingProgress == null) {
-                                return child;
-                              }
-                              return Center(
-                                child: CircularProgressIndicator(
-                                  value: loadingProgress.expectedTotalBytes !=
-                                          null
-                                      ? loadingProgress.cumulativeBytesLoaded /
-                                          loadingProgress.expectedTotalBytes!
-                                      : null,
+                      child: widget.sttausSilver == true
+                          ? ClipRRect(
+                              borderRadius:
+                                  const BorderRadius.all(Radius.circular(50)),
+                              child: Image.network(
+                                //userApp.urlImageAvatar!['filename'].toString()
+                                // '$imageload${"thumbnail"+storeModel.StroeLogoImg!['filename'].toString()}',
+                                '${imageload}thumbnail${cart.storesModel.StroeLogoImg!.filename.toString()}',
+                                loadingBuilder: (BuildContext context,
+                                    Widget child,
+                                    ImageChunkEvent? loadingProgress) {
+                                  if (loadingProgress == null) {
+                                    return child;
+                                  }
+                                  return Center(
+                                    child: CircularProgressIndicator(
+                                      value:
+                                          loadingProgress.expectedTotalBytes !=
+                                                  null
+                                              ? loadingProgress
+                                                      .cumulativeBytesLoaded /
+                                                  loadingProgress
+                                                      .expectedTotalBytes!
+                                              : null,
+                                    ),
+                                  );
+                                },
+                                fit: BoxFit.fitHeight,
+                                errorBuilder:
+                                    (context, exception, stackTrack) => Icon(
+                                  Icons.error,
+                                  size: 32,
                                 ),
-                              );
-                            },
-                            fit: BoxFit.fitHeight,
-                            errorBuilder: (context, exception, stackTrack) =>
-                                Icon(
-                              Icons.error,
-                              size: 32,
+                                height: 114,
+                                width: 114,
+                                // loadingBuilder: (context, exception, stackTrack) => CircularProgressIndicator(),
+                                headers: {
+                                  'Content-Type':
+                                      'application/json; charset=UTF-8',
+                                  'x-auth-token': myUsersApp_Provider
+                                      .userApp.token
+                                      .toString(),
+                                },
+                              ))
+                          : SizedBox(
+                              height: 114,
+                              width: 114,
+                              child: Icon(
+                                Icons.camera_alt,
+                                color: Colors.white,
+                                size: 22,
+                              ),
                             ),
-                            height: 114,
-                            width: 114,
-                            // loadingBuilder: (context, exception, stackTrack) => CircularProgressIndicator(),
-                            headers: {
-                              'Content-Type': 'application/json; charset=UTF-8',
-                              'x-auth-token':
-                                  myUsersApp_Provider.userApp.token.toString(),
-                            },
-                          )
-
-                      )
-                          :
-                      SizedBox(
-                        height: 114,
-                        width: 114,
-                        child: Icon(
-                          Icons.camera_alt,
-                          color: Colors.white,
-                          size: 22,
-                        ),
-                      )
-
-                      ,
                     );
-                  })
-
-
-            ),
+                  })),
       ),
     );
   }
@@ -970,7 +1046,8 @@ class _ButtonChangeImageStoreState extends State<ButtonChangeImageStore> {
     });
 
     String Filename = pathF.basename(_photo!.path);
-    GStoreListManagement_provider _gStoreListManagement=   Provider.of<GStoreListManagement_provider>(context, listen: false);
+    GStoreListManagement_provider _gStoreListManagement =
+        Provider.of<GStoreListManagement_provider>(context, listen: false);
     var FileMIME = lookupMimeType(
         Filename); //_photo.absolute;// await controller1.getFileMIME(event);
     var FileSize = await _photo!.length();
@@ -1022,33 +1099,25 @@ class _ButtonChangeImageStoreState extends State<ButtonChangeImageStore> {
           //   "mime": FileMIME,
           //   "filesize": FileSize,
           // },
-          myUsersApp_Provider.userApp.role.toString()=='store'?
-          StoresModel.staticNameCollection()
-              :
-          UserApp.staticNameCollection()
-          ,
-          myUsersApp_Provider.userApp.role.toString()=='store'?
-
-          storeModel.id.toString()
-              :
-          myUsersApp_Provider.userApp.id.toString(),
-
+          myUsersApp_Provider.userApp.role.toString() == 'store'
+              ? StoresModel.staticNameCollection()
+              : UserApp.staticNameCollection(),
+          myUsersApp_Provider.userApp.role.toString() == 'store'
+              ? storeModel.id.toString()
+              : myUsersApp_Provider.userApp.id.toString(),
           {
-            myUsersApp_Provider.userApp.role.toString()=='store'?
-            StoresModel.StroeLogoImgFN()
-                :
-            UserApp.urlImageAvatarFN()
-                : {
+            myUsersApp_Provider.userApp.role.toString() == 'store'
+                ? StoresModel.StroeLogoImgFN()
+                : UserApp.urlImageAvatarFN(): {
               "filename": Filename,
               "mime": FileMIME,
               "filesize": FileSize,
             }
           },
           myUsersApp_Provider.userApp.token.toString(),
-          myUsersApp_Provider.userApp.role.toString()=='store'?
-          StoresModel.StroeLogoImgFN()
-              :
-          UserApp.urlImageAvatarFN() ,
+          myUsersApp_Provider.userApp.role.toString() == 'store'
+              ? StoresModel.StroeLogoImgFN()
+              : UserApp.urlImageAvatarFN(),
           {
             "blop": headerB64,
             "blopthumbnail": thumbnailDataU8HeaderB64,
@@ -1072,46 +1141,47 @@ class _ButtonChangeImageStoreState extends State<ButtonChangeImageStore> {
         //   "mime": FileMIME,
         //   "filesize": FileSize,
         // }).toJson());
-        if(myUsersApp_Provider.userApp.role.toString()=='store'){
+        if (myUsersApp_Provider.userApp.role.toString() == 'store') {
           storeModel.StroeLogoImg = new MetaDataModel.fromMap({
             "filename": Filename,
             "mime": FileMIME,
             "filesize": FileSize,
           });
           // GSpecialLocalDataProvider gSpecialLocalDataProvider = Provider.of<GSpecialLocalDataProvider>(context, listen: false);
-          gSpecialLocalDataProvider.setStoreModelToLocal(StoresModel.fromMap(storeModel.toJsonID()));
+          gSpecialLocalDataProvider
+              .setStoreModelToLocal(StoresModel.fromMap(storeModel.toJsonID()));
           myUsersApp_Provider.setUserAppImageStore(new MetaDataModel.fromMap({
             "filename": Filename,
             "mime": FileMIME,
             "filesize": FileSize,
           }).toJson());
 
-          if(_gStoreListManagement.storesModelOfJuhaProfile.id.toString()== storeModel.id.toString()){
-            _gStoreListManagement.changeStoreImgForJuhaProfile(new MetaDataModel.fromMap({
+          if (_gStoreListManagement.storesModelOfJuhaProfile.id.toString() ==
+              storeModel.id.toString()) {
+            _gStoreListManagement
+                .changeStoreImgForJuhaProfile(new MetaDataModel.fromMap({
               "filename": Filename,
               "mime": FileMIME,
               "filesize": FileSize,
             }).toJson());
           }
-
-        }else {
-
+        } else {
           myUsersApp_Provider.setUserAppImageAvatar(new MetaDataModel.fromMap({
             "filename": Filename,
             "mime": FileMIME,
             "filesize": FileSize,
           }).toJson());
 
-
-          if(_gStoreListManagement.userOfJuhaProfile.id.toString()== myUsersApp_Provider.userApp.id.toString()){
-            _gStoreListManagement.changeAvataImgForJuhaProfile(new MetaDataModel.fromMap({
+          if (_gStoreListManagement.userOfJuhaProfile.id.toString() ==
+              myUsersApp_Provider.userApp.id.toString()) {
+            _gStoreListManagement
+                .changeAvataImgForJuhaProfile(new MetaDataModel.fromMap({
               "filename": Filename,
               "mime": FileMIME,
               "filesize": FileSize,
             }).toJson());
           }
         }
-
       }
       setState(() {
         editInfo = false;
@@ -1128,7 +1198,7 @@ class StoreSVGButton extends StatelessWidget {
   final VoidCallback ontap;
   const StoreSVGButton(
       {Key? key,
-        required  this.color,// = Colors.black,
+      required this.color, // = Colors.black,
       required this.ontap,
       required this.title,
       required this.icon})
@@ -1137,36 +1207,36 @@ class StoreSVGButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return InkWell(
-          onTap: () {
-    ontap();
-          },
-          child: Container(
-    height: 44,
-    margin: const EdgeInsets.all(5),
-    decoration:
-        BoxDecoration(color: color, borderRadius: BorderRadius.circular(8)),
-    child: Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        Padding(
-          padding: const EdgeInsets.all(8.0),
-          child: SvgPicture.asset(
-            icon,
-            color: Colors.black87,
-            fit: BoxFit.contain,
-          ),
+      onTap: () {
+        ontap();
+      },
+      child: Container(
+        height: 44,
+        margin: const EdgeInsets.all(5),
+        decoration:
+            BoxDecoration(color: color, borderRadius: BorderRadius.circular(8)),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: SvgPicture.asset(
+                icon,
+                color: Colors.black87,
+                fit: BoxFit.contain,
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 8.0),
+              child: Text(
+                title,
+                style: TextStyle(fontSize: 12, color: Colors.black87),
+              ),
+            )
+          ],
         ),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 8.0),
-          child: Text(
-            title,
-            style: TextStyle(fontSize: 12, color: Colors.black87),
-          ),
-        )
-      ],
-    ),
-          ),
-        );
+      ),
+    );
   }
 }
 
@@ -1424,4 +1494,3 @@ class StoreAdminHeaderInfo extends StatelessWidget {
     );
   }
 }
-

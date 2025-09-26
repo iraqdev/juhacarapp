@@ -1,27 +1,19 @@
 import 'dart:io';
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/material.dart';
-import 'package:juhacar/constants/utils.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 class PermissionHelper {
-
-
   /// عرض رسالة توضيحية للمستخدم
-  static Future<ScaffoldFeatureController<SnackBar, SnackBarClosedReason>> showPermissionDialog({
+  static Future<ScaffoldFeatureController<SnackBar, SnackBarClosedReason>>
+      showPermissionDialog({
     required BuildContext context,
     required String title,
     required String message,
   }) async {
-
-    return
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-            content: Text(message),
-            duration:Duration(milliseconds: 500)
-
-        ),
-      );
+    return ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(message), duration: Duration(milliseconds: 500)),
+    );
     // return showDialog(
     //   context: context,
     //   builder: (BuildContext context) {
@@ -54,10 +46,9 @@ class PermissionHelper {
     return false;
   }
 
-
-
   /// Request notification permission
-  static Future<bool> requestNotificationPermission(BuildContext context) async {
+  static Future<bool> requestNotificationPermission(
+      BuildContext context) async {
     if (Platform.isAndroid || Platform.isIOS) {
       var status = await Permission.notification.request();
       if (status.isGranted) {
@@ -103,7 +94,6 @@ class PermissionHelper {
     }
     return false;
   }
-
 
   /// Check location permission
   static Future<bool> checkLocationPermission() async {
@@ -160,16 +150,15 @@ class PermissionHelper {
     return false;
   }
 
-
   /// Helper function to determine the Android version as an integer
-  static  Future<int> _getAndroidVersion() async {
-    int sdkInt=0;
+  static Future<int> _getAndroidVersion() async {
+    int sdkInt = 0;
     final deviceInfo = DeviceInfoPlugin();
 
     if (Platform.isAndroid) {
       AndroidDeviceInfo androidInfo = await deviceInfo.androidInfo;
-      sdkInt= androidInfo.version.sdkInt; // Get API level
-       // Android 13+
+      sdkInt = androidInfo.version.sdkInt; // Get API level
+      // Android 13+
     }
     print('_getAndroidVersion');
     print(sdkInt);
@@ -214,7 +203,7 @@ class PermissionHelper {
           return true;
         }
       }
-    } else  if (Platform.isIOS) {
+    } else if (Platform.isIOS) {
       // Handle iOS photos permission
       var status = await Permission.photos.status;
       if (status.isGranted || status.isLimited) {
@@ -227,20 +216,16 @@ class PermissionHelper {
     // Permission not granted
     return false;
   }
-  /// Request Photos and Videos permission
 
+  /// Request Photos and Videos permission
 
   static Future<bool> requestPhotosPermission(BuildContext context) async {
     if (Platform.isAndroid) {
       // Request necessary permissions individually
-      var statuses = await  checkPhotosPermission();
-      if(!statuses)
-          openAppSettings();
-
+      var statuses = await checkPhotosPermission();
+      if (!statuses) openAppSettings();
 
       return true;
-
-
     } else if (Platform.isIOS) {
       // Request permissions for iOS
       var status = await Permission.photos.request();
@@ -265,11 +250,4 @@ class PermissionHelper {
 
     return false;
   }
-
-
-
 }
-
-
-
-

@@ -28,7 +28,8 @@ class _MaangaeReelsAdminState extends State<MaangaeReelsAdmin>
   bool get wantKeepAlive => true;
 
   // String _selectedAction = 'pending';
-  final ValueNotifier<String> _selectedActionNotifier = ValueNotifier<String>('pending');
+  final ValueNotifier<String> _selectedActionNotifier =
+      ValueNotifier<String>('pending');
 
   int haveReels = 0;
   late MyUsersApp_Provider userProvider;
@@ -40,12 +41,11 @@ class _MaangaeReelsAdminState extends State<MaangaeReelsAdmin>
     getDatAllShort(userProvider.userApp.token.toString());
   }
 
-  Future<void> getDatAllShort(  String token ) async {
-
+  Future<void> getDatAllShort(String token) async {
     print('after M');
-    SelectedIndexCoreToReviweProvider selectedIndexCoreToReviweProvider =   Provider.of<SelectedIndexCoreToReviweProvider>(context, listen: false);
-    selectedIndexCoreToReviweProvider.setSelectedIndexPVWitToMain(0,0);
-
+    SelectedIndexCoreToReviweProvider selectedIndexCoreToReviweProvider =
+        Provider.of<SelectedIndexCoreToReviweProvider>(context, listen: false);
+    selectedIndexCoreToReviweProvider.setSelectedIndexPVWitToMain(0, 0);
 
     List<SearchDynModel>? textExpr = [];
     SearchDynModel sdm1 = addToTextExpr(
@@ -92,10 +92,13 @@ class _MaangaeReelsAdminState extends State<MaangaeReelsAdmin>
       opr2: '',
       valueF2: '',
     );
-    textExpr.removeWhere((element) => element.nameF == CoreMainModel.ActionBackOfficeFN());
+    textExpr.removeWhere(
+        (element) => element.nameF == CoreMainModel.ActionBackOfficeFN());
     textExpr.add(sdm3);
-    GRefreshWidget_provider gRefreshWidget_providerProv =   Provider.of<GRefreshWidget_provider>(context, listen: false);
-    gRefreshWidget_providerProv.get_MylReelsInCoreMainModel(token, 0, 30, textExpr);
+    GRefreshWidget_provider gRefreshWidget_providerProv =
+        Provider.of<GRefreshWidget_provider>(context, listen: false);
+    gRefreshWidget_providerProv.get_MylReelsInCoreMainModel(
+        token, 0, 30, textExpr);
 
     // futureShortVideosData = CentralGetCOREWithTypeFilter().getShortsData(userProvider.userApp.token.toString());
   }
@@ -204,11 +207,12 @@ class _MaangaeReelsAdminState extends State<MaangaeReelsAdmin>
                                   onPressed: () {
                                     // Handle Reject action
                                     _selectedActionNotifier.value = 'reject';
-                                    setState(() {
-                                    });
-                                    getDatAllShort(userProvider.userApp.token.toString());
+                                    setState(() {});
+                                    getDatAllShort(
+                                        userProvider.userApp.token.toString());
                                   },
-                                  selectedActionNotifier: _selectedActionNotifier,
+                                  selectedActionNotifier:
+                                      _selectedActionNotifier,
                                 ),
                                 SizedBox(width: 8),
                                 MyActionButton(
@@ -217,12 +221,12 @@ class _MaangaeReelsAdminState extends State<MaangaeReelsAdmin>
                                   onPressed: () {
                                     // Handle Accept action
                                     _selectedActionNotifier.value = 'accept';
-                                    setState(() {
-
-                                    });
-                                    getDatAllShort(userProvider.userApp.token.toString());
+                                    setState(() {});
+                                    getDatAllShort(
+                                        userProvider.userApp.token.toString());
                                   },
-                                  selectedActionNotifier: _selectedActionNotifier,
+                                  selectedActionNotifier:
+                                      _selectedActionNotifier,
                                 ),
                                 SizedBox(width: 8),
                                 MyActionButton(
@@ -231,12 +235,12 @@ class _MaangaeReelsAdminState extends State<MaangaeReelsAdmin>
                                   onPressed: () {
                                     // Handle Pending action
                                     _selectedActionNotifier.value = 'pending';
-                                    setState(() {
-
-                                    });
-                                    getDatAllShort(userProvider.userApp.token.toString());
+                                    setState(() {});
+                                    getDatAllShort(
+                                        userProvider.userApp.token.toString());
                                   },
-                                  selectedActionNotifier: _selectedActionNotifier,
+                                  selectedActionNotifier:
+                                      _selectedActionNotifier,
                                 ),
                               ],
                             ),
@@ -278,8 +282,16 @@ class _MaangaeReelsAdminState extends State<MaangaeReelsAdmin>
                                         onTap: () {
                                           // indexSelect = dataIndex;
                                           // setState(() {});
-                                          final selectedIndexCoreToReviweProvider =Provider.of<SelectedIndexCoreToReviweProvider>(context, listen: false);
-                                          selectedIndexCoreToReviweProvider.setSelectedIndexPV(index, _myLReelsInCoreMainModel.length);
+                                          final selectedIndexCoreToReviweProvider =
+                                              Provider.of<
+                                                      SelectedIndexCoreToReviweProvider>(
+                                                  context,
+                                                  listen: false);
+                                          selectedIndexCoreToReviweProvider
+                                              .setSelectedIndexPV(
+                                                  index,
+                                                  _myLReelsInCoreMainModel
+                                                      .length);
                                         },
                                         child: Container(
                                           height: responsiveHeight - 32,
@@ -289,13 +301,13 @@ class _MaangaeReelsAdminState extends State<MaangaeReelsAdmin>
                                             borderRadius:
                                                 BorderRadius.circular(10),
                                             image: DecorationImage(
-                                              image: _myLReelsInCoreMainModel![dataIndex]
+                                              image: _myLReelsInCoreMainModel[dataIndex]
                                                           .ListMedia!
                                                           .indexWhere((Felement) =>
                                                               Felement.ViewerType.toString() ==
                                                               'Image') >=
                                                       0
-                                                  ? _myLReelsInCoreMainModel![dataIndex]
+                                                  ? _myLReelsInCoreMainModel[dataIndex]
                                                               .ListMedia!
                                                               .firstWhere(
                                                                   (Felement) =>
@@ -304,7 +316,7 @@ class _MaangaeReelsAdminState extends State<MaangaeReelsAdmin>
                                                               .AddEditMode ==
                                                           2
                                                       ? NetworkImage(
-                                                          '$imageload${_myLReelsInCoreMainModel![dataIndex].ListMedia!.firstWhere((Felement) => Felement.ViewerType.toString() == 'Image').MediaPath!.filename.toString()}',
+                                                          '$imageload${_myLReelsInCoreMainModel[dataIndex].ListMedia!.firstWhere((Felement) => Felement.ViewerType.toString() == 'Image').MediaPath!.filename.toString()}',
                                                           headers: {
                                                             'Content-Type':
                                                                 'application/json; charset=UTF-8',
@@ -315,7 +327,7 @@ class _MaangaeReelsAdminState extends State<MaangaeReelsAdmin>
                                                                     .toString(),
                                                           },
                                                         )
-                                                      : AssetImage(_myLReelsInCoreMainModel![dataIndex]
+                                                      : AssetImage(_myLReelsInCoreMainModel[dataIndex]
                                                           .ListMedia!
                                                           .firstWhere((Felement) =>
                                                               Felement.ViewerType
@@ -348,7 +360,9 @@ class _MaangaeReelsAdminState extends State<MaangaeReelsAdmin>
                                                               MaterialPageRoute(
                                                         builder: (context) =>
                                                             Vertical_Viewer_Reels(
-                                                          lcoreMainModel:  _myLReelsInCoreMainModel.toList(),
+                                                          lcoreMainModel:
+                                                              _myLReelsInCoreMainModel
+                                                                  .toList(),
                                                           startIndex: dataIndex,
                                                         ),
                                                       ));

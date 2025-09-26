@@ -6,12 +6,14 @@ import 'package:juhacar/provider/fillter_provider.dart';
 import 'package:provider/provider.dart'; // Assuming you are using Provider
 
 class BottomSheetPriceContent extends StatefulWidget {
-  final Function(BuildContext) onSubmitSearch; // Receive the function from the parent
+  final Function(BuildContext)
+      onSubmitSearch; // Receive the function from the parent
 
   BottomSheetPriceContent({required this.onSubmitSearch});
 
   @override
-  _BottomSheetPriceContentState createState() => _BottomSheetPriceContentState();
+  _BottomSheetPriceContentState createState() =>
+      _BottomSheetPriceContentState();
 }
 
 class _BottomSheetPriceContentState extends State<BottomSheetPriceContent> {
@@ -25,11 +27,12 @@ class _BottomSheetPriceContentState extends State<BottomSheetPriceContent> {
     if (_formKey.currentState!.validate()) {
       _formKey.currentState!.save();
 
-      FilterProvider filterProvider = Provider.of<FilterProvider>(context, listen: false);
+      FilterProvider filterProvider =
+          Provider.of<FilterProvider>(context, listen: false);
 
       // Create the search expression for price, currency, and privacy filtering
       List<SearchDynModel> textExpr = [];
-      List<DeclareBasicField> listDeclareBasicField =[];
+      List<DeclareBasicField> listDeclareBasicField = [];
       // listDeclareBasicField = filterProvider.listDeclareBasicField.toList();
       // Add price filter if privacy is public
       if (_privacy == 'Public') {
@@ -42,9 +45,13 @@ class _BottomSheetPriceContentState extends State<BottomSheetPriceContent> {
           opr2: '',
           valueF2: '',
         );
-        textExpr.removeWhere((element) => element.nameF == CoreMainModel.PriceValFN());
+        textExpr.removeWhere(
+            (element) => element.nameF == CoreMainModel.PriceValFN());
         textExpr.add(priceFilter);
-        listDeclareBasicField.add(new DeclareBasicField(typeProperty:CoreMainModel.PriceValFN(),idProperty: _price.toString(),titleProperty:    '${_price.toLowerCase()}' ));
+        listDeclareBasicField.add(new DeclareBasicField(
+            typeProperty: CoreMainModel.PriceValFN(),
+            idProperty: _price.toString(),
+            titleProperty: '${_price.toLowerCase()}'));
 
         // Add currency filter
         SearchDynModel currencyFilter = addToTextExpr(
@@ -56,10 +63,14 @@ class _BottomSheetPriceContentState extends State<BottomSheetPriceContent> {
           opr2: '',
           valueF2: '',
         );
-        textExpr.removeWhere((element) => element.nameF == CoreMainModel.currencyTypeFN());
+        textExpr.removeWhere(
+            (element) => element.nameF == CoreMainModel.currencyTypeFN());
         textExpr.add(currencyFilter);
 
-        listDeclareBasicField.add(new DeclareBasicField(typeProperty:CoreMainModel.currencyTypeFN(),idProperty: _currency.toLowerCase().toString(),titleProperty:  '${_currency.toLowerCase()}' ));
+        listDeclareBasicField.add(new DeclareBasicField(
+            typeProperty: CoreMainModel.currencyTypeFN(),
+            idProperty: _currency.toLowerCase().toString(),
+            titleProperty: '${_currency.toLowerCase()}'));
       }
 
       // Add privacy filter
@@ -72,18 +83,22 @@ class _BottomSheetPriceContentState extends State<BottomSheetPriceContent> {
         opr2: '',
         valueF2: '',
       );
-      textExpr.removeWhere((element) => element.nameF == CoreMainModel.ShowPriceFN());
+      textExpr.removeWhere(
+          (element) => element.nameF == CoreMainModel.ShowPriceFN());
       textExpr.add(privacyFilter);
-      listDeclareBasicField.add(new DeclareBasicField(typeProperty:CoreMainModel.ShowPriceFN(),idProperty: _privacy.toLowerCase().toString(),titleProperty: _privacy.toLowerCase().toString()== 'private' ? 'السعر خاص' :'السعر عام',Lock:false,indexProperty:0 ));
+      listDeclareBasicField.add(new DeclareBasicField(
+          typeProperty: CoreMainModel.ShowPriceFN(),
+          idProperty: _privacy.toLowerCase().toString(),
+          titleProperty: _privacy.toLowerCase().toString() == 'private'
+              ? 'السعر خاص'
+              : 'السعر عام',
+          Lock: false,
+          indexProperty: 0));
       // listDeclareBasicField.add(new DeclareBasicField(typeProperty:CoreMainModel.DepartmentIdFN(),idProperty: department,titleProperty: departmentAr,Lock:false,indexProperty:0));
 
-
-
-
-
-
       // Update the filters in the FilterProvider
-      filterProvider.setOtherExpr(0, textExpr, listDeclareBasicField);//listDeclareBasicField
+      filterProvider.setOtherExpr(
+          0, textExpr, listDeclareBasicField); //listDeclareBasicField
 
       // Call the search function passed from the parent
       widget.onSubmitSearch(context);
@@ -132,13 +147,14 @@ class _BottomSheetPriceContentState extends State<BottomSheetPriceContent> {
             ),
             DropdownButtonFormField<String>(
               decoration: InputDecoration(labelText: 'Currency'),
-              value: _currency,
+              initialValue: _currency,
               onChanged: (newValue) {
                 setState(() {
                   _currency = newValue!;
                 });
               },
-              items: <String>['Dollar', 'Dinar'].map<DropdownMenuItem<String>>((String value) {
+              items: <String>['Dollar', 'Dinar']
+                  .map<DropdownMenuItem<String>>((String value) {
                 return DropdownMenuItem<String>(
                   value: value,
                   child: Text(value),
@@ -147,13 +163,14 @@ class _BottomSheetPriceContentState extends State<BottomSheetPriceContent> {
             ),
             DropdownButtonFormField<String>(
               decoration: InputDecoration(labelText: 'Privacy'),
-              value: _privacy,
+              initialValue: _privacy,
               onChanged: (newValue) {
                 setState(() {
                   _privacy = newValue!;
                 });
               },
-              items: <String>['Public', 'Private'].map<DropdownMenuItem<String>>((String value) {
+              items: <String>['Public', 'Private']
+                  .map<DropdownMenuItem<String>>((String value) {
                 return DropdownMenuItem<String>(
                   value: value,
                   child: Text(value),

@@ -19,6 +19,7 @@ import 'package:juhacar/pages/aaaMapPage/message/toWhere.dart';
 import 'package:juhacar/provider/GSpecialLocalData_Provider.dart';
 import 'package:juhacar/ramiwork/app_constants/colorsConstant.dart';
 import 'package:juhacar/ramiwork/app_constants/image_links_constant.dart';
+
 class DetailsAskItemPage extends StatelessWidget {
   final String role;
   final String idUSer;
@@ -31,7 +32,7 @@ class DetailsAskItemPage extends StatelessWidget {
   final String titleValueProperty;
   final String titleDepartment;
   final String titleCategory;
-final UserApp userAppMain;
+  final UserApp userAppMain;
   var key;
 
   DetailsAskItemPage({
@@ -46,7 +47,8 @@ final UserApp userAppMain;
     required this.titleDepartment,
     required this.titleCategory,
     required this.IsStore,
-    this.key, required this.userAppMain, // Adding the key parameter
+    this.key,
+    required this.userAppMain, // Adding the key parameter
   }) : super(key: key); //
 
   @override
@@ -56,17 +58,16 @@ final UserApp userAppMain;
 
     String OwnerIdUser = coreMainModel.UserId.toString().trim();
     String OwnerIdStore = coreMainModel.StoreId.toString().trim();
-    String goToStoreOrUser='';
-    if(coreMainModel.UserId.toString().trim()==coreMainModel.StoreId.toString().trim()){
+    String goToStoreOrUser = '';
+    if (coreMainModel.UserId.toString().trim() ==
+        coreMainModel.StoreId.toString().trim()) {
       URlAvataOwner = coreMainModel.UserImg!.filename.toString();
-      NameOwner     = coreMainModel.UserName.toString();
-      goToStoreOrUser='user';
-
-    }else{
+      NameOwner = coreMainModel.UserName.toString();
+      goToStoreOrUser = 'user';
+    } else {
       URlAvataOwner = coreMainModel.StoreImgLogo!.filename.toString();
-      NameOwner     = coreMainModel.StoreName.toString();
-      goToStoreOrUser='store';
-
+      NameOwner = coreMainModel.StoreName.toString();
+      goToStoreOrUser = 'store';
     }
     return Scaffold(
       backgroundColor: Colors.white,
@@ -77,7 +78,10 @@ final UserApp userAppMain;
         title: Text('تفاصيل الطلب'),
         actions: [
           IconButton(
-            icon: Icon(Icons.arrow_forward_rounded,size: 32,),
+            icon: Icon(
+              Icons.arrow_forward_rounded,
+              size: 32,
+            ),
             onPressed: () {
               Navigator.of(context).pop(); // زر العودة
             },
@@ -88,7 +92,6 @@ final UserApp userAppMain;
         child: Padding(
           padding: const EdgeInsets.all(16.0),
           child: Column(
-
             children: [
               Container(
                 // height: coreMainModel.ListMedia!.length > 0 ? 550 : 300,
@@ -107,40 +110,46 @@ final UserApp userAppMain;
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
                     Row(
-
                       children: [
-                        checkOwner.checkOwnerByIDForCore(userAppMain,coreMainModel)?
-                        _buildPopupMenu(context)
-                            :
-                        BuildPopupMenuForFeedBack(
-                          context,
-                          coreMainModel,
-                        )
-                        ,
-
+                        checkOwner.checkOwnerByIDForCore(
+                                userAppMain, coreMainModel)
+                            ? _buildPopupMenu(context)
+                            : BuildPopupMenuForFeedBack(
+                                context,
+                                coreMainModel,
+                              ),
                         Expanded(
-                          child:
-                          Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 2.0),
+                          child: Padding(
+                            padding:
+                                const EdgeInsets.symmetric(horizontal: 2.0),
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.end,
                               children: [
                                 Text(
                                   NameOwner,
                                   textDirection: TextDirection.rtl,
-                                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12),
+                                  style: TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 12),
                                 ),
-                                SizedBox(height: 4,),
+                                SizedBox(
+                                  height: 4,
+                                ),
                                 Text(
                                   //Fintil.DateFormat.yMMMMEEEEd().format(coreMainModel.DateCreated!)
-                                  formatDate(coreMainModel.DateCreated!.toLocal()) +
-                                      ' | ' + coreMainModel.Index.toString(),
+                                  formatDate(coreMainModel.DateCreated!
+                                          .toLocal()) +
+                                      ' | ' +
+                                      coreMainModel.Index.toString(),
                                   textDirection: TextDirection.rtl,
-                                  style: TextStyle(color: ColorsConstant.graniteGray2, height: 1.2, fontSize: 11),
+                                  style: TextStyle(
+                                      color: ColorsConstant.graniteGray2,
+                                      height: 1.2,
+                                      fontSize: 11),
                                 ),
                               ],
                             ),
-                          ) ,
+                          ),
                           // Column(
                           //   crossAxisAlignment: CrossAxisAlignment.start,
                           //   children: [
@@ -157,82 +166,81 @@ final UserApp userAppMain;
                         ),
                         SizedBox(width: 10),
                         Padding(
-                          padding: const EdgeInsets.only(top: 5.0,right: 5),
+                          padding: const EdgeInsets.only(top: 5.0, right: 5),
                           child: CircleAvatar(
                             backgroundColor: Colors.grey,
                             radius: 22,
-
-
-                            backgroundImage:
-
-                            URlAvataOwner.isNotEmpty?
-                            Image.network(
-                              //userApp.urlImageAvatar!['filename'].toString()
-                              // '$imageload${"thumbnail"+cart.userApp.urlImageAvatar!['filename'].toString()}',
-                              '$imageload${URlAvataOwner.toString()}',
-                              loadingBuilder: (BuildContext context, Widget child,
-                                  ImageChunkEvent? loadingProgress) {
-                                if (loadingProgress == null) {
-                                  return child;
-                                }
-                                return Center(
-                                  child: CircularProgressIndicator(
-                                    value: loadingProgress.expectedTotalBytes != null
-                                        ? loadingProgress.cumulativeBytesLoaded /
-                                        loadingProgress.expectedTotalBytes!
-                                        : null,
-                                  ),
-                                );
-                              },
-                              fit: BoxFit.fitHeight,
-                              errorBuilder: (context, exception, stackTrack) => Icon(
-                                Icons.error,
-                                size: 32,
-                              ),
-                              height: 32,
-                              width: 32,
-                              // loadingBuilder: (context, exception, stackTrack) => CircularProgressIndicator(),
-                              headers: {
-                                'Content-Type': 'application/json; charset=UTF-8',
-                                'x-auth-token': token.toString(),
-                              },
-
-
-
-                            ).image
-                                :
-                            Image.asset("assets/icons/gallery.png").image ,
+                            backgroundImage: URlAvataOwner.isNotEmpty
+                                ? Image.network(
+                                    //userApp.urlImageAvatar!['filename'].toString()
+                                    // '$imageload${"thumbnail"+cart.userApp.urlImageAvatar!['filename'].toString()}',
+                                    '$imageload${URlAvataOwner.toString()}',
+                                    loadingBuilder: (BuildContext context,
+                                        Widget child,
+                                        ImageChunkEvent? loadingProgress) {
+                                      if (loadingProgress == null) {
+                                        return child;
+                                      }
+                                      return Center(
+                                        child: CircularProgressIndicator(
+                                          value: loadingProgress
+                                                      .expectedTotalBytes !=
+                                                  null
+                                              ? loadingProgress
+                                                      .cumulativeBytesLoaded /
+                                                  loadingProgress
+                                                      .expectedTotalBytes!
+                                              : null,
+                                        ),
+                                      );
+                                    },
+                                    fit: BoxFit.fitHeight,
+                                    errorBuilder:
+                                        (context, exception, stackTrack) =>
+                                            Icon(
+                                      Icons.error,
+                                      size: 32,
+                                    ),
+                                    height: 32,
+                                    width: 32,
+                                    // loadingBuilder: (context, exception, stackTrack) => CircularProgressIndicator(),
+                                    headers: {
+                                      'Content-Type':
+                                          'application/json; charset=UTF-8',
+                                      'x-auth-token': token.toString(),
+                                    },
+                                  ).image
+                                : Image.asset("assets/icons/gallery.png").image,
                             child: URlAvataOwner.isEmpty
-                                ? Icon(Icons.error, size: 32) // Display an icon when image URL is empty
+                                ? Icon(Icons.error,
+                                    size:
+                                        32) // Display an icon when image URL is empty
                                 : null,
                           ),
                         ),
-
                       ],
                     ),
-                    coreMainModel.ListMedia!.length>0?
-                    Directionality(
-                      textDirection: TextDirection.rtl,
-                      child: ImageCarousel(
-                          coreMainModelFormData: coreMainModel
-                      ),
-                    )
-                        :
-                    SizedBox.shrink(),
-                    SizedBox(height: 20,),
+                    coreMainModel.ListMedia!.length > 0
+                        ? Directionality(
+                            textDirection: TextDirection.rtl,
+                            child: ImageCarousel(
+                                coreMainModelFormData: coreMainModel),
+                          )
+                        : SizedBox.shrink(),
+                    SizedBox(
+                      height: 20,
+                    ),
                     Padding(
-                      padding: const EdgeInsets.only(right: 16.0,left: 16),
-                      child:
-                      Directionality(
+                      padding: const EdgeInsets.only(right: 16.0, left: 16),
+                      child: Directionality(
                         textDirection: TextDirection.rtl,
-                        child: ExpandableText(text:
-                        coreMainModel.Title.toString(),
+                        child: ExpandableText(
+                          text: coreMainModel.Title.toString(),
                           isExpanded: true,
                           fontSize: 14,
                           //"احتاج الى مساعدة في اصلاح سيارتي,احتاج الى مساعدة في اصلاح سيارتي,احتاج الى مساعدة في اصلاح سيارتي,احتاج الى مساعدة في اصلاح سيارتي,احتاج الى مساعدة في اصلاح سيارتي,احتاج الى مساعدة في اصلاح سيارتي,احتاج الى مساعدة في اصلاح سيارتي"
                         ),
                       ),
-
                     ),
                     Container(
                       margin: const EdgeInsets.all(10),
@@ -286,7 +294,8 @@ final UserApp userAppMain;
     );
   }
 
-  PopupMenuItem<String> _buildPopupMenuItem(String value, IconData icon, String text) {
+  PopupMenuItem<String> _buildPopupMenuItem(
+      String value, IconData icon, String text) {
     return PopupMenuItem(
       value: value,
       child: Row(
@@ -318,7 +327,7 @@ final UserApp userAppMain;
                 child: Text('إلغاء'),
               ),
               TextButton(
-                onPressed: (){},
+                onPressed: () {},
                 child: Text('حذف', style: TextStyle(color: Colors.redAccent)),
               ),
             ],
@@ -342,44 +351,44 @@ final UserApp userAppMain;
               topRight: Radius.circular(10),
               topLeft: Radius.circular(10),
             ),
-            child: imagePath != null && imagePath.isNotEmpty
+            child: imagePath.isNotEmpty
                 ? Image.network(
-              '$imageload${imagePath.toString()}',
-              loadingBuilder: (BuildContext context, Widget child, ImageChunkEvent? loadingProgress) {
-                if (loadingProgress == null) {
-                  return child;
-                }
-                return Center(
-                  child: CircularProgressIndicator(
-                    value: loadingProgress.expectedTotalBytes != null
-                        ? loadingProgress.cumulativeBytesLoaded /
-                        loadingProgress.expectedTotalBytes!
-                        : null,
-                  ),
-                );
-              },
-              fit: BoxFit.cover,
-              errorBuilder: (context, exception, stackTrack) => Icon(
-                Icons.error,
-                size: 32,
-              ),
-              height: (MediaQuery.of(context).size.height * 0.55) / 2.2,
-              width: double.infinity,
-              headers: {
-                'Content-Type': 'application/json; charset=UTF-8',
-                'x-auth-token': token.toString(),
-              },
-            )
+                    '$imageload${imagePath.toString()}',
+                    loadingBuilder: (BuildContext context, Widget child,
+                        ImageChunkEvent? loadingProgress) {
+                      if (loadingProgress == null) {
+                        return child;
+                      }
+                      return Center(
+                        child: CircularProgressIndicator(
+                          value: loadingProgress.expectedTotalBytes != null
+                              ? loadingProgress.cumulativeBytesLoaded /
+                                  loadingProgress.expectedTotalBytes!
+                              : null,
+                        ),
+                      );
+                    },
+                    fit: BoxFit.cover,
+                    errorBuilder: (context, exception, stackTrack) => Icon(
+                      Icons.error,
+                      size: 32,
+                    ),
+                    height: (MediaQuery.of(context).size.height * 0.55) / 2.2,
+                    width: double.infinity,
+                    headers: {
+                      'Content-Type': 'application/json; charset=UTF-8',
+                      'x-auth-token': token.toString(),
+                    },
+                  )
                 : Image.asset(
-              'assets/icons/placeholder_image.png', // Path to a placeholder image asset
-              fit: BoxFit.cover,
-              height: (MediaQuery.of(context).size.height * 0.55) / 2.2,
-              width: double.infinity,
-            ),
+                    'assets/icons/placeholder_image.png', // Path to a placeholder image asset
+                    fit: BoxFit.cover,
+                    height: (MediaQuery.of(context).size.height * 0.55) / 2.2,
+                    width: double.infinity,
+                  ),
           ),
         ),
       ],
     );
   }
-
 }

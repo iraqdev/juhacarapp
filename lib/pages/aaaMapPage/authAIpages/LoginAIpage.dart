@@ -3,15 +3,12 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:intl_phone_number_field/intl_phone_number_field.dart';
 import 'package:juhacar/FunServices/ConvertHindiFarsiToArabic.dart';
 import 'package:juhacar/MyToFromServer/auth_service.dart';
-import 'package:juhacar/pages/SkipSpace/SkipHomeDir/SkipHomeScreenPage.dart';
 import 'package:juhacar/pages/SkipSpace/SkipSplashintro.dart';
 import 'package:juhacar/ramiwork/app_constants/image_links_constant.dart';
 
 import 'OptAIWithBlackCard.dart';
 
 class LoginAIPage extends StatefulWidget {
-
-
   @override
   _LoginAIPageState createState() => _LoginAIPageState();
 }
@@ -39,7 +36,6 @@ class _LoginAIPageState extends State<LoginAIPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-
       backgroundColor: Colors.white,
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 24.0),
@@ -47,8 +43,10 @@ class _LoginAIPageState extends State<LoginAIPage> {
           mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-
-            SvgPicture.asset(ImageLinksConstant.logoforlogin,height: 75,),
+            SvgPicture.asset(
+              ImageLinksConstant.logoforlogin,
+              height: 75,
+            ),
             SizedBox(height: 24),
             Text(
               'للوصول إلى حسابك، يرجى إدخال رقم هاتفك وسنرسل لك رمز تأكيد سريع.',
@@ -77,11 +75,8 @@ class _LoginAIPageState extends State<LoginAIPage> {
                   print(phone.rawFullNumber);
                   selectedCountryCode = phone.dial_code;
                 },
-
-
-
-                initCountry: CountryCodeModel(name: "Iraq", dial_code: "+964", code: "IQ"),
-
+                initCountry: CountryCodeModel(
+                    name: "Iraq", dial_code: "+964", code: "IQ"),
               ),
             ),
             SizedBox(height: 16),
@@ -95,23 +90,20 @@ class _LoginAIPageState extends State<LoginAIPage> {
             ),
             SizedBox(height: 32),
             ElevatedButton(
-              onPressed: () =>beginReg==false? signupAI(context):null ,
-
+              onPressed: () => beginReg == false ? signupAI(context) : null,
               style: ElevatedButton.styleFrom(
                 minimumSize: Size(double.infinity, 48),
                 backgroundColor: Colors.blue,
               ),
-              child:
-              beginReg==true?
-                  CircularProgressIndicator()
-              :
-              Text(
-                'التالي',
-                style: TextStyle(
-                  fontSize: 18,
-                  color: Colors.white,
-                ),
-              ),
+              child: beginReg == true
+                  ? CircularProgressIndicator()
+                  : Text(
+                      'التالي',
+                      style: TextStyle(
+                        fontSize: 18,
+                        color: Colors.white,
+                      ),
+                    ),
             ),
             SizedBox(height: 16),
             // ElevatedButton(
@@ -134,19 +126,17 @@ class _LoginAIPageState extends State<LoginAIPage> {
             //   ),
             // ),
             GestureDetector(
-              onTap:  () =>gotoSkip() ,
+              onTap: () => gotoSkip(),
               child: Container(
-                child:
-                beginReg==true?
-                SizedBox.shrink()
-                    :
-                Text(
-                  'تخطي',
-                  style: TextStyle(
-                    fontSize: 18,
-                    color: Colors.blue,
-                  ),
-                ),
+                child: beginReg == true
+                    ? SizedBox.shrink()
+                    : Text(
+                        'تخطي',
+                        style: TextStyle(
+                          fontSize: 18,
+                          color: Colors.blue,
+                        ),
+                      ),
               ),
             )
           ],
@@ -158,21 +148,21 @@ class _LoginAIPageState extends State<LoginAIPage> {
   bool beginReg = false;
   Future<void> signupAI(BuildContext context) async {
     setState(() {
-      beginReg=true;
+      beginReg = true;
     });
     String phoneNumbertmp = phoneController.text;
     String phoneNumber = replaceHindiToArabicNumber(phoneNumbertmp);
-      if (phoneNumber.startsWith('0')) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text('لا يبدا بصفر'),
-          ),
-        );
-        setState(() {
-          beginReg=false;
-        });
-        return;
-      }
+    if (phoneNumber.startsWith('0')) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('لا يبدا بصفر'),
+        ),
+      );
+      setState(() {
+        beginReg = false;
+      });
+      return;
+    }
     if (selectedCountryCode == '+964' && phoneNumber.length != 10) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
@@ -180,27 +170,26 @@ class _LoginAIPageState extends State<LoginAIPage> {
         ),
       );
       setState(() {
-        beginReg=false;
+        beginReg = false;
       });
       return;
     }
-
 
     print('Phone Number: $selectedCountryCode$phoneNumber');
     // Handle the next button action here
 
-
     if (phoneNumber.length < 7 || phoneNumber.length > 12) {
       print('Error: Phone number must be between 7 and 12 digits');
       setState(() {
-        beginReg=false;
+        beginReg = false;
       });
       return;
     }
     print('Phone Number: $selectedCountryCode$phoneNumber');
-    String _token = 'anything';// await GRecaptchaV3.execute('submit') ?? '';
-    AuthService loginStore =new AuthService();
-    String num =  selectedCountryCode + phoneNumber;//replaceHindiToArabicNumber(phoneNumber);
+    String _token = 'anything'; // await GRecaptchaV3.execute('submit') ?? '';
+    AuthService loginStore = new AuthService();
+    String num = selectedCountryCode +
+        phoneNumber; //replaceHindiToArabicNumber(phoneNumber);
 
     String last4Digits = num.substring(num.length - 4);
     try {
@@ -213,24 +202,22 @@ class _LoginAIPageState extends State<LoginAIPage> {
       );
       if (idR.isNotEmpty) {
         setState(() {
-          beginReg=false;
+          beginReg = false;
         });
         Navigator.of(context).push(MaterialPageRoute(
           builder: (context) => OptAIWithBlackCard(MobNum: num, id: idR),
         ));
       }
-    } catch(exp){
+    } catch (exp) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(exp.toString()),
         ),
       );
-
     }
   }
 
-  gotoSkip(){
-
+  gotoSkip() {
     Navigator.of(context).pushReplacement(
       MaterialPageRoute(builder: (context) => SkipSplashIntro()),
     );
@@ -238,6 +225,4 @@ class _LoginAIPageState extends State<LoginAIPage> {
     //SkipHomeScreenPage
     //Navigator.of(context).pushNamedAndRemoveUntil('/login', (route) => false);
   }
-
 }
-

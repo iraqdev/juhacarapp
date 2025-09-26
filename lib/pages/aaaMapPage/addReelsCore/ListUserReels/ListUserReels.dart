@@ -57,7 +57,8 @@ class _ListuserreelsState extends State<Listuserreels>
     String idOwnerUser = role == 'store'
         ? userProvider.userApp.StoreID.toString()
         : userProvider.userApp.id.toString();
-    String nameF =  role == 'store' ? CoreMainModel.StoreIdFN() : CoreMainModel.UserIdFN();
+    String nameF =
+        role == 'store' ? CoreMainModel.StoreIdFN() : CoreMainModel.UserIdFN();
     // String idOwnerCore = role=='store'?coreMainModel.StoreID.toString():coreMainModel.UserId.toString();
     // if(idOwnerCore==idOwnerUser){
     //   showAction=true;
@@ -72,15 +73,18 @@ class _ListuserreelsState extends State<Listuserreels>
       valueF2: '',
     );
 
-    textExpr.removeWhere((element) => element.nameF == CoreMainModel.JustReelFN());
+    textExpr
+        .removeWhere((element) => element.nameF == CoreMainModel.JustReelFN());
     textExpr.removeWhere((element) => element.nameF == nameF);
     print(sdm1);
     print(sdm2);
 
     textExpr.add(sdm1);
     textExpr.add(sdm2);
-    GRefreshWidget_provider gRefreshWidget_providerProv =   Provider.of<GRefreshWidget_provider>(context, listen: false);
-    gRefreshWidget_providerProv.get_MylReelsInCoreMainModel(token, 0, 30, textExpr);
+    GRefreshWidget_provider gRefreshWidget_providerProv =
+        Provider.of<GRefreshWidget_provider>(context, listen: false);
+    gRefreshWidget_providerProv.get_MylReelsInCoreMainModel(
+        token, 0, 30, textExpr);
     // gRefreshWidget_providerProv.get_lReelsInCoreMainModel(myUsersApp_Provider.userApp.token.toString(), 0, 30);
     // futureShortVideosData = CentralGetCOREWithTypeFilter().getShortsData(userProvider.userApp.token.toString());
   }
@@ -117,7 +121,7 @@ class _ListuserreelsState extends State<Listuserreels>
       backgroundColor: Colors.white,
       appBar: AppBar(
         automaticallyImplyLeading: false,
-        backgroundColor:  Colors.white,
+        backgroundColor: Colors.white,
         elevation: 0,
         actions: [
           const Text(
@@ -127,9 +131,11 @@ class _ListuserreelsState extends State<Listuserreels>
           ),
           IconButton(
             onPressed: () {
-              GRefreshWidget_provider gRefreshWidget_providerProv =   Provider.of<GRefreshWidget_provider>(context, listen: false);
+              GRefreshWidget_provider gRefreshWidget_providerProv =
+                  Provider.of<GRefreshWidget_provider>(context, listen: false);
 
-              gRefreshWidget_providerProv.get_lReelsInCoreMainModel(userProvider.userApp.token.toString(), 0, 30);
+              gRefreshWidget_providerProv.get_lReelsInCoreMainModel(
+                  userProvider.userApp.token.toString(), 0, 30);
               Navigator.of(context).pop();
             },
             icon: const Icon(
@@ -141,8 +147,9 @@ class _ListuserreelsState extends State<Listuserreels>
         ],
       ),
       body: Consumer<GRefreshWidget_provider>(builder: (context, dataB, child) {
-        List<CoreMainModel> _MyLReelsInCoreMainModel = dataB.myLReelsInCoreMainModel.toList();
-        _MyLReelsInCoreMainModel.forEach((action){
+        List<CoreMainModel> _MyLReelsInCoreMainModel =
+            dataB.myLReelsInCoreMainModel.toList();
+        _MyLReelsInCoreMainModel.forEach((action) {
           print('action.');
           print(action.AddEditMode);
         });
@@ -307,13 +314,14 @@ class _ListuserreelsState extends State<Listuserreels>
               // Or use a SizedBox with a specific height if you prefer
               child: Directionality(
                 textDirection: TextDirection.rtl,
-                child:
-                GridView.builder(
+                child: GridView.builder(
                   gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                     crossAxisCount: 4, // 4 items per row
-                    childAspectRatio: responsiveWidth /   responsiveHeight, // Maintain aspect ratio
+                    childAspectRatio: responsiveWidth /
+                        responsiveHeight, // Maintain aspect ratio
                     mainAxisSpacing: 5, // Adjust spacing between rows as needed
-                    crossAxisSpacing: 2, // Adjust spacing between columns as needed
+                    crossAxisSpacing:
+                        2, // Adjust spacing between columns as needed
                   ),
                   itemCount: _MyLReelsInCoreMainModel.length +
                       1, // +1 for the "add" button
@@ -329,7 +337,8 @@ class _ListuserreelsState extends State<Listuserreels>
                                   new CoreMainModel.fromMap(
                                       CoreMainModel.staticToJsonID());
                               coreMainModel.JustReel = true;
-                              AddRLSFunServicesG(context, 1, coreMainModel, false);
+                              AddRLSFunServicesG(
+                                  context, 1, coreMainModel, false);
                             },
                             child: Container(
                               height: responsiveHeight,
@@ -347,80 +356,118 @@ class _ListuserreelsState extends State<Listuserreels>
                           SizedBox(
                             height: 20,
                             width: responsiveWidth,
-
                           )
                         ],
                       );
                     } else {
                       // Image item
-                      final dataIndex = index - 1; // Adjust index for data access
+                      final dataIndex =
+                          index - 1; // Adjust index for data access
                       return Column(
                         mainAxisAlignment: MainAxisAlignment.start,
                         children: [
                           GestureDetector(
-                            onTap: () {
-                              indexSelect = dataIndex;
-                              setState(() {});
-                            },
-                            child:
-                            Stack(
-                              children: [
-                            Container(
-                              height: responsiveHeight,
-                              width: responsiveWidth,
-                              decoration: BoxDecoration(
-                                color: Colors.grey,
-                                borderRadius: BorderRadius.circular(10),
-                                image: DecorationImage(
-                                  image:
-                    _MyLReelsInCoreMainModel![dataIndex].ListMedia!.indexWhere((Felement) => Felement.ViewerType.toString() == 'Image')>=0?
-                    _MyLReelsInCoreMainModel![dataIndex].ListMedia!.firstWhere((Felement) => Felement.ViewerType.toString() == 'Image').AddEditMode==2?
-                        NetworkImage(
-                                    '$imageload${_MyLReelsInCoreMainModel![dataIndex].ListMedia!.firstWhere((Felement) => Felement.ViewerType.toString() == 'Image').MediaPath!.filename.toString()}',
-                                    headers: {
-                                      'Content-Type': 'application/json; charset=UTF-8',
-                                      'x-auth-token':  userProvider.userApp.token.toString(),
-                                    },
-                                  )
-                                  :
-                        AssetImage(_MyLReelsInCoreMainModel![dataIndex].ListMedia!.firstWhere((Felement) => Felement.ViewerType.toString() == 'Image').photoF!.path.toString())
-                        :
-                    AssetImage('assets/juhacarimg/car.png')
-                                  ,
-                                  fit: BoxFit.cover,
-                                ),
-                              ),
-                            ),
-                                // الشريط الجانبي لعرض الحالة
-                                Positioned(
-                                  top: MediaQuery.of(context).size.height * 0.016, // 2% of screen height from top
-                                  left: -MediaQuery.of(context).size.width * 0.01,
-                                  child: Transform.rotate(
-                                    angle: -pi / 3, // زاوية الميل (يمكنك تعديلها حسب الرغبة)
-                                    child: Container(
-                                      // padding: EdgeInsets.symmetric(vertical: 5, horizontal: 10),
-                                      decoration: BoxDecoration(
-                                        color:   _MyLReelsInCoreMainModel![dataIndex].ActionBackOffice.toString()=='accept'? Colors.green.withOpacity(0.6) :  _MyLReelsInCoreMainModel![dataIndex].ActionBackOffice.toString()=='pending'?Colors.amber.withOpacity(0.6):Colors.redAccent.withOpacity(0.6),
-                                        // Colors.black.withOpacity(0.6),
-                                        borderRadius: BorderRadius.circular(5),
+                              onTap: () {
+                                indexSelect = dataIndex;
+                                setState(() {});
+                              },
+                              child: Stack(
+                                children: [
+                                  Container(
+                                    height: responsiveHeight,
+                                    width: responsiveWidth,
+                                    decoration: BoxDecoration(
+                                      color: Colors.grey,
+                                      borderRadius: BorderRadius.circular(10),
+                                      image: DecorationImage(
+                                        image: _MyLReelsInCoreMainModel[dataIndex]
+                                                    .ListMedia!
+                                                    .indexWhere((Felement) =>
+                                                        Felement.ViewerType.toString() ==
+                                                        'Image') >=
+                                                0
+                                            ? _MyLReelsInCoreMainModel[dataIndex]
+                                                        .ListMedia!
+                                                        .firstWhere((Felement) =>
+                                                            Felement.ViewerType
+                                                                .toString() ==
+                                                            'Image')
+                                                        .AddEditMode ==
+                                                    2
+                                                ? NetworkImage(
+                                                    '$imageload${_MyLReelsInCoreMainModel[dataIndex].ListMedia!.firstWhere((Felement) => Felement.ViewerType.toString() == 'Image').MediaPath!.filename.toString()}',
+                                                    headers: {
+                                                      'Content-Type':
+                                                          'application/json; charset=UTF-8',
+                                                      'x-auth-token':
+                                                          userProvider
+                                                              .userApp.token
+                                                              .toString(),
+                                                    },
+                                                  )
+                                                : AssetImage(_MyLReelsInCoreMainModel[dataIndex]
+                                                    .ListMedia!
+                                                    .firstWhere((Felement) =>
+                                                        Felement.ViewerType.toString() ==
+                                                        'Image')
+                                                    .photoF!
+                                                    .path
+                                                    .toString())
+                                            : AssetImage(
+                                                'assets/juhacarimg/car.png'),
+                                        fit: BoxFit.cover,
                                       ),
-                                      child: Text(
-                                        _MyLReelsInCoreMainModel![dataIndex].ActionBackOffice.toString().toUpperCase(),
-                                        style: TextStyle(
-                                          color: Colors.white,
-                                          fontSize: 10,
-                                          fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                  // الشريط الجانبي لعرض الحالة
+                                  Positioned(
+                                    top: MediaQuery.of(context).size.height *
+                                        0.016, // 2% of screen height from top
+                                    left: -MediaQuery.of(context).size.width *
+                                        0.01,
+                                    child: Transform.rotate(
+                                      angle: -pi /
+                                          3, // زاوية الميل (يمكنك تعديلها حسب الرغبة)
+                                      child: Container(
+                                        // padding: EdgeInsets.symmetric(vertical: 5, horizontal: 10),
+                                        decoration: BoxDecoration(
+                                          color: _MyLReelsInCoreMainModel[
+                                                          dataIndex]
+                                                      .ActionBackOffice
+                                                      .toString() ==
+                                                  'accept'
+                                              ? Colors.green.withOpacity(0.6)
+                                              : _MyLReelsInCoreMainModel[
+                                                              dataIndex]
+                                                          .ActionBackOffice
+                                                          .toString() ==
+                                                      'pending'
+                                                  ? Colors.amber
+                                                      .withOpacity(0.6)
+                                                  : Colors.redAccent
+                                                      .withOpacity(0.6),
+                                          // Colors.black.withOpacity(0.6),
+                                          borderRadius:
+                                              BorderRadius.circular(5),
+                                        ),
+                                        child: Text(
+                                          _MyLReelsInCoreMainModel[dataIndex]
+                                              .ActionBackOffice
+                                              .toString()
+                                              .toUpperCase(),
+                                          style: TextStyle(
+                                            color: Colors.white,
+                                            fontSize: 10,
+                                            fontWeight: FontWeight.bold,
+                                          ),
                                         ),
                                       ),
                                     ),
                                   ),
-                                ),
-                              ],
-                            )
-                          ),
+                                ],
+                              )),
                           indexSelect == dataIndex
-                              ?
-                          SizedBox(
+                              ? SizedBox(
                                   height: 20,
                                   width: responsiveWidth,
                                   child: Row(
@@ -433,7 +480,9 @@ class _ListuserreelsState extends State<Listuserreels>
                                               .push(MaterialPageRoute(
                                             builder: (context) =>
                                                 Vertical_Viewer_Reels(
-                                              lcoreMainModel:  _MyLReelsInCoreMainModel.toList(),
+                                              lcoreMainModel:
+                                                  _MyLReelsInCoreMainModel
+                                                      .toList(),
                                               startIndex: dataIndex,
                                             ),
                                           ));
@@ -449,7 +498,10 @@ class _ListuserreelsState extends State<Listuserreels>
                                       ),
                                       Container(
                                         width: responsiveWidth / 2,
-                                        child: _buildPopupMenu(context, _MyLReelsInCoreMainModel[dataIndex],dataIndex),
+                                        child: _buildPopupMenu(
+                                            context,
+                                            _MyLReelsInCoreMainModel[dataIndex],
+                                            dataIndex),
                                       ),
                                     ],
                                   ),
@@ -476,15 +528,16 @@ class _ListuserreelsState extends State<Listuserreels>
     return Center(child: Text('No data available'));
   }
 
-  Widget _buildPopupMenu(BuildContext context,CoreMainModel coreMainModel,int dataIndex) {
+  Widget _buildPopupMenu(
+      BuildContext context, CoreMainModel coreMainModel, int dataIndex) {
     return PopupMenuButton<String>(
       padding: const EdgeInsets.all(0),
       icon: Icon(Icons.more_horiz),
       onSelected: (String value) {
         if (value == 'Edit') {
-          AddRLSFunServicesG(context,2,coreMainModel,false);
+          AddRLSFunServicesG(context, 2, coreMainModel, false);
         } else if (value == 'Delete') {
-          _showDeleteDialog(context,dataIndex);
+          _showDeleteDialog(context, dataIndex);
         }
       },
       itemBuilder: (BuildContext context) {
@@ -496,7 +549,8 @@ class _ListuserreelsState extends State<Listuserreels>
     );
   }
 
-  PopupMenuItem<String> _buildPopupMenuItem( String value, IconData icon, String text) {
+  PopupMenuItem<String> _buildPopupMenuItem(
+      String value, IconData icon, String text) {
     return PopupMenuItem(
       value: value,
       child: Row(
@@ -511,7 +565,7 @@ class _ListuserreelsState extends State<Listuserreels>
     );
   }
 
-  void _showDeleteDialog(BuildContext context,int dataIndex) {
+  void _showDeleteDialog(BuildContext context, int dataIndex) {
     showDialog(
       context: context,
       builder: (BuildContext context) {
@@ -528,13 +582,15 @@ class _ListuserreelsState extends State<Listuserreels>
                 child: Text('تراجع'),
               ),
               TextButton(
-                onPressed:(){
-        GRefreshWidget_provider gRefreshWidget_providerProv =
-        Provider.of<GRefreshWidget_provider>(context, listen: false);
-        gRefreshWidget_providerProv.removeItem(context,true, dataIndex);
-        Provider.of<CountAllTypeProvider>(context, listen: false).addRemoveReels(context, -1);
-
-        }  ,
+                onPressed: () {
+                  GRefreshWidget_provider gRefreshWidget_providerProv =
+                      Provider.of<GRefreshWidget_provider>(context,
+                          listen: false);
+                  gRefreshWidget_providerProv.removeItem(
+                      context, true, dataIndex);
+                  Provider.of<CountAllTypeProvider>(context, listen: false)
+                      .addRemoveReels(context, -1);
+                },
                 child: Text('حذف', style: TextStyle(color: Colors.redAccent)),
               ),
             ],

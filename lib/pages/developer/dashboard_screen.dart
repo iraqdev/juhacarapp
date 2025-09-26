@@ -1,5 +1,3 @@
-
-
 import 'package:juhacar/model/otherClass/OtherRoleJuhacarModel.dart';
 import 'package:juhacar/pages/developer/ActivitiesModelDir/MainWorkStageActivitiesModelPage.dart';
 import 'package:juhacar/pages/developer/BackOfficeDir/ZFullSearchForFeedBackDir/FullSearchForFeedBackPage.dart';
@@ -18,7 +16,6 @@ import 'BackOfficeDir/AskOfficeDir/MainAskManagement.dart';
 import 'BackOfficeDir/Dashbord/dashbordStage.dart';
 import 'BackOfficeDir/MobiSender/MobiSenderPage.dart';
 import 'BackOfficeDir/ReelsOfficeDir/ManageReelsMain.dart';
-import 'BackOfficeDir/BannerManagement/ListBanner.dart';
 import 'BackOfficeDir/BannerManagement/MAinMangeBanner.dart';
 import 'BackOfficeDir/BubbleManagement/MAinMangeBubble.dart';
 import 'BackOfficeDir/CoreManagement/MainCoreManagement.dart';
@@ -26,15 +23,16 @@ import 'BackOfficeDir/StoreMAnagementDir/StoreMapPage.dart';
 import 'ManageUserPAk/MainUserPage.dart';
 import 'BasicInfoParentValuePro/MainWorkStageATitlePropertyForAllAppModelPage.dart';
 import 'BackOfficeDir/StoreMAnagementDir/BOStores.dart';
-import 'BackOfficeDir/StoreMAnagementDir/StoreManagement.dart';
 import 'SubLinkManagment/MainWorkStageSubLinkModelPage.dart';
 import 'headerpak/header.dart';
 import 'BackOfficeDir/newManageadminUsersPak/manageadminUsersPage.dart';
 import 'settingadminPag/settingadminpage.dart';
+
 class DashboardScreen extends StatelessWidget {
   // Helper function to check if the user has access to a specific role
   bool hasRole(String role, List<OtherRoleJuhacarModel>? otherRoleJuhacar) {
-    return otherRoleJuhacar?.any((item) => item.role == role && item.status) ?? false;
+    return otherRoleJuhacar?.any((item) => item.role == role && item.status) ??
+        false;
   }
 
   // Modify the switch case to include role checks
@@ -42,62 +40,86 @@ class DashboardScreen extends StatelessWidget {
     var otherRoleJuhacar = userProvider.userApp.otherRoleJuhacar;
 
     switch (ind) {
-      case 4: if (hasRole('developer', otherRoleJuhacar) || hasRole('BackOffice', otherRoleJuhacar) || hasRole('FeedBack', otherRoleJuhacar)) {
-        return FullSearchForFeedBackPage();
-      }
-    case 10: if (hasRole('developer', otherRoleJuhacar) || hasRole('BackOffice', otherRoleJuhacar) || hasRole('DashBord', otherRoleJuhacar)) {
-      return dashbordStage();
-    }
-    break;
+      case 4:
+        if (hasRole('developer', otherRoleJuhacar) ||
+            hasRole('BackOffice', otherRoleJuhacar) ||
+            hasRole('FeedBack', otherRoleJuhacar)) {
+          return FullSearchForFeedBackPage();
+        }
+      case 10:
+        if (hasRole('developer', otherRoleJuhacar) ||
+            hasRole('BackOffice', otherRoleJuhacar) ||
+            hasRole('DashBord', otherRoleJuhacar)) {
+          return dashbordStage();
+        }
+        break;
       case 320:
-        if (hasRole('developer', otherRoleJuhacar) || hasRole('BackOffice', otherRoleJuhacar) || hasRole('ManageUsers', otherRoleJuhacar)) {
+        if (hasRole('developer', otherRoleJuhacar) ||
+            hasRole('BackOffice', otherRoleJuhacar) ||
+            hasRole('ManageUsers', otherRoleJuhacar)) {
           return NewManageAdminUsersPageGCES();
         }
         break;
       case 331:
-        if (hasRole('developer', otherRoleJuhacar) || hasRole('BackOffice', otherRoleJuhacar) || hasRole('manageStores', otherRoleJuhacar)) {
+        if (hasRole('developer', otherRoleJuhacar) ||
+            hasRole('BackOffice', otherRoleJuhacar) ||
+            hasRole('manageStores', otherRoleJuhacar)) {
           return BOStoresScreen();
         }
         break;
       case 332:
-        if (hasRole('developer', otherRoleJuhacar) || hasRole('BackOffice', otherRoleJuhacar) || hasRole('ManageStores', otherRoleJuhacar)) {
+        if (hasRole('developer', otherRoleJuhacar) ||
+            hasRole('BackOffice', otherRoleJuhacar) ||
+            hasRole('ManageStores', otherRoleJuhacar)) {
           return StoreMapPage();
         }
         break;
       case 340:
-        if (hasRole('developer', otherRoleJuhacar) || hasRole('BackOffice', otherRoleJuhacar) || hasRole('ManageAsks', otherRoleJuhacar)) {
+        if (hasRole('developer', otherRoleJuhacar) ||
+            hasRole('BackOffice', otherRoleJuhacar) ||
+            hasRole('ManageAsks', otherRoleJuhacar)) {
           return MainAskManagement();
         }
         break;
       case 350:
-        if (hasRole('developer', otherRoleJuhacar) || hasRole('BackOffice', otherRoleJuhacar) || hasRole('ManageCores', otherRoleJuhacar)) {
+        if (hasRole('developer', otherRoleJuhacar) ||
+            hasRole('BackOffice', otherRoleJuhacar) ||
+            hasRole('ManageCores', otherRoleJuhacar)) {
           return MainCoreManagement();
         }
         break;
       case 360:
-        if (hasRole('developer', otherRoleJuhacar) || hasRole('BackOffice', otherRoleJuhacar) || hasRole('ManageReels', otherRoleJuhacar)) {
+        if (hasRole('developer', otherRoleJuhacar) ||
+            hasRole('BackOffice', otherRoleJuhacar) ||
+            hasRole('ManageReels', otherRoleJuhacar)) {
           return MaangaeReelsAdmin();
         }
         break;
       case 370:
-        if (hasRole('developer', otherRoleJuhacar) || hasRole('BackOffice', otherRoleJuhacar) || hasRole('ManageBanners', otherRoleJuhacar)) {
+        if (hasRole('developer', otherRoleJuhacar) ||
+            hasRole('BackOffice', otherRoleJuhacar) ||
+            hasRole('ManageBanners', otherRoleJuhacar)) {
           return MAinMangeBanner();
         }
         break;
       case 380:
-        if (hasRole('developer', otherRoleJuhacar) || hasRole('BackOffice', otherRoleJuhacar) || hasRole('ManageBubbles', otherRoleJuhacar)) {
+        if (hasRole('developer', otherRoleJuhacar) ||
+            hasRole('BackOffice', otherRoleJuhacar) ||
+            hasRole('ManageBubbles', otherRoleJuhacar)) {
           return MAinMangeBubble();
         }
         break;
       case 390:
-        if (hasRole('developer', otherRoleJuhacar) || hasRole('BackOffice', otherRoleJuhacar) || hasRole('MobiSender', otherRoleJuhacar)) {
+        if (hasRole('developer', otherRoleJuhacar) ||
+            hasRole('BackOffice', otherRoleJuhacar) ||
+            hasRole('MobiSender', otherRoleJuhacar)) {
           return MobiSenderpage();
         }
         break;
-        //Mobisenderpage
-    // Other cases where you can check roles as required
+      //Mobisenderpage
+      // Other cases where you can check roles as required
       case 40:
-        if (hasRole('developer', otherRoleJuhacar) ) {
+        if (hasRole('developer', otherRoleJuhacar)) {
           return MainAdvanceCodeGenerationPAge();
         }
         break;
@@ -152,17 +174,20 @@ class DashboardScreen extends StatelessWidget {
         }
         break;
 
-      default: return MainUserPage();//StageAllWidgetDashbord();
+      default:
+        return MainUserPage(); //StageAllWidgetDashbord();
     }
 
     // If no role is matched or the user doesn't have permission
-    return Center(child: Text("You do not have permission to access this page"));
+    return Center(
+        child: Text("You do not have permission to access this page"));
   }
 
   @override
   Widget build(BuildContext context) {
     // Get the user provider
-    var myUsersApp_Provider = Provider.of<MyUsersApp_Provider>(context, listen: false);
+    var myUsersApp_Provider =
+        Provider.of<MyUsersApp_Provider>(context, listen: false);
 
     return SafeArea(
       child: SingleChildScrollView(
@@ -181,7 +206,6 @@ class DashboardScreen extends StatelessWidget {
     );
   }
 }
-
 
 // class DashboardScreen extends StatelessWidget {
 //

@@ -2,7 +2,6 @@ import 'dart:async';
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:juhacar/FunServices/AddASKFunServicesG.dart';
 import 'package:juhacar/FunServices/CentralGetCOREWithTypeFilter.dart';
 import 'package:juhacar/MyToFromServer/addQuery.dart';
@@ -14,9 +13,6 @@ import 'package:juhacar/model/juhacarModels/CoreMediaTable.dart';
 import 'package:juhacar/model/juhacarModels/StoresModel.dart';
 import 'package:juhacar/pages/SkipSpace/GotoForLogintoGeustUser.dart';
 import 'package:juhacar/pages/aaaMapPage/FilterStageDir/FilterStagePageMain.dart';
-import 'package:juhacar/pages/aaaMapPage/Add_Ask_juha/AskWid/AskJuhaContainer.dart';
-import 'package:juhacar/pages/aaaMapPage/Add_Ask_juha/itemAskInSearchResultViwe/Item_Ask_View_widget.dart';
-import 'package:juhacar/pages/aaaMapPage/ZStatistcs/StatisticsPage.dart';
 import 'package:juhacar/provider/AskCoreBtnBar_provider.dart';
 import 'package:juhacar/provider/AskTabFilterProvider.dart';
 import 'package:juhacar/provider/CountAllTypeProvider.dart';
@@ -27,24 +23,23 @@ import 'package:juhacar/provider/MyUsersApp_Provider.dart';
 import 'package:juhacar/provider/fillter_provider.dart';
 import 'package:juhacar/ramiwork/app_constants/colorsConstant.dart';
 import 'package:juhacar/ramiwork/app_constants/image_links_constant.dart';
-import 'package:lottie/lottie.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
 
 import 'AskJuhaItemAI/QuestionCard.dart';
-import 'AskWid/AboutAskJuha.dart';
 import 'AskWid/EmptyListASK.dart';
-import 'AskWid/PinkPlusButton.dart';
 
 class MainAskStageCreateAndListView extends StatefulWidget {
   const MainAskStageCreateAndListView({Key? key}) : super(key: key);
 
   @override
-  State<MainAskStageCreateAndListView> createState() => _MainAskStageCreateAndListViewState();
+  State<MainAskStageCreateAndListView> createState() =>
+      _MainAskStageCreateAndListViewState();
 }
 
-class _MainAskStageCreateAndListViewState extends State<MainAskStageCreateAndListView>{
-    // with TickerProviderStateMixin {
+class _MainAskStageCreateAndListViewState
+    extends State<MainAskStageCreateAndListView> {
+  // with TickerProviderStateMixin {
   // late TabController _tabController;
   bool hasMoreData = true;
   late MyUsersApp_Provider myUsersApp_Provider;
@@ -62,31 +57,32 @@ class _MainAskStageCreateAndListViewState extends State<MainAskStageCreateAndLis
   late ScrollController _mainScrollController;
   Timer? _debounce;
   Color _textColor = Colors.black54;
-  double offset =150;
-
+  double offset = 150;
 
   double sizeSilver = 50;
   bool get _isSliverAppBarExpanded {
-    return _mainScrollController.hasClients && _mainScrollController.offset > (sizeSilver - kToolbarHeight);
+    return _mainScrollController.hasClients &&
+        _mainScrollController.offset > (sizeSilver - kToolbarHeight);
   }
 
   bool lastStatus = true;
 
   void _onScroll() {
     final screenHeight = MediaQuery.of(context).size.height;
-    final offset   = screenHeight * 0.15; // 8% of screen height
-    if (_mainScrollController.position.pixels >= _mainScrollController.position.maxScrollExtent +offset) {
+    final offset = screenHeight * 0.15; // 8% of screen height
+    if (_mainScrollController.position.pixels >=
+        _mainScrollController.position.maxScrollExtent + offset) {
       print('begin scroll');
-      final askCore = Provider.of<AskCoreBtnBar_provider>(context, listen: false);
-      final AskTabFilterProviderTmp = Provider.of<AskTabFilterProvider>(context, listen: false);
+      final askCore =
+          Provider.of<AskCoreBtnBar_provider>(context, listen: false);
+      final AskTabFilterProviderTmp =
+          Provider.of<AskTabFilterProvider>(context, listen: false);
 
-      if (askCore.indBtn == 101 &&AskTabFilterProviderTmp.selectedIndex==2 ){
+      if (askCore.indBtn == 101 && AskTabFilterProviderTmp.selectedIndex == 2) {
         _reloadsearchgetDataConvInCoreBySubmit(context);
-
-      }else{
+      } else {
         _reloadsearchCorBySubmit(context);
       }
-
     }
 
     if (lastStatus != _isSliverAppBarExpanded) {
@@ -96,59 +92,65 @@ class _MainAskStageCreateAndListViewState extends State<MainAskStageCreateAndLis
   }
 
   //---
-  List<SearchDynModel> otherTextExpr=[];
+  List<SearchDynModel> otherTextExpr = [];
   List<AnyFilterModel> AnyFilterModelMakeBrandOfStroe = [];
 
-  String role='';
-  String idUSer='';
+  String role = '';
+  String idUSer = '';
   @override
   void initState() {
     super.initState();
     _mainScrollController = ScrollController();
     _mainScrollController.addListener(_onScroll);
-    myUsersApp_Provider = Provider.of<MyUsersApp_Provider>(context, listen: false);
+    myUsersApp_Provider =
+        Provider.of<MyUsersApp_Provider>(context, listen: false);
     role = myUsersApp_Provider.userApp.role.toString();
-    idUSer =  myUsersApp_Provider.userApp.id.toString();
-    generalProvider = Provider.of<GeneralProvider_provider>(context, listen: false);
+    idUSer = myUsersApp_Provider.userApp.id.toString();
+    generalProvider =
+        Provider.of<GeneralProvider_provider>(context, listen: false);
 
-    gSpecialLocalDataProvider = Provider.of<GSpecialLocalDataProvider>(context, listen: false);
+    gSpecialLocalDataProvider =
+        Provider.of<GSpecialLocalDataProvider>(context, listen: false);
 
     // if (myUsersApp_Provider.userApp.role.toString() == 'user'){
 
-
-
-
     // }else
-      if (myUsersApp_Provider.userApp.role.toString() == 'store') {
-      storeModel = StoresModel.fromMap(gSpecialLocalDataProvider.storesModel.toJsonID());
+    if (myUsersApp_Provider.userApp.role.toString() == 'store') {
+      storeModel =
+          StoresModel.fromMap(gSpecialLocalDataProvider.storesModel.toJsonID());
       AnyFilterModelMakeBrandOfStroe.clear();
-     List<CoreDetailesModel> ListAttributesOfStore =  storeModel.ListAttributes!.where((itemFMB)=>itemFMB.AProperty.toString().trim()=='MakeBrand').toList();
-      if(ListAttributesOfStore.length>0){
-
-
-
+      List<CoreDetailesModel> ListAttributesOfStore = storeModel.ListAttributes!
+          .where(
+              (itemFMB) => itemFMB.AProperty.toString().trim() == 'MakeBrand')
+          .toList();
+      if (ListAttributesOfStore.length > 0) {
         // Create a list of AnyFilterModel based on the filtered values
         ListAttributesOfStore.forEach((elementAValueSelected) {
-          AnyFilterModel anyListModel = AnyFilterModel.fromMap(AnyFilterModel.staticToJsonID());
-          anyListModel.idaVAlaue = elementAValueSelected.AValueId.toString().trim();
+          AnyFilterModel anyListModel =
+              AnyFilterModel.fromMap(AnyFilterModel.staticToJsonID());
+          anyListModel.idaVAlaue =
+              elementAValueSelected.AValueId.toString().trim();
           anyListModel.Index = elementAValueSelected.Index;
-          anyListModel.ValueTitle = elementAValueSelected.AValueString.toString().trim();
-          anyListModel.FilterVal = elementAValueSelected.AValueString.toString() + ' ' + elementAValueSelected.AProperty.toString() + ' ' + elementAValueSelected.AProperty.toString();
-          anyListModel.idProperty = elementAValueSelected.AProperty.toString().trim();
-          anyListModel.TitleProperty =  elementAValueSelected.AProperty.toString().trim();
+          anyListModel.ValueTitle =
+              elementAValueSelected.AValueString.toString().trim();
+          anyListModel.FilterVal =
+              elementAValueSelected.AValueString.toString() +
+                  ' ' +
+                  elementAValueSelected.AProperty.toString() +
+                  ' ' +
+                  elementAValueSelected.AProperty.toString();
+          anyListModel.idProperty =
+              elementAValueSelected.AProperty.toString().trim();
+          anyListModel.TitleProperty =
+              elementAValueSelected.AProperty.toString().trim();
           anyListModel.isSelect = true;
 
           AnyFilterModelMakeBrandOfStroe.add(anyListModel);
         });
-
-
       }
       //AnyFilterModel.fromMap(AnyFilterModel.staticToJsonID())
 
       otherTextExpr.clear();
-
-
-
 
       //
       // SearchDynModel sdm =   addToTextExpr(
@@ -163,26 +165,22 @@ class _MainAskStageCreateAndListViewState extends State<MainAskStageCreateAndLis
       //
       // otherTextExpr.clear();//.removeWhere((element) => element.nameF ==  CoreMainModel.DepartmentIdFN());
       // otherTextExpr.add(sdm);
-
-      }else{
-        SearchDynModel sdm =   addToTextExpr(
-          nameF: CoreMainModel.UserIdFN(),
-          typeF: 'string',
-          haveRange: false,
-          opr1: '=',
-          valueF1: myUsersApp_Provider.userApp.id.toString(),
-          opr2: '',
-          valueF2: '',
-        );
-        otherTextExpr.clear();
-        otherTextExpr.add(sdm);
-
-      }
+    } else {
+      SearchDynModel sdm = addToTextExpr(
+        nameF: CoreMainModel.UserIdFN(),
+        typeF: 'string',
+        haveRange: false,
+        opr1: '=',
+        valueF1: myUsersApp_Provider.userApp.id.toString(),
+        opr2: '',
+        valueF2: '',
+      );
+      otherTextExpr.clear();
+      otherTextExpr.add(sdm);
+    }
 
     // _tabController = TabController(length: 2, initialIndex: 0, vsync: this);
     // _tabController.addListener(_handleTabSelection);
-
-
 
     gCoreMainProvider = Provider.of<GCoreMainProvider>(context, listen: false);
     // gCoreMainProvider.getData(context);
@@ -204,7 +202,8 @@ class _MainAskStageCreateAndListViewState extends State<MainAskStageCreateAndLis
 
     // استخدم إضافة callback لما بعد الإطار الأول:
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      final askCore = Provider.of<AskCoreBtnBar_provider>(context, listen: false);
+      final askCore =
+          Provider.of<AskCoreBtnBar_provider>(context, listen: false);
       if (myUsersApp_Provider.userApp.role == 'store') {
         askCore.setIndexMenu(101);
       } else {
@@ -213,14 +212,12 @@ class _MainAskStageCreateAndListViewState extends State<MainAskStageCreateAndLis
       }
     });
     getDataInit();
-
-
   }
+
   getDataInit() async {
-    Future.microtask(() => gCoreMainProvider.getData(context,pageKey,'ask',false,'',otherTextExpr,[],[],'DESC'));
+    Future.microtask(() => gCoreMainProvider.getData(
+        context, pageKey, 'ask', false, '', otherTextExpr, [], [], 'DESC'));
   }
-
-
 
   @override
   void dispose() {
@@ -229,7 +226,8 @@ class _MainAskStageCreateAndListViewState extends State<MainAskStageCreateAndLis
     _mainScrollController.dispose();
     super.dispose();
   }
-  List<String> ListJsnAna= [
+
+  List<String> ListJsnAna = [
     'Animation - 1729284949517.json',
     'Animation - 1729285088801.json',
     'Animation - 1729285093007.json',
@@ -246,27 +244,26 @@ class _MainAskStageCreateAndListViewState extends State<MainAskStageCreateAndLis
     final askCore = context.watch<AskCoreBtnBar_provider>();
 
     return Scaffold(
-
       backgroundColor: Colors.white,
-      body:
-      CustomScrollView(
+      body: CustomScrollView(
         controller: _mainScrollController,
         slivers: <Widget>[
-            SliverAppBar(
+          SliverAppBar(
             automaticallyImplyLeading: false,
             pinned: true,
             floating: false,
             expandedHeight: sizeSilver,
-
             elevation: 0,
             backgroundColor: Colors.white,
             centerTitle: true,
-            title:Text('اسال جحا'),
-
-            leading:
-            PopupMenuButton<String>(
+            title: Text('اسال جحا'),
+            leading: PopupMenuButton<String>(
               color: Colors.white,
-              icon: Icon(Icons.tune, color: Colors.black87,size: 32,), // Customize your icon here
+              icon: Icon(
+                Icons.tune,
+                color: Colors.black87,
+                size: 32,
+              ), // Customize your icon here
               // onSelected: (int result) {
               //   // Handle your selection
               //   print(result);
@@ -281,13 +278,13 @@ class _MainAskStageCreateAndListViewState extends State<MainAskStageCreateAndLis
                     print('Filter selected');
                     _showFilterDialog(context);
                     break;
-                  // case 'statistics':
-                  //   Navigator.push(
-                  //     context,
-                  //     MaterialPageRoute(
-                  //       builder: (context) => StatisticsPage(),
-                  //     ),
-                  //   );
+                    // case 'statistics':
+                    //   Navigator.push(
+                    //     context,
+                    //     MaterialPageRoute(
+                    //       builder: (context) => StatisticsPage(),
+                    //     ),
+                    //   );
                     break;
                   default:
                     break;
@@ -317,60 +314,54 @@ class _MainAskStageCreateAndListViewState extends State<MainAskStageCreateAndLis
                 ),
               ],
             ),
-
             actions: [
-              if (!(myUsersApp_Provider.userApp.role.toString() == 'developer' || myUsersApp_Provider.userApp.role.toString() == 'FullAdmin'))
+              if (!(myUsersApp_Provider.userApp.role.toString() ==
+                      'developer' ||
+                  myUsersApp_Provider.userApp.role.toString() == 'FullAdmin'))
                 IconButton(
-                  onPressed: () {
-                    AskCoreBtnBar_provider askCoreBtnBar_provider = Provider.of<AskCoreBtnBar_provider>(context, listen: false);
-                    askCoreBtnBar_provider.setIndexMenu(100);
-                    Navigator.pop(context);
-                  },
-                  icon: Icon(
-                    Icons.arrow_forward,
-                    color: ColorsConstant.eerieBlack,
-                    size: 30,
-                  )),
+                    onPressed: () {
+                      AskCoreBtnBar_provider askCoreBtnBar_provider =
+                          Provider.of<AskCoreBtnBar_provider>(context,
+                              listen: false);
+                      askCoreBtnBar_provider.setIndexMenu(100);
+                      Navigator.pop(context);
+                    },
+                    icon: Icon(
+                      Icons.arrow_forward,
+                      color: ColorsConstant.eerieBlack,
+                      size: 30,
+                    )),
             ],
-
-            bottom:
-            PreferredSize(
+            bottom: PreferredSize(
               preferredSize: Size.fromHeight(50.0),
               child: Directionality(
                 textDirection: TextDirection.rtl,
-                child:
-                Container(
+                child: Container(
                   color: Colors.white54,
-                  child:
-                  Row(
+                  child: Row(
                     mainAxisAlignment: MainAxisAlignment.start,
                     children: [
                       Expanded(
-                        child:
-
-                        SingleChildScrollView(
+                        child: SingleChildScrollView(
                           scrollDirection: Axis.horizontal,
                           child: Row(
                             children: listbuttonBuild(),
                           ),
                         ),
                       ),
-
                     ],
                   ),
                 ),
               ),
             ),
-
           ),
-
 
           //AskTabFilter
 
           // <-- only show this tabs row if the “اسئلة المشتركين” button (index 101) is active
           if (askCore.indBtn == 101)
             SliverToBoxAdapter(
-              child:Directionality(
+              child: Directionality(
                 textDirection: TextDirection.rtl,
                 child: Padding(
                   padding: const EdgeInsets.symmetric(vertical: 8.0),
@@ -390,21 +381,23 @@ class _MainAskStageCreateAndListViewState extends State<MainAskStageCreateAndLis
                                 case 0:
                                   {
                                     _searchCorBySubmit(context);
-                                    }
-                                    break;
+                                  }
+                                  break;
                                 case 1:
                                   {
-                                    SearchDynModel sdm =   addToTextExpr(
+                                    SearchDynModel sdm = addToTextExpr(
                                       nameF: CoreMainModel.DepartmentIdFN(),
                                       typeF: 'string',
                                       haveRange: false,
                                       opr1: '=',
-                                      valueF1: storeModel.ListDepartmentActive![0].Department,
+                                      valueF1: storeModel
+                                          .ListDepartmentActive![0].Department,
                                       opr2: '',
                                       valueF2: '',
                                     );
 
-                                    otherTextExpr.clear();//.removeWhere((element) => element.nameF ==  CoreMainModel.DepartmentIdFN());
+                                    otherTextExpr
+                                        .clear(); //.removeWhere((element) => element.nameF ==  CoreMainModel.DepartmentIdFN());
                                     otherTextExpr.add(sdm);
                                     _searchCorBySubmit(context);
                                   }
@@ -416,13 +409,13 @@ class _MainAskStageCreateAndListViewState extends State<MainAskStageCreateAndLis
                                   }
                                   break;
                               }
-
                             },
                             style: ElevatedButton.styleFrom(
-                              backgroundColor:
-                              isSelected ? Colors.grey[700] : Colors.grey[300],
+                              backgroundColor: isSelected
+                                  ? Colors.grey[700]
+                                  : Colors.grey[300],
                               foregroundColor:
-                              isSelected ? Colors.white : Colors.black87,
+                                  isSelected ? Colors.white : Colors.black87,
                               elevation: 0,
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(20),
@@ -438,7 +431,7 @@ class _MainAskStageCreateAndListViewState extends State<MainAskStageCreateAndLis
               ),
             ),
 
-          if(words.length>0)
+          if (words.length > 0)
             SliverToBoxAdapter(
               child: Container(
                 height: 50,
@@ -456,7 +449,7 @@ class _MainAskStageCreateAndListViewState extends State<MainAskStageCreateAndLis
                               width: 0.5, // Width of the top border
                             ),
                           ),
-                        ),//
+                        ), //
                         height: 50.0, // Fixed height for the ListView
                         child: Directionality(
                           textDirection: TextDirection.rtl,
@@ -487,144 +480,182 @@ class _MainAskStageCreateAndListViewState extends State<MainAskStageCreateAndLis
               ),
             ),
 
-
-
           //filtter item
           Consumer<FilterProvider>(
             builder: (context, filterProvider, child) {
-
-
               return SliverToBoxAdapter(
-                child:
-                filterProvider.listAnyListModelSelected.isEmpty?
-                SizedBox.shrink():
-                Container(
-                  height: 50,
-                  color: Colors.grey[200],
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 8.0),
-                        child: Container(
-                          decoration: BoxDecoration(
-                            border: Border(
-                              top: BorderSide(
-                                color: Colors.black87, // Color of the top border
-                                width: 0.5, // Width of the top border
-                              ),
-                            ),
-                          ),//
-                          height: 50.0, // Fixed height f/ Fixed height for the ListView
-                          child: Directionality(
-                            textDirection: TextDirection.rtl,
-                            child: ListView.builder(
-                              scrollDirection: Axis.horizontal,
-                              itemCount: filterProvider.listAnyListModelSelected.length,
-                              itemBuilder: (context, index) {
-                                final word = filterProvider.listAnyListModelSelected[index];
-                                return Padding(
-                                  padding: const EdgeInsets.only(right: 8.0),
-                                  child: Chip(
-                                    label: Text(word.ValueTitle.toString()),
-                                    onDeleted: () {
-                                      setState(() {
-                                        filterProvider.removeSelectedFromList(word.idaVAlaue.toString());
-                                      });
-                                      _searchCorBySubmit(context);
+                child: filterProvider.listAnyListModelSelected.isEmpty
+                    ? SizedBox.shrink()
+                    : Container(
+                        height: 50,
+                        color: Colors.grey[200],
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Padding(
+                              padding:
+                                  const EdgeInsets.symmetric(horizontal: 8.0),
+                              child: Container(
+                                decoration: BoxDecoration(
+                                  border: Border(
+                                    top: BorderSide(
+                                      color: Colors
+                                          .black87, // Color of the top border
+                                      width: 0.5, // Width of the top border
+                                    ),
+                                  ),
+                                ), //
+                                height:
+                                    50.0, // Fixed height f/ Fixed height for the ListView
+                                child: Directionality(
+                                  textDirection: TextDirection.rtl,
+                                  child: ListView.builder(
+                                    scrollDirection: Axis.horizontal,
+                                    itemCount: filterProvider
+                                        .listAnyListModelSelected.length,
+                                    itemBuilder: (context, index) {
+                                      final word = filterProvider
+                                          .listAnyListModelSelected[index];
+                                      return Padding(
+                                        padding:
+                                            const EdgeInsets.only(right: 8.0),
+                                        child: Chip(
+                                          label:
+                                              Text(word.ValueTitle.toString()),
+                                          onDeleted: () {
+                                            setState(() {
+                                              filterProvider
+                                                  .removeSelectedFromList(word
+                                                      .idaVAlaue
+                                                      .toString());
+                                            });
+                                            _searchCorBySubmit(context);
+                                          },
+                                        ),
+                                      );
                                     },
                                   ),
-                                );
-                              },
+                                ),
+                              ),
                             ),
-                          ),
+                          ],
                         ),
                       ),
-                    ],
-                  ),
-                ),
-
-
               );
             },
           ),
 
-
           Consumer<GCoreMainProvider>(
             builder: (context, gcProvider, child) {
-              return
-                SliverList(
-                  delegate: SliverChildBuilderDelegate(
-                        (context, index)
-                    {
-
-
-                      if (gcProvider.getLocalDataCoreMainModel(pageKey).isEmpty) {
-                        return gcProvider.getIsLoading(pageKey)
-                            ?
-                        Center(
-                          child:
-                          Shimmer.fromColors(
-                            baseColor: Colors.grey.withOpacity(0.5),
-                            highlightColor: Colors.white.withOpacity(0.7),
-                            child: Container(
-                              height: MediaQuery.of(context).size.height * 0.51,
-                              width: MediaQuery.of(context).size.width * 0.98,
-                              margin: const EdgeInsets.symmetric(vertical: 20, horizontal: 10),
-                              decoration: BoxDecoration(
-                                color: Colors.white.withOpacity(0.2),
-                                borderRadius: BorderRadius.circular(20),
-                                border: Border.all(
-                                  color: Colors.white.withOpacity(0.3),
-                                ),
-                              ),
-                              child: ClipRRect(
-                                borderRadius: BorderRadius.circular(20),
-                                child: BackdropFilter(
-                                  filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
-                                  child: Container(
-                                    decoration: BoxDecoration(
-                                      color: Colors.white.withOpacity(0.1),
+              return SliverList(
+                delegate: SliverChildBuilderDelegate(
+                  (context, index) {
+                    if (gcProvider.getLocalDataCoreMainModel(pageKey).isEmpty) {
+                      return gcProvider.getIsLoading(pageKey)
+                          ? Center(
+                              child: Shimmer.fromColors(
+                                baseColor: Colors.grey.withOpacity(0.5),
+                                highlightColor: Colors.white.withOpacity(0.7),
+                                child: Container(
+                                  height:
+                                      MediaQuery.of(context).size.height * 0.51,
+                                  width:
+                                      MediaQuery.of(context).size.width * 0.98,
+                                  margin: const EdgeInsets.symmetric(
+                                      vertical: 20, horizontal: 10),
+                                  decoration: BoxDecoration(
+                                    color: Colors.white.withOpacity(0.2),
+                                    borderRadius: BorderRadius.circular(20),
+                                    border: Border.all(
+                                      color: Colors.white.withOpacity(0.3),
+                                    ),
+                                  ),
+                                  child: ClipRRect(
+                                    borderRadius: BorderRadius.circular(20),
+                                    child: BackdropFilter(
+                                      filter: ImageFilter.blur(
+                                          sigmaX: 10, sigmaY: 10),
+                                      child: Container(
+                                        decoration: BoxDecoration(
+                                          color: Colors.white.withOpacity(0.1),
+                                        ),
+                                      ),
                                     ),
                                   ),
                                 ),
                               ),
-                            ),
-                          ),
-                        )
-                            : Center(child: EmptyListASK());
-                      }
+                            )
+                          : Center(child: EmptyListASK());
+                    }
 
-                      if (index == gcProvider.getLocalDataCoreMainModel(pageKey).length) {
-                        return gcProvider.getIsLoading(pageKey) ? Center(child: CircularProgressIndicator(color: Colors.green,)) : SizedBox.shrink();//
-                      }
+                    if (index ==
+                        gcProvider.getLocalDataCoreMainModel(pageKey).length) {
+                      return gcProvider.getIsLoading(pageKey)
+                          ? Center(
+                              child: CircularProgressIndicator(
+                              color: Colors.green,
+                            ))
+                          : SizedBox.shrink(); //
+                    }
 
-                      return QuestionCard(
-                        key: ValueKey(gcProvider.getLocalDataCoreMainModel(pageKey)[index].DateUpdate!.millisecondsSinceEpoch.toString()),//DateTime.now().millisecondsSinceEpoch),
-                        IsStore:  myUsersApp_Provider.userApp.StoreID.toString() ,
-                        role:role,
-                        idUSer:idUSer,
-                        coreMainModel: gcProvider.getLocalDataCoreMainModel(pageKey)[index],
+                    return QuestionCard(
+                      key: ValueKey(gcProvider
+                          .getLocalDataCoreMainModel(pageKey)[index]
+                          .DateUpdate!
+                          .millisecondsSinceEpoch
+                          .toString()), //DateTime.now().millisecondsSinceEpoch),
+                      IsStore: myUsersApp_Provider.userApp.StoreID.toString(),
+                      role: role,
+                      idUSer: idUSer,
+                      coreMainModel:
+                          gcProvider.getLocalDataCoreMainModel(pageKey)[index],
 
-                        index: index,
-                        onRemove: ()
-                        {
+                      index: index,
+                      onRemove: () {
                         gcProvider.removeItem(context, pageKey, true, index);
-                          Provider.of<CountAllTypeProvider>(context, listen: false).addRemoveAsk(context, -1);
+                        Provider.of<CountAllTypeProvider>(context,
+                                listen: false)
+                            .addRemoveAsk(context, -1);
                       },
-                        token: myUsersApp_Provider.userApp.token.toString(),
-                        imagePath: gcProvider.getLocalDataCoreMainModel(pageKey)[index].ListMedia!.firstWhere((element) => element.ViewerType == 'Image', orElse: () => CoreMediaTable.fromMap(CoreMediaTable.staticToJsonID())).MediaPath!.filename.toString(),
+                      token: myUsersApp_Provider.userApp.token.toString(),
+                      imagePath: gcProvider
+                          .getLocalDataCoreMainModel(pageKey)[index]
+                          .ListMedia!
+                          .firstWhere(
+                              (element) => element.ViewerType == 'Image',
+                              orElse: () => CoreMediaTable.fromMap(
+                                  CoreMediaTable.staticToJsonID()))
+                          .MediaPath!
+                          .filename
+                          .toString(),
 
-                        userAppMain:myUsersApp_Provider.userApp,
-                        gSpecialLocalDataProvider: gSpecialLocalDataProvider,
-                        titleValueProperty: CentralGetCOREWithTypeFilter().getValueInfoForTitle(context, 'ask', gcProvider.getLocalDataCoreMainModel(pageKey)[index], gSpecialLocalDataProvider),
-                        titleDepartment: CentralGetCOREWithTypeFilter().getDepartmentForTitle(context, gcProvider.getLocalDataCoreMainModel(pageKey)[index], gSpecialLocalDataProvider),
-                        titleCategory: CentralGetCOREWithTypeFilter().getCategoriesForTitle(context, gcProvider.getLocalDataCoreMainModel(pageKey)[index], gSpecialLocalDataProvider),
-                      );
-                    },
-                    childCount: gcProvider.getLocalDataCoreMainModel(pageKey).length + 1,
-                  ),
-                );
+                      userAppMain: myUsersApp_Provider.userApp,
+                      gSpecialLocalDataProvider: gSpecialLocalDataProvider,
+                      titleValueProperty: CentralGetCOREWithTypeFilter()
+                          .getValueInfoForTitle(
+                              context,
+                              'ask',
+                              gcProvider
+                                  .getLocalDataCoreMainModel(pageKey)[index],
+                              gSpecialLocalDataProvider),
+                      titleDepartment: CentralGetCOREWithTypeFilter()
+                          .getDepartmentForTitle(
+                              context,
+                              gcProvider
+                                  .getLocalDataCoreMainModel(pageKey)[index],
+                              gSpecialLocalDataProvider),
+                      titleCategory: CentralGetCOREWithTypeFilter()
+                          .getCategoriesForTitle(
+                              context,
+                              gcProvider
+                                  .getLocalDataCoreMainModel(pageKey)[index],
+                              gSpecialLocalDataProvider),
+                    );
+                  },
+                  childCount:
+                      gcProvider.getLocalDataCoreMainModel(pageKey).length + 1,
+                ),
+              );
             },
           ),
           if (hasMoreData && !gCoreMainProvider.getIsLoading(pageKey))
@@ -632,13 +663,16 @@ class _MainAskStageCreateAndListViewState extends State<MainAskStageCreateAndLis
               child: Center(
                 child: TextButton(
                   onPressed: () {
-                    final askCore = Provider.of<AskCoreBtnBar_provider>(context, listen: false);
-                    final AskTabFilterProviderTmp = Provider.of<AskTabFilterProvider>(context, listen: false);
+                    final askCore = Provider.of<AskCoreBtnBar_provider>(context,
+                        listen: false);
+                    final AskTabFilterProviderTmp =
+                        Provider.of<AskTabFilterProvider>(context,
+                            listen: false);
 
-                    if (askCore.indBtn == 101 &&AskTabFilterProviderTmp.selectedIndex==2 ){
+                    if (askCore.indBtn == 101 &&
+                        AskTabFilterProviderTmp.selectedIndex == 2) {
                       _reloadsearchgetDataConvInCoreBySubmit(context);
-
-                    }else{
+                    } else {
                       _reloadsearchCorBySubmit(context);
                     }
                   },
@@ -650,21 +684,24 @@ class _MainAskStageCreateAndListViewState extends State<MainAskStageCreateAndLis
       ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () {
-          MyUsersApp_Provider userProviderTst = Provider.of<MyUsersApp_Provider>(context, listen: false);
-          if(userProviderTst.userApp.id.toString().isEmpty){
+          MyUsersApp_Provider userProviderTst =
+              Provider.of<MyUsersApp_Provider>(context, listen: false);
+          if (userProviderTst.userApp.id.toString().isEmpty) {
             navigateGeustUserToLoginOrCreateAccount(context);
-          }else{
-            CoreMainModel coreMainModel = new CoreMainModel.fromMap(CoreMainModel.staticToJsonID());
-            coreMainModel.CoreOrAsk='ask';
+          } else {
+            CoreMainModel coreMainModel =
+                new CoreMainModel.fromMap(CoreMainModel.staticToJsonID());
+            coreMainModel.CoreOrAsk = 'ask';
             // AddADSFunServicesG(context,1,coreMainModel,false);
             //  String pageKey = 'AskStage';
-            AddASKFunServicesG(context,1,coreMainModel,false,'select','select','',pageKey);
+            AddASKFunServicesG(context, 1, coreMainModel, false, 'select',
+                'select', '', pageKey);
           }
-
         },
         label: Text(
           "اسال",
-          style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold,color: Colors.white),
+          style: TextStyle(
+              fontSize: 18, fontWeight: FontWeight.bold, color: Colors.white),
         ),
         backgroundColor: Colors.redAccent,
         icon: Icon(Icons.add, color: Colors.white),
@@ -684,123 +721,92 @@ class _MainAskStageCreateAndListViewState extends State<MainAskStageCreateAndLis
   //   }
   // }
 
-
   List<Widget> listbuttonBuild() {
-    List<Widget> Lw=[];
+    List<Widget> Lw = [];
 
+    if (myUsersApp_Provider.userApp.role == 'user') {
+    } else if (myUsersApp_Provider.userApp.role == 'store') {
+      Lw.addAll([
+        Consumer<GCoreMainProvider>(builder: (context, gcProvider, child) {
+          return StoreSVGButton(
+            isLoading: gcProvider.getIsLoading(pageKey),
+            indBtn: 101,
+            color: Colors.white,
+            icon: ImageLinksConstant.askJuhaIcon,
+            title: "اسئلة المشتركين",
+            onTap: () {
+              //AskCoreBtnBar_provider
+              AskCoreBtnBar_provider askCoreBtnBar_provider =
+                  Provider.of<AskCoreBtnBar_provider>(context, listen: false);
+              askCoreBtnBar_provider.setIndexMenu(101);
 
-    if(myUsersApp_Provider.userApp.role=='user'){
+              // SearchDynModel sdm =   addToTextExpr(
+              //   nameF: CoreMainModel.DepartmentIdFN(),
+              //   typeF: 'string',
+              //   haveRange: false,
+              //   opr1: '=',
+              //   valueF1: storeModel.ListDepartmentActive![0].Department,
+              //   opr2: '',
+              //   valueF2: '',
+              // );
 
+              otherTextExpr
+                  .clear(); //.removeWhere((element) => element.nameF ==  CoreMainModel.DepartmentIdFN());
+              // otherTextExpr.add(sdm);
 
-
-    }
-    else
-   if(myUsersApp_Provider.userApp.role=='store'){
-      Lw.addAll(
-      [
-        Consumer<GCoreMainProvider>(
-            builder: (context, gcProvider, child) {
-
-              return
-
-
-
-                StoreSVGButton(
-
-                  isLoading: gcProvider.getIsLoading(pageKey),
-
-
-                  indBtn: 101,
-                  color: Colors.white,
-                  icon: ImageLinksConstant.askJuhaIcon,
-                  title:  "اسئلة المشتركين",
-                  onTap: () {
-                    //AskCoreBtnBar_provider
-                    AskCoreBtnBar_provider askCoreBtnBar_provider = Provider.of<AskCoreBtnBar_provider>(context, listen: false);
-                    askCoreBtnBar_provider.setIndexMenu(101);
-
-                    // SearchDynModel sdm =   addToTextExpr(
-                    //   nameF: CoreMainModel.DepartmentIdFN(),
-                    //   typeF: 'string',
-                    //   haveRange: false,
-                    //   opr1: '=',
-                    //   valueF1: storeModel.ListDepartmentActive![0].Department,
-                    //   opr2: '',
-                    //   valueF2: '',
-                    // );
-
-                    otherTextExpr.clear();//.removeWhere((element) => element.nameF ==  CoreMainModel.DepartmentIdFN());
-                    // otherTextExpr.add(sdm);
-
-                    _searchCorBySubmit(context);
-
-                  },
-                );
-            }
-        ),
-
+              _searchCorBySubmit(context);
+            },
+          );
+        }),
       ]);
+    } else {
+      gSpecialLocalDataProvider.ListSettingDepartmentModel.forEach((dep) {
+        Lw.add(
+            Consumer<GCoreMainProvider>(builder: (context, gcProvider, child) {
+          return StoreSVGButton(
+            isLoading: gcProvider.getIsLoading(pageKey),
+            indBtn: dep.Index ?? 0,
+            color: Colors.white,
+            icon: './assets/${dep.AssetsImg.toString()}',
+            title: "اسئلة ${dep.DepartmentAr.toString()}",
+            onTap: () {
+              AskCoreBtnBar_provider askCoreBtnBar_provider =
+                  Provider.of<AskCoreBtnBar_provider>(context, listen: false);
+              askCoreBtnBar_provider.setIndexMenu(dep.Index ?? 0);
 
+              SearchDynModel sdm = addToTextExpr(
+                nameF: CoreMainModel.DepartmentIdFN(),
+                typeF: 'string',
+                haveRange: false,
+                opr1: '=',
+                valueF1: dep.Department.toString(),
+                opr2: '',
+                valueF2: '',
+              );
+              // SearchDynModel sdm1 =   addToTextExpr(
+              //   nameF: CoreMainModel.UserIdFN(),
+              //   typeF: 'string',
+              //   haveRange: false,
+              //   opr1: '=',
+              //   valueF1: myUsersApp_Provider.userApp.id.toString(),
+              //   opr2: '',
+              //   valueF2: '',
+              // );
+              otherTextExpr.clear();
+              otherTextExpr.add(sdm);
+              // otherTextExpr.add(sdm1);
 
-
-    }
-   else{
-     gSpecialLocalDataProvider.ListSettingDepartmentModel.forEach((dep){
-       Lw.add(
-           Consumer<GCoreMainProvider>(
-               builder: (context, gcProvider, child) {
-
-                 return
-                   StoreSVGButton(
-                   isLoading: gcProvider.getIsLoading(pageKey),
-
-                   indBtn: dep.Index??0,
-                   color: Colors.white,
-                   icon: './assets/${dep.AssetsImg.toString()}',
-                   title:  "اسئلة ${dep.DepartmentAr.toString()}",
-                   onTap: () {
-                     AskCoreBtnBar_provider askCoreBtnBar_provider = Provider.of<AskCoreBtnBar_provider>(context, listen: false);
-                     askCoreBtnBar_provider.setIndexMenu( dep.Index??0);
-
-                     SearchDynModel sdm =   addToTextExpr(
-                       nameF: CoreMainModel.DepartmentIdFN(),
-                       typeF: 'string',
-                       haveRange: false,
-                       opr1: '=',
-                       valueF1: dep.Department.toString(),
-                       opr2: '',
-                       valueF2: '',
-                     );
-                     // SearchDynModel sdm1 =   addToTextExpr(
-                     //   nameF: CoreMainModel.UserIdFN(),
-                     //   typeF: 'string',
-                     //   haveRange: false,
-                     //   opr1: '=',
-                     //   valueF1: myUsersApp_Provider.userApp.id.toString(),
-                     //   opr2: '',
-                     //   valueF2: '',
-                     // );
-                     otherTextExpr.clear();
-                     otherTextExpr.add(sdm);
-                     // otherTextExpr.add(sdm1);
-
-
-
-
-                     _searchCorBySubmit(context);
-
-
-                   },
-                 );
-               }
-           ));
-       // Lw.add( Container(
-       //   width: 1,
-       //   height: 40,
-       //   color: Colors.black,
-       // ));
-     });
-     /*
+              _searchCorBySubmit(context);
+            },
+          );
+        }));
+        // Lw.add( Container(
+        //   width: 1,
+        //   height: 40,
+        //   color: Colors.black,
+        // ));
+      });
+      /*
       StoreSVGButton(
           color: Colors.grey[200],
           icon: ImageLinksConstant.rocket,
@@ -843,47 +849,42 @@ class _MainAskStageCreateAndListViewState extends State<MainAskStageCreateAndLis
         ),
        */
     }
-    Lw.add( SizedBox(width: 5,),);
-    Lw.add(Consumer<GCoreMainProvider>(
-        builder: (context, gcProvider, child) {
+    Lw.add(
+      SizedBox(
+        width: 5,
+      ),
+    );
+    Lw.add(
+      Consumer<GCoreMainProvider>(builder: (context, gcProvider, child) {
+        return StoreSVGButton(
+          isLoading: gcProvider.getIsLoading(pageKey),
+          indBtn: 100,
+          color: Colors.white,
+          icon: ImageLinksConstant.askJuhaIcon,
+          title: "اسئلتك",
+          onTap: () {
+            //AskCoreBtnBar_provider
+            AskCoreBtnBar_provider askCoreBtnBar_provider =
+                Provider.of<AskCoreBtnBar_provider>(context, listen: false);
+            askCoreBtnBar_provider.setIndexMenu(100);
 
-          return
-
-
-
-            StoreSVGButton(
-              isLoading: gcProvider.getIsLoading(pageKey),
-
-
-              indBtn: 100,
-              color: Colors.white,
-              icon: ImageLinksConstant.askJuhaIcon,
-              title:  "اسئلتك",
-              onTap: () {
-                //AskCoreBtnBar_provider
-                AskCoreBtnBar_provider askCoreBtnBar_provider = Provider.of<AskCoreBtnBar_provider>(context, listen: false);
-                askCoreBtnBar_provider.setIndexMenu(100);
-
-                SearchDynModel sdm =   addToTextExpr(
-                  nameF: CoreMainModel.UserIdFN(),
-                  typeF: 'string',
-                  haveRange: false,
-                  opr1: '=',
-                  valueF1: myUsersApp_Provider.userApp.id.toString(),
-                  opr2: '',
-                  valueF2: '',
-                );
-
-                otherTextExpr.clear();
-                otherTextExpr.add(sdm);
-                _searchCorBySubmit(context);
-
-              },
+            SearchDynModel sdm = addToTextExpr(
+              nameF: CoreMainModel.UserIdFN(),
+              typeF: 'string',
+              haveRange: false,
+              opr1: '=',
+              valueF1: myUsersApp_Provider.userApp.id.toString(),
+              opr2: '',
+              valueF2: '',
             );
-        }
-    ),);
 
-
+            otherTextExpr.clear();
+            otherTextExpr.add(sdm);
+            _searchCorBySubmit(context);
+          },
+        );
+      }),
+    );
 
     return Lw;
   }
@@ -933,12 +934,15 @@ class _MainAskStageCreateAndListViewState extends State<MainAskStageCreateAndLis
     );
   }
 
-
   List<String> words = [];
 
   void SearchCore(String searchTerm, BuildContext context) {
     words.clear();
-    words = searchTerm.trim().split(RegExp(r'\s+')).where((word) => word.isNotEmpty).toList();
+    words = searchTerm
+        .trim()
+        .split(RegExp(r'\s+'))
+        .where((word) => word.isNotEmpty)
+        .toList();
     setState(() {});
     _searchCorBySubmit(context);
   }
@@ -957,46 +961,70 @@ class _MainAskStageCreateAndListViewState extends State<MainAskStageCreateAndLis
     });
   }
 
-
   void _searchCorBySubmit(BuildContext context) async {
     gCoreMainProvider.clearList(pageKey);
     _showLoadingIndicator();
 
-    FilterProvider filterProvider = Provider.of<FilterProvider>(context, listen: false);
+    FilterProvider filterProvider =
+        Provider.of<FilterProvider>(context, listen: false);
 
     List<AnyFilterModel> AllFilterByAttribute = [];
-    if(filterProvider.listAnyListModelSelected.length>0){
+    if (filterProvider.listAnyListModelSelected.length > 0) {
       AllFilterByAttribute.addAll(filterProvider.listAnyListModelSelected);
     }
 
-    final askTabFilterProvider = Provider.of<AskTabFilterProvider>(context, listen: false);
+    final askTabFilterProvider =
+        Provider.of<AskTabFilterProvider>(context, listen: false);
 
-    if(AnyFilterModelMakeBrandOfStroe.length>0 && askTabFilterProvider.selectedIndex==1){
-
+    if (AnyFilterModelMakeBrandOfStroe.length > 0 &&
+        askTabFilterProvider.selectedIndex == 1) {
       AllFilterByAttribute.addAll(AnyFilterModelMakeBrandOfStroe);
     }
-    await Future.microtask(() => gCoreMainProvider.getData(context,pageKey,'ask',false, '', otherTextExpr,words,AllFilterByAttribute ,filterProvider.sortDir));
+    await Future.microtask(() => gCoreMainProvider.getData(
+        context,
+        pageKey,
+        'ask',
+        false,
+        '',
+        otherTextExpr,
+        words,
+        AllFilterByAttribute,
+        filterProvider.sortDir));
     _hideLoadingIndicator();
   }
+
   void _reloadsearchCorBySubmit(BuildContext context) async {
     print('reload');
     _showLoadingIndicator();
-    FilterProvider filterProvider = Provider.of<FilterProvider>(context, listen: false);
+    FilterProvider filterProvider =
+        Provider.of<FilterProvider>(context, listen: false);
     int oldLength = gCoreMainProvider.getLocalDataCoreMainModel(pageKey).length;
 
     List<AnyFilterModel> AllFilterByAttribute = [];
-    if(filterProvider.listAnyListModelSelected.length>0){
+    if (filterProvider.listAnyListModelSelected.length > 0) {
       AllFilterByAttribute.addAll(filterProvider.listAnyListModelSelected);
     }
 
-    final askTabFilterProvider = Provider.of<AskTabFilterProvider>(context, listen: false);
+    final askTabFilterProvider =
+        Provider.of<AskTabFilterProvider>(context, listen: false);
 
-    if(AnyFilterModelMakeBrandOfStroe.length>0 && askTabFilterProvider.selectedIndex==1){
-
+    if (AnyFilterModelMakeBrandOfStroe.length > 0 &&
+        askTabFilterProvider.selectedIndex == 1) {
       AllFilterByAttribute.addAll(AnyFilterModelMakeBrandOfStroe);
     }
 
-    await Future.microtask(() => gCoreMainProvider.loadMoreData(context,pageKey,'ask',false, '',1, gCoreMainProvider.getLocalDataCoreMainModel(pageKey).length,otherTextExpr, words, AllFilterByAttribute,filterProvider.sortDir));
+    await Future.microtask(() => gCoreMainProvider.loadMoreData(
+        context,
+        pageKey,
+        'ask',
+        false,
+        '',
+        1,
+        gCoreMainProvider.getLocalDataCoreMainModel(pageKey).length,
+        otherTextExpr,
+        words,
+        AllFilterByAttribute,
+        filterProvider.sortDir));
 
     int newLength = gCoreMainProvider.getLocalDataCoreMainModel(pageKey).length;
     print('newLength');
@@ -1014,17 +1042,23 @@ class _MainAskStageCreateAndListViewState extends State<MainAskStageCreateAndLis
     gCoreMainProvider.clearList(pageKey);
     _showLoadingIndicator();
 
-
-    await Future.microtask(() => gCoreMainProvider.getDataConvInCore(context,pageKey, idUSer));
+    await Future.microtask(
+        () => gCoreMainProvider.getDataConvInCore(context, pageKey, idUSer));
     _hideLoadingIndicator();
   }
+
   void _reloadsearchgetDataConvInCoreBySubmit(BuildContext context) async {
     print('reload');
     _showLoadingIndicator();
 
     int oldLength = gCoreMainProvider.getLocalDataCoreMainModel(pageKey).length;
 
-    await Future.microtask(() => gCoreMainProvider.loadMoreDataConvInCore(context,pageKey , idUSer  ,1, gCoreMainProvider.getLocalDataCoreMainModel(pageKey).length ));
+    await Future.microtask(() => gCoreMainProvider.loadMoreDataConvInCore(
+        context,
+        pageKey,
+        idUSer,
+        1,
+        gCoreMainProvider.getLocalDataCoreMainModel(pageKey).length));
 
     int newLength = gCoreMainProvider.getLocalDataCoreMainModel(pageKey).length;
     print('newLength');
@@ -1041,8 +1075,6 @@ class _MainAskStageCreateAndListViewState extends State<MainAskStageCreateAndLis
   //
 }
 
-
- 
 class StoreSVGButton extends StatelessWidget {
   final Color color;
   final String icon;
@@ -1070,81 +1102,81 @@ class StoreSVGButton extends StatelessWidget {
         return Padding(
           padding: const EdgeInsets.symmetric(horizontal: 5.0),
           child: SizedBox(
-            width: (MediaQuery.of(context).size.width/2)-15,
-            child:
-            ElevatedButton(
-
-              onPressed: isLoading ? null : () {
-                onTap();
-                askCoreBtnBar_provider.setIndexMenu(indBtn);
-              },
-              style:
-              isSelected?
-              ElevatedButton.styleFrom(
-                backgroundColor: isSelected ? Colors.black : color,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                elevation: 0
-                // padding: EdgeInsets.symmetric(horizontal: 8, vertical: 10),
-              )
-              :
-              OutlinedButton.styleFrom(
-                backgroundColor: Colors.white,
-                side: BorderSide(color: Colors.grey,width: 0.5),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                  elevation: 0
-              ),
+            width: (MediaQuery.of(context).size.width / 2) - 15,
+            child: ElevatedButton(
+              onPressed: isLoading
+                  ? null
+                  : () {
+                      onTap();
+                      askCoreBtnBar_provider.setIndexMenu(indBtn);
+                    },
+              style: isSelected
+                  ? ElevatedButton.styleFrom(
+                      backgroundColor: isSelected ? Colors.black : color,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      elevation: 0
+                      // padding: EdgeInsets.symmetric(horizontal: 8, vertical: 10),
+                      )
+                  : OutlinedButton.styleFrom(
+                      backgroundColor: Colors.white,
+                      side: BorderSide(color: Colors.grey, width: 0.5),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      elevation: 0),
               child: isLoading
                   ? Stack(
-                alignment: AlignmentDirectional.center,
-                    children: [
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                        if(isSelected)
+                      alignment: AlignmentDirectional.center,
+                      children: [
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            if (isSelected)
+                              Icon(
+                                Icons.circle,
+                                color: Colors.blue,
+                                size: 10,
+                              ),
+                            SizedBox(width: 5),
+                            Text(
+                              title,
+                              style: TextStyle(
+                                  color: !isSelected ? Colors.black : color,
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.bold),
+                              textAlign: TextAlign.center,
+                            ),
+                          ],
+                        ),
+                        Positioned(
+                          child: CircularProgressIndicator(
+                            color: Colors.grey,
+                            strokeWidth: 1,
+                          ),
+                        ),
+                      ],
+                    )
+                  : Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        if (isSelected)
                           Icon(
                             Icons.circle,
                             color: Colors.blue,
                             size: 10,
                           ),
-                          SizedBox(width: 5),
-                          Text(
-                            title,
-                            style: TextStyle(color: !isSelected ? Colors.black : color, fontSize: 12,fontWeight: FontWeight.bold),
-                            textAlign: TextAlign.center,
-                          ),
-                        ],
-                      ),
-                      Positioned(
-                        child: CircularProgressIndicator(
-                          color: Colors.grey,
-                          strokeWidth: 1,
-
+                        SizedBox(width: 5),
+                        Text(
+                          title,
+                          style: TextStyle(
+                              color: !isSelected ? Colors.black : color,
+                              fontSize: 14),
+                          textAlign: TextAlign.center,
                         ),
-                      ),
-                    ],
-                  )
-                  :
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  if(isSelected)
-                    Icon(
-                      Icons.circle,
-                      color: Colors.blue,
-                      size: 10,
+                      ],
                     ),
-                  SizedBox(width: 5),
-                  Text(
-                    title,
-                    style: TextStyle(color: !isSelected ? Colors.black : color, fontSize: 14),
-                    textAlign: TextAlign.center,
-                  ),
-                ],
-              ),
             ),
           ),
         );
@@ -1152,4 +1184,3 @@ class StoreSVGButton extends StatelessWidget {
     );
   }
 }
-

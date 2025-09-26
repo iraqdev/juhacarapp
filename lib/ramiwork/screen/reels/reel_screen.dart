@@ -1,23 +1,15 @@
 // ignore_for_file: must_be_immutable
 
-import 'dart:convert';
-
 import 'package:camera/camera.dart';
 import 'package:flutter/cupertino.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:juhacar/constants/global_variables.dart';
-import 'package:juhacar/model/juhacarModels/CoreMainModel.dart';
-import 'package:juhacar/model/userapp.dart';
 import 'package:juhacar/ramiwork/app_constants/image_links_constant.dart';
 import 'package:juhacar/ramiwork/app_constants/localData.dart';
 import 'package:juhacar/ramiwork/model/reel_video_model.dart';
 import 'package:juhacar/ramiwork/screen/reels/camera_reels_screen.dart';
 import 'package:juhacar/ramiwork/screen/reels/video_reels_player_screen.dart';
 // import 'package:share_plus/share_plus.dart';
-
-
 
 class ReelsMainScreen extends StatefulWidget {
   final List<Post> postDetails;
@@ -30,7 +22,6 @@ class ReelsMainScreen extends StatefulWidget {
   @override
   State<ReelsMainScreen> createState() => _ReelsMainScreenState();
 }
-
 
 class _ReelsMainScreenState extends State<ReelsMainScreen> {
   TextStyle textStyle1 = const TextStyle(
@@ -90,18 +81,18 @@ class _ReelsMainScreenState extends State<ReelsMainScreen> {
     );
   }
 
-  bool isPauseVideo=false;
+  bool isPauseVideo = false;
   @override
   void deactivate() {
     // TODO: implement deactivate
     super.deactivate();
-    isPauseVideo=true;
+    isPauseVideo = true;
   }
+
   @override
   Widget build(BuildContext context) {
     return (widget.postDetails.isNotEmpty)
-        ?
-    Scaffold(
+        ? Scaffold(
             body: PageView.builder(
               //to make the whole page scrollable
               itemCount: 10,
@@ -112,11 +103,13 @@ class _ReelsMainScreenState extends State<ReelsMainScreen> {
                 return Stack(
                   //to put all other elements on top of the video
                   children: [
-                    (isPauseVideo)?const SizedBox():ShortsPlayer(
-                      shortsUrl: (index == 2)
-                          ? "https://v3.cdnpk.net/videvo_files/video/premium/partners0144/large_watermarked/BB_c7f27524-47c2-44e7-81c8-af30048a82c2_FPpreview.mp4"
-                          : widget.postDetails[index].submission.mediaUrl,
-                    ),
+                    (isPauseVideo)
+                        ? const SizedBox()
+                        : ShortsPlayer(
+                            shortsUrl: (index == 2)
+                                ? "https://v3.cdnpk.net/videvo_files/video/premium/partners0144/large_watermarked/BB_c7f27524-47c2-44e7-81c8-af30048a82c2_FPpreview.mp4"
+                                : widget.postDetails[index].submission.mediaUrl,
+                          ),
 
                     //all stacked options
                     Directionality(
@@ -138,37 +131,37 @@ class _ReelsMainScreenState extends State<ReelsMainScreen> {
                               children: [
                                 // back-arrow + shorts-heading row
                                 GestureDetector(
-                                  onTap: ()async{
+                                  onTap: () async {
+                                    LocalData.cameras =
+                                        await availableCameras();
 
-
-
-                                    LocalData.cameras = await availableCameras();
-
-
-
-
-                                    Future.delayed(const Duration(milliseconds: 200),(){
+                                    Future.delayed(
+                                        const Duration(milliseconds: 200), () {
                                       //your code goes here
                                       setState(() {
-
-                                        isPauseVideo=true;
+                                        isPauseVideo = true;
                                       });
                                     }).then((value) => {
-                                    if(mounted) {
-                                        Navigator.of(context).push(MaterialPageRoute(builder: (context) => const CameraReelsScreen(),)).then((value) =>
-                                    {   setState(() {
-                                      isPauseVideo=false;
-                                    })
-                                    })
-                                  }
-                                    });
-
-
+                                          if (mounted)
+                                            {
+                                              Navigator.of(context)
+                                                  .push(MaterialPageRoute(
+                                                    builder: (context) =>
+                                                        const CameraReelsScreen(),
+                                                  ))
+                                                  .then((value) => {
+                                                        setState(() {
+                                                          isPauseVideo = false;
+                                                        })
+                                                      })
+                                            }
+                                        });
                                   },
                                   child: Row(
                                     mainAxisAlignment:
-                                    MainAxisAlignment.spaceEvenly,
-                                    crossAxisAlignment: CrossAxisAlignment.center,
+                                        MainAxisAlignment.spaceEvenly,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.center,
                                     mainAxisSize: MainAxisSize.min,
                                     children: [
                                       IconButton(
@@ -187,20 +180,22 @@ class _ReelsMainScreenState extends State<ReelsMainScreen> {
                                         height: 32,
                                         decoration: BoxDecoration(
                                             borderRadius:
-                                            BorderRadius.circular(50),
-                                            color: Colors.black.withOpacity(0.4)),
+                                                BorderRadius.circular(50),
+                                            color:
+                                                Colors.black.withOpacity(0.4)),
                                         child: Row(
                                           crossAxisAlignment:
-                                          CrossAxisAlignment.center,
+                                              CrossAxisAlignment.center,
                                           mainAxisAlignment:
-                                          MainAxisAlignment.center,
+                                              MainAxisAlignment.center,
                                           children: [
                                             Container(
                                               margin: const EdgeInsets.all(5),
                                               height: 20,
                                               width: 20,
                                               child: SvgPicture.asset(
-                                                  ImageLinksConstant.addVideoIcon,
+                                                  ImageLinksConstant
+                                                      .addVideoIcon,
                                                   fit: BoxFit.fitWidth),
                                             ),
                                             const Text(
@@ -352,12 +347,10 @@ class _ReelsMainScreenState extends State<ReelsMainScreen> {
                                           child: Column(
                                             children: [
                                               SizedBox(
-
                                                 height: 28,
                                                 width: 28,
                                                 child: SvgPicture.asset(
-                                                    ImageLinksConstant
-                                                        .likeIcon,
+                                                    ImageLinksConstant.likeIcon,
                                                     fit: BoxFit.fitWidth),
                                               ),
                                               Text(
@@ -384,7 +377,6 @@ class _ReelsMainScreenState extends State<ReelsMainScreen> {
                                           child: Column(
                                             children: [
                                               SizedBox(
-
                                                 height: 25,
                                                 width: 25,
                                                 child: SvgPicture.asset(
@@ -417,7 +409,6 @@ class _ReelsMainScreenState extends State<ReelsMainScreen> {
                                           child: Column(
                                             children: [
                                               SizedBox(
-
                                                 height: 20,
                                                 width: 20,
                                                 child: Image.asset(
@@ -452,7 +443,6 @@ class _ReelsMainScreenState extends State<ReelsMainScreen> {
                               ],
                             ),
                           ),
-
                         ],
                       ),
                     )

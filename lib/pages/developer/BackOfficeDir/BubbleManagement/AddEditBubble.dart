@@ -1,5 +1,3 @@
-
-
 import 'dart:io';
 import 'dart:ui';
 
@@ -19,61 +17,46 @@ import 'package:juhacar/model/juhacarModels/BubbleItemModel.dart';
 import 'package:juhacar/provider/GeneralProvider_provider.dart';
 import 'package:uuid/uuid.dart';
 
-
 class MainAddEditBubbleItemModelPage extends StatefulWidget {
   const MainAddEditBubbleItemModelPage({Key? key}) : super(key: key);
 
   @override
-  _MainAddEditBubbleItemModelPageState createState() => _MainAddEditBubbleItemModelPageState();
+  _MainAddEditBubbleItemModelPageState createState() =>
+      _MainAddEditBubbleItemModelPageState();
 }
 
-class _MainAddEditBubbleItemModelPageState extends State<MainAddEditBubbleItemModelPage> {
-  late BubbleItemModel
-  bubbleItemModelFormData ;
+class _MainAddEditBubbleItemModelPageState
+    extends State<MainAddEditBubbleItemModelPage> {
+  late BubbleItemModel bubbleItemModelFormData;
 
   int AddEditMode = 0;
-
-
 
   final FocusNode _nameFocusNode = FocusNode();
   // TODO 2: Add a GlobalKey
   final GlobalKey<FormState> _key = GlobalKey<FormState>();
   late MyUsersApp_Provider myUsersApp_Provider;
-  late GeneralProvider_provider generalProvider ;
+  late GeneralProvider_provider generalProvider;
   @override
   void initState() {
     super.initState();
 
+    myUsersApp_Provider =
+        Provider.of<MyUsersApp_Provider>(context, listen: false);
+    generalProvider =
+        Provider.of<GeneralProvider_provider>(context, listen: false);
 
-    myUsersApp_Provider = Provider.of<MyUsersApp_Provider>(context, listen: false);
-    generalProvider = Provider.of<GeneralProvider_provider>(context, listen: false);
-
-
-
-    this.bubbleItemModelFormData  = generalProvider.bubbleItemModel;
+    this.bubbleItemModelFormData = generalProvider.bubbleItemModel;
 
     AddEditMode = generalProvider.viewBubbleItemModelAddEdit;
 
     if (AddEditMode == 1) {
-
-
       bubbleItemModelFormData.StatusShow = 0;
-
-
     }
     lddStatusShow = [CompoModel(0, "select")];
     lddStatusShow.add(CompoModel(1, 'online'));
     lddStatusShow.add(CompoModel(2, 'offline'));
     lddStatusShow.add(CompoModel(3, 'expired'));
-
-
-
   }
-
-
-
-
-
 
   @override
   Widget build(BuildContext context) {
@@ -85,71 +68,69 @@ class _MainAddEditBubbleItemModelPageState extends State<MainAddEditBubbleItemMo
         alignment: Alignment.center,
         child: Column(
           children: <Widget>[
-
-
-
             Padding(
               padding: const EdgeInsets.all(defaultPadding),
               child: _buildStatusShowField,
             ),
-
             Padding(
               padding: const EdgeInsets.all(defaultPadding),
               child: _buildDurationsLimitedField,
             ),
-        Container(
-          margin: const EdgeInsets.all(4),
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(10),
-            child:
-            bubbleItemModelFormData.AddEditMode==1?
-            bubbleItemModelFormData.photoF!=null?
-            Image.file( bubbleItemModelFormData.photoF!):
-                Image.asset('assets/juhacarimg/iconluncher.jpg', height: 125,width: 500,)
-                :
-            Image.network(
-              '$imageload${bubbleItemModelFormData.FullMedia!.filename.toString()}',
-              loadingBuilder: (BuildContext context, Widget child,
-                  ImageChunkEvent? loadingProgress) {
-                if (loadingProgress == null) {
-                  return child;
-                }
-                return Center(
-                  child: CircularProgressIndicator(
-                    value: loadingProgress.expectedTotalBytes != null
-                        ? loadingProgress.cumulativeBytesLoaded /
-                        loadingProgress.expectedTotalBytes!
-                        : null,
-                  ),
-                );
-              },
-              fit: BoxFit.cover,
-              errorBuilder: (context, exception, stackTrack) => Icon(
-                Icons.error,
-                size: 32,
+            Container(
+              margin: const EdgeInsets.all(4),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(10),
+                child: bubbleItemModelFormData.AddEditMode == 1
+                    ? bubbleItemModelFormData.photoF != null
+                        ? Image.file(bubbleItemModelFormData.photoF!)
+                        : Image.asset(
+                            'assets/juhacarimg/iconluncher.jpg',
+                            height: 125,
+                            width: 500,
+                          )
+                    : Image.network(
+                        '$imageload${bubbleItemModelFormData.FullMedia!.filename.toString()}',
+                        loadingBuilder: (BuildContext context, Widget child,
+                            ImageChunkEvent? loadingProgress) {
+                          if (loadingProgress == null) {
+                            return child;
+                          }
+                          return Center(
+                            child: CircularProgressIndicator(
+                              value: loadingProgress.expectedTotalBytes != null
+                                  ? loadingProgress.cumulativeBytesLoaded /
+                                      loadingProgress.expectedTotalBytes!
+                                  : null,
+                            ),
+                          );
+                        },
+                        fit: BoxFit.cover,
+                        errorBuilder: (context, exception, stackTrack) => Icon(
+                          Icons.error,
+                          size: 32,
+                        ),
+                        // height: 114,
+                        // height:(MediaQuery.of(context).size.height *0.55)/2.2,
+                        // width: double.infinity,
+                        // loadingBuilder: (context, exception, stackTrack) => CircularProgressIndicator(),
+                        headers: {
+                          'Content-Type': 'application/json; charset=UTF-8',
+                          'x-auth-token':
+                              myUsersApp_Provider.userApp.token.toString(),
+                        },
+                      ),
               ),
-              // height: 114,
-              // height:(MediaQuery.of(context).size.height *0.55)/2.2,
-              // width: double.infinity,
-              // loadingBuilder: (context, exception, stackTrack) => CircularProgressIndicator(),
-              headers: {
-                'Content-Type': 'application/json; charset=UTF-8',
-                'x-auth-token': myUsersApp_Provider.userApp.token.toString(),
-              },
             ),
-          ),
-        ),
-            InkWell(onTap:(){
-              // if(coreMainModelFromData.ListMedia!.where((element) => element.ViewerType=='Image').toList().length<5)
-                MypickImage(context,'Image','Image');
-            },child: AddImageButtons(lengthType: 1,)),
-
-
-
+            InkWell(
+                onTap: () {
+                  // if(coreMainModelFromData.ListMedia!.where((element) => element.ViewerType=='Image').toList().length<5)
+                  MypickImage(context, 'Image', 'Image');
+                },
+                child: AddImageButtons(
+                  lengthType: 1,
+                )),
             SizedBox(height: defaultPadding),
-            beginSave==true
-                ?Image.asset('assets/loader.gif')
-                :rowAction()
+            beginSave == true ? Image.asset('assets/loader.gif') : rowAction()
           ],
         ),
       ),
@@ -161,24 +142,24 @@ class _MainAddEditBubbleItemModelPageState extends State<MainAddEditBubbleItemMo
      String  idint  Indexdouble  widthMediadynamic  BubbleMediaString  BackgroundColordouble  bottomMediadouble  topMediadouble  rightMediadouble  hieghtMediadouble  leftMediaString  TitleBubbleString  DescBubbleString  TitleColorString  BtnColorString  BtnTitleString  BtnNavigationint  StatusShowDateTime  DataRealseString  VersionDateTime  DateExpireString  StoreIdString  StoreTitledynamic  StoreImgString  CoreIdString  ForWhereint  DurationsLimiteddynamic  FullMediadynamic  StickyMedia
    */
 
-
-
-
-
-
-  List<CompoModel> lddStatusShow =[];
+  List<CompoModel> lddStatusShow = [];
   Widget get _buildStatusShowField {
     return Container(
       width: 330,
       height: 120,
       decoration: BoxDecoration(color: Colors.white),
-      padding: EdgeInsets.symmetric(horizontal: 2, vertical: defaultPadding / 2),
+      padding:
+          EdgeInsets.symmetric(horizontal: 2, vertical: defaultPadding / 2),
       child: FormField<String>(
-        initialValue: lddStatusShow.firstWhere(
+        initialValue: lddStatusShow
+            .firstWhere(
               (element) => element.id == bubbleItemModelFormData.StatusShow,
-          orElse: () => lddStatusShow[0],
-        ).id.toString(), // Ensure the initial value matches one of the DropdownMenuItem values
-        onSaved: (String? val) => bubbleItemModelFormData.StatusShow = int.parse(val!),
+              orElse: () => lddStatusShow[0],
+            )
+            .id
+            .toString(), // Ensure the initial value matches one of the DropdownMenuItem values
+        onSaved: (String? val) =>
+            bubbleItemModelFormData.StatusShow = int.parse(val!),
         builder: (FormFieldState<String> state) {
           return Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -206,7 +187,8 @@ class _MainAddEditBubbleItemModelPageState extends State<MainAddEditBubbleItemMo
                       isDense: true,
                       onChanged: (String? newValue) {
                         setState(() {
-                          bubbleItemModelFormData.StatusShow = int.parse(newValue!);
+                          bubbleItemModelFormData.StatusShow =
+                              int.parse(newValue!);
                         });
                         state.didChange(newValue);
                       },
@@ -216,7 +198,9 @@ class _MainAddEditBubbleItemModelPageState extends State<MainAddEditBubbleItemMo
                           child: Text(
                             map.name,
                             style: TextStyle(
-                              color: map.name == 'select' ? Colors.grey : Colors.black,
+                              color: map.name == 'select'
+                                  ? Colors.grey
+                                  : Colors.black,
                               fontSize: map.name == 'select' ? 16 : 18,
                             ),
                           ),
@@ -239,8 +223,6 @@ class _MainAddEditBubbleItemModelPageState extends State<MainAddEditBubbleItemMo
     );
   }
 
-
-
   String? _validateStatusShowDropDown(String? Name) {
     if (Name!.trim() == 'select')
       return 'املئ الحقل';
@@ -250,6 +232,7 @@ class _MainAddEditBubbleItemModelPageState extends State<MainAddEditBubbleItemMo
       // 4
       return null;
   }
+
   Widget get _buildDurationsLimitedField {
     return Container(
         width: 330,
@@ -260,17 +243,17 @@ class _MainAddEditBubbleItemModelPageState extends State<MainAddEditBubbleItemMo
           children: [
             Padding(
                 padding: const EdgeInsets.only(top: 4.0, bottom: 4.0, left: 8),
-                child: Text(" Durations Limited *",
+                child: Text(
+                  " Durations Limited *",
                   style: TextStyle(fontWeight: FontWeight.bold),
                 )),
             Padding(
                 padding: const EdgeInsets.all(4.0),
-                child:
-                SizedBox(
+                child: SizedBox(
                   height: 80,
                   child: TextFormField(
                     initialValue:
-                    bubbleItemModelFormData.DurationsLimited.toString(),
+                        bubbleItemModelFormData.DurationsLimited.toString(),
 
                     // autovalidateMode: AutovalidateMode.always,
                     // TODO 4: Change to a TextFormField
@@ -289,9 +272,11 @@ class _MainAddEditBubbleItemModelPageState extends State<MainAddEditBubbleItemMo
                       ),
                     ),
                     // TODO 5: Add onSaved and validator methods
-                    onSaved: (String? val) =>  bubbleItemModelFormData.DurationsLimited = int.parse(val.toString()),
+                    onSaved: (String? val) => bubbleItemModelFormData
+                        .DurationsLimited = int.parse(val.toString()),
                     validator: _validateDurationsLimited,
-                    keyboardType: TextInputType.numberWithOptions(decimal: false,signed: false),
+                    keyboardType: TextInputType.numberWithOptions(
+                        decimal: false, signed: false),
                     // TODO 9: Add autofocus
                     // autofocus: true,
                     // TODO 10: Add a focusNode
@@ -304,15 +289,9 @@ class _MainAddEditBubbleItemModelPageState extends State<MainAddEditBubbleItemMo
 
   // Valid if we get a well-formed and non-empty email address
   String? _validateDurationsLimited(String? input) {
-
     final isDigitsOnly = int.tryParse(input.toString());
-    return isDigitsOnly == null
-        ? 'Input needs to be digits only'
-        : null;
-
+    return isDigitsOnly == null ? 'Input needs to be digits only' : null;
   }
-
-
 
   OverlayEntry? _overlayEntry;
 
@@ -346,7 +325,6 @@ class _MainAddEditBubbleItemModelPageState extends State<MainAddEditBubbleItemMo
     );
   }
 
-
   void _showOverlay() {
     if (_overlayEntry != null) {
       _overlayEntry?.remove();
@@ -360,210 +338,190 @@ class _MainAddEditBubbleItemModelPageState extends State<MainAddEditBubbleItemMo
     _overlayEntry = null;
   }
 
-
-
-
   final picker = ImagePicker();
-  int loaderTest=0;
-  Future MypickImage(BuildContext context,String MediaType,String ViewerType) async {
+  int loaderTest = 0;
+  Future MypickImage(
+      BuildContext context, String MediaType, String ViewerType) async {
     setState(() {
-      loaderTest=1;
+      loaderTest = 1;
     });
     print('loaderTest 1');
     print(DateTime.now());
     print(loaderTest);
-    late var  pickedFile;
+    late var pickedFile;
 
-    try{
-      if(MediaType=='Video'){
-        pickedFile = await picker.pickVideo(source: ImageSource.gallery);//panorama
-
-      }else{
-        if(ViewerType=='Panorama'){
-          pickedFile = await picker.pickImage(source: ImageSource.gallery);//panorama
-        }else{
+    try {
+      if (MediaType == 'Video') {
+        pickedFile =
+            await picker.pickVideo(source: ImageSource.gallery); //panorama
+      } else {
+        if (ViewerType == 'Panorama') {
+          pickedFile =
+              await picker.pickImage(source: ImageSource.gallery); //panorama
+        } else {
           pickedFile = await picker.pickMultiImage(
               imageQuality: 100, // To set quality of images
-              maxHeight: 1280, // To set maxheight of images that you want in your app
-              maxWidth: 1280);//panorama
+              maxHeight:
+                  1280, // To set maxheight of images that you want in your app
+              maxWidth: 1280); //panorama
         }
       }
 
-
       if (pickedFile != null) {
         setState(() {
-          loaderTest=2;
+          loaderTest = 2;
         });
         _showOverlay();
-        if(MediaType=='Image'  && ViewerType=='Image'){
+        if (MediaType == 'Image' && ViewerType == 'Image') {
           List<XFile> xfilePick = pickedFile;
 
           // if atleast 1 images is selected it will add
           // all images in selectedImages
           // variable so that we can easily show them in UI
           if (xfilePick.isNotEmpty) {
-            if(xfilePick.length  >1) {
+            if (xfilePick.length > 1) {
               ScaffoldMessenger.of(context).showSnackBar(
                   const SnackBar(content: Text('اكثر من المسموح')));
               return;
             }
-            bool itsAllImage=true;
+            bool itsAllImage = true;
             for (var i = 0; i < xfilePick.length; i++) {
-              final MetaDataModel metaDataModel = await getImageMetadata(context,xfilePick[i].path);
+              final MetaDataModel metaDataModel =
+                  await getImageMetadata(context, xfilePick[i].path);
               // if(metaDataModel.checkAspectRatio==1){
-                await selectedMedia(context,MediaType,ViewerType, xfilePick[i].path,metaDataModel);
+              await selectedMedia(context, MediaType, ViewerType,
+                  xfilePick[i].path, metaDataModel);
               // }else{
               //   itsAllImage=false;
               // }
             }
-            if(itsAllImage==false){
+            if (itsAllImage == false) {
               ScaffoldMessenger.of(context).showSnackBar(
                   const SnackBar(content: Text('بعض الصور غير صحيحة')));
             }
-          }else{
+          } else {
             ScaffoldMessenger.of(context).showSnackBar(
                 const SnackBar(content: Text('لم تقم باختيار اي شيء')));
           }
-
-
-        }else if(ViewerType=='Panorama'){
-
+        } else if (ViewerType == 'Panorama') {
           ///add check
-          final MetaDataModel metaDataModel = await getImageMetadata(context,pickedFile.path);
-          if(metaDataModel.checkAspectRatio==2){
-
-
-            await  selectedMedia(context,MediaType,ViewerType,pickedFile.path,metaDataModel);
-          }else{
+          final MetaDataModel metaDataModel =
+              await getImageMetadata(context, pickedFile.path);
+          if (metaDataModel.checkAspectRatio == 2) {
+            await selectedMedia(
+                context, MediaType, ViewerType, pickedFile.path, metaDataModel);
+          } else {
             ScaffoldMessenger.of(context).showSnackBar(
                 const SnackBar(content: Text('الصورة ليست بانوراما')));
           }
+        } else {
+          final MetaDataModel metaDataModel =
+              await getVideoMetadata(pickedFile.path);
 
+          if (metaDataModel.checkAspectRatio == 0) return;
 
-        }else{
-
-          final MetaDataModel metaDataModel = await getVideoMetadata(pickedFile.path);
-
-          if(metaDataModel.checkAspectRatio==0) return;
-
-          if(ViewerType=='Video' && metaDataModel.checkAspectRatio!=1) {
+          if (ViewerType == 'Video' && metaDataModel.checkAspectRatio != 1) {
             ScaffoldMessenger.of(context).showSnackBar(
                 const SnackBar(content: Text('لم تقم باختيار فديو')));
             return;
           }
-          if(ViewerType=='Reels' && metaDataModel.checkAspectRatio!=2) {
+          if (ViewerType == 'Reels' && metaDataModel.checkAspectRatio != 2) {
             ScaffoldMessenger.of(context).showSnackBar(
                 const SnackBar(content: Text('لم تقم باختيار رييلز')));
             return;
           }
-          await  selectedMedia(context,MediaType,ViewerType,pickedFile.path,metaDataModel);
+          await selectedMedia(
+              context, MediaType, ViewerType, pickedFile.path, metaDataModel);
         }
-
-
       } else {
-        ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Nothing is selected')));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(const SnackBar(content: Text('Nothing is selected')));
       }
-    }catch(exp){
-      ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(exp.toString())));
-    }finally{
+    } catch (exp) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(exp.toString())));
+    } finally {
       setState(() {
-        loaderTest=0;
+        loaderTest = 0;
       });
       _removeOverlay();
     }
-
-
-
   }
-  int ind=0;
 
-  Future<void> selectedMedia(BuildContext context,String MediaType,String ViewerType,String pathFS, MetaDataModel metaDataModel)  async{
+  int ind = 0;
 
-
-    try{
+  Future<void> selectedMedia(BuildContext context, String MediaType,
+      String ViewerType, String pathFS, MetaDataModel metaDataModel) async {
+    try {
       File? _photo = File(pathFS);
 
       var uuid = Uuid();
 
-
-
       ind++;
       metaDataModel.id = uuid.v4();
 
-      metaDataModel.Index=ind;
+      metaDataModel.Index = ind;
 
-
-      if(AddEditMode==1) {
+      if (AddEditMode == 1) {
         bubbleItemModelFormData.photoF = _photo;
         bubbleItemModelFormData.AddEditMode = 1;
         bubbleItemModelFormData.FullMedia = metaDataModel;
-
-      }else{
+      } else {
         bubbleItemModelFormData.photoF = null;
         bubbleItemModelFormData.AddEditMode = 2;
 
-        try{
+        try {
           setState(() {
-            loaderTest=2;
+            loaderTest = 2;
           });
 
-          Map<String,dynamic>  fileSource=
+          Map<String, dynamic> fileSource = {
+            "blop": metaDataModel.mainBase64,
+            "blopthumbnail": metaDataModel.thumbnailBase64,
+            "filename": metaDataModel.filename,
+            "mime": metaDataModel.mime,
+            "filesize": metaDataModel.filesize,
+            "ViewerType": 'Image',
+            'coreornot': true
+          };
 
-              {
-                "blop":metaDataModel!.mainBase64,
-                "blopthumbnail": metaDataModel!.thumbnailBase64,
-                "filename": metaDataModel!.filename,
-                "mime": metaDataModel!.mime,
-                "filesize": metaDataModel!.filesize,
-                "ViewerType":'Image',
-                'coreornot':true
-              };
-
-          bool IsAdded =await basicInfo.setReplaceOnceImageFun(BubbleItemModel.staticNameCollection(), bubbleItemModelFormData.id.toString(),bubbleItemModelFormData.toJsonID(),myUsersApp_Provider.userApp.token.toString(),BubbleItemModel.FullMediaFN(),fileSource,context);
-          if(IsAdded){
-            bubbleItemModelFormData.AddEditMode=2;
-            bubbleItemModelFormData.FullMedia= metaDataModel;
-            generalProvider.setViewBubbleItemModelAddEdit(AddEditMode,  BubbleItemModel.fromMap(bubbleItemModelFormData.toJsonID()));
+          bool IsAdded = await basicInfo.setReplaceOnceImageFun(
+              BubbleItemModel.staticNameCollection(),
+              bubbleItemModelFormData.id.toString(),
+              bubbleItemModelFormData.toJsonID(),
+              myUsersApp_Provider.userApp.token.toString(),
+              BubbleItemModel.FullMediaFN(),
+              fileSource,
+              context);
+          if (IsAdded) {
+            bubbleItemModelFormData.AddEditMode = 2;
+            bubbleItemModelFormData.FullMedia = metaDataModel;
+            generalProvider.setViewBubbleItemModelAddEdit(AddEditMode,
+                BubbleItemModel.fromMap(bubbleItemModelFormData.toJsonID()));
             print('Is add to List');
           }
-
-
-        }catch(exp){
+        } catch (exp) {
           print(exp.toString());
-        }finally{
+        } finally {
           setState(() {
-            loaderTest=0;
+            loaderTest = 0;
           });
         }
-
-
       }
-
-
-
-    }catch(exp){
-      ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(exp.toString())));
-    }finally{
-      loaderTest=0;
-      setState(() {
-
-      });
-
+    } catch (exp) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(exp.toString())));
+    } finally {
+      loaderTest = 0;
+      setState(() {});
     }
-
   }
 
-
-
-
-
   Widget rowAction() {
-    return Row(
-        mainAxisAlignment: MainAxisAlignment.spaceAround,
-        children: [ActionWid(AddEditMode==1?"Add":"Edit", 1), ActionWid("الغاء", 2)]);
+    return Row(mainAxisAlignment: MainAxisAlignment.spaceAround, children: [
+      ActionWid(AddEditMode == 1 ? "Add" : "Edit", 1),
+      ActionWid("الغاء", 2)
+    ]);
   }
 
   bool flag = false;
@@ -590,11 +548,11 @@ class _MainAddEditBubbleItemModelPageState extends State<MainAddEditBubbleItemMo
         style: ElevatedButton.styleFrom(
           backgroundColor: doCancel == 1
               ? flag
-              ? Colors.greenAccent
-              : Colors.green
+                  ? Colors.greenAccent
+                  : Colors.green
               : flag
-              ? Colors.redAccent
-              : Colors.red, // This is what you need!
+                  ? Colors.redAccent
+                  : Colors.red, // This is what you need!
         ),
       ),
     );
@@ -607,102 +565,91 @@ class _MainAddEditBubbleItemModelPageState extends State<MainAddEditBubbleItemMo
     print('enter gotoAction');
     if (doCancel == 1) {
       _doRegister();
-    } else if (doCancel == 2){
-
-      generalProvider.setViewBubbleItemModelAddEdit(0,new BubbleItemModel.fromMapID('', BubbleItemModel.staticToJsonID()));
-
-
+    } else if (doCancel == 2) {
+      generalProvider.setViewBubbleItemModelAddEdit(0,
+          new BubbleItemModel.fromMapID('', BubbleItemModel.staticToJsonID()));
     }
   }
 
-  bool beginSave=false;
-  MDbBasicInfoFun basicInfo = new  MDbBasicInfoFun();
+  bool beginSave = false;
+  MDbBasicInfoFun basicInfo = new MDbBasicInfoFun();
   Future _doRegister() async {
-    if(_key.currentState!.validate() ==false)return;
+    if (_key.currentState!.validate() == false) return;
     if (beginSave) return; // Prevent multiple clicks
     print('beginSave $beginSave');
     //CREATE INDEX idx_list_attributes ON public."CoreMainModel" USING GIN ("ListAttributes");
     setState(() {
-      beginSave=true;
+      beginSave = true;
     });
-    try{
+    try {
       if (AddEditMode == 1) {
         print('t 1');
         // if (coreMainModelFromData.ListMedia!.length==0) return;
         // if (coreMainModelFromData.ListAttributes!.length==0) return;
         setState(() {
-          beginSave=true;
+          beginSave = true;
         });
 
-        List<Map<String,dynamic>> listImage = [];
-        if(bubbleItemModelFormData.FullMedia !=null){
-          MetaDataModel elementListMedia = bubbleItemModelFormData.FullMedia?? new MetaDataModel.fromMap(MetaDataModel.staticToJsonID());
-          listImage.add(
-              { "blop":elementListMedia.mainBase64,
-                "blopthumbnail": elementListMedia.thumbnailBase64,
-                "filename": elementListMedia.filename,
-                "mime": elementListMedia.mime,
-                "filesize": elementListMedia.filesize,
-                "ViewerType":'Image',
-                'coreornot':false
-              }
-          );
+        List<Map<String, dynamic>> listImage = [];
+        if (bubbleItemModelFormData.FullMedia != null) {
+          MetaDataModel elementListMedia = bubbleItemModelFormData.FullMedia ??
+              new MetaDataModel.fromMap(MetaDataModel.staticToJsonID());
+          listImage.add({
+            "blop": elementListMedia.mainBase64,
+            "blopthumbnail": elementListMedia.thumbnailBase64,
+            "filename": elementListMedia.filename,
+            "mime": elementListMedia.mime,
+            "filesize": elementListMedia.filesize,
+            "ViewerType": 'Image',
+            'coreornot': false
+          });
         }
         print(listImage[0]);
 
+        Map<String, dynamic> objRet = await basicInfo.addAnyDocWithRetObjFun(
+            BubbleItemModel.staticNameCollection(),
+            bubbleItemModelFormData.toJson(),
+            myUsersApp_Provider.userApp.token.toString(),
+            listImage,
+            context,
+            2);
+        if (objRet['id'] != null && objRet['id'].toString().isNotEmpty) {
+          BubbleItemModel bubbleItemModelreturn =
+              BubbleItemModel.fromMap(objRet);
 
-        Map<String,dynamic> objRet =   await basicInfo.addAnyDocWithRetObjFun(BubbleItemModel.staticNameCollection(),bubbleItemModelFormData.toJson(),myUsersApp_Provider.userApp.token.toString(),listImage,context,2);
-        if (objRet['id']!=null && objRet['id'].toString().isNotEmpty){
-
-          BubbleItemModel bubbleItemModelreturn = BubbleItemModel.fromMap(objRet);
-
-          bubbleItemModelreturn.AddEditMode=2;
+          bubbleItemModelreturn.AddEditMode = 2;
 
           //gCoreMainProvider.addItem(context,  coreMainModelreturn);
         }
-
-      }else{
-
+      } else {
         setState(() {
-          beginSave=true;
+          beginSave = true;
         });
 
-        await basicInfo.updateDocFun(BubbleItemModel.staticNameCollection(),bubbleItemModelFormData.id.toString(),bubbleItemModelFormData.toJsonWithOutImage(),myUsersApp_Provider.userApp.token.toString() ,context);
-
-
+        await basicInfo.updateDocFun(
+            BubbleItemModel.staticNameCollection(),
+            bubbleItemModelFormData.id.toString(),
+            bubbleItemModelFormData.toJsonWithOutImage(),
+            myUsersApp_Provider.userApp.token.toString(),
+            context);
 
         setState(() {
-          beginSave=false;
+          beginSave = false;
         });
       }
-
-
-    }catch(exp){
+    } catch (exp) {
       print(exp.toString());
       print('error');
-    }finally{
-
-
+    } finally {
       await Future.delayed(Duration(microseconds: 500));
 
+      beginSave = false;
 
-      beginSave=false;
-
-        generalProvider.setViewBubbleItemModelAddEdit(0,  BubbleItemModel.fromMapID('', BubbleItemModel.staticToJsonID()));
-
+      generalProvider.setViewBubbleItemModelAddEdit(
+          0, BubbleItemModel.fromMapID('', BubbleItemModel.staticToJsonID()));
     }
-
   }
-
-
-
-
 }
-
-
-
-
-
 
 class CompoModel {
   int id;
@@ -721,8 +668,8 @@ class AddImageButtons extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return
-      Column(children: [
+    return Column(
+      children: [
         Container(
           width: double.infinity,
           height: 48,
@@ -767,7 +714,7 @@ class AddImageButtons extends StatelessWidget {
               )
             ],
           ),
-          child:   Row(
+          child: Row(
             mainAxisSize: MainAxisSize.min,
             mainAxisAlignment: MainAxisAlignment.end,
             crossAxisAlignment: CrossAxisAlignment.center,
@@ -789,14 +736,15 @@ class AddImageButtons extends StatelessWidget {
                 height: 32,
                 // clipBehavior: Clip.antiAlias,
                 // decoration: BoxDecoration(),
-                child: SvgPicture.asset(ImageLinksConstant.addImageslist,color: Colors.green, fit: BoxFit.cover,),
-
+                child: SvgPicture.asset(
+                  ImageLinksConstant.addImageslist,
+                  color: Colors.green,
+                  fit: BoxFit.cover,
+                ),
               ),
             ],
           ),
-
         ),
-
         Row(
           mainAxisAlignment: MainAxisAlignment.end,
           children: [
@@ -806,7 +754,8 @@ class AddImageButtons extends StatelessWidget {
             ),
           ],
         ),
-      ],);
+      ],
+    );
   }
 }
 
@@ -820,31 +769,29 @@ class AddImageContainer extends StatelessWidget {
         Container(
           height: 200,
           width: double.infinity,
-          margin: const EdgeInsets.symmetric(horizontal: 18,vertical: 8),
+          margin: const EdgeInsets.symmetric(horizontal: 18, vertical: 8),
           decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(10),
-              color: ColorsConstant.whiteWithGray
-          ),
+              color: ColorsConstant.whiteWithGray),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              SvgPicture.asset(ImageLinksConstant.addImageIcon ),
-              Text("العناصر المضافة سوف تظهر هنا",style: TextStyle(color: ColorsConstant.graniteGray),)
+              SvgPicture.asset(ImageLinksConstant.addImageIcon),
+              Text(
+                "العناصر المضافة سوف تظهر هنا",
+                style: TextStyle(color: ColorsConstant.graniteGray),
+              )
             ],
           ),
         ),
         Container(
           alignment: Alignment.centerRight,
           margin: const EdgeInsets.symmetric(horizontal: 20),
-          child:  Text("الصور: 0/10",style: TextStyle(color: ColorsConstant.graniteGray)),
+          child: Text("الصور: 0/10",
+              style: TextStyle(color: ColorsConstant.graniteGray)),
         )
       ],
     );
   }
 }
-
-
-
-
-

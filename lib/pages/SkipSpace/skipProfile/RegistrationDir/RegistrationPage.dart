@@ -12,8 +12,21 @@ class RegistrationPage extends StatefulWidget {
 class _RegistrationPageState extends State<RegistrationPage> {
   final TextEditingController _nameController = TextEditingController();
   final List<String> _governorates = [
-    'بغداد', 'البصرة', 'نينوى', 'الأنبار', 'أربيل', 'ذي قار', 'السليمانية',
-    'بابل', 'كربلاء', 'ديالى', 'القادسية', 'واسط', 'صلاح الدين', 'كركوك', 'المثنى'
+    'بغداد',
+    'البصرة',
+    'نينوى',
+    'الأنبار',
+    'أربيل',
+    'ذي قار',
+    'السليمانية',
+    'بابل',
+    'كربلاء',
+    'ديالى',
+    'القادسية',
+    'واسط',
+    'صلاح الدين',
+    'كركوك',
+    'المثنى'
   ];
   String? _selectedGovernorate;
   XFile? _selectedImage;
@@ -45,7 +58,8 @@ class _RegistrationPageState extends State<RegistrationPage> {
                   radius: 50,
                   backgroundImage: _selectedImage != null
                       ? FileImage(File(_selectedImage!.path))
-                      : AssetImage('assets/default-avatar.png') as ImageProvider,
+                      : AssetImage('assets/default-avatar.png')
+                          as ImageProvider,
                   child: _selectedImage == null
                       ? Icon(Icons.camera_alt, size: 30)
                       : null,
@@ -65,7 +79,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
                   labelText: 'اختر المحافظة',
                   border: OutlineInputBorder(),
                 ),
-                value: _selectedGovernorate,
+                initialValue: _selectedGovernorate,
                 items: _governorates.map((String governorate) {
                   return DropdownMenuItem<String>(
                     value: governorate,

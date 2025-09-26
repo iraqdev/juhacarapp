@@ -1,43 +1,42 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_rating_bar/flutter_rating_bar.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:juhacar/constants/global_variables.dart';
 import 'package:juhacar/model/juhacarModels/CoreMainModel.dart';
 import 'package:juhacar/pages/aaaMapPage/ProfileStoreOrUserDir/MainProfileStoreOrUser.dart';
-import 'package:juhacar/pages/aaaMapPage/view_mode/post_details_view_mode/widgets/contactWid.dart';
 import 'package:juhacar/provider/MyUsersApp_Provider.dart';
 import 'package:juhacar/ramiwork/app_constants/colorsConstant.dart';
-import 'package:juhacar/ramiwork/app_constants/image_links_constant.dart';
 import 'package:provider/provider.dart';
-
 
 class AdsOwner extends StatelessWidget {
   final CoreMainModel coreMainModel;
-  final  double parentHeight ;
-  final  double parentWidth  ;
-  const AdsOwner({Key? key, required this.coreMainModel, required this.parentHeight, required this.parentWidth}) : super(key: key);
-
+  final double parentHeight;
+  final double parentWidth;
+  const AdsOwner(
+      {Key? key,
+      required this.coreMainModel,
+      required this.parentHeight,
+      required this.parentWidth})
+      : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    MyUsersApp_Provider myUsersApp_Provider =  Provider.of<MyUsersApp_Provider>(context, listen: false);
-    String token ='';
+    MyUsersApp_Provider myUsersApp_Provider =
+        Provider.of<MyUsersApp_Provider>(context, listen: false);
+    String token = '';
     token = myUsersApp_Provider.userApp.token.toString();
     String URlAvataOwner = '';
     String NameOwner = '';
     String OwnerIdUser = coreMainModel.UserId.toString().trim();
     String OwnerIdStore = coreMainModel.StoreId.toString().trim();
-    String goToStoreOrUser='';
-    if(coreMainModel.UserId.toString().trim()==coreMainModel.StoreId.toString().trim()){
+    String goToStoreOrUser = '';
+    if (coreMainModel.UserId.toString().trim() ==
+        coreMainModel.StoreId.toString().trim()) {
       URlAvataOwner = coreMainModel.UserImg!.filename.toString();
-      NameOwner     = coreMainModel.UserName.toString();
-      goToStoreOrUser='user';
-
-    }else{
+      NameOwner = coreMainModel.UserName.toString();
+      goToStoreOrUser = 'user';
+    } else {
       URlAvataOwner = coreMainModel.StoreImgLogo!.filename.toString();
-      NameOwner     = coreMainModel.StoreName.toString();
-      goToStoreOrUser='store';
-
+      NameOwner = coreMainModel.StoreName.toString();
+      goToStoreOrUser = 'store';
     }
     return Column(
       mainAxisAlignment: MainAxisAlignment.start,
@@ -53,9 +52,8 @@ class AdsOwner extends StatelessWidget {
             // ),
 
             Padding(
-              padding: const EdgeInsets.symmetric(vertical: 8.0,horizontal: 8),
+              padding: const EdgeInsets.symmetric(vertical: 8.0, horizontal: 8),
               child: Container(
-
                 // margin: const EdgeInsets.only(left: 15,right: 15,top: 10),
                 alignment: Alignment.centerRight,
                 child: Text(
@@ -69,11 +67,10 @@ class AdsOwner extends StatelessWidget {
                 ),
               ),
             ),
-
           ],
         ),
         GestureDetector(
-          onTap: (){
+          onTap: () {
             /*
                 URlAvataOwner = coreMainModel.StoreImgLogo!.filename.toString();
       NameOwner     = coreMainModel.StoreName.toString();
@@ -82,137 +79,145 @@ class AdsOwner extends StatelessWidget {
              */
             Navigator.push(
               context,
-              MaterialPageRoute(builder: (context) => JuhaProfilePage(StoreIdOut: OwnerIdStore, UserIdOut: OwnerIdUser, typeObjectComT: goToStoreOrUser,)), // Replace YourNextPage with the page you want to navigate to
+              MaterialPageRoute(
+                  builder: (context) => JuhaProfilePage(
+                        StoreIdOut: OwnerIdStore,
+                        UserIdOut: OwnerIdUser,
+                        typeObjectComT: goToStoreOrUser,
+                      )), // Replace YourNextPage with the page you want to navigate to
             );
           },
           child: Container(
-            height:108 ,
+            height: 108,
             width: double.infinity,
             margin: const EdgeInsets.symmetric(horizontal: 15),
             decoration: BoxDecoration(
                 color: ColorsConstant.whiteWithGray,
-                borderRadius: BorderRadius.circular(10)
-            ),
+                borderRadius: BorderRadius.circular(10)),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.start,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const SizedBox(height: 10,),
+                const SizedBox(
+                  height: 10,
+                ),
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.center,
                   mainAxisAlignment: MainAxisAlignment.end,
                   children: [
                     Column(
                       mainAxisAlignment: MainAxisAlignment.start,
-                      crossAxisAlignment: CrossAxisAlignment.end
-                      ,children: [
-                      Text(
-                        NameOwner.toString(),
-                        textDirection: TextDirection.rtl,
-                        style: TextStyle(
-                            height: 1.0,
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      children: [
+                        Text(
+                          NameOwner.toString(),
+                          textDirection: TextDirection.rtl,
+                          style: TextStyle(
+                              height: 1.0,
+                              color: ColorsConstant.eerieBlack,
+                              fontSize: 18,
+                              fontWeight: FontWeight.bold),
+                        ),
+                        // Row(
+                        //   mainAxisAlignment: MainAxisAlignment.center,
+                        //   crossAxisAlignment: CrossAxisAlignment.center
+                        //   ,children: [
+                        //   Text(
+                        //     "(41)",
+                        //     textDirection: TextDirection.rtl,
+                        //     style: TextStyle(
+                        //
+                        //         color: ColorsConstant.eerieBlack,
+                        //         fontSize: 18,
+                        //         fontWeight: FontWeight.bold),
+                        //   ),
+                        //   const SizedBox(width: 5,),
+                        //   RatingBar.builder(
+                        //     initialRating: 3.4,
+                        //     minRating: 1,
+                        //     direction: Axis.horizontal,
+                        //     allowHalfRating: true,
+                        //     itemCount: 5,
+                        //     itemSize: 24,
+                        //     itemPadding: const EdgeInsets.symmetric(horizontal: 1.0),
+                        //
+                        //
+                        //     unratedColor: ColorsConstant.appOpacityOrange,
+                        //     ignoreGestures: true,
+                        //     itemBuilder: (context, _) => SvgPicture.asset(ImageLinksConstant.starIcon
+                        //
+                        //     ),
+                        //     onRatingUpdate: (rating) {
+                        //
+                        //     },
+                        //   ),
+                        // ],),
 
-                            color: ColorsConstant.eerieBlack,
-                            fontSize: 18,
-                            fontWeight: FontWeight.bold),
-                      ),
-                      // Row(
-                      //   mainAxisAlignment: MainAxisAlignment.center,
-                      //   crossAxisAlignment: CrossAxisAlignment.center
-                      //   ,children: [
-                      //   Text(
-                      //     "(41)",
-                      //     textDirection: TextDirection.rtl,
-                      //     style: TextStyle(
-                      //
-                      //         color: ColorsConstant.eerieBlack,
-                      //         fontSize: 18,
-                      //         fontWeight: FontWeight.bold),
-                      //   ),
-                      //   const SizedBox(width: 5,),
-                      //   RatingBar.builder(
-                      //     initialRating: 3.4,
-                      //     minRating: 1,
-                      //     direction: Axis.horizontal,
-                      //     allowHalfRating: true,
-                      //     itemCount: 5,
-                      //     itemSize: 24,
-                      //     itemPadding: const EdgeInsets.symmetric(horizontal: 1.0),
-                      //
-                      //
-                      //     unratedColor: ColorsConstant.appOpacityOrange,
-                      //     ignoreGestures: true,
-                      //     itemBuilder: (context, _) => SvgPicture.asset(ImageLinksConstant.starIcon
-                      //
-                      //     ),
-                      //     onRatingUpdate: (rating) {
-                      //
-                      //     },
-                      //   ),
-                      // ],),
-
-                      // Text(
-                      //   NameOwner.toString(),
-                      //   textDirection: TextDirection.rtl,
-                      //   style: TextStyle(
-                      //       height: 1.0,
-                      //       letterSpacing: 1.2,
-                      //       color: ColorsConstant.graniteGray,
-                      //       fontSize: 14,
-                      //       fontWeight: FontWeight.bold),
-                      // ),
-
-                    ],),
-                    const SizedBox(width: 10,),
+                        // Text(
+                        //   NameOwner.toString(),
+                        //   textDirection: TextDirection.rtl,
+                        //   style: TextStyle(
+                        //       height: 1.0,
+                        //       letterSpacing: 1.2,
+                        //       color: ColorsConstant.graniteGray,
+                        //       fontSize: 14,
+                        //       fontWeight: FontWeight.bold),
+                        // ),
+                      ],
+                    ),
+                    const SizedBox(
+                      width: 10,
+                    ),
                     CircleAvatar(
                       backgroundColor: Colors.grey,
                       radius: 40,
-
-
-                      backgroundImage:
-
-                      URlAvataOwner.isNotEmpty?
-                      Image.network(
-                        //userApp.urlImageAvatar!['filename'].toString()
-                        // '$imageload${"thumbnail"+cart.userApp.urlImageAvatar!['filename'].toString()}',
-                        '$imageload${URlAvataOwner.toString()}',
-                        loadingBuilder: (BuildContext context, Widget child,
-                            ImageChunkEvent? loadingProgress) {
-                          if (loadingProgress == null) {
-                            return child;
-                          }
-                          return Center(
-                            child: CircularProgressIndicator(
-                              value: loadingProgress.expectedTotalBytes != null
-                                  ? loadingProgress.cumulativeBytesLoaded /
-                                  loadingProgress.expectedTotalBytes!
-                                  : null,
-                            ),
-                          );
-                        },
-                        fit: BoxFit.fitHeight,
-                        errorBuilder: (context, exception, stackTrack) => Icon(
-                          Icons.error,
-                          size: 32,
-                        ),
-                        height: 32,
-                        width: 32,
-                        // loadingBuilder: (context, exception, stackTrack) => CircularProgressIndicator(),
-                        headers: {
-                          'Content-Type': 'application/json; charset=UTF-8',
-                          'x-auth-token': token.toString(),
-                        },
-
-
-
-                      ).image
-                          :
-                      Image.asset("assets/icons/gallery.png").image ,
+                      backgroundImage: URlAvataOwner.isNotEmpty
+                          ? Image.network(
+                              //userApp.urlImageAvatar!['filename'].toString()
+                              // '$imageload${"thumbnail"+cart.userApp.urlImageAvatar!['filename'].toString()}',
+                              '$imageload${URlAvataOwner.toString()}',
+                              loadingBuilder: (BuildContext context,
+                                  Widget child,
+                                  ImageChunkEvent? loadingProgress) {
+                                if (loadingProgress == null) {
+                                  return child;
+                                }
+                                return Center(
+                                  child: CircularProgressIndicator(
+                                    value: loadingProgress.expectedTotalBytes !=
+                                            null
+                                        ? loadingProgress
+                                                .cumulativeBytesLoaded /
+                                            loadingProgress.expectedTotalBytes!
+                                        : null,
+                                  ),
+                                );
+                              },
+                              fit: BoxFit.fitHeight,
+                              errorBuilder: (context, exception, stackTrack) =>
+                                  Icon(
+                                Icons.error,
+                                size: 32,
+                              ),
+                              height: 32,
+                              width: 32,
+                              // loadingBuilder: (context, exception, stackTrack) => CircularProgressIndicator(),
+                              headers: {
+                                'Content-Type':
+                                    'application/json; charset=UTF-8',
+                                'x-auth-token': token.toString(),
+                              },
+                            ).image
+                          : Image.asset("assets/icons/gallery.png").image,
                       child: URlAvataOwner.isEmpty
-                          ? Icon(Icons.error, size: 32) // Display an icon when image URL is empty
+                          ? Icon(Icons.error,
+                              size:
+                                  32) // Display an icon when image URL is empty
                           : null,
                     ),
-                    const SizedBox(width: 10,),
+                    const SizedBox(
+                      width: 10,
+                    ),
                   ],
                 ),
 
@@ -248,7 +253,6 @@ class AdsOwner extends StatelessWidget {
                 //   ),
                 // ),
               ],
-
             ),
           ),
         )

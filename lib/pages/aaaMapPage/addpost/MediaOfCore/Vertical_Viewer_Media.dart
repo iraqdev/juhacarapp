@@ -2,8 +2,6 @@
 
 // ignore_for_file: must_be_immutable
 
-
-import 'package:camera/camera.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
@@ -23,14 +21,11 @@ import 'package:juhacar/pages/aaaMapPage/Add_Ask_juha/AskJuhaItemAI/ExpandableTe
 import 'package:juhacar/pages/aaaMapPage/ProfileStoreOrUserDir/MainProfileStoreOrUser.dart';
 import 'package:juhacar/pages/aaaMapPage/ZStatistcs/PopupMenuGeneral.dart';
 import 'package:juhacar/pages/aaaMapPage/message/toWhere.dart';
-import 'package:juhacar/pages/aaaMapPage/view_mode/post_details_view_mode/PostDetailsScreen.dart';
 import 'package:juhacar/provider/GCoreMainProvider.dart';
 import 'package:juhacar/provider/GSpecialLocalData_Provider.dart';
 import 'package:juhacar/provider/MyUsersApp_Provider.dart';
 import 'package:juhacar/provider/fillter_provider.dart';
 import 'package:juhacar/ramiwork/app_constants/image_links_constant.dart';
-import 'package:juhacar/ramiwork/app_constants/localData.dart';
-import 'package:juhacar/ramiwork/screen/reels/camera_reels_screen.dart';
 import 'package:juhacar/widgets/MyStrokeText.dart';
 import 'package:provider/provider.dart';
 import 'package:share_plus/share_plus.dart';
@@ -48,7 +43,10 @@ class Vertical_Viewer_Media extends StatefulWidget {
   final bool itsComeFromDetails;
 
   const Vertical_Viewer_Media(
-      {Key? key, required this.coreMainModel, required this.startIndex, required this.itsComeFromDetails})
+      {Key? key,
+      required this.coreMainModel,
+      required this.startIndex,
+      required this.itsComeFromDetails})
       : super(key: key);
 
   @override
@@ -62,7 +60,6 @@ class _Vertical_Viewer_MediaState extends State<Vertical_Viewer_Media> {
   // late StoresModel storeModel =
   //     StoresModel.fromMap(StoresModel.staticToJsonID());
   List<CoreMediaTable> listCoreMediaTable = [];
-
 
   @override
   void initState() {
@@ -86,7 +83,6 @@ class _Vertical_Viewer_MediaState extends State<Vertical_Viewer_Media> {
     color: Colors.white,
     fontSize: 15,
   );
-
 
   bool likeBtnSwitch = false, dislikeBtnSwitch = false, subscribeSwitch = false;
   String subscribeText = 'Subscribe';
@@ -154,85 +150,68 @@ class _Vertical_Viewer_MediaState extends State<Vertical_Viewer_Media> {
 
   @override
   Widget build(BuildContext context) {
-
     return (listCoreMediaTable.isNotEmpty)
         ? Scaffold(
-      backgroundColor: Colors.black38,
-            body:
-            PageView.builder(
+            backgroundColor: Colors.black38,
+            body: PageView.builder(
               //to make the whole page scrollable
               itemCount: listCoreMediaTable.length,
               controller: PageController(
-
                   initialPage: widget.startIndex, viewportFraction: 1),
               scrollDirection: Axis.vertical,
               itemBuilder: (context, index) {
                 ImageProvider ImageProfile;
-                String fileNameForReels ='';
-                String OWnerStoreORUserName='';
-                try{
-
-
-                  String IdUserForReels=widget.coreMainModel.UserId.toString();
-                  String IdStoreForReels=widget.coreMainModel.StoreId.toString();
-                  if(IdUserForReels==IdStoreForReels){
-                    fileNameForReels = widget.coreMainModel.UserImg!.filename.toString();
-                    OWnerStoreORUserName = widget.coreMainModel.UserName.toString();
-                  }else{
-                    fileNameForReels = widget.coreMainModel.StoreImgLogo!.filename.toString();
-                    OWnerStoreORUserName = widget.coreMainModel.StoreName.toString();
+                String fileNameForReels = '';
+                String OWnerStoreORUserName = '';
+                try {
+                  String IdUserForReels =
+                      widget.coreMainModel.UserId.toString();
+                  String IdStoreForReels =
+                      widget.coreMainModel.StoreId.toString();
+                  if (IdUserForReels == IdStoreForReels) {
+                    fileNameForReels =
+                        widget.coreMainModel.UserImg!.filename.toString();
+                    OWnerStoreORUserName =
+                        widget.coreMainModel.UserName.toString();
+                  } else {
+                    fileNameForReels =
+                        widget.coreMainModel.StoreImgLogo!.filename.toString();
+                    OWnerStoreORUserName =
+                        widget.coreMainModel.StoreName.toString();
                   }
 
-                  ImageProfile =
-                      Image.network(
-                        '$imageload${'thumbnail'}$fileNameForReels',
-                        loadingBuilder:
-                            (BuildContext context,
-                            Widget child,
-                            ImageChunkEvent?
-                            loadingProgress) {
-                          if (loadingProgress ==
-                              null) {
-                            return child;
-                          }
-                          return Center(
-                            child:
-                            CircularProgressIndicator(
-                              value: loadingProgress
-                                  .expectedTotalBytes !=
-                                  null
-                                  ? loadingProgress
-                                  .cumulativeBytesLoaded /
-                                  loadingProgress
-                                      .expectedTotalBytes!
-                                  : null,
-                            ),
-                          );
-                        },
-                        // fit: BoxFit.contain,
-                        errorBuilder: (context,
-                            exception,
-                            stackTrack) =>
-                            Icon(
-                              Icons.error,
-                              size: 32,
-                            ),
-                        // height: 114,
-                        // width: 114,
-                        // loadingBuilder: (context, exception, stackTrack) => CircularProgressIndicator(),
-                        headers: {
-                          'Content-Type':
-                          'application/json; charset=UTF-8',
-                          'x-auth-token':
-                          myUsersApp_Provider
-                              .userApp.token
-                              .toString(),
-                        },
-                      ).image;
-
-
-                }catch(exp){
-                  ImageProfile =  AssetImage('assets/juhacarimg/car.png');
+                  ImageProfile = Image.network(
+                    '$imageload${'thumbnail'}$fileNameForReels',
+                    loadingBuilder: (BuildContext context, Widget child,
+                        ImageChunkEvent? loadingProgress) {
+                      if (loadingProgress == null) {
+                        return child;
+                      }
+                      return Center(
+                        child: CircularProgressIndicator(
+                          value: loadingProgress.expectedTotalBytes != null
+                              ? loadingProgress.cumulativeBytesLoaded /
+                                  loadingProgress.expectedTotalBytes!
+                              : null,
+                        ),
+                      );
+                    },
+                    // fit: BoxFit.contain,
+                    errorBuilder: (context, exception, stackTrack) => Icon(
+                      Icons.error,
+                      size: 32,
+                    ),
+                    // height: 114,
+                    // width: 114,
+                    // loadingBuilder: (context, exception, stackTrack) => CircularProgressIndicator(),
+                    headers: {
+                      'Content-Type': 'application/json; charset=UTF-8',
+                      'x-auth-token':
+                          myUsersApp_Provider.userApp.token.toString(),
+                    },
+                  ).image;
+                } catch (exp) {
+                  ImageProfile = AssetImage('assets/juhacarimg/car.png');
                 }
 
                 return Stack(
@@ -246,8 +225,8 @@ class _Vertical_Viewer_MediaState extends State<Vertical_Viewer_Media> {
                     Positioned(
                       top: 70,
                       right: 10,
-                      child:// back-arrow + shorts-heading row
-                      GestureDetector(
+                      child: // back-arrow + shorts-heading row
+                          GestureDetector(
                         onTap: () async {
                           // LocalData.cameras =  await availableCameras();
                           // Future.delayed(   const Duration(milliseconds: 200), () {
@@ -276,10 +255,8 @@ class _Vertical_Viewer_MediaState extends State<Vertical_Viewer_Media> {
                           Navigator.of(context).pop();
                         },
                         child: Row(
-                          mainAxisAlignment:
-                          MainAxisAlignment.spaceBetween,
-                          crossAxisAlignment:
-                          CrossAxisAlignment.center,
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          crossAxisAlignment: CrossAxisAlignment.center,
                           // mainAxisSize: MainAxisSize.min,
                           children: [
                             Container(
@@ -287,10 +264,8 @@ class _Vertical_Viewer_MediaState extends State<Vertical_Viewer_Media> {
                               width: 60,
                               height: 60,
                               decoration: BoxDecoration(
-                                  borderRadius:
-                                  BorderRadius.circular(50),
-                                  color: Colors.black
-                                      .withOpacity(0.4)),
+                                  borderRadius: BorderRadius.circular(50),
+                                  color: Colors.black.withOpacity(0.4)),
                               child: IconButton(
                                 onPressed: () {
                                   Navigator.of(context).pop();
@@ -302,17 +277,13 @@ class _Vertical_Viewer_MediaState extends State<Vertical_Viewer_Media> {
                                 ),
                               ),
                             ),
-
-
                           ],
                         ),
                       ),
                     ),
 
-
                     Positioned(
                       bottom: 0,
-
                       child: GradientContainer(
                         child: Center(
                           child: Text(
@@ -320,68 +291,85 @@ class _Vertical_Viewer_MediaState extends State<Vertical_Viewer_Media> {
                             style: TextStyle(color: Colors.white),
                           ),
                         ),
-                      ),),
+                      ),
+                    ),
                     // userprofile details
                     Positioned(
-                      top: MediaQuery.of(context).size.height-250,
+                      top: MediaQuery.of(context).size.height - 250,
                       right: 10,
-                      child:
-                      Directionality(
+                      child: Directionality(
                         textDirection: TextDirection.rtl,
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.end,
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-
                             GestureDetector(
-                              onTap: (){
-                                MyUsersApp_Provider myUsersApp_Provider =  Provider.of<MyUsersApp_Provider>(context, listen: false);
-                                String token ='';
-                                token = myUsersApp_Provider.userApp.token.toString();
+                              onTap: () {
+                                MyUsersApp_Provider myUsersApp_Provider =
+                                    Provider.of<MyUsersApp_Provider>(context,
+                                        listen: false);
+                                String token = '';
+                                token = myUsersApp_Provider.userApp.token
+                                    .toString();
                                 String URlAvataOwner = '';
                                 String NameOwner = '';
-                                String OwnerIdUser =widget.coreMainModel.UserId.toString().trim();
-                                String OwnerIdStore = widget.coreMainModel.StoreId.toString().trim();
-                                String goToStoreOrUser='';
-                                if(widget.coreMainModel.UserId.toString().trim()==widget.coreMainModel.StoreId.toString().trim()){
-                                  URlAvataOwner = widget.coreMainModel.UserImg!.filename.toString();
-                                  NameOwner     = widget.coreMainModel.UserName.toString();
-                                  goToStoreOrUser='user';
-
-                                }else{
-                                  URlAvataOwner = widget.coreMainModel.StoreImgLogo!.filename.toString();
-                                  NameOwner     = widget.coreMainModel.StoreName.toString();
-                                  goToStoreOrUser='store';
+                                String OwnerIdUser = widget.coreMainModel.UserId
+                                    .toString()
+                                    .trim();
+                                String OwnerIdStore = widget
+                                    .coreMainModel.StoreId
+                                    .toString()
+                                    .trim();
+                                String goToStoreOrUser = '';
+                                if (widget.coreMainModel.UserId
+                                        .toString()
+                                        .trim() ==
+                                    widget.coreMainModel.StoreId
+                                        .toString()
+                                        .trim()) {
+                                  URlAvataOwner = widget
+                                      .coreMainModel.UserImg!.filename
+                                      .toString();
+                                  NameOwner =
+                                      widget.coreMainModel.UserName.toString();
+                                  goToStoreOrUser = 'user';
+                                } else {
+                                  URlAvataOwner = widget
+                                      .coreMainModel.StoreImgLogo!.filename
+                                      .toString();
+                                  NameOwner =
+                                      widget.coreMainModel.StoreName.toString();
+                                  goToStoreOrUser = 'store';
                                 }
                                 Navigator.push(
                                   context,
-                                  MaterialPageRoute(builder: (context) => JuhaProfilePage(StoreIdOut: OwnerIdStore, UserIdOut: OwnerIdUser, typeObjectComT: goToStoreOrUser,)), // Replace YourNextPage with the page you want to navigate to
+                                  MaterialPageRoute(
+                                      builder: (context) => JuhaProfilePage(
+                                            StoreIdOut: OwnerIdStore,
+                                            UserIdOut: OwnerIdUser,
+                                            typeObjectComT: goToStoreOrUser,
+                                          )), // Replace YourNextPage with the page you want to navigate to
                                 );
                               },
                               child: Container(
                                 width:
-                                (MediaQuery.of(context).size.width /
-                                    4) *
-                                    3,
+                                    (MediaQuery.of(context).size.width / 4) * 3,
                                 child: Row(
                                   children: [
                                     Container(
                                         width: 60,
-                                        height: 60 ,
+                                        height: 60,
                                         decoration: BoxDecoration(
                                             shape: BoxShape.circle,
                                             // color: Colors.yellow
-                                            image:
-                                            DecorationImage(
+                                            image: DecorationImage(
                                               image: ImageProfile,
                                               fit: BoxFit.cover,
-                                            )
-                                        )
-                                    ),
+                                            ))),
                                     Expanded(
-                                      child:
-                                      Column(
-                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
                                         children: [
                                           Padding(
                                             padding: EdgeInsets.only(right: 16),
@@ -389,12 +377,11 @@ class _Vertical_Viewer_MediaState extends State<Vertical_Viewer_Media> {
                                               text: OWnerStoreORUserName,
                                               textSize: 16,
                                               textColor: Colors.white,
-                                              strokeColor: Colors.black.withOpacity(0.8),
+                                              strokeColor:
+                                                  Colors.black.withOpacity(0.8),
                                               strokeWidth: 2,
                                             ),
-
                                           ),
-
                                         ],
                                       ),
                                     ),
@@ -403,19 +390,54 @@ class _Vertical_Viewer_MediaState extends State<Vertical_Viewer_Media> {
                               ),
                             ),
 
-
                             Padding(
-                              padding: const EdgeInsets.only(right: 72,top: 4,bottom: 4),
+                              padding: const EdgeInsets.only(
+                                  right: 72, top: 4, bottom: 4),
                               child: Container(
                                 child: Padding(
                                   padding: EdgeInsets.symmetric(horizontal: 8),
                                   child: GestureDetector(
-                                    onTap: (){
-                                      goToViewModeStageDepartment(context,widget.coreMainModel.DepartmentId.toString(),gSpecialLocalDataProvider.ListSettingDepartmentModel.firstWhere((elementDepartment) => elementDepartment.Department.toString()== widget.coreMainModel.DepartmentId.toString(),orElse: ()=> new SettingDepartmentModel.fromMap(SettingDepartmentModel.staticToJsonID())).DepartmentAr.toString());
+                                    onTap: () {
+                                      goToViewModeStageDepartment(
+                                          context,
+                                          widget.coreMainModel.DepartmentId
+                                              .toString(),
+                                          gSpecialLocalDataProvider
+                                                      .ListSettingDepartmentModel
+                                                  .firstWhere(
+                                                      (elementDepartment) =>
+                                                          elementDepartment
+                                                                  .Department
+                                                              .toString() ==
+                                                          widget.coreMainModel
+                                                              .DepartmentId
+                                                              .toString(),
+                                                      orElse: () =>
+                                                          new SettingDepartmentModel
+                                                              .fromMap(
+                                                              SettingDepartmentModel
+                                                                  .staticToJsonID()))
+                                              .DepartmentAr
+                                              .toString());
                                       //goToViewModeStageCategory
                                     },
                                     child: Text(
-                                      gSpecialLocalDataProvider.ListSettingDepartmentModel.firstWhere((elementDepartment) => elementDepartment.Department.toString()== widget.coreMainModel.DepartmentId.toString(),orElse: ()=> new SettingDepartmentModel.fromMap(SettingDepartmentModel.staticToJsonID())).DepartmentAr.toString(),
+                                      gSpecialLocalDataProvider
+                                                  .ListSettingDepartmentModel
+                                              .firstWhere(
+                                                  (elementDepartment) =>
+                                                      elementDepartment.Department
+                                                          .toString() ==
+                                                      widget.coreMainModel
+                                                          .DepartmentId
+                                                          .toString(),
+                                                  orElse: () =>
+                                                      new SettingDepartmentModel
+                                                          .fromMap(
+                                                          SettingDepartmentModel
+                                                              .staticToJsonID()))
+                                          .DepartmentAr
+                                          .toString(),
                                       // widget.coreMainModel.CategoryId
                                       //     .toString(),
                                       textDirection: TextDirection.rtl,
@@ -430,68 +452,113 @@ class _Vertical_Viewer_MediaState extends State<Vertical_Viewer_Media> {
                                 ),
                               ),
                             ),
-                            if(widget.coreMainModel.CategoryId.toString().isNotEmpty)
-                            Padding(
-                              padding: const EdgeInsets.only(right: 72,top: 4,bottom: 4),
-                              child: Container(
-                                // decoration: BoxDecoration(
-                                //     borderRadius:
-                                //     BorderRadius.circular(3),
-                                //     color: Colors.black.withOpacity(0.4)),
-                                child: Padding(
-                                  padding: EdgeInsets.symmetric(horizontal: 8),
-                                  child: GestureDetector(
-                                    onTap: (){
-                                      goToViewModeStageCategory(context,
-                                        widget.coreMainModel.DepartmentId.toString(),
-                                        widget.coreMainModel.CategoryId.toString(),
-                                        gSpecialLocalDataProvider.ListSettingCategoriesModel.firstWhere((elementDepartment) => elementDepartment.Categories.toString()== widget.coreMainModel.CategoryId.toString(),orElse: ()=> new SettingCategoriesModel.fromMap(SettingCategoriesModel.staticToJsonID())).CategoriesAr.toString(),
-
-                                      );
-                                      //goToViewModeStageCategory
-                                    },
-                                    child: Text(
-                                      gSpecialLocalDataProvider.ListSettingCategoriesModel.firstWhere((elementDepartment) => elementDepartment.Categories.toString()== widget.coreMainModel.CategoryId.toString(),orElse: ()=> new SettingCategoriesModel.fromMap(SettingCategoriesModel.staticToJsonID())).CategoriesAr.toString(),
-                                      // widget.coreMainModel.CategoryId
-                                      //     .toString(),
-                                      textDirection: TextDirection.rtl,
-                                      textAlign: TextAlign.right,
-                                      style: TextStyle(
-                                        color: Colors.white,
-                                        fontSize: 14,
-                                        fontWeight: FontWeight.normal,
+                            if (widget.coreMainModel.CategoryId
+                                .toString()
+                                .isNotEmpty)
+                              Padding(
+                                padding: const EdgeInsets.only(
+                                    right: 72, top: 4, bottom: 4),
+                                child: Container(
+                                  // decoration: BoxDecoration(
+                                  //     borderRadius:
+                                  //     BorderRadius.circular(3),
+                                  //     color: Colors.black.withOpacity(0.4)),
+                                  child: Padding(
+                                    padding:
+                                        EdgeInsets.symmetric(horizontal: 8),
+                                    child: GestureDetector(
+                                      onTap: () {
+                                        goToViewModeStageCategory(
+                                          context,
+                                          widget.coreMainModel.DepartmentId
+                                              .toString(),
+                                          widget.coreMainModel.CategoryId
+                                              .toString(),
+                                          gSpecialLocalDataProvider
+                                                      .ListSettingCategoriesModel
+                                                  .firstWhere(
+                                                      (elementDepartment) =>
+                                                          elementDepartment
+                                                                  .Categories
+                                                              .toString() ==
+                                                          widget.coreMainModel
+                                                              .CategoryId
+                                                              .toString(),
+                                                      orElse: () =>
+                                                          new SettingCategoriesModel
+                                                              .fromMap(
+                                                              SettingCategoriesModel
+                                                                  .staticToJsonID()))
+                                              .CategoriesAr
+                                              .toString(),
+                                        );
+                                        //goToViewModeStageCategory
+                                      },
+                                      child: Text(
+                                        gSpecialLocalDataProvider
+                                                    .ListSettingCategoriesModel
+                                                .firstWhere(
+                                                    (elementDepartment) =>
+                                                        elementDepartment
+                                                                .Categories
+                                                            .toString() ==
+                                                        widget.coreMainModel
+                                                            .CategoryId
+                                                            .toString(),
+                                                    orElse: () =>
+                                                        new SettingCategoriesModel
+                                                            .fromMap(
+                                                            SettingCategoriesModel
+                                                                .staticToJsonID()))
+                                            .CategoriesAr
+                                            .toString(),
+                                        // widget.coreMainModel.CategoryId
+                                        //     .toString(),
+                                        textDirection: TextDirection.rtl,
+                                        textAlign: TextAlign.right,
+                                        style: TextStyle(
+                                          color: Colors.white,
+                                          fontSize: 14,
+                                          fontWeight: FontWeight.normal,
+                                        ),
                                       ),
                                     ),
                                   ),
                                 ),
                               ),
-                            ),
                             //title expanded
                             Padding(
-                              padding: const EdgeInsets.only(right: 72,top: 4,bottom: 4),
+                              padding: const EdgeInsets.only(
+                                  right: 72, top: 4, bottom: 4),
                               child: Container(
-                                width: MediaQuery.of(context).size.width-100,
+                                width: MediaQuery.of(context).size.width - 100,
                                 // decoration: BoxDecoration(
                                 //     borderRadius:
                                 //     BorderRadius.circular(3),
                                 //     color: Colors.black.withOpacity(0.4)),
                                 child: Padding(
-                                  padding: EdgeInsets.symmetric(horizontal: 8),
-                                  child:
-                                  ExpandableText(text: widget.coreMainModel.Title.toString(),isExpanded: true,color: Colors.white,fontSize: 14,)
-                                  // Text(
-                                  //   widget.coreMainModel.Title.toString(),
-                                  //   // widget.coreMainModel.CategoryId
-                                  //   //     .toString(),
-                                  //   textDirection: TextDirection.rtl,
-                                  //   textAlign: TextAlign.right,
-                                  //   style: TextStyle(
-                                  //     color: Colors.white,
-                                  //     fontSize: 14,
-                                  //     fontWeight: FontWeight.normal,
-                                  //   ),
-                                  // ),
-                                ),
+                                    padding:
+                                        EdgeInsets.symmetric(horizontal: 8),
+                                    child: ExpandableText(
+                                      text:
+                                          widget.coreMainModel.Title.toString(),
+                                      isExpanded: true,
+                                      color: Colors.white,
+                                      fontSize: 14,
+                                    )
+                                    // Text(
+                                    //   widget.coreMainModel.Title.toString(),
+                                    //   // widget.coreMainModel.CategoryId
+                                    //   //     .toString(),
+                                    //   textDirection: TextDirection.rtl,
+                                    //   textAlign: TextAlign.right,
+                                    //   style: TextStyle(
+                                    //     color: Colors.white,
+                                    //     fontSize: 14,
+                                    //     fontWeight: FontWeight.normal,
+                                    //   ),
+                                    // ),
+                                    ),
                               ),
                             ),
                           ],
@@ -502,188 +569,213 @@ class _Vertical_Viewer_MediaState extends State<Vertical_Viewer_Media> {
                     Positioned(
                       bottom: 260,
                       right: 10,
-                      child:
-
-                      Container(
+                      child: Container(
                         width: 60,
                         decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(30),
                             color: Colors.black.withOpacity(0.4)),
-                        child:
-                        Column(
+                        child: Column(
                           children: [
                             //like btn
                             Consumer<GCoreMainProvider>(
-                                builder: (context, gCoreMainProvider, child)
-                                {
-                                  CoreReactUserModel coreReactUserModel = gCoreMainProvider.listCoreReactUserModel.firstWhere((element) => element.User_id.toString()==myUsersApp_Provider.userApp.id.toString().toString() && element.Core_id==widget.coreMainModel.id.toString(),orElse: () => CoreReactUserModel.fromMap(CoreReactUserModel.staticToJsonID()));
+                                builder: (context, gCoreMainProvider, child) {
+                              CoreReactUserModel coreReactUserModel =
+                                  gCoreMainProvider.listCoreReactUserModel
+                                      .firstWhere(
+                                          (element) =>
+                                              element.User_id.toString() ==
+                                                  myUsersApp_Provider.userApp.id
+                                                      .toString()
+                                                      .toString() &&
+                                              element.Core_id ==
+                                                  widget.coreMainModel.id
+                                                      .toString(),
+                                          orElse: () =>
+                                              CoreReactUserModel.fromMap(
+                                                  CoreReactUserModel
+                                                      .staticToJsonID()));
 
-                                  return Padding(
-                                    padding: const EdgeInsets.symmetric(
-                                        vertical: 15),
-                                    child: InkWell(
-                                      onTap: () {
-                                MyUsersApp_Provider userProviderTst = Provider.of<MyUsersApp_Provider>(context, listen: false);
-                                if(userProviderTst.userApp.id.toString().isEmpty){
-                                navigateGeustUserToLoginOrCreateAccount(context);
-                                }else {
-                                  if (coreReactUserModel.id
-                                      .toString()
-                                      .isEmpty) {
-                                    gCoreMainProvider.ActionLikeUnLikeReact(
-                                        context,
-                                        widget.coreMainModel.id.toString(), 1,
-                                        coreReactUserModel.id.toString(),
-                                        myUsersApp_Provider.userApp.id
-                                            .toString());
-                                  } else {
-                                    gCoreMainProvider.ActionLikeUnLikeReact(
-                                        context,
-                                        widget.coreMainModel.id.toString(), 2,
-                                        coreReactUserModel.id.toString(),
-                                        myUsersApp_Provider.userApp.id
-                                            .toString());
-                                  }
-                                }
-                                      },
-                                      child:
-                                      gCoreMainProvider.isLoadingReact
-                                          ?
-                                      Shimmer.fromColors(
+                              return Padding(
+                                padding:
+                                    const EdgeInsets.symmetric(vertical: 15),
+                                child: InkWell(
+                                  onTap: () {
+                                    MyUsersApp_Provider userProviderTst =
+                                        Provider.of<MyUsersApp_Provider>(
+                                            context,
+                                            listen: false);
+                                    if (userProviderTst.userApp.id
+                                        .toString()
+                                        .isEmpty) {
+                                      navigateGeustUserToLoginOrCreateAccount(
+                                          context);
+                                    } else {
+                                      if (coreReactUserModel.id
+                                          .toString()
+                                          .isEmpty) {
+                                        gCoreMainProvider.ActionLikeUnLikeReact(
+                                            context,
+                                            widget.coreMainModel.id.toString(),
+                                            1,
+                                            coreReactUserModel.id.toString(),
+                                            myUsersApp_Provider.userApp.id
+                                                .toString());
+                                      } else {
+                                        gCoreMainProvider.ActionLikeUnLikeReact(
+                                            context,
+                                            widget.coreMainModel.id.toString(),
+                                            2,
+                                            coreReactUserModel.id.toString(),
+                                            myUsersApp_Provider.userApp.id
+                                                .toString());
+                                      }
+                                    }
+                                  },
+                                  child: gCoreMainProvider.isLoadingReact
+                                      ? Shimmer.fromColors(
+                                          baseColor: Colors.grey[300]!,
+                                          highlightColor: Colors.grey[100]!,
+                                          child: Container(
+                                            height: 36,
+                                            width: 36,
+                                            decoration: BoxDecoration(
+                                                borderRadius:
+                                                    BorderRadius.circular(9),
+                                                color: Colors.black
+                                                    .withOpacity(0.4)),
+                                          ),
+                                        )
+                                      : SizedBox(
+                                          height: 36,
+                                          width: 36,
+                                          child: SvgPicture.asset(
+                                              coreReactUserModel.id
+                                                      .toString()
+                                                      .isEmpty
+                                                  ? ImageLinksConstant.likeIcon
+                                                  : ImageLinksConstant
+                                                      .likeredIcon,
+                                              fit: BoxFit.fitWidth),
+                                        ),
+                                ),
+                              );
+                            }),
+
+                            //comment btn
+                            Consumer<GCoreMainProvider>(
+                                builder: (context, gCoreMainProvider, child) {
+                              return Padding(
+                                padding: const EdgeInsets.only(bottom: 15),
+                                child: gCoreMainProvider.isLoading
+                                    ? Shimmer.fromColors(
                                         baseColor: Colors.grey[300]!,
                                         highlightColor: Colors.grey[100]!,
                                         child: Container(
                                           height: 36,
                                           width: 36,
                                           decoration: BoxDecoration(
-                                              borderRadius: BorderRadius.circular(9),
-                                              color: Colors.black.withOpacity(0.4)),
-
+                                              borderRadius:
+                                                  BorderRadius.circular(9),
+                                              color: Colors.black
+                                                  .withOpacity(0.4)),
                                         ),
                                       )
-                                          :
-                                      SizedBox(
-                                        height: 36,
-                                        width: 36,
-                                        child: SvgPicture.asset(
-
-                                            coreReactUserModel.id.toString().isEmpty? ImageLinksConstant.likeIcon:  ImageLinksConstant.likeredIcon,
-                                            fit: BoxFit.fitWidth),
+                                    : InkWell(
+                                        onTap: () {
+                                          MyUsersApp_Provider userProviderTst =
+                                              Provider.of<MyUsersApp_Provider>(
+                                                  context,
+                                                  listen: false);
+                                          if (userProviderTst.userApp.id
+                                              .toString()
+                                              .isEmpty) {
+                                            navigateGeustUserToLoginOrCreateAccount(
+                                                context);
+                                          } else {
+                                            ToWhereListOrRoomFromIneerOurOuter(
+                                                widget.coreMainModel.id
+                                                    .toString());
+                                          }
+                                        },
+                                        child: SizedBox(
+                                          height: 36,
+                                          width: 36,
+                                          child: SvgPicture.asset(
+                                              ImageLinksConstant.commentsIcon,
+                                              fit: BoxFit.fitWidth),
+                                        ),
                                       ),
-                                    ),
-                                  );
-                                }
-                            ),
-
-                            //comment btn
-                            Consumer<GCoreMainProvider>(
-                                builder: (context, gCoreMainProvider, child)
-                                {
-                                  return Padding(
-                                    padding:
-                                    const EdgeInsets.only(bottom: 15),
-                                    child:
-                                    gCoreMainProvider.isLoading
-                                        ?
-                                    Shimmer.fromColors(
-                                      baseColor: Colors.grey[300]!,
-                                      highlightColor: Colors.grey[100]!,
-                                      child: Container(
-                                        height: 36,
-                                        width: 36,
-                                        decoration: BoxDecoration(
-                                            borderRadius: BorderRadius.circular(9),
-                                            color: Colors.black.withOpacity(0.4)),
-
-                                      ),
-                                    )
-                                        :
-                                    InkWell(
-                                      onTap: (){
-
-                                MyUsersApp_Provider userProviderTst = Provider.of<MyUsersApp_Provider>(context, listen: false);
-                                if(userProviderTst.userApp.id.toString().isEmpty){
-                                navigateGeustUserToLoginOrCreateAccount(context);
-                                }else {
-                                  ToWhereListOrRoomFromIneerOurOuter(
-                                      widget.coreMainModel.id.toString());
-                                }
-                                      },
-                                      child: SizedBox(
-                                        height: 36,
-                                        width: 36,
-                                        child: SvgPicture.asset(
-                                            ImageLinksConstant
-                                                .commentsIcon,
-                                            fit: BoxFit.fitWidth),
-                                      ),
-                                    ),
-                                  );
-                                }
-                            ),
+                              );
+                            }),
 
                             // Whatsapp btn
                             Padding(
-                              padding:
-                              const EdgeInsets.only(bottom: 15),
+                              padding: const EdgeInsets.only(bottom: 15),
                               child: InkWell(
                                 onTap: () async {
-
-                                  if(widget.coreMainModel.AddEditMode==2){
-                                    String title = widget.coreMainModel.Title.toString();
-                                    String description = widget.coreMainModel.Title.toString() ;
-                                    String mediaUrl = widget.coreMainModel.ListMedia!.firstWhere(
-                                            (element) => element.ViewerType == 'Image',
-                                        orElse: () => CoreMediaTable.fromMap(CoreMediaTable.staticToJsonID())
-                                    ).MediaPath!.filename.toString() ;
+                                  if (widget.coreMainModel.AddEditMode == 2) {
+                                    String title =
+                                        widget.coreMainModel.Title.toString();
+                                    String description =
+                                        widget.coreMainModel.Title.toString();
+                                    String mediaUrl = widget
+                                        .coreMainModel.ListMedia!
+                                        .firstWhere(
+                                            (element) =>
+                                                element.ViewerType == 'Image',
+                                            orElse: () =>
+                                                CoreMediaTable.fromMap(
+                                                    CoreMediaTable
+                                                        .staticToJsonID()))
+                                        .MediaPath!
+                                        .filename
+                                        .toString();
                                     const typeMedia = "image";
-                                    String phoneNumber = widget.coreMainModel.Phone_Contact.toString();
+                                    String phoneNumber = widget
+                                        .coreMainModel.Phone_Contact
+                                        .toString();
                                     // Check if phoneNumber is not empty or null
-                                    if (phoneNumber.isEmpty || phoneNumber == "null") {
+                                    if (phoneNumber.isEmpty ||
+                                        phoneNumber == "null") {
                                       // If there's no phone number, show a notification (for example, using a SnackBar)
-                                      ScaffoldMessenger.of(context).showSnackBar(
-                                          SnackBar(content: Text('You don\'t have a number'))
-                                      );
+                                      ScaffoldMessenger.of(context)
+                                          .showSnackBar(SnackBar(
+                                              content: Text(
+                                                  'You don\'t have a number')));
                                     } else {
                                       // If phoneNumber exists, proceed to send the WhatsApp message
-                                      sendWhatsAppMessage(phoneNumber, title,description,mediaUrl,typeMedia);
-
+                                      sendWhatsAppMessage(phoneNumber, title,
+                                          description, mediaUrl, typeMedia);
                                     }
                                   }
-
-
                                 },
                                 child: SizedBox(
                                   height: 36,
                                   width: 36,
-                                  child: Image.asset( 'assets/images/w3.png', fit: BoxFit.cover),
+                                  child: Image.asset('assets/images/w3.png',
+                                      fit: BoxFit.cover),
                                 ),
                               ),
                             ),
                             // share btn
                             Padding(
-                              padding:
-                              const EdgeInsets.only(bottom: 15),
+                              padding: const EdgeInsets.only(bottom: 15),
                               child: InkWell(
                                 onTap: () {
-
                                   Share.share(
-                                      '$imageload${widget.coreMainModel.ListMedia![index].MediaPath!.filename.toString()}'
-                                  );
+                                      '$imageload${widget.coreMainModel.ListMedia![index].MediaPath!.filename.toString()}');
                                   //.ListMedia!.firstWhere((elementM)=> elementM.ViewerType.toString()=='Reels', orElse:()=>CoreMediaTable.fromMap(CoreMediaTable.staticToJsonID())), index)
                                 },
                                 child: SizedBox(
                                   height: 36,
                                   width: 36,
                                   child: Image.asset(
-                                      ImageLinksConstant
-                                          .shearIcon,
+                                      ImageLinksConstant.shearIcon,
                                       fit: BoxFit.cover),
                                 ),
                               ),
                             ),
                             // PostDetailsScreen
-
 
                             // // more btn
                             // Padding(
@@ -703,10 +795,6 @@ class _Vertical_Viewer_MediaState extends State<Vertical_Viewer_Media> {
                       ),
                     ),
 
-
-
-
-
                     //feedback + pubble menu
                     Positioned(
                       top: 70,
@@ -714,37 +802,31 @@ class _Vertical_Viewer_MediaState extends State<Vertical_Viewer_Media> {
                       child: Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 8.0),
                         child: Container(
-
                           height: 50,
                           // margin: const EdgeInsets.all(5),
                           decoration: BoxDecoration(
                             color: Colors.black.withOpacity(0.2),
                             borderRadius: BorderRadius.circular(30),
-
                           ),
-                          child:Center(
-                            child:
-                            checkOwner.checkOwnerByIDForCore(myUsersApp_Provider.userApp,widget.coreMainModel)?
-                            BuildPopupMenuForFeedBack(context, widget.coreMainModel)
-                                :
-                            BuildPopupMenuForFeedBack(
-                                context,
-                                widget.coreMainModel,
-                                colorP: Colors.white
-                            ),
+                          child: Center(
+                            child: checkOwner.checkOwnerByIDForCore(
+                                    myUsersApp_Provider.userApp,
+                                    widget.coreMainModel)
+                                ? BuildPopupMenuForFeedBack(
+                                    context, widget.coreMainModel)
+                                : BuildPopupMenuForFeedBack(
+                                    context, widget.coreMainModel,
+                                    colorP: Colors.white),
                           ),
                         ),
                       ),
                     ),
-
-
                   ],
                 );
               },
             ),
           )
-        :
-    const Center(
+        : const Center(
             child: CircularProgressIndicator(),
           );
   }
@@ -770,12 +852,10 @@ class _Vertical_Viewer_MediaState extends State<Vertical_Viewer_Media> {
                   borderRadius: BorderRadius.circular(10),
                   child: ADDADS_ImageViewer(
                       FilePathOrURLServer: coreMediaTable.AddEditMode,
-                      ImageUrl:
-                          coreMediaTable.MediaPath!.filename.toString(),
+                      ImageUrl: coreMediaTable.MediaPath!.filename.toString(),
                       ImageFile: coreMediaTable.photoF,
                       index: index,
-                      token:myUsersApp_Provider.userApp.token.toString()
-                  )
+                      token: myUsersApp_Provider.userApp.token.toString())
                   // Image.network(coreMediaTable.MediaPath!.filename.toString()),
                   ),
             ),
@@ -790,36 +870,32 @@ class _Vertical_Viewer_MediaState extends State<Vertical_Viewer_Media> {
               initStatus: 0,
               FilePathOrURLServer: coreMediaTable.AddEditMode,
               videoFile: coreMediaTable.photoF,
-              token:myUsersApp_Provider.userApp.token.toString()
-          );
+              token: myUsersApp_Provider.userApp.token.toString());
           break;
         }
       case 'Reels':
         {
           Wid = VideoGeneralJuhaPlayer(
-            videoUrl: coreMediaTable.MediaPath!.filename.toString(),
-            viewerType: 'Reels',
-            initStatus: 0,
-            FilePathOrURLServer: coreMediaTable.AddEditMode,
-            videoFile: coreMediaTable.photoF,
-              token:myUsersApp_Provider.userApp.token.toString()
-          );
+              videoUrl: coreMediaTable.MediaPath!.filename.toString(),
+              viewerType: 'Reels',
+              initStatus: 0,
+              FilePathOrURLServer: coreMediaTable.AddEditMode,
+              videoFile: coreMediaTable.photoF,
+              token: myUsersApp_Provider.userApp.token.toString());
           break;
         }
       case 'Panorama':
         {
           print('Panorama');
-          try{
+          try {
             Wid = AddADS_PanoramaViewer(
-              FilePathOrURLServer: coreMediaTable.AddEditMode,
-              PanoramahUrl: coreMediaTable.MediaPath!.filename.toString(),
-              PanoramahFile: coreMediaTable.photoF ,
-                token:myUsersApp_Provider.userApp.token.toString()
-            );
-          }catch(exp){
+                FilePathOrURLServer: coreMediaTable.AddEditMode,
+                PanoramahUrl: coreMediaTable.MediaPath!.filename.toString(),
+                PanoramahFile: coreMediaTable.photoF,
+                token: myUsersApp_Provider.userApp.token.toString());
+          } catch (exp) {
             print('Panorama ${exp.toString()}');
           }
-
 
           break;
         }
@@ -830,13 +906,16 @@ class _Vertical_Viewer_MediaState extends State<Vertical_Viewer_Media> {
 }
 
 class SpinKitSpinningLines {}
-goToViewModeStageDepartment(BuildContext context, String department,String departmentAr) {
-  final  gSpecialLocalDataProvider = Provider.of<GSpecialLocalDataProvider>(context, listen: false);
 
+goToViewModeStageDepartment(
+    BuildContext context, String department, String departmentAr) {
+  final gSpecialLocalDataProvider =
+      Provider.of<GSpecialLocalDataProvider>(context, listen: false);
 
-  FilterProvider filterProvider = Provider.of<FilterProvider>(context, listen: false);
-  List<SearchDynModel>? textExpr =  [];
-  SearchDynModel sdm =   addToTextExpr(
+  FilterProvider filterProvider =
+      Provider.of<FilterProvider>(context, listen: false);
+  List<SearchDynModel>? textExpr = [];
+  SearchDynModel sdm = addToTextExpr(
     nameF: CoreMainModel.DepartmentIdFN(),
     typeF: 'string',
     haveRange: false,
@@ -846,7 +925,8 @@ goToViewModeStageDepartment(BuildContext context, String department,String depar
     valueF2: '',
   );
 
-  textExpr.removeWhere((element) => element.nameF ==  CoreMainModel.DepartmentIdFN());
+  textExpr.removeWhere(
+      (element) => element.nameF == CoreMainModel.DepartmentIdFN());
   textExpr.add(sdm);
   SearchDynModel sdm3 = addToTextExpr(
     nameF: CoreMainModel.Status_ShowFN(),
@@ -857,7 +937,8 @@ goToViewModeStageDepartment(BuildContext context, String department,String depar
     opr2: '',
     valueF2: '',
   );
-  textExpr.removeWhere((element) => element.nameF ==  CoreMainModel.Status_ShowFN());
+  textExpr
+      .removeWhere((element) => element.nameF == CoreMainModel.Status_ShowFN());
   textExpr.add(sdm3);
 
   SearchDynModel sdm4 = addToTextExpr(
@@ -869,30 +950,43 @@ goToViewModeStageDepartment(BuildContext context, String department,String depar
     opr2: '',
     valueF2: '',
   );
-  textExpr.removeWhere((element) => element.nameF ==  CoreMainModel.ActionBackOfficeFN());
+  textExpr.removeWhere(
+      (element) => element.nameF == CoreMainModel.ActionBackOfficeFN());
   textExpr.add(sdm4);
-  List<DeclareBasicField> listDeclareBasicField =[];
-  listDeclareBasicField.add(new DeclareBasicField(typeProperty:CoreMainModel.DepartmentIdFN(),idProperty: department,titleProperty: departmentAr,Lock:false,indexProperty:0));
-  List<SettingCategoriesModel> listCategoriesAvailable = gSpecialLocalDataProvider.ListSettingCategoriesModel.where((test)=>test.DepartmentId.toString()==department.toString()).toList();
+  List<DeclareBasicField> listDeclareBasicField = [];
+  listDeclareBasicField.add(new DeclareBasicField(
+      typeProperty: CoreMainModel.DepartmentIdFN(),
+      idProperty: department,
+      titleProperty: departmentAr,
+      Lock: false,
+      indexProperty: 0));
+  List<SettingCategoriesModel> listCategoriesAvailable =
+      gSpecialLocalDataProvider.ListSettingCategoriesModel.where(
+              (test) => test.DepartmentId.toString() == department.toString())
+          .toList();
   filterProvider.setListCategoriesAvailable(listCategoriesAvailable);
-  filterProvider.setOtherExpr(1, textExpr,listDeclareBasicField);
+  filterProvider.setOtherExpr(1, textExpr, listDeclareBasicField);
 
   Navigator.of(context).pushNamed('/viewmode');
 }
-goToViewModeStageCategory(BuildContext context,String DepartmentId,String Categories,String  CategoriesTitle) {
-  FilterProvider filterProvider = Provider.of<FilterProvider>(context, listen: false);
-  List<SearchDynModel>? textExpr =  [];
 
+goToViewModeStageCategory(BuildContext context, String DepartmentId,
+    String Categories, String CategoriesTitle) {
+  FilterProvider filterProvider =
+      Provider.of<FilterProvider>(context, listen: false);
+  List<SearchDynModel>? textExpr = [];
 
-  final gSpecialLocalDataProvider = Provider.of<GSpecialLocalDataProvider>(context, listen: false);
-  String departmentAr='';
-  String department='';
-  gSpecialLocalDataProvider.ListSettingDepartmentModel.forEach((elementDepartment){
-    if(elementDepartment.Department.toString()==DepartmentId.toString()){
+  final gSpecialLocalDataProvider =
+      Provider.of<GSpecialLocalDataProvider>(context, listen: false);
+  String departmentAr = '';
+  String department = '';
+  gSpecialLocalDataProvider.ListSettingDepartmentModel.forEach(
+      (elementDepartment) {
+    if (elementDepartment.Department.toString() == DepartmentId.toString()) {
       // print('found it');
       departmentAr = elementDepartment.DepartmentAr.toString();
-      department =elementDepartment.Department.toString();
-      SearchDynModel sdm =   addToTextExpr(
+      department = elementDepartment.Department.toString();
+      SearchDynModel sdm = addToTextExpr(
         nameF: CoreMainModel.DepartmentIdFN(),
         typeF: 'string',
         haveRange: false,
@@ -902,11 +996,12 @@ goToViewModeStageCategory(BuildContext context,String DepartmentId,String Catego
         valueF2: '',
       );
 
-      textExpr.removeWhere((element) => element.nameF ==  CoreMainModel.DepartmentIdFN());
+      textExpr.removeWhere(
+          (element) => element.nameF == CoreMainModel.DepartmentIdFN());
       textExpr.add(sdm);
     }
   });
-  SearchDynModel sdm2 =   addToTextExpr(
+  SearchDynModel sdm2 = addToTextExpr(
     nameF: CoreMainModel.CategoryIdFN(),
     typeF: 'string',
     haveRange: false,
@@ -916,7 +1011,8 @@ goToViewModeStageCategory(BuildContext context,String DepartmentId,String Catego
     valueF2: '',
   );
 
-  textExpr.removeWhere((element) => element.nameF ==  CoreMainModel.CategoryIdFN());
+  textExpr
+      .removeWhere((element) => element.nameF == CoreMainModel.CategoryIdFN());
   textExpr.add(sdm2);
 
   SearchDynModel sdm3 = addToTextExpr(
@@ -928,7 +1024,8 @@ goToViewModeStageCategory(BuildContext context,String DepartmentId,String Catego
     opr2: '',
     valueF2: '',
   );
-  textExpr.removeWhere((element) => element.nameF ==  CoreMainModel.Status_ShowFN());
+  textExpr
+      .removeWhere((element) => element.nameF == CoreMainModel.Status_ShowFN());
   textExpr.add(sdm3);
   SearchDynModel sdm4 = addToTextExpr(
     nameF: CoreMainModel.ActionBackOfficeFN(),
@@ -939,15 +1036,25 @@ goToViewModeStageCategory(BuildContext context,String DepartmentId,String Catego
     opr2: '',
     valueF2: '',
   );
-  textExpr.removeWhere((element) => element.nameF ==  CoreMainModel.ActionBackOfficeFN());
+  textExpr.removeWhere(
+      (element) => element.nameF == CoreMainModel.ActionBackOfficeFN());
   textExpr.add(sdm4);
   //String typeProperty,String IDp,String Titlep
-  List<DeclareBasicField> listDeclareBasicField =[];
-  listDeclareBasicField.add(new DeclareBasicField(typeProperty:CoreMainModel.DepartmentIdFN(),idProperty: department,titleProperty: departmentAr,Lock:false,indexProperty:0));
-  listDeclareBasicField.add(new DeclareBasicField(typeProperty:CoreMainModel.CategoryIdFN(),idProperty: Categories,titleProperty: CategoriesTitle));
-  List<SettingCategoriesModel> listCategoriesAvailable =[];// gSpecialLocalDataProvider.ListSettingCategoriesModel.where((test)=>test.DepartmentId.toString()==department.toString()).toList();
+  List<DeclareBasicField> listDeclareBasicField = [];
+  listDeclareBasicField.add(new DeclareBasicField(
+      typeProperty: CoreMainModel.DepartmentIdFN(),
+      idProperty: department,
+      titleProperty: departmentAr,
+      Lock: false,
+      indexProperty: 0));
+  listDeclareBasicField.add(new DeclareBasicField(
+      typeProperty: CoreMainModel.CategoryIdFN(),
+      idProperty: Categories,
+      titleProperty: CategoriesTitle));
+  List<SettingCategoriesModel> listCategoriesAvailable =
+      []; // gSpecialLocalDataProvider.ListSettingCategoriesModel.where((test)=>test.DepartmentId.toString()==department.toString()).toList();
   filterProvider.setListCategoriesAvailable(listCategoriesAvailable);
-  filterProvider.setOtherExpr(1, textExpr,listDeclareBasicField);
+  filterProvider.setOtherExpr(1, textExpr, listDeclareBasicField);
 
   Navigator.of(context).pushNamed('/viewmode');
 }

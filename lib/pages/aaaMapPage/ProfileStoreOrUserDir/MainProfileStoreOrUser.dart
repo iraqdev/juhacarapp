@@ -85,15 +85,17 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
   late GCoreMainProvider gCoreMainProvider;
   late ScrollController _mainScrollController;
   late GSpecialLocalDataProvider gSpecialLocalDataProvider;
-  late GStoreListManagement_provider _gStoreListManagement;// = GStoreListManagement_provider();
+  late GStoreListManagement_provider
+      _gStoreListManagement; // = GStoreListManagement_provider();
   late GeneralProvider_provider generalProvider;
   Timer? _debounce;
   Color _textColor = Colors.black54;
   double offset = 150;
 
-  double sizeSilver =  360;
+  double sizeSilver = 360;
   bool get _isSliverAppBarExpanded {
-    return _mainScrollController.hasClients && _mainScrollController.offset > (sizeSilver - kToolbarHeight);
+    return _mainScrollController.hasClients &&
+        _mainScrollController.offset > (sizeSilver - kToolbarHeight);
   }
 
   bool lastStatus = true;
@@ -197,7 +199,6 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
         RoleOfYou,
         RoleOfYou == 'store' ? IdOfYouStore : IdOfYou);
 
-
     var keyboardVisibilityController = KeyboardVisibilityController();
     // Subscribe to keyboard visibility changes
     keyboardVisibilityController.onChange.listen((bool visible) {
@@ -212,8 +213,10 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
     generalProvider =
         Provider.of<GeneralProvider_provider>(context, listen: false);
 
-    gSpecialLocalDataProvider = Provider.of<GSpecialLocalDataProvider>(context, listen: false);
-    _gStoreListManagement = Provider.of<GStoreListManagement_provider>(context, listen: false);
+    gSpecialLocalDataProvider =
+        Provider.of<GSpecialLocalDataProvider>(context, listen: false);
+    _gStoreListManagement =
+        Provider.of<GStoreListManagement_provider>(context, listen: false);
     gCoreMainProvider = Provider.of<GCoreMainProvider>(context, listen: false);
     if (widget.typeObjectComT.toString() == 'store') {
       SearchDynModel sdm = addToTextExpr(
@@ -227,9 +230,7 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
       );
       otherTextExpr.clear();
       otherTextExpr.add(sdm);
-    } else
-      if (widget.typeObjectComT.toString() == 'user')
-      {
+    } else if (widget.typeObjectComT.toString() == 'user') {
       SearchDynModel sdm = addToTextExpr(
         nameF: CoreMainModel
             .StoreIdFN(), //هذا شي صحيح لان كل الكورات اخزنها بقيمة ستور ايدي سواء ستور ايدي او يوزر ايدي
@@ -269,7 +270,6 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
     //     });
     //   }
     // });
-
   }
 
   int coreCount = 0;
@@ -283,18 +283,15 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
   Future<void> _fetchCounts() async {
     // Fetch Core Count
 
-     _AllCountCoreSubmit(context);
-
+    _AllCountCoreSubmit(context);
 
     // Fetch Ask Count
 
-      _AllCountASKSubmit(context);
-
+    _AllCountASKSubmit(context);
 
     // Fetch Reels Count
 
-   _AllCountReelsSubmit(context);
-
+    _AllCountReelsSubmit(context);
   }
   // Future<void> _fetchCounts() async {
   //   // Fetch Core Count
@@ -368,7 +365,8 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
         opr2: '',
         valueF2: '',
       );
-      otherTextExpr.removeWhere((element) => element.nameF == CoreMainModel.Status_ShowFN());
+      otherTextExpr.removeWhere(
+          (element) => element.nameF == CoreMainModel.Status_ShowFN());
       otherTextExpr.add(sdm3);
       SearchDynModel sdm4 = addToTextExpr(
         nameF: CoreMainModel.ActionBackOfficeFN(),
@@ -380,7 +378,8 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
         valueF2: '',
       );
 
-      otherTextExpr.removeWhere((element) => element.nameF == CoreMainModel.ActionBackOfficeFN());
+      otherTextExpr.removeWhere(
+          (element) => element.nameF == CoreMainModel.ActionBackOfficeFN());
       otherTextExpr.add(sdm4);
     }
 
@@ -405,7 +404,8 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
         opr2: '',
         valueF2: '',
       );
-      otherTextExpr.removeWhere((element) => element.nameF == CoreMainModel.Status_ShowFN());
+      otherTextExpr.removeWhere(
+          (element) => element.nameF == CoreMainModel.Status_ShowFN());
       otherTextExpr.add(sdm3);
       SearchDynModel sdm4 = addToTextExpr(
         nameF: CoreMainModel.ActionBackOfficeFN(),
@@ -417,7 +417,8 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
         valueF2: '',
       );
 
-      otherTextExpr.removeWhere((element) => element.nameF == CoreMainModel.ActionBackOfficeFN());
+      otherTextExpr.removeWhere(
+          (element) => element.nameF == CoreMainModel.ActionBackOfficeFN());
       otherTextExpr.add(sdm4);
     }
     Provider.of<CountAllTypeProvider>(context, listen: false)
@@ -463,13 +464,13 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
     } else {
       responsiveHeight = responsiveWidth / aspectRatio;
     }
-   double  sizeSilverFix =360;
-    if(RoleOfYou=='store' && YourOwnerOnThisData==true){
-      sizeSilverFix =  MediaQuery.of(context).size.height * 0.30;
-    }else{
-      sizeSilverFix =  MediaQuery.of(context).size.height * 0.48;
+    double sizeSilverFix = 360;
+    if (RoleOfYou == 'store' && YourOwnerOnThisData == true) {
+      sizeSilverFix = MediaQuery.of(context).size.height * 0.30;
+    } else {
+      sizeSilverFix = MediaQuery.of(context).size.height * 0.48;
     }
-    sizeSilver =sizeSilverFix;
+    sizeSilver = sizeSilverFix;
     return Scaffold(
       backgroundColor: Colors.white,
       body: CustomScrollView(
@@ -484,9 +485,10 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
               width: 260,
               child: Row(
                 children: [
-                  (YourOwnerOnThisData == true && !(myUsersApp_Provider.userApp.role == 'developer' || myUsersApp_Provider.userApp.role == 'FullAdmin'))
-                      ?
-                  Padding(
+                  (YourOwnerOnThisData == true &&
+                          !(myUsersApp_Provider.userApp.role == 'developer' ||
+                              myUsersApp_Provider.userApp.role == 'FullAdmin'))
+                      ? Padding(
                           padding: const EdgeInsets.all(8.0),
                           child: GestureDetector(
                             onTap: () {
@@ -501,9 +503,10 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
                           ),
                         )
                       : SizedBox.shrink(),
-                  (YourOwnerOnThisData == true && !(myUsersApp_Provider.userApp.role == 'developer' || myUsersApp_Provider.userApp.role == 'FullAdmin'))
-                      ?
-                  Padding(
+                  (YourOwnerOnThisData == true &&
+                          !(myUsersApp_Provider.userApp.role == 'developer' ||
+                              myUsersApp_Provider.userApp.role == 'FullAdmin'))
+                      ? Padding(
                           padding: const EdgeInsets.all(8.0),
                           child: GestureDetector(
                             onTap: () {
@@ -526,7 +529,6 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
                           ),
                         )
                       : SizedBox.shrink(),
-
 
                   // جزء جداً مهم وهو الذهاب للبحث والتصفية ضمن منتجاتنا وعرفة الاحصائيات الخاصة بالمتجر
                   // (YourOwnerOnThisData == true && !(myUsersApp_Provider.userApp.role == 'user'  || myUsersApp_Provider.userApp.role == 'developer' || myUsersApp_Provider.userApp.role == 'FullAdmin'   ))
@@ -557,35 +559,32 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
                   //     :
                   // SizedBox.shrink(),
 
-
-
-                    (myUsersApp_Provider.userApp.role == 'developer' || myUsersApp_Provider.userApp.role == 'FullAdmin')
-                      ?
-                  Padding(
-                    padding: const EdgeInsets.all(8.0),
-                    child: GestureDetector(
-                      onTap: () {
-                        // ShowBottomSheetForBackOffice(context,_gStoreListManagement.storesModelOfJuhaProfile);
-                        Navigator.of(context).pushNamed('/yourMarket');
-                      },
-                      child: Row(
-                        children: [
-                          Text('ادارة'),
-                          SizedBox(
-                            width: 4,
+                  (myUsersApp_Provider.userApp.role == 'developer' ||
+                          myUsersApp_Provider.userApp.role == 'FullAdmin')
+                      ? Padding(
+                          padding: const EdgeInsets.all(8.0),
+                          child: GestureDetector(
+                            onTap: () {
+                              // ShowBottomSheetForBackOffice(context,_gStoreListManagement.storesModelOfJuhaProfile);
+                              Navigator.of(context).pushNamed('/yourMarket');
+                            },
+                            child: Row(
+                              children: [
+                                Text('ادارة'),
+                                SizedBox(
+                                  width: 4,
+                                ),
+                                Container(
+                                    height: 28,
+                                    width: 28,
+                                    child: SvgPicture.asset(
+                                      ImageLinksConstant.storePlanIcon,
+                                    )),
+                              ],
+                            ),
                           ),
-                          Container(
-                              height: 28,
-                              width: 28,
-                              child: SvgPicture.asset(
-                                ImageLinksConstant.storePlanIcon,
-                              )),
-                        ],
-                      ),
-                    ),
-                  )
+                        )
                       : SizedBox.shrink(),
-
                 ],
               ),
             ),
@@ -597,17 +596,18 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
             actions: [
               // if (!(myUsersApp_Provider.userApp.role == 'developer' ||
               //     myUsersApp_Provider.userApp.role == 'FullAdmin'))
-                IconButton(
-                  onPressed: () {
-                    Provider.of<MarketsProvider>(context, listen: false).changeTabbarSelect(0);
-                    Navigator.pop(context);
-                  },
-                  icon: Icon(
-                    Icons.arrow_forward,
-                    color: ColorsConstant.eerieBlack,
-                    size: 30,
-                  ),
+              IconButton(
+                onPressed: () {
+                  Provider.of<MarketsProvider>(context, listen: false)
+                      .changeTabbarSelect(0);
+                  Navigator.pop(context);
+                },
+                icon: Icon(
+                  Icons.arrow_forward,
+                  color: ColorsConstant.eerieBlack,
+                  size: 30,
                 ),
+              ),
             ],
             flexibleSpace: FlexibleSpaceBar(
               // Match this with `expandedHeight`
@@ -747,7 +747,7 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
                                         )
                                       : Center(
                                           child:
-                                          EmptyListCore()); // Custom empty list widget
+                                              EmptyListCore()); // Custom empty list widget
                                 }
 
                                 if (index ==
@@ -772,11 +772,12 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
                                       gcProvider.getLocalDataCoreMainModel(
                                           pageKey)[index],
                                   index: index,
-                                  onRemove: ()
-                                  {
+                                  onRemove: () {
                                     gcProvider.removeItem(
                                         context, pageKey, true, index);
-                                    Provider.of<CountAllTypeProvider>(context, listen: false).addRemoveCore(context, -1);
+                                    Provider.of<CountAllTypeProvider>(context,
+                                            listen: false)
+                                        .addRemoveCore(context, -1);
                                   },
                                   token: myUsersApp_Provider.userApp.token
                                       .toString(),
@@ -918,10 +919,12 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
                                       gcProvider.getLocalDataCoreMainModel(
                                           pageKey)[index],
                                   index: index,
-                                  onRemove: ()
-                                  {
-                                    gcProvider.removeItem(context, pageKey, true, index);
-                                    Provider.of<CountAllTypeProvider>(context, listen: false).addRemoveAsk(context, -1);
+                                  onRemove: () {
+                                    gcProvider.removeItem(
+                                        context, pageKey, true, index);
+                                    Provider.of<CountAllTypeProvider>(context,
+                                            listen: false)
+                                        .addRemoveAsk(context, -1);
                                   },
                                   token: myUsersApp_Provider.userApp.token
                                       .toString(),
@@ -1055,11 +1058,11 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
                                     );
                                   } else {
                                     // Image item
-                                    final dataIndex = YourOwnerOnThisData == true
+                                    final dataIndex = YourOwnerOnThisData ==
+                                            true
                                         ? index - 1
                                         : index; // Adjust index for data access
-                                    return
-                                      Column(
+                                    return Column(
                                       mainAxisAlignment:
                                           MainAxisAlignment.start,
                                       children: [
@@ -1093,7 +1096,7 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
                                                       BorderRadius.circular(10),
                                                   image: DecorationImage(
                                                     image: gcProvider
-                                                                .getLocalDataCoreMainModel(pageKey)![
+                                                                .getLocalDataCoreMainModel(pageKey)[
                                                                     dataIndex]
                                                                 .ListMedia!
                                                                 .indexWhere(
@@ -1102,7 +1105,7 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
                                                                         'Image') >=
                                                             0
                                                         ? gcProvider
-                                                                    .getLocalDataCoreMainModel(pageKey)![
+                                                                    .getLocalDataCoreMainModel(pageKey)[
                                                                         dataIndex]
                                                                     .ListMedia!
                                                                     .firstWhere((Felement) =>
@@ -1111,7 +1114,7 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
                                                                     .AddEditMode ==
                                                                 2
                                                             ? NetworkImage(
-                                                                '$imageload${gcProvider.getLocalDataCoreMainModel(pageKey)![dataIndex].ListMedia!.firstWhere((Felement) => Felement.ViewerType == 'Image').MediaPath!.filename.toString()}',
+                                                                '$imageload${gcProvider.getLocalDataCoreMainModel(pageKey)[dataIndex].ListMedia!.firstWhere((Felement) => Felement.ViewerType == 'Image').MediaPath!.filename.toString()}',
                                                                 headers: {
                                                                   'Content-Type':
                                                                       'application/json; charset=UTF-8',
@@ -1121,7 +1124,7 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
                                                                 },
                                                               )
                                                             : AssetImage(gcProvider
-                                                                .getLocalDataCoreMainModel(pageKey)![
+                                                                .getLocalDataCoreMainModel(pageKey)[
                                                                     dataIndex]
                                                                 .ListMedia!
                                                                 .firstWhere(
@@ -1137,23 +1140,30 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
                                                 ),
                                               ),
 
-
                                               // report
                                               if (!YourOwnerOnThisData)
                                                 Positioned(
-                                                  top: 0, // 2% of screen height from top
+                                                  top:
+                                                      0, // 2% of screen height from top
                                                   left: 0,
-                                                  child:
-                                                  Container(
+                                                  child: Container(
                                                     width: responsiveWidth / 3,
                                                     height: 20,
                                                     child: Container(
-                                                        decoration: BoxDecoration(
-                                                          color:  Colors.white.withOpacity(0.6),
-                                                          borderRadius: BorderRadius.circular(3),
+                                                        decoration:
+                                                            BoxDecoration(
+                                                          color: Colors.white
+                                                              .withOpacity(0.6),
+                                                          borderRadius:
+                                                              BorderRadius
+                                                                  .circular(3),
                                                         ),
-                                                        child: BuildPopupMenuForFeedBack(context, gcProvider.getLocalDataCoreMainModel(pageKey)[dataIndex])
-                                                    ),
+                                                        child: BuildPopupMenuForFeedBack(
+                                                            context,
+                                                            gcProvider
+                                                                    .getLocalDataCoreMainModel(
+                                                                        pageKey)[
+                                                                dataIndex])),
                                                   ),
                                                 ),
 
@@ -1161,12 +1171,12 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
                                               if (YourOwnerOnThisData)
                                                 Positioned(
                                                   top: MediaQuery.of(context)
-                                                      .size
-                                                      .height *
+                                                          .size
+                                                          .height *
                                                       0.016, // 2% of screen height from top
                                                   right: -MediaQuery.of(context)
-                                                      .size
-                                                      .width *
+                                                          .size
+                                                          .width *
                                                       0.01,
                                                   child: Transform.rotate(
                                                     angle: pi /
@@ -1174,33 +1184,33 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
                                                     child: Container(
                                                       decoration: BoxDecoration(
                                                         color: gcProvider
-                                                            .getLocalDataCoreMainModel(pageKey)![
-                                                        dataIndex]
-                                                            .ActionBackOffice ==
-                                                            'accept'
+                                                                    .getLocalDataCoreMainModel(pageKey)[
+                                                                        dataIndex]
+                                                                    .ActionBackOffice ==
+                                                                'accept'
                                                             ? Colors.green
-                                                            .withOpacity(
-                                                            0.6)
+                                                                .withOpacity(
+                                                                    0.6)
                                                             : gcProvider
-                                                            .getLocalDataCoreMainModel(pageKey)![
-                                                        dataIndex]
-                                                            .ActionBackOffice ==
-                                                            'pending'
-                                                            ? Colors.amber
-                                                            .withOpacity(
-                                                            0.6)
-                                                            : Colors
-                                                            .redAccent
-                                                            .withOpacity(
-                                                            0.6),
+                                                                        .getLocalDataCoreMainModel(pageKey)[
+                                                                            dataIndex]
+                                                                        .ActionBackOffice ==
+                                                                    'pending'
+                                                                ? Colors.amber
+                                                                    .withOpacity(
+                                                                        0.6)
+                                                                : Colors
+                                                                    .redAccent
+                                                                    .withOpacity(
+                                                                        0.6),
                                                         borderRadius:
-                                                        BorderRadius
-                                                            .circular(5),
+                                                            BorderRadius
+                                                                .circular(5),
                                                       ),
                                                       child: Text(
                                                         gcProvider
                                                             .getLocalDataCoreMainModel(
-                                                            pageKey)![dataIndex]
+                                                                pageKey)[dataIndex]
                                                             .ActionBackOffice
                                                             .toString()
                                                             .toUpperCase(),
@@ -1208,7 +1218,7 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
                                                           color: Colors.white,
                                                           fontSize: 10,
                                                           fontWeight:
-                                                          FontWeight.bold,
+                                                              FontWeight.bold,
                                                         ),
                                                       ),
                                                     ),
@@ -1217,7 +1227,8 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
                                             ],
                                           ),
                                         ),
-                                        indexSelect == dataIndex && YourOwnerOnThisData == true
+                                        indexSelect == dataIndex &&
+                                                YourOwnerOnThisData == true
                                             ? SizedBox(
                                                 height: 20,
                                                 width: responsiveWidth,
@@ -1250,14 +1261,22 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
                                                           padding:
                                                               const EdgeInsets
                                                                   .all(0),
-                                                          child: Icon(Icons.remove_red_eye_outlined),
+                                                          child: Icon(Icons
+                                                              .remove_red_eye_outlined),
                                                         ),
                                                       ),
                                                     ),
                                                     Container(
                                                       width:
                                                           responsiveWidth / 2,
-                                                      child: BuildPopupMenuForReels(context,pageKey, gcProvider.getLocalDataCoreMainModel(pageKey)[dataIndex],dataIndex),
+                                                      child: BuildPopupMenuForReels(
+                                                          context,
+                                                          pageKey,
+                                                          gcProvider
+                                                                  .getLocalDataCoreMainModel(
+                                                                      pageKey)[
+                                                              dataIndex],
+                                                          dataIndex),
                                                     ),
                                                   ],
                                                 ),
@@ -1268,8 +1287,13 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
                                   }
                                 },
                                 childCount: YourOwnerOnThisData == true
-                                    ? gcProvider.getLocalDataCoreMainModel(pageKey).length + 1
-                                    : gcProvider.getLocalDataCoreMainModel(pageKey).length,
+                                    ? gcProvider
+                                            .getLocalDataCoreMainModel(pageKey)
+                                            .length +
+                                        1
+                                    : gcProvider
+                                        .getLocalDataCoreMainModel(pageKey)
+                                        .length,
                               ),
                             );
                           },
@@ -1389,30 +1413,44 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
                   //   },
                   // ),
 
-                  ButtonChangeImageGeneraleProfile(statusSilver: true,roleOfProfileJuha: widget.typeObjectComT,yourOwner: YourOwnerOnThisData,),
+                  ButtonChangeImageGeneraleProfile(
+                    statusSilver: true,
+                    roleOfProfileJuha: widget.typeObjectComT,
+                    yourOwner: YourOwnerOnThisData,
+                  ),
 
                   SizedBox(width: 16),
                   Expanded(
                     child: Column(
                       children: [
                         Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [
-                          Consumer<CountAllTypeProvider>(
-                            builder: (context, provider, _) => _buildStatColumnWithLoad(
-                              provider.isCoreLoading, provider.coreCount, 'منشور',
+                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                          children: [
+                            Consumer<CountAllTypeProvider>(
+                              builder: (context, provider, _) =>
+                                  _buildStatColumnWithLoad(
+                                provider.isCoreLoading,
+                                provider.coreCount,
+                                'منشور',
+                              ),
                             ),
-                          ),
-                          Consumer<CountAllTypeProvider>(
-                            builder: (context, provider, _) => _buildStatColumnWithLoad(
-                              provider.isAskLoading, provider.askCount, 'سؤال',
+                            Consumer<CountAllTypeProvider>(
+                              builder: (context, provider, _) =>
+                                  _buildStatColumnWithLoad(
+                                provider.isAskLoading,
+                                provider.askCount,
+                                'سؤال',
+                              ),
                             ),
-                          ),
-                          Consumer<CountAllTypeProvider>(
-                            builder: (context, provider, _) => _buildStatColumnWithLoad(
-                              provider.isReelsLoading, provider.reelsCount, 'رييلز',
+                            Consumer<CountAllTypeProvider>(
+                              builder: (context, provider, _) =>
+                                  _buildStatColumnWithLoad(
+                                provider.isReelsLoading,
+                                provider.reelsCount,
+                                'رييلز',
+                              ),
                             ),
-                          ),
-                        ],
+                          ],
 
                           // children: [
                           //   // _buildStatColumn('9', 'Core'),
@@ -1431,20 +1469,25 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
                           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                           children: [
                             YourOwnerOnThisData == true
-                                ?
-                            _buildProfileButton('تعديل المعلومات', ()async {
+                                ? _buildProfileButton('تعديل المعلومات',
+                                    () async {
                                     if (RoleOfYou == 'store') {
-
                                       // bool granted =await PermissionHelper.requestLocationPermission(context);
                                       // if(granted){
-                                        StoresModel storeModel =
-                                        StoresModel.fromMap(gSpecialLocalDataProvider.storesModel.toJsonID());
-                                        generalProvider.setViewStoresModelAddEdit(2, storeModel);
-                                        Navigator.of(context).push(MaterialPageRoute(builder: (context) => MainCreateMarket()));
+                                      StoresModel storeModel =
+                                          StoresModel.fromMap(
+                                              gSpecialLocalDataProvider
+                                                  .storesModel
+                                                  .toJsonID());
+                                      generalProvider.setViewStoresModelAddEdit(
+                                          2, storeModel);
+                                      Navigator.of(context).push(
+                                          MaterialPageRoute(
+                                              builder: (context) =>
+                                                  MainCreateMarket()));
                                       // }else{
                                       //   Navigator.of(context).push(MaterialPageRoute(builder: (context)=>  PermissionAndroidPage()));
                                       // }
-
 
                                       //
                                     } else {
@@ -1454,8 +1497,7 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
                                                   EditProfileScreen()));
                                     }
                                   })
-                                :
-                            SizedBox.shrink(),
+                                : SizedBox.shrink(),
                             //_buildProfileButton('مشاركة الصفحة', () {}),
                             SizedBox(width: 4),
 
@@ -1478,13 +1520,10 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
                 ],
               ),
             ),
-
-
             Expanded(
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                child:
-                Column(
+                child: Column(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -1494,22 +1533,28 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           InkWell(
-                            onTap: YourOwnerOnThisData==true?
-                                () {
-                                 if( widget.typeObjectComT == 'store'){
-                                   StoresModel storeModel = StoresModel.fromMap(gSpecialLocalDataProvider.storesModel.toJsonID());
-                                   generalProvider.setViewStoresModelAddEdit(2, storeModel);
-                                   Navigator.of(context).push(MaterialPageRoute(builder: (context) => MainCreateMarket()));
-                                 } else{
-                                   Navigator.of(context).push(MaterialPageRoute(builder: (context)=>  EditProfileScreen()));
-                                 }
-
-
-                                     }
-                                :
-                            null
-
-                            ,
+                            onTap: YourOwnerOnThisData == true
+                                ? () {
+                                    if (widget.typeObjectComT == 'store') {
+                                      StoresModel storeModel =
+                                          StoresModel.fromMap(
+                                              gSpecialLocalDataProvider
+                                                  .storesModel
+                                                  .toJsonID());
+                                      generalProvider.setViewStoresModelAddEdit(
+                                          2, storeModel);
+                                      Navigator.of(context).push(
+                                          MaterialPageRoute(
+                                              builder: (context) =>
+                                                  MainCreateMarket()));
+                                    } else {
+                                      Navigator.of(context).push(
+                                          MaterialPageRoute(
+                                              builder: (context) =>
+                                                  EditProfileScreen()));
+                                    }
+                                  }
+                                : null,
                             child: Text(
                                 widget.typeObjectComT == 'store'
                                     ? gStoreListManagementPRo
@@ -1518,22 +1563,19 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
                                     : gStoreListManagementPRo
                                         .userOfJuhaProfile.NameUser
                                         .toString(),
-                                style: TextStyle(color :YourOwnerOnThisData==true?Colors.blue:Colors.black ,fontWeight: FontWeight.bold)),
+                                style: TextStyle(
+                                    color: YourOwnerOnThisData == true
+                                        ? Colors.blue
+                                        : Colors.black,
+                                    fontWeight: FontWeight.bold)),
                           ),
                           SizedBox(height: 4),
                           ExpandableText(
-                              text:
-                              widget.typeObjectComT == 'store'
-                              ? '${gStoreListManagementPRo
-                                  .storesModelOfJuhaProfile.DepartmentActive
-                                  .toString()} \n ${gStoreListManagementPRo
-                                  .storesModelOfJuhaProfile.DescriptionStore
-                                  .toString()}'
-
-
-                              : '',
+                            text: widget.typeObjectComT == 'store'
+                                ? '${gStoreListManagementPRo.storesModelOfJuhaProfile.DepartmentActive.toString()} \n ${gStoreListManagementPRo.storesModelOfJuhaProfile.DescriptionStore.toString()}'
+                                : '',
                             textDirection: TextDirection.rtl,
-                            color:  ColorsConstant.graniteGray,
+                            color: ColorsConstant.graniteGray,
                           ),
                         ],
                       ),
@@ -1578,35 +1620,43 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
                     if (YourOwnerOnThisData == true && RoleOfYou == 'user')
                       GestureDetector(
                         onTap: () async {
-                          if (YourOwnerOnThisData == true && RoleOfYou == 'user') {
-                            MyUsersApp_Provider myUsersApp_Provider = Provider.of<MyUsersApp_Provider>(context, listen: false);
-                            GeneralProvider_provider generalProvider = Provider.of<GeneralProvider_provider>(context, listen: false);
-                            GSpecialLocalDataProvider gSpecialLocalDataProvider = Provider.of<GSpecialLocalDataProvider>(context, listen: false);
+                          if (YourOwnerOnThisData == true &&
+                              RoleOfYou == 'user') {
+                            MyUsersApp_Provider myUsersApp_Provider =
+                                Provider.of<MyUsersApp_Provider>(context,
+                                    listen: false);
+                            GeneralProvider_provider generalProvider =
+                                Provider.of<GeneralProvider_provider>(context,
+                                    listen: false);
+                            GSpecialLocalDataProvider
+                                gSpecialLocalDataProvider =
+                                Provider.of<GSpecialLocalDataProvider>(context,
+                                    listen: false);
                             if (myUsersApp_Provider.userApp.role == 'user') {
-
                               // bool granted =await PermissionHelper.requestLocationPermission(context);
                               // if(granted){
-                                StoresModel storeModel = StoresModel.fromMap(StoresModel.staticToJsonID());
-                                storeModel.UserId = myUsersApp_Provider.userApp.id;
-                                generalProvider.setViewStoresModelAddEdit(1, storeModel);
-                                Navigator.of(context).push(MaterialPageRoute(builder: (context) => Add_Store_Short()));
+                              StoresModel storeModel = StoresModel.fromMap(
+                                  StoresModel.staticToJsonID());
+                              storeModel.UserId =
+                                  myUsersApp_Provider.userApp.id;
+                              generalProvider.setViewStoresModelAddEdit(
+                                  1, storeModel);
+                              Navigator.of(context).push(MaterialPageRoute(
+                                  builder: (context) => Add_Store_Short()));
 
                               // }else{
                               //   Navigator.of(context).push(MaterialPageRoute(builder: (context)=>  PermissionAndroidPage()));
                               // }
+                            } else if (myUsersApp_Provider.userApp.role ==
+                                'store') {
+                              StoresModel storeModel = StoresModel.fromMap(
+                                  gSpecialLocalDataProvider.storesModel
+                                      .toJsonID());
 
-
-
-
-                            } else if (myUsersApp_Provider.userApp.role == 'store') {
-                              StoresModel storeModel = StoresModel.fromMap(gSpecialLocalDataProvider.storesModel.toJsonID());
-
-                              generalProvider.setViewStoresModelAddEdit(2, storeModel);
-                              Navigator.of(context).push(MaterialPageRoute(builder: (context) => MainCreateMarket()));
-
-
-
-
+                              generalProvider.setViewStoresModelAddEdit(
+                                  2, storeModel);
+                              Navigator.of(context).push(MaterialPageRoute(
+                                  builder: (context) => MainCreateMarket()));
                             }
                           }
                         },
@@ -1882,8 +1932,6 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
       throw 'Could not launch $url';
     }
   }
-
-
 }
 
 class TypeCoreTabBar extends StatelessWidget {

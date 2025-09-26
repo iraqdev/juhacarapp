@@ -54,11 +54,12 @@ class QuestionCard extends StatelessWidget {
     required this.titleDepartment,
     required this.titleCategory,
     required this.IsStore,
-    this.key,  // Adding the key parameter
+    this.key, // Adding the key parameter
   }) : super(key: key); //
 
   void _handleReplyPress(BuildContext context) async {
-    final loadingProvider = Provider.of<LoadingProvider>(context, listen: false);
+    final loadingProvider =
+        Provider.of<LoadingProvider>(context, listen: false);
 
     loadingProvider.setLoading(index, true);
 
@@ -68,35 +69,39 @@ class QuestionCard extends StatelessWidget {
   }
 
   void _handleWhatsAppTap(BuildContext context, CoreMainModel coreMainModel) {
-    if(coreMainModel.AddEditMode==2){
+    if (coreMainModel.AddEditMode == 2) {
       String title = coreMainModel.Title.toString();
-      String description = coreMainModel.Title.toString() ;
-      String mediaUrl = coreMainModel.ListMedia!.firstWhere(
-              (element) => element.ViewerType == 'Image',
-          orElse: () => CoreMediaTable.fromMap(CoreMediaTable.staticToJsonID())
-      ).MediaPath!.filename.toString() ;
+      String description = coreMainModel.Title.toString();
+      String mediaUrl = coreMainModel.ListMedia!
+          .firstWhere((element) => element.ViewerType == 'Image',
+              orElse: () =>
+                  CoreMediaTable.fromMap(CoreMediaTable.staticToJsonID()))
+          .MediaPath!
+          .filename
+          .toString();
       const typeMedia = "image";
       String phoneNumber = coreMainModel.Phone_Contact.toString();
       // Check if phoneNumber is not empty or null
       if (phoneNumber.isEmpty || phoneNumber == "null") {
         // If there's no phone number, show a notification (for example, using a SnackBar)
-        ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('You don\'t have a number'))
-        );
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text('You don\'t have a number')));
       } else {
         // If phoneNumber exists, proceed to send the WhatsApp message
-        sendWhatsAppMessage(phoneNumber, title,description,mediaUrl,typeMedia);
-
+        sendWhatsAppMessage(
+            phoneNumber, title, description, mediaUrl, typeMedia);
       }
     }
   }
+
   // Helper function to extract the car logo URL via the Provider
   String? _findCarLogoUrlViaProvider(
       CoreMainModel? model,
       GSpecialLocalDataProvider? dataProvider, // Get provider instance
       String imageLoadPrefix) {
-
-    if (model?.ListAttributes == null || model!.ListAttributes!.isEmpty || dataProvider == null) {
+    if (model?.ListAttributes == null ||
+        model!.ListAttributes!.isEmpty ||
+        dataProvider == null) {
       // print("Debug: Missing coreModel.ListAttributes or dataProvider.");
       return null;
     }
@@ -104,11 +109,13 @@ class QuestionCard extends StatelessWidget {
     try {
       // 1. Find the 'MakeBrand' attribute in the coreModel
       final makeBrandAttribute = model.ListAttributes!.firstWhere(
-            (attr) => attr.AProperty == 'MakeBrand',
-        orElse: () => CoreDetailesModel.fromMap(CoreDetailesModel.staticToJsonID()),
+        (attr) => attr.AProperty == 'MakeBrand',
+        orElse: () =>
+            CoreDetailesModel.fromMap(CoreDetailesModel.staticToJsonID()),
       );
 
-      if (makeBrandAttribute == null || makeBrandAttribute.AValueId == null || makeBrandAttribute.AValueId!.isEmpty) {
+      if (makeBrandAttribute.AValueId == null ||
+          makeBrandAttribute.AValueId!.isEmpty) {
         // print("Debug: 'MakeBrand' attribute or its AValueId not found in coreModel.");
         return null; // MakeBrand attribute or its ID is missing
       }
@@ -116,18 +123,20 @@ class QuestionCard extends StatelessWidget {
       final String makeBrandValueId = makeBrandAttribute.AValueId!;
       // print("Debug: Found MakeBrand AValueId: $makeBrandValueId");
 
-
       // 2. Search the provider's global list for the matching ID
       if (dataProvider.lAValuePropertyForAllAppModel.isEmpty) {
         // print("Debug: Provider's lAValuePropertyForAllAppModel list is empty.");
         return null;
       }
 
-      AValuePropertyForAllAppModel? globalValueItem = dataProvider.lAValuePropertyForAllAppModel.firstWhere(
-            (globalItem) => globalItem.id == makeBrandValueId,
+      AValuePropertyForAllAppModel? globalValueItem =
+          dataProvider.lAValuePropertyForAllAppModel.firstWhere(
+        (globalItem) => globalItem.id == makeBrandValueId,
         orElse: () {
           // print("Debug: No item found in provider list with ID: $makeBrandValueId");
-          return AValuePropertyForAllAppModel.fromMap(AValuePropertyForAllAppModel.staticToJsonID()); // Explicitly return null if not found
+          return AValuePropertyForAllAppModel.fromMap(
+              AValuePropertyForAllAppModel
+                  .staticToJsonID()); // Explicitly return null if not found
         },
       );
 
@@ -136,9 +145,11 @@ class QuestionCard extends StatelessWidget {
       // }
 
       // 3. Extract filename from the found global item's AValueLogo
-      if (globalValueItem.AValueLogo != null && globalValueItem.AValueLogo is Map) {
+      if (globalValueItem.AValueLogo != null &&
+          globalValueItem.AValueLogo is Map) {
         // AValueLogo is Map<dynamic, dynamic>? - Safely access 'filename'
-        final logoFilename = globalValueItem.AValueLogo!['filename']?.toString();
+        final logoFilename =
+            globalValueItem.AValueLogo!['filename']?.toString();
 
         if (logoFilename != null && logoFilename.isNotEmpty) {
           // 4. Construct the full URL
@@ -150,7 +161,6 @@ class QuestionCard extends StatelessWidget {
       } else {
         // print("Debug: AValueLogo is null or not a Map for ID: $makeBrandValueId");
       }
-
     } catch (e, stackTrace) {
       print("Error looking up car logo via provider: $e\n$stackTrace");
     }
@@ -161,7 +171,11 @@ class QuestionCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    ConvMessageModel convMessageModel = gSpecialLocalDataProvider.listLocalConvMessageModel.firstWhere((test)=>test.CoreId.toString()==coreMainModel.id ,orElse: ()=>ConvMessageModel.fromMap(ConvMessageModel.staticToJsonID())  );
+    ConvMessageModel convMessageModel = gSpecialLocalDataProvider
+        .listLocalConvMessageModel
+        .firstWhere((test) => test.CoreId.toString() == coreMainModel.id,
+            orElse: () =>
+                ConvMessageModel.fromMap(ConvMessageModel.staticToJsonID()));
     print('convMessageModel.msg_Content');
     print(convMessageModel.msg_Content.toString());
     print(convMessageModel.id.toString());
@@ -170,31 +184,33 @@ class QuestionCard extends StatelessWidget {
     String NameOwner = '';
     String OwnerIdUser = coreMainModel.UserId.toString().trim();
     String OwnerIdStore = coreMainModel.StoreId.toString().trim();
-    String goToStoreOrUser='';
-    if(coreMainModel.UserId.toString().trim()==coreMainModel.StoreId.toString().trim()){
+    String goToStoreOrUser = '';
+    if (coreMainModel.UserId.toString().trim() ==
+        coreMainModel.StoreId.toString().trim()) {
       URlAvataOwner = coreMainModel.UserImg!.filename.toString();
-      NameOwner     = coreMainModel.UserName.toString();
-      goToStoreOrUser='user';
-
-    }else{
+      NameOwner = coreMainModel.UserName.toString();
+      goToStoreOrUser = 'user';
+    } else {
       URlAvataOwner = coreMainModel.StoreImgLogo!.filename.toString();
-      NameOwner     = coreMainModel.StoreName.toString();
-      goToStoreOrUser='store';
-
+      NameOwner = coreMainModel.StoreName.toString();
+      goToStoreOrUser = 'store';
     }
     final loadingProvider = Provider.of<LoadingProvider>(context);
     final isLoading = loadingProvider.isLoading(index);
-    final String? carLogoUrl = _findCarLogoUrlViaProvider(coreMainModel,gSpecialLocalDataProvider, imageload);
-print('carLogoUrl');
-print(carLogoUrl);
+    final String? carLogoUrl = _findCarLogoUrlViaProvider(
+        coreMainModel, gSpecialLocalDataProvider, imageload);
+    print('carLogoUrl');
+    print(carLogoUrl);
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 10.0),
         child: Card(
-          color: Color(0xF4F2F2FF),//background: #D9D9D9;//Color(0xFFF7F7F7),//Color(0xFFD9D9D9),
+          color: Color(
+              0xF4F2F2FF), //background: #D9D9D9;//Color(0xFFF7F7F7),//Color(0xFFD9D9D9),
 
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+          shape:
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
           margin: EdgeInsets.symmetric(vertical: 10),
           elevation: 0.5,
           child: Padding(
@@ -203,7 +219,6 @@ print(carLogoUrl);
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Container(
-
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(10),
@@ -215,81 +230,92 @@ print(carLogoUrl);
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-
                         Row(
                           children: [
                             CircleAvatar(
                               backgroundColor: Colors.grey,
                               radius: 22,
-
-
-                              backgroundImage:
-
-                              URlAvataOwner.isNotEmpty?
-                              Image.network(
-                                //userApp.urlImageAvatar!['filename'].toString()
-                                // '$imageload${"thumbnail"+cart.userApp.urlImageAvatar!['filename'].toString()}',
-                                '$imageload${URlAvataOwner.toString()}',
-                                loadingBuilder: (BuildContext context, Widget child,
-                                    ImageChunkEvent? loadingProgress) {
-                                  if (loadingProgress == null) {
-                                    return child;
-                                  }
-                                  return Center(
-                                    child: CircularProgressIndicator(
-                                      value: loadingProgress.expectedTotalBytes != null
-                                          ? loadingProgress.cumulativeBytesLoaded /
-                                          loadingProgress.expectedTotalBytes!
-                                          : null,
-                                    ),
-                                  );
-                                },
-                                fit: BoxFit.fitHeight,
-                                errorBuilder: (context, exception, stackTrack) => Icon(
-                                  Icons.error,
-                                  size: 32,
-                                ),
-                                height: 32,
-                                width: 32,
-                                // loadingBuilder: (context, exception, stackTrack) => CircularProgressIndicator(),
-                                headers: {
-                                  'Content-Type': 'application/json; charset=UTF-8',
-                                  'x-auth-token': token.toString(),
-                                },
-
-
-
-                              ).image
-                                  :
-                              Image.asset("assets/icons/gallery.png").image ,
+                              backgroundImage: URlAvataOwner.isNotEmpty
+                                  ? Image.network(
+                                      //userApp.urlImageAvatar!['filename'].toString()
+                                      // '$imageload${"thumbnail"+cart.userApp.urlImageAvatar!['filename'].toString()}',
+                                      '$imageload${URlAvataOwner.toString()}',
+                                      loadingBuilder: (BuildContext context,
+                                          Widget child,
+                                          ImageChunkEvent? loadingProgress) {
+                                        if (loadingProgress == null) {
+                                          return child;
+                                        }
+                                        return Center(
+                                          child: CircularProgressIndicator(
+                                            value: loadingProgress
+                                                        .expectedTotalBytes !=
+                                                    null
+                                                ? loadingProgress
+                                                        .cumulativeBytesLoaded /
+                                                    loadingProgress
+                                                        .expectedTotalBytes!
+                                                : null,
+                                          ),
+                                        );
+                                      },
+                                      fit: BoxFit.fitHeight,
+                                      errorBuilder:
+                                          (context, exception, stackTrack) =>
+                                              Icon(
+                                        Icons.error,
+                                        size: 32,
+                                      ),
+                                      height: 32,
+                                      width: 32,
+                                      // loadingBuilder: (context, exception, stackTrack) => CircularProgressIndicator(),
+                                      headers: {
+                                        'Content-Type':
+                                            'application/json; charset=UTF-8',
+                                        'x-auth-token': token.toString(),
+                                      },
+                                    ).image
+                                  : Image.asset("assets/icons/gallery.png")
+                                      .image,
                               child: URlAvataOwner.isEmpty
-                                  ? Icon(Icons.error, size: 32) // Display an icon when image URL is empty
+                                  ? Icon(Icons.error,
+                                      size:
+                                          32) // Display an icon when image URL is empty
                                   : null,
                             ),
                             SizedBox(width: 10),
                             Expanded(
-                              child:
-                              Padding(
-                                padding: const EdgeInsets.symmetric(horizontal: 2.0),
+                              child: Padding(
+                                padding:
+                                    const EdgeInsets.symmetric(horizontal: 2.0),
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
                                       NameOwner,
                                       textDirection: TextDirection.rtl,
-                                      style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12),
+                                      style: TextStyle(
+                                          fontWeight: FontWeight.bold,
+                                          fontSize: 12),
                                     ),
-                                    SizedBox(height: 4,),
+                                    SizedBox(
+                                      height: 4,
+                                    ),
                                     Text(
                                       //Fintil.DateFormat.yMMMMEEEEd().format(coreMainModel.DateCreated!)
-                                      formatDate(coreMainModel.DateCreated!.toLocal()) +
-                                          ' | ' + coreMainModel.Index.toString(),
+                                      formatDate(coreMainModel.DateCreated!
+                                              .toLocal()) +
+                                          ' | ' +
+                                          coreMainModel.Index.toString(),
                                       textDirection: TextDirection.rtl,
-                                      style: TextStyle(color: ColorsConstant.graniteGray2, height: 1.2, fontSize: 11),
+                                      style: TextStyle(
+                                          color: ColorsConstant.graniteGray2,
+                                          height: 1.2,
+                                          fontSize: 11),
                                     ),
                                   ],
                                 ),
-                              ) ,
+                              ),
                               // Column(
                               //   crossAxisAlignment: CrossAxisAlignment.start,
                               //   children: [
@@ -310,177 +336,208 @@ print(carLogoUrl);
                               children: [
                                 // Use ClipRRect for rounded corners
                                 ClipRRect(
-                                  borderRadius: BorderRadius.circular(8.0), // Keep the rounding
+                                  borderRadius: BorderRadius.circular(
+                                      8.0), // Keep the rounding
                                   child: Container(
                                     width: 42, // Keep dimensions
                                     height: 42,
                                     color: Colors.grey[200], // Background color
-                                    child: (carLogoUrl != null) // Check if we found a car logo URL
-                                        ? Image.network( // Display Car Brand Logo
-                                        carLogoUrl, // Use the car logo URL
-                                        width: 44,
-                                        height: 44,
-                                        // Use BoxFit.contain for logos to prevent unwanted cropping
-                                        fit: BoxFit.contain,
-                                        headers: {
-                                          'Content-Type': 'application/json; charset=UTF-8',
-                                          'x-auth-token': token.toString(),
-                                        },
-                                        loadingBuilder: (BuildContext context, Widget child,
-                                            ImageChunkEvent? loadingProgress) {
-                                          // Same loading indicator
-                                          if (loadingProgress == null) return child;
-                                          return Center(
-                                            child: SizedBox(
-                                              width: 20,
-                                              height: 20,
-                                              child: CircularProgressIndicator(
-                                                strokeWidth: 2.0,
-                                                value: loadingProgress.expectedTotalBytes != null
-                                                    ? loadingProgress.cumulativeBytesLoaded /
-                                                    loadingProgress.expectedTotalBytes!
-                                                    : null,
+                                    child: (carLogoUrl !=
+                                            null) // Check if we found a car logo URL
+                                        ? Image.network(
+                                            // Display Car Brand Logo
+                                            carLogoUrl, // Use the car logo URL
+                                            width: 44,
+                                            height: 44,
+                                            // Use BoxFit.contain for logos to prevent unwanted cropping
+                                            fit: BoxFit.contain,
+                                            headers: {
+                                                'Content-Type':
+                                                    'application/json; charset=UTF-8',
+                                                'x-auth-token':
+                                                    token.toString(),
+                                              }, loadingBuilder:
+                                                (BuildContext context,
+                                                    Widget child,
+                                                    ImageChunkEvent?
+                                                        loadingProgress) {
+                                            // Same loading indicator
+                                            if (loadingProgress == null)
+                                              return child;
+                                            return Center(
+                                              child: SizedBox(
+                                                width: 20,
+                                                height: 20,
+                                                child:
+                                                    CircularProgressIndicator(
+                                                  strokeWidth: 2.0,
+                                                  value: loadingProgress
+                                                              .expectedTotalBytes !=
+                                                          null
+                                                      ? loadingProgress
+                                                              .cumulativeBytesLoaded /
+                                                          loadingProgress
+                                                              .expectedTotalBytes!
+                                                      : null,
+                                                ),
                                               ),
-                                            ),
-                                          );
-                                        },
-                                        errorBuilder: (context, error, stackTrace) {
-                                          // Fallback icon if car logo fails to load
-                                          print("Error loading car logo network image: $error");
-                                          return Icon(Icons.directions_car_filled_outlined, size: 30, color: Colors.grey[600]);
-                                        }
-                                    )
-                                        : Image.asset( // Fallback if car logo URL is null (use default asset)
-                                        "assets/icons/gallery.png", // Or another default car icon asset?
-                                        width: 44,
-                                        height: 44,
-                                        fit: BoxFit.cover, // Or contain?
-                                        errorBuilder: (context, error, stackTrace) {
-                                          print("Error loading fallback asset: $error");
-                                          // Fallback if the asset itself fails
-                                          return Icon(Icons.image_not_supported_outlined, size: 30, color: Colors.grey[600]);
-                                        }
-                                    ),
+                                            );
+                                          }, errorBuilder:
+                                                (context, error, stackTrace) {
+                                            // Fallback icon if car logo fails to load
+                                            print(
+                                                "Error loading car logo network image: $error");
+                                            return Icon(
+                                                Icons
+                                                    .directions_car_filled_outlined,
+                                                size: 30,
+                                                color: Colors.grey[600]);
+                                          })
+                                        : Image.asset(
+                                            // Fallback if car logo URL is null (use default asset)
+                                            "assets/icons/gallery.png", // Or another default car icon asset?
+                                            width: 44,
+                                            height: 44,
+                                            fit: BoxFit.cover, // Or contain?
+                                            errorBuilder:
+                                                (context, error, stackTrace) {
+                                            print(
+                                                "Error loading fallback asset: $error");
+                                            // Fallback if the asset itself fails
+                                            return Icon(
+                                                Icons
+                                                    .image_not_supported_outlined,
+                                                size: 30,
+                                                color: Colors.grey[600]);
+                                          }),
                                   ),
                                 ),
                                 // --- END: Modified image display part ---
 
                                 // Keep the PopupMenu logic
-                                checkOwner.checkOwnerByIDForCore(userAppMain, coreMainModel)
+                                checkOwner.checkOwnerByIDForCore(
+                                        userAppMain, coreMainModel)
                                     ? _buildPopupMenu(context)
                                     : BuildPopupMenuForFeedBack(
-                                  context,
-                                  coreMainModel,
-                                  expandedAsk: true,
-                                  callback: (action, model) {
-                                    // ... (existing callback logic) ...
-                                    if (action == 'feedback') {
-                                      print('Feedback selected for: ${model.Title}');
-                                    } else if (action == 'expand') {
-                                      Navigator.of(context).push(MaterialPageRoute(
-                                        builder: (context) =>
-                                            DetailsAskItemPage(
-                                              key: key,
-                                              IsStore:  IsStore,
-                                              role:role,
-                                              idUSer:idUSer,
-                                              coreMainModel: coreMainModel,
-                                              index: index,
-                                              userAppMain:userAppMain,
-                                              token: token,
-                                              imagePath: imagePath, // Ensure this is still relevant or updated
-                                              gSpecialLocalDataProvider: gSpecialLocalDataProvider,
-                                              titleValueProperty:titleValueProperty,
-                                              titleDepartment: titleDepartment,
-                                              titleCategory: titleCategory,
-                                            ),
-                                      ));
-                                    }
-                                  },
-                                )
+                                        context,
+                                        coreMainModel,
+                                        expandedAsk: true,
+                                        callback: (action, model) {
+                                          // ... (existing callback logic) ...
+                                          if (action == 'feedback') {
+                                            print(
+                                                'Feedback selected for: ${model.Title}');
+                                          } else if (action == 'expand') {
+                                            Navigator.of(context)
+                                                .push(MaterialPageRoute(
+                                              builder: (context) =>
+                                                  DetailsAskItemPage(
+                                                key: key,
+                                                IsStore: IsStore,
+                                                role: role,
+                                                idUSer: idUSer,
+                                                coreMainModel: coreMainModel,
+                                                index: index,
+                                                userAppMain: userAppMain,
+                                                token: token,
+                                                imagePath:
+                                                    imagePath, // Ensure this is still relevant or updated
+                                                gSpecialLocalDataProvider:
+                                                    gSpecialLocalDataProvider,
+                                                titleValueProperty:
+                                                    titleValueProperty,
+                                                titleDepartment:
+                                                    titleDepartment,
+                                                titleCategory: titleCategory,
+                                              ),
+                                            ));
+                                          }
+                                        },
+                                      )
                               ],
-                            )
-
-                            ,
+                            ),
                           ],
                         ),
                         SizedBox(height: 10),
                         Padding(
-                          padding: const EdgeInsets.only(right: 16.0,left: 16),
-                          child:
-                          ExpandableText(text:
-                         '${titleDepartment} : ${ coreMainModel.Title.toString()}',
-                          //"احتاج الى مساعدة في اصلاح سيارتي,احتاج الى مساعدة في اصلاح سيارتي,احتاج الى مساعدة في اصلاح سيارتي,احتاج الى مساعدة في اصلاح سيارتي,احتاج الى مساعدة في اصلاح سيارتي,احتاج الى مساعدة في اصلاح سيارتي,احتاج الى مساعدة في اصلاح سيارتي"
-                             ),
-
+                          padding: const EdgeInsets.only(right: 16.0, left: 16),
+                          child: ExpandableText(
+                            text:
+                                '${titleDepartment} : ${coreMainModel.Title.toString()}',
+                            //"احتاج الى مساعدة في اصلاح سيارتي,احتاج الى مساعدة في اصلاح سيارتي,احتاج الى مساعدة في اصلاح سيارتي,احتاج الى مساعدة في اصلاح سيارتي,احتاج الى مساعدة في اصلاح سيارتي,احتاج الى مساعدة في اصلاح سيارتي,احتاج الى مساعدة في اصلاح سيارتي"
+                          ),
                         ),
                         SizedBox(height: 10),
-                        coreMainModel.ListMedia!.length>0?
-                        ImageCarousel(
-                            coreMainModelFormData: coreMainModel
-                        )
-                            :
-                        SizedBox.shrink(),
-
+                        coreMainModel.ListMedia!.length > 0
+                            ? ImageCarousel(
+                                coreMainModelFormData: coreMainModel)
+                            : SizedBox.shrink(),
                       ],
                     ),
                   ),
                 ),
-                convMessageModel.id.toString().isNotEmpty?
-                LastReplayMessage(
-                  howSay: '${(IsStore==convMessageModel.SenderID.toString() || idUSer==convMessageModel.SenderID.toString() )? "انا : " : "هو : "}',
-                  lastReplayText: '${convMessageModel.msg_Content}',)
-                    :
-                SizedBox.shrink(),
+                convMessageModel.id.toString().isNotEmpty
+                    ? LastReplayMessage(
+                        howSay:
+                            '${(IsStore == convMessageModel.SenderID.toString() || idUSer == convMessageModel.SenderID.toString()) ? "انا : " : "هو : "}',
+                        lastReplayText: '${convMessageModel.msg_Content}',
+                      )
+                    : SizedBox.shrink(),
                 // Divider(),
                 Row(
                   children: [
                     Expanded(
-                      child:
-                      // ElevatedButton(
-                      //   onPressed: () {
-                      //     ToWhereListOrRoomFromIneerOurOuter(coreMainModel.id.toString());
-                      //   },
-                      //   style: ElevatedButton.styleFrom(
-                      //     backgroundColor: Colors.grey, // Background color
-                      //     foregroundColor: Colors.black, // Text and icon color
-                      //     shape: RoundedRectangleBorder(
-                      //       borderRadius: BorderRadius.circular(8),
-                      //     ),
-                      //     padding: EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                      //   ),
-                      //   child: Row(
-                      //     mainAxisSize: MainAxisSize.min,
-                      //     children: [
-                      //       Icon(Icons.reply),
-                      //       SizedBox(width: 5),
-                      //       Text( '${(IsStore==coreMainModel.StoreId.toString() || idUSer==coreMainModel.UserId.toString() )? "الردود" : "رد"}',),
-                      //     ],
-                      //   ),
-                      // ),
-                        ElevatedButton(
-
-                          onPressed: isLoading ? null : () {
-                            MyUsersApp_Provider userProviderTst = Provider.of<MyUsersApp_Provider>(context, listen: false);
-                            if(userProviderTst.userApp.id.toString().isEmpty){
-                              navigateGeustUserToLoginOrCreateAccount(context);
-                            }else{
-                              //_handleReplyPress(context),
-                              showBottomSheetTBH(
-                                context,
-                                coreMainModel,
-                                    (id) => _handleReplyPress(context), // Pass the function as an argument
-                                    (model) => _handleWhatsAppTap(context, model), // Pass the function
-                              );
-                            }
-
-
+                        child:
+                            // ElevatedButton(
+                            //   onPressed: () {
+                            //     ToWhereListOrRoomFromIneerOurOuter(coreMainModel.id.toString());
+                            //   },
+                            //   style: ElevatedButton.styleFrom(
+                            //     backgroundColor: Colors.grey, // Background color
+                            //     foregroundColor: Colors.black, // Text and icon color
+                            //     shape: RoundedRectangleBorder(
+                            //       borderRadius: BorderRadius.circular(8),
+                            //     ),
+                            //     padding: EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                            //   ),
+                            //   child: Row(
+                            //     mainAxisSize: MainAxisSize.min,
+                            //     children: [
+                            //       Icon(Icons.reply),
+                            //       SizedBox(width: 5),
+                            //       Text( '${(IsStore==coreMainModel.StoreId.toString() || idUSer==coreMainModel.UserId.toString() )? "الردود" : "رد"}',),
+                            //     ],
+                            //   ),
+                            // ),
+                            ElevatedButton(
+                      onPressed: isLoading
+                          ? null
+                          : () {
+                              MyUsersApp_Provider userProviderTst =
+                                  Provider.of<MyUsersApp_Provider>(context,
+                                      listen: false);
+                              if (userProviderTst.userApp.id
+                                  .toString()
+                                  .isEmpty) {
+                                navigateGeustUserToLoginOrCreateAccount(
+                                    context);
+                              } else {
+                                //_handleReplyPress(context),
+                                showBottomSheetTBH(
+                                  context,
+                                  coreMainModel,
+                                  (id) => _handleReplyPress(
+                                      context), // Pass the function as an argument
+                                  (model) => _handleWhatsAppTap(
+                                      context, model), // Pass the function
+                                );
+                              }
                             },
 
-                          // onPressed: () {
-                          //   ToWhereListOrRoomFromIneerOurOuter(coreMainModel.id.toString());
-                          // },
-                          style:
+                      // onPressed: () {
+                      //   ToWhereListOrRoomFromIneerOurOuter(coreMainModel.id.toString());
+                      // },
+                      style:
                           // isSelected?
                           // ElevatedButton.styleFrom(
                           //   backgroundColor:   Colors.white  ,
@@ -491,32 +548,32 @@ print(carLogoUrl);
                           // )
                           //     :
                           OutlinedButton.styleFrom(
-
-                            backgroundColor:  Colors.white,
-                            side: BorderSide(color: Colors.black,width: 0.5),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(10),
-
-                            ),
-                              elevation:0
-                          ),
-                          child:
-                          isLoading
-                              ? CircularProgressIndicator(
-                            color: Colors.black,
-                            strokeWidth: 2,
-                          )
-                              :
-                            Row(
+                              backgroundColor: Colors.white,
+                              side: BorderSide(color: Colors.black, width: 0.5),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(10),
+                              ),
+                              elevation: 0),
+                      child: isLoading
+                          ? CircularProgressIndicator(
+                              color: Colors.black,
+                              strokeWidth: 2,
+                            )
+                          : Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [
-                                Icon(Icons.reply,color: Colors.black,),
+                                Icon(
+                                  Icons.reply,
+                                  color: Colors.black,
+                                ),
                                 SizedBox(width: 5),
-                                Text( '${(IsStore==coreMainModel.StoreId.toString() || idUSer==coreMainModel.UserId.toString() )? "الردود" : "رد"}',style: TextStyle(color: Colors.black),),
+                                Text(
+                                  '${(IsStore == coreMainModel.StoreId.toString() || idUSer == coreMainModel.UserId.toString()) ? "الردود" : "رد"}',
+                                  style: TextStyle(color: Colors.black),
+                                ),
                               ],
                             ),
-                        )
-                    ),
+                    )),
                   ],
                 )
               ],
@@ -531,27 +588,35 @@ print(carLogoUrl);
     return PopupMenuButton<String>(
       color: Colors.white,
       onSelected: (String value) {
-        if(value=='details'){
+        if (value == 'details') {
           Navigator.of(context).push(MaterialPageRoute(
             builder: (context) => DetailsAskItemPage(
               key: key,
-              IsStore:  IsStore,
-              role:role,
-              idUSer:idUSer,
+              IsStore: IsStore,
+              role: role,
+              idUSer: idUSer,
               coreMainModel: coreMainModel,
               index: index,
-              userAppMain:userAppMain,
+              userAppMain: userAppMain,
               token: token,
               imagePath: imagePath,
               gSpecialLocalDataProvider: gSpecialLocalDataProvider,
-              titleValueProperty:titleValueProperty,
+              titleValueProperty: titleValueProperty,
               titleDepartment: titleDepartment,
               titleCategory: titleCategory,
             ),
           ));
         } else if (value == 'Edit') {
           // AddADSFunServicesG(context, 2, coreMainModel, false);
-          AddASKFunServicesG(context,2,coreMainModel,false,coreMainModel.DepartmentId.toString(),coreMainModel.Governorate.toString(),coreMainModel.Phone_Contact.toString(),'AskStage');
+          AddASKFunServicesG(
+              context,
+              2,
+              coreMainModel,
+              false,
+              coreMainModel.DepartmentId.toString(),
+              coreMainModel.Governorate.toString(),
+              coreMainModel.Phone_Contact.toString(),
+              'AskStage');
         } else if (value == 'Delete') {
           _showDeleteDialog(context);
         }
@@ -566,7 +631,8 @@ print(carLogoUrl);
     );
   }
 
-  PopupMenuItem<String> _buildPopupMenuItem( String value, IconData icon, String text) {
+  PopupMenuItem<String> _buildPopupMenuItem(
+      String value, IconData icon, String text) {
     return PopupMenuItem(
       value: value,
       child: Row(
@@ -580,6 +646,7 @@ print(carLogoUrl);
       ),
     );
   }
+
   void _showDeleteDialog(BuildContext context) {
     showDialog(
       context: context,
@@ -607,4 +674,3 @@ print(carLogoUrl);
     );
   }
 }
-

@@ -46,13 +46,13 @@ class _ListViewUserManagerPageState extends State<ListViewUserManagerPage>
     //   searchExpr.remove(key);
     // });
     try {
-      searchExpr!.removeWhere((element) => element.nameF == nameF);
+      searchExpr.removeWhere((element) => element.nameF == nameF);
     } catch (exp) {}
   }
 
   void updateFilterKey(String nameF, String typeValue, dynamic value) {
     try {
-      searchExpr!.removeWhere((element) => element.nameF == nameF);
+      searchExpr.removeWhere((element) => element.nameF == nameF);
 
       SearchDynModel sdm = addToTextExpr(
         nameF: nameF,
@@ -64,7 +64,7 @@ class _ListViewUserManagerPageState extends State<ListViewUserManagerPage>
         valueF2: '',
       );
 
-      searchExpr!.add(sdm);
+      searchExpr.add(sdm);
     } catch (exp) {}
   }
 
@@ -434,8 +434,6 @@ const getuserdyn = async (req, res) => {
 
   @override
   Widget build(BuildContext context) {
-
-
     return Column(
       children: [
         Padding(
@@ -939,8 +937,9 @@ const getuserdyn = async (req, res) => {
                     ),
                     onPressed: () async {
                       final providerAddEditBufferProvider =
-                      Provider.of<ManageUsersAppAddEditBuffer_Provider>(context,
-                          listen: false);
+                          Provider.of<ManageUsersAppAddEditBuffer_Provider>(
+                              context,
+                              listen: false);
                       providerAddEditBufferProvider.setViewMainAddEdit(0,
                           new UserApp.fromMapID('', UserApp.staticToJsonID()));
                       await new Future.delayed(new Duration(milliseconds: 500),
@@ -1134,15 +1133,15 @@ const getuserdyn = async (req, res) => {
                     }),
                 loadf == true
                     ? lUserApp.isNotEmpty
-                        ?
-                SizedBox(
-                  height: MediaQuery.of(context).size.height * 0.7,
-                  child: ListView.separated(
-                    itemCount: lUserApp.length,
-                    separatorBuilder: (_, __) => const Divider(height: 1),
-                    itemBuilder: (_, i) => _buildUserRow(lUserApp[i]),
-                  ),
-                )
+                        ? SizedBox(
+                            height: MediaQuery.of(context).size.height * 0.7,
+                            child: ListView.separated(
+                              itemCount: lUserApp.length,
+                              separatorBuilder: (_, __) =>
+                                  const Divider(height: 1),
+                              itemBuilder: (_, i) => _buildUserRow(lUserApp[i]),
+                            ),
+                          )
                         : Text('No users')
                     : const CircularProgressIndicator()
               ],
@@ -1220,6 +1219,7 @@ const getuserdyn = async (req, res) => {
       throw 'Could not send noti';
     }
   }
+
   void _confirmResetPassword(UserApp user) {
     showDialog(
       context: context,
@@ -1227,7 +1227,9 @@ const getuserdyn = async (req, res) => {
         title: const Text("Confirm"),
         content: const Text("Reset this user’s password?"),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(context), child: const Text("Cancel")),
+          TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: const Text("Cancel")),
           TextButton(
             onPressed: () async {
               Navigator.pop(context);
@@ -1242,10 +1244,12 @@ const getuserdyn = async (req, res) => {
 
   void _editUser(UserApp user) async {
     final providerAddEditBufferProvider =
-    Provider.of<ManageUsersAppAddEditBuffer_Provider>(context,
-        listen: false);
-    providerAddEditBufferProvider.setViewMainAddEdit(0, UserApp.fromMapID('', UserApp.staticToJsonID()));
-    var fresh = await admin_Services.getOnceUser(context, UserApp.staticNameCollection(), user.id!, token);
+        Provider.of<ManageUsersAppAddEditBuffer_Provider>(context,
+            listen: false);
+    providerAddEditBufferProvider.setViewMainAddEdit(
+        0, UserApp.fromMapID('', UserApp.staticToJsonID()));
+    var fresh = await admin_Services.getOnceUser(
+        context, UserApp.staticNameCollection(), user.id!, token);
     providerAddEditBufferProvider.setViewMainAddEdit(2, fresh!);
   }
 
@@ -1256,7 +1260,9 @@ const getuserdyn = async (req, res) => {
         title: const Text("Confirm"),
         content: const Text("Delete this user?"),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(context), child: const Text("Cancel")),
+          TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: const Text("Cancel")),
           TextButton(
             onPressed: () async {
               Navigator.pop(context);
@@ -1269,16 +1275,16 @@ const getuserdyn = async (req, res) => {
       ),
     );
   }
+
   /// Call this to lock or unlock a user, depending on their current state.
   Future<void> _toggleLockState(UserApp user) async {
     final bool newLockState = !user.isLock!;
-    final actionLabel   = newLockState ? 'Lock'   : 'Unlock';
-    final confirmText   = newLockState
+    final actionLabel = newLockState ? 'Lock' : 'Unlock';
+    final confirmText = newLockState
         ? 'Are you sure you want to LOCK this user?'
         : 'Are you sure you want to UNLOCK this user?';
-    final successText   = newLockState
-        ? 'User has been locked.'
-        : 'User has been unlocked.';
+    final successText =
+        newLockState ? 'User has been locked.' : 'User has been unlocked.';
 
     // 1) Show Confirm Dialog
     final confirmed = await showDialog<bool>(
@@ -1287,8 +1293,12 @@ const getuserdyn = async (req, res) => {
         title: Text('$actionLabel User'),
         content: Text(confirmText),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Cancel')),
-          TextButton(onPressed: () => Navigator.pop(context, true),  child: Text(actionLabel)),
+          TextButton(
+              onPressed: () => Navigator.pop(context, false),
+              child: const Text('Cancel')),
+          TextButton(
+              onPressed: () => Navigator.pop(context, true),
+              child: Text(actionLabel)),
         ],
       ),
     );
@@ -1300,7 +1310,7 @@ const getuserdyn = async (req, res) => {
       await admin_Services.UpdateUserWithOutAvatar(
         UserApp.staticNameCollection(),
         user.id!,
-        { 'isLock': newLockState },
+        {'isLock': newLockState},
         token,
         context,
       );
@@ -1353,53 +1363,51 @@ const getuserdyn = async (req, res) => {
         color: Colors.white,
         borderRadius: BorderRadius.circular(8),
       ),
-      child:
-      Row(
+      child: Row(
         children: [
           // 1. Avatar + Name + Phone
           Expanded(
             flex: 3,
-            child:
-            Row(
+            child: Row(
               children: [
                 Flexible(
                     child: user.urlImageAvatar != null
                         ? Image.network(
-                      '$imageload${user.urlImageAvatar!['filename'].toString()}',
-                      loadingBuilder: (BuildContext context, Widget child,
-                          ImageChunkEvent? loadingProgress) {
-                        if (loadingProgress == null) {
-                          return child;
-                        }
-                        return Center(
-                          child: CircularProgressIndicator(
-                            value: loadingProgress.expectedTotalBytes !=
-                                null
-                                ? loadingProgress.cumulativeBytesLoaded /
-                                loadingProgress.expectedTotalBytes!
-                                : null,
-                          ),
-                        );
-                      },
-                      fit: BoxFit.fitHeight,
-                      errorBuilder: (context, exception, stackTrack) =>
-                          Icon(
-                            Icons.error,
-                            size: 32,
-                          ),
-                      height: 32,
-                      width: 32,
-                      // loadingBuilder: (context, exception, stackTrack) => CircularProgressIndicator(),
-                      headers: {
-                        'Content-Type': 'application/json; charset=UTF-8',
-                        'x-auth-token': token,
-                      },
-                    )
+                            '$imageload${user.urlImageAvatar!['filename'].toString()}',
+                            loadingBuilder: (BuildContext context, Widget child,
+                                ImageChunkEvent? loadingProgress) {
+                              if (loadingProgress == null) {
+                                return child;
+                              }
+                              return Center(
+                                child: CircularProgressIndicator(
+                                  value: loadingProgress.expectedTotalBytes !=
+                                          null
+                                      ? loadingProgress.cumulativeBytesLoaded /
+                                          loadingProgress.expectedTotalBytes!
+                                      : null,
+                                ),
+                              );
+                            },
+                            fit: BoxFit.fitHeight,
+                            errorBuilder: (context, exception, stackTrack) =>
+                                Icon(
+                              Icons.error,
+                              size: 32,
+                            ),
+                            height: 32,
+                            width: 32,
+                            // loadingBuilder: (context, exception, stackTrack) => CircularProgressIndicator(),
+                            headers: {
+                              'Content-Type': 'application/json; charset=UTF-8',
+                              'x-auth-token': token,
+                            },
+                          )
                         : Image.asset(
-                      'assets/juhacarimg/icon128.png',
-                      height: 32,
-                      width: 32,
-                    )),
+                            'assets/juhacarimg/icon128.png',
+                            height: 32,
+                            width: 32,
+                          )),
                 Flexible(
                     child: Padding(
                         padding: const EdgeInsets.symmetric(
@@ -1421,7 +1429,7 @@ const getuserdyn = async (req, res) => {
                               // softWrap: false,,
                             ),
                             RichText(
-                              //overflow: TextOverflow.ellipsis,
+                                //overflow: TextOverflow.ellipsis,
                                 maxLines: 1,
                                 // softWrap: false,,
                                 text: TextSpan(children: [
@@ -1544,11 +1552,13 @@ const getuserdyn = async (req, res) => {
                   break;
               }
             },
-            itemBuilder: (_) =>   [
+            itemBuilder: (_) => [
               PopupMenuItem(value: 'reset', child: Text('Reset Password')),
               PopupMenuItem(value: 'edit', child: Text('Edit')),
               PopupMenuItem(value: 'noti', child: Text('Send Notification')),
-              PopupMenuItem(value: 'lock', child: Text( (user.isLock ?? false) ? 'Unlock' : 'Lock')),
+              PopupMenuItem(
+                  value: 'lock',
+                  child: Text((user.isLock ?? false) ? 'Unlock' : 'Lock')),
               PopupMenuItem(value: 'delete', child: Text('Delete')),
             ],
           ),

@@ -6,14 +6,12 @@ import 'package:juhacar/constants/global_variables.dart';
 import 'package:juhacar/model/juhacarModels/CoreMainModel.dart';
 import 'package:juhacar/pages/SkipSpace/GotoForLogintoGeustUser.dart';
 import 'package:juhacar/pages/aaaMapPage/addpost/MediaOfCore/Vertical_Viewer_Media.dart';
-import 'package:juhacar/pages/aaaMapPage/message/ItemWithListConversations/ItemWithListConversationsPage.dart';
 import 'package:juhacar/pages/aaaMapPage/message/toWhere.dart';
 import 'package:juhacar/provider/GSpecialLocalData_Provider.dart';
 import 'package:juhacar/provider/MyUsersApp_Provider.dart';
 import 'package:juhacar/ramiwork/app_constants/colorsConstant.dart';
 import 'package:juhacar/ramiwork/app_constants/image_links_constant.dart';
 import 'package:provider/provider.dart';
-
 
 class ItemForAdminTile extends StatelessWidget {
   final CoreMainModel coreMainModel;
@@ -60,7 +58,6 @@ class ItemForAdminTile extends StatelessWidget {
           _buildSubtitle(),
           _buildCategoryDepartment(),
           _buildPrice(context),
-
         ],
       ),
     );
@@ -83,11 +80,15 @@ class ItemForAdminTile extends StatelessWidget {
                 style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12),
               ),
               Text(
-                Fintil.DateFormat.yMMMMEEEEd().format(coreMainModel.DateCreated!) +
+                Fintil.DateFormat.yMMMMEEEEd()
+                        .format(coreMainModel.DateCreated!) +
                     ' | ' +
                     coreMainModel.Index.toString(),
                 textDirection: TextDirection.rtl,
-                style: TextStyle(color: ColorsConstant.graniteGray2, height: 1.2, fontSize: 12),
+                style: TextStyle(
+                    color: ColorsConstant.graniteGray2,
+                    height: 1.2,
+                    fontSize: 12),
               ),
             ],
           )
@@ -114,7 +115,8 @@ class ItemForAdminTile extends StatelessWidget {
     );
   }
 
-  PopupMenuItem<String> _buildPopupMenuItem(String value, IconData icon, String text) {
+  PopupMenuItem<String> _buildPopupMenuItem(
+      String value, IconData icon, String text) {
     return PopupMenuItem(
       value: value,
       child: Row(
@@ -170,10 +172,10 @@ class ItemForAdminTile extends StatelessWidget {
               topRight: Radius.circular(10),
               topLeft: Radius.circular(10),
             ),
-            child:
-            Image.network(
+            child: Image.network(
               '$imageload${imagePath.toString()}',
-              loadingBuilder: (BuildContext context, Widget child, ImageChunkEvent? loadingProgress) {
+              loadingBuilder: (BuildContext context, Widget child,
+                  ImageChunkEvent? loadingProgress) {
                 if (loadingProgress == null) {
                   return child;
                 }
@@ -181,7 +183,7 @@ class ItemForAdminTile extends StatelessWidget {
                   child: CircularProgressIndicator(
                     value: loadingProgress.expectedTotalBytes != null
                         ? loadingProgress.cumulativeBytesLoaded /
-                        loadingProgress.expectedTotalBytes!
+                            loadingProgress.expectedTotalBytes!
                         : null,
                   ),
                 );
@@ -206,7 +208,10 @@ class ItemForAdminTile extends StatelessWidget {
           child: GestureDetector(
             onTap: () {
               Navigator.of(context).push(MaterialPageRoute(
-                builder: (context) => Vertical_Viewer_Media(itsComeFromDetails:false,coreMainModel: coreMainModel, startIndex: 0),
+                builder: (context) => Vertical_Viewer_Media(
+                    itsComeFromDetails: false,
+                    coreMainModel: coreMainModel,
+                    startIndex: 0),
               ));
             },
             child: Container(
@@ -222,15 +227,16 @@ class ItemForAdminTile extends StatelessWidget {
         Positioned(
           top: 50,
           right: 10,
-          child:
-        Column(
-          children: _buildMediaIcons(),
-        ),),
+          child: Column(
+            children: _buildMediaIcons(),
+          ),
+        ),
         //_buildStatsShow
         Positioned(
           top: 10,
           left: 10,
-          child: _buildStatsShow(context),)
+          child: _buildStatsShow(context),
+        )
       ],
     );
   }
@@ -241,7 +247,8 @@ class ItemForAdminTile extends StatelessWidget {
       alignment: Alignment.centerRight,
       child: Text(
         coreMainModel.Title.toString(),
-        style: TextStyle(color: Colors.black, fontSize: 12, fontWeight: FontWeight.bold),
+        style: TextStyle(
+            color: Colors.black, fontSize: 12, fontWeight: FontWeight.bold),
       ),
     );
   }
@@ -256,7 +263,10 @@ class ItemForAdminTile extends StatelessWidget {
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
         softWrap: false,
-        style: TextStyle(color: ColorsConstant.graniteGray, fontSize: 12, fontWeight: FontWeight.normal),
+        style: TextStyle(
+            color: ColorsConstant.graniteGray,
+            fontSize: 12,
+            fontWeight: FontWeight.normal),
       ),
     );
   }
@@ -279,7 +289,10 @@ class ItemForAdminTile extends StatelessWidget {
       child: Text(
         text,
         textDirection: TextDirection.rtl,
-        style: TextStyle(color: ColorsConstant.graniteGray, fontSize: 12, fontWeight: FontWeight.normal),
+        style: TextStyle(
+            color: ColorsConstant.graniteGray,
+            fontSize: 12,
+            fontWeight: FontWeight.normal),
       ),
     );
   }
@@ -295,9 +308,12 @@ class ItemForAdminTile extends StatelessWidget {
             margin: const EdgeInsets.symmetric(horizontal: 10),
             alignment: Alignment.centerRight,
             child: Text(
-              coreMainModel.Governorate.toString() ,
+              coreMainModel.Governorate.toString(),
               textDirection: TextDirection.rtl,
-              style: TextStyle(color: ColorsConstant.graniteGray, fontSize: 12, fontWeight: FontWeight.normal),
+              style: TextStyle(
+                  color: ColorsConstant.graniteGray,
+                  fontSize: 12,
+                  fontWeight: FontWeight.normal),
             ),
           ),
           Text('|'),
@@ -305,31 +321,39 @@ class ItemForAdminTile extends StatelessWidget {
             margin: const EdgeInsets.symmetric(horizontal: 10),
             alignment: Alignment.centerRight,
             child: Text(
-              coreMainModel.ShowPrice.toString() == 'private' ? 'السعر خاص' : coreMainModel.PriceVal.toString(),
+              coreMainModel.ShowPrice.toString() == 'private'
+                  ? 'السعر خاص'
+                  : coreMainModel.PriceVal.toString(),
               textDirection: TextDirection.rtl,
-              style: TextStyle(color: ColorsConstant.appRed, fontSize: 12, fontWeight: FontWeight.normal),
+              style: TextStyle(
+                  color: ColorsConstant.appRed,
+                  fontSize: 12,
+                  fontWeight: FontWeight.normal),
             ),
           ),
-
-
         ],
       ),
     );
   }
 
-
   List<Widget> _buildMediaIcons() {
     List<Widget> icons = [];
 
-    if (coreMainModel.ListMedia!.where((element) => element.ViewerType == 'Panorama').isNotEmpty) {
+    if (coreMainModel.ListMedia!
+        .where((element) => element.ViewerType == 'Panorama')
+        .isNotEmpty) {
       icons.add(_buildMediaIcon(ImageLinksConstant.v360CamIcon, 'Panorama'));
     }
 
-    if (coreMainModel.ListMedia!.where((element) => element.ViewerType == 'Reels').isNotEmpty) {
+    if (coreMainModel.ListMedia!
+        .where((element) => element.ViewerType == 'Reels')
+        .isNotEmpty) {
       icons.add(_buildMediaIcon(ImageLinksConstant.videoPlay, 'Reels'));
     }
 
-    if (coreMainModel.ListMedia!.where((element) => element.ViewerType == 'Video').isNotEmpty) {
+    if (coreMainModel.ListMedia!
+        .where((element) => element.ViewerType == 'Video')
+        .isNotEmpty) {
       icons.add(_buildMediaIcon(ImageLinksConstant.videoRecIcon, 'Video'));
     }
 
@@ -345,7 +369,9 @@ class ItemForAdminTile extends StatelessWidget {
         width: 42,
         height: 36,
         alignment: Alignment.center,
-        decoration: BoxDecoration(color: ColorsConstant.graniteGray.withOpacity(0.5), borderRadius: BorderRadius.circular(4)),
+        decoration: BoxDecoration(
+            color: ColorsConstant.graniteGray.withOpacity(0.5),
+            borderRadius: BorderRadius.circular(4)),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
@@ -360,8 +386,14 @@ class ItemForAdminTile extends StatelessWidget {
               ),
             ),
             Text(
-              coreMainModel.ListMedia!.where((element) => element.ViewerType == viewerType).length.toString(),
-              style: TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.bold),
+              coreMainModel.ListMedia!
+                  .where((element) => element.ViewerType == viewerType)
+                  .length
+                  .toString(),
+              style: TextStyle(
+                  color: Colors.white,
+                  fontSize: 12,
+                  fontWeight: FontWeight.bold),
             ),
           ],
         ),
@@ -369,28 +401,40 @@ class ItemForAdminTile extends StatelessWidget {
     );
   }
 
-
-
-
   Widget _buildStatsShow(BuildContext context) {
     return Container(
       // width: 60,
       margin: const EdgeInsets.symmetric(horizontal: 0),
       child: Column(
-
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _buildStatContainer(context,coreMainModel.Number_Like.toString(), ImageLinksConstant.heartIcon, Colors.red, () { }),
-          _buildStatContainer(context,coreMainModel.Number_Views.toString(), ImageLinksConstant.viewIcon, Colors.deepPurple, () { }),
-          _buildStatContainer(context,coreMainModel.Status_Show.toString()=='online'?'مرئي':'مخفي',coreMainModel.Status_Show.toString()=='online'?ImageLinksConstant.online: ImageLinksConstant.draft, Colors.green, () { }),
-          _buildStatContainer(context,coreMainModel.Number_Conversations.toString(), ImageLinksConstant.messageIcon, ColorsConstant.appBlue, () {
-            MyUsersApp_Provider userProviderTst = Provider.of<MyUsersApp_Provider>(context, listen: false);
-            if(userProviderTst.userApp.id.toString().isEmpty){
+          _buildStatContainer(context, coreMainModel.Number_Like.toString(),
+              ImageLinksConstant.heartIcon, Colors.red, () {}),
+          _buildStatContainer(context, coreMainModel.Number_Views.toString(),
+              ImageLinksConstant.viewIcon, Colors.deepPurple, () {}),
+          _buildStatContainer(
+              context,
+              coreMainModel.Status_Show.toString() == 'online'
+                  ? 'مرئي'
+                  : 'مخفي',
+              coreMainModel.Status_Show.toString() == 'online'
+                  ? ImageLinksConstant.online
+                  : ImageLinksConstant.draft,
+              Colors.green,
+              () {}),
+          _buildStatContainer(
+              context,
+              coreMainModel.Number_Conversations.toString(),
+              ImageLinksConstant.messageIcon,
+              ColorsConstant.appBlue, () {
+            MyUsersApp_Provider userProviderTst =
+                Provider.of<MyUsersApp_Provider>(context, listen: false);
+            if (userProviderTst.userApp.id.toString().isEmpty) {
               navigateGeustUserToLoginOrCreateAccount(context);
-            }else{
-                ToWhereListOrRoomFromIneerOurOuter(coreMainModel.id.toString());
-                }
+            } else {
+              ToWhereListOrRoomFromIneerOurOuter(coreMainModel.id.toString());
+            }
           }),
           // _buildCloudContainer(context),
         ],
@@ -398,7 +442,8 @@ class ItemForAdminTile extends StatelessWidget {
     );
   }
 
-  Widget _buildStatContainer(BuildContext context,String text, String asset, Color color, Function onTap) {
+  Widget _buildStatContainer(BuildContext context, String text, String asset,
+      Color color, Function onTap) {
     return InkWell(
       onTap: () => onTap(),
       child: Container(
@@ -406,9 +451,11 @@ class ItemForAdminTile extends StatelessWidget {
         width: 68,
         height: 40,
         margin: const EdgeInsets.all(5),
-        decoration: BoxDecoration(color: ColorsConstant.graniteGray.withOpacity(0.5),
+        decoration: BoxDecoration(
+          color: ColorsConstant.graniteGray.withOpacity(0.5),
           border: Border.all(color: Colors.grey),
-          borderRadius: BorderRadius.circular(10),),
+          borderRadius: BorderRadius.circular(10),
+        ),
         // decoration: BoxDecoration(
         //   border: Border.all(color: Colors.grey),
         //   borderRadius: BorderRadius.circular(10),
@@ -422,7 +469,10 @@ class ItemForAdminTile extends StatelessWidget {
                   padding: const EdgeInsets.symmetric(horizontal: 4.0),
                   child: Text(
                     text,
-                    style: TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.bold),
+                    style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 12,
+                        fontWeight: FontWeight.bold),
                   ),
                 ),
               ),
@@ -437,13 +487,11 @@ class ItemForAdminTile extends StatelessWidget {
                 color: color,
               ),
             ),
-
           ],
         ),
       ),
     );
   }
-
 
   // Widget _buildSettings(BuildContext context,) {
   //   return Row(

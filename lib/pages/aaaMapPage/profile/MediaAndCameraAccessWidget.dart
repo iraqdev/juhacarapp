@@ -1,16 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:juhacar/ramiwork/app_constants/colorsConstant.dart';
 import 'package:permission_handler/permission_handler.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
 class MediaAndCameraAccessWidget extends StatefulWidget {
   const MediaAndCameraAccessWidget({Key? key}) : super(key: key);
 
   @override
-  _MediaAndCameraAccessWidgetState createState() => _MediaAndCameraAccessWidgetState();
+  _MediaAndCameraAccessWidgetState createState() =>
+      _MediaAndCameraAccessWidgetState();
 }
 
-class _MediaAndCameraAccessWidgetState extends State<MediaAndCameraAccessWidget> {
+class _MediaAndCameraAccessWidgetState
+    extends State<MediaAndCameraAccessWidget> {
   String _mediaStatus = 'غير محدد';
   String _cameraStatus = 'غير محدد';
 
@@ -79,14 +80,18 @@ class _MediaAndCameraAccessWidgetState extends State<MediaAndCameraAccessWidget>
 
   // Widget to display permission status and button to change it
   Widget _buildPermissionSection(BuildContext context,
-      {required String title, required String status, required VoidCallback onPress, required IconData icon}) {
+      {required String title,
+      required String status,
+      required VoidCallback onPress,
+      required IconData icon}) {
     return Column(
       children: [
         Directionality(
           textDirection: TextDirection.rtl,
           child: ListTile(
             leading: Icon(icon, color: ColorsConstant.appBlue),
-            title: Text(title, style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+            title: Text(title,
+                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
             subtitle: Text('حالة: $status'),
             trailing: ElevatedButton(
               onPressed: onPress,
@@ -94,7 +99,6 @@ class _MediaAndCameraAccessWidgetState extends State<MediaAndCameraAccessWidget>
             ),
           ),
         ),
-
       ],
     );
   }

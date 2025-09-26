@@ -20,7 +20,6 @@ import 'package:juhacar/provider/MyUsersApp_Provider.dart';
 import 'package:juhacar/provider/fillter_provider.dart';
 import 'package:juhacar/ramiwork/app_constants/colorsConstant.dart';
 import 'package:juhacar/ramiwork/app_constants/image_links_constant.dart';
-import 'package:juhacar/widgets/AddThreeOptionCoreAskReels.dart';
 import 'package:provider/provider.dart';
 import 'dart:io';
 import 'package:flutter_svg/svg.dart';
@@ -39,13 +38,13 @@ import 'view_mode_post/widget/ItemForuserTile.dart';
 import 'view_mode_post/widget/filter_words_selector_widget.dart';
 import 'view_mode_post/widget/view_mode_posts_appbar.dart';
 
-
 //https://blog.logrocket.com/how-to-add-sliverappbar-to-your-flutter-app/
 class AllViewResultFromSearch extends StatefulWidget {
   const AllViewResultFromSearch({Key? key}) : super(key: key);
 
   @override
-  State<AllViewResultFromSearch> createState() => _AllViewResultFromSearchState();
+  State<AllViewResultFromSearch> createState() =>
+      _AllViewResultFromSearchState();
 }
 
 class _AllViewResultFromSearchState extends State<AllViewResultFromSearch> {
@@ -59,11 +58,10 @@ class _AllViewResultFromSearchState extends State<AllViewResultFromSearch> {
   final ScrollController _scrollController = ScrollController();
   Timer? _debounce;
   Color _textColor = Colors.black54;
-  double offset =150;
-  String pageKey='coreAllView';
-  String DepartmentId='';
-  String CategoryId='';
-
+  double offset = 150;
+  String pageKey = 'coreAllView';
+  String DepartmentId = '';
+  String CategoryId = '';
 
   @override
   void initState() {
@@ -74,22 +72,32 @@ class _AllViewResultFromSearchState extends State<AllViewResultFromSearch> {
     //   statusBarColor: ColorsConstant.background, // Set the background color for the status bar
     // ));
 
-
     _scrollController.addListener(_onScroll);
-    myUsersApp_Provider = Provider.of<MyUsersApp_Provider>(context, listen: false);
-    gSpecialLocalDataProvider = Provider.of<GSpecialLocalDataProvider>(context, listen: false);
+    myUsersApp_Provider =
+        Provider.of<MyUsersApp_Provider>(context, listen: false);
+    gSpecialLocalDataProvider =
+        Provider.of<GSpecialLocalDataProvider>(context, listen: false);
 
     gCoreMainProvider = Provider.of<GCoreMainProvider>(context, listen: false);
     // gCoreMainProvider.getData(context);
     filterProvider = Provider.of<FilterProvider>(context, listen: false);
-    Future.microtask(() => gCoreMainProvider.getData(context,pageKey,'core',false,filterProvider.StoreID.toString(),filterProvider.otherExpr,filterProvider.words,filterProvider.listAnyListModelSelected,filterProvider.sortDir));
+    Future.microtask(() => gCoreMainProvider.getData(
+        context,
+        pageKey,
+        'core',
+        false,
+        filterProvider.StoreID.toString(),
+        filterProvider.otherExpr,
+        filterProvider.words,
+        filterProvider.listAnyListModelSelected,
+        filterProvider.sortDir));
     // Future.microtask(() => getTokenFromFCM());
     getTokenSearchForReels(context);
-
   }
 
   void getTokenSearchForReels(BuildContext context) {
-    final filterProviderPH = Provider.of<FilterProvider>(context, listen: false);
+    final filterProviderPH =
+        Provider.of<FilterProvider>(context, listen: false);
 
     bool allReels = true;
     String departmentId = '';
@@ -114,9 +122,9 @@ class _AllViewResultFromSearchState extends State<AllViewResultFromSearch> {
     // Use Future.microtask to defer the update
 
     // Use SchedulerBinding to defer the update until after the build phase
-      print('PHDepartmentId $departmentId');
-      print('PHCategoryId $categoryId');
-      filterProviderPH.updateDepartmentAndCategory(departmentId, categoryId);
+    print('PHDepartmentId $departmentId');
+    print('PHCategoryId $categoryId');
+    filterProviderPH.updateDepartmentAndCategory(departmentId, categoryId);
 
     // SchedulerBinding.instance.addPostFrameCallback((_) {});
   }
@@ -147,40 +155,40 @@ class _AllViewResultFromSearchState extends State<AllViewResultFromSearch> {
   //   // Update the provider instead of using setState()
   //   filterProvider.updateDepartmentAndCategory(departmentId, categoryId);
   // }
-    // getTokenSearchForReels()   {
-    //   bool AllRels = true;
-    //   filterProvider.otherExpr.forEach((otherTelement){
-    //     if(otherTelement.nameF==CoreMainModel.DepartmentIdFN()){
-    //       DepartmentId=otherTelement.valueF1;
-    //       AllRels = false;
-    //     }
-    //     if(otherTelement.nameF==CoreMainModel.CategoryIdFN()){
-    //       CategoryId=otherTelement.valueF1;
-    //       AllRels = false;
-    //     }
-    //   });
-    //   if(AllRels==true){
-    //     DepartmentId='';
-    //     CategoryId='';
-    //
-    //   }
-    //
-    //   print('DepartmentId $DepartmentId');
-    //   print('CategoryId $CategoryId');
-    //
-    // }
+  // getTokenSearchForReels()   {
+  //   bool AllRels = true;
+  //   filterProvider.otherExpr.forEach((otherTelement){
+  //     if(otherTelement.nameF==CoreMainModel.DepartmentIdFN()){
+  //       DepartmentId=otherTelement.valueF1;
+  //       AllRels = false;
+  //     }
+  //     if(otherTelement.nameF==CoreMainModel.CategoryIdFN()){
+  //       CategoryId=otherTelement.valueF1;
+  //       AllRels = false;
+  //     }
+  //   });
+  //   if(AllRels==true){
+  //     DepartmentId='';
+  //     CategoryId='';
+  //
+  //   }
+  //
+  //   print('DepartmentId $DepartmentId');
+  //   print('CategoryId $CategoryId');
+  //
+  // }
   double sizeSilver = 250;
   bool get _isSliverAppBarExpanded {
-    return _scrollController.hasClients && _scrollController.offset > (sizeSilver - kToolbarHeight);
+    return _scrollController.hasClients &&
+        _scrollController.offset > (sizeSilver - kToolbarHeight);
   }
 
   bool lastStatus = true;
 
   void _onScroll() {
-
     final screenHeight = MediaQuery.of(context).size.height;
     final threshold = MediaQuery.of(context).size.height * 0.15;
-    final offset   = screenHeight * 0.15; // 8% of screen height
+    final offset = screenHeight * 0.15; // 8% of screen height
     if (_scrollController.position.pixels >=
         _scrollController.position.maxScrollExtent - threshold) {
       print('begin _reloadsearchCorBySubmit');
@@ -204,6 +212,7 @@ class _AllViewResultFromSearchState extends State<AllViewResultFromSearch> {
     _scrollController.dispose();
     super.dispose();
   }
+
 //   Future<void> getTokenFromFCM() async {
 //     try {
 //
@@ -251,11 +260,9 @@ class _AllViewResultFromSearchState extends State<AllViewResultFromSearch> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      body:
-      CustomScrollView(
+      body: CustomScrollView(
         controller: _scrollController,
         slivers: <Widget>[
-
           //AppBar Icon fillter iraq search
           SliverToBoxAdapter(
             child: Column(
@@ -263,32 +270,32 @@ class _AllViewResultFromSearchState extends State<AllViewResultFromSearch> {
                 SizedBox(
                   height: MediaQuery.of(context).size.height * 0.07,
                 ),
-                  ViewModePostsAppBar(pageKey: pageKey,),
-
+                ViewModePostsAppBar(
+                  pageKey: pageKey,
+                ),
               ],
             ),
-
           ),
 
           //Selected Filter we selected
-          words_filterselector(pageKey: pageKey,),
-
+          words_filterselector(
+            pageKey: pageKey,
+          ),
 
           //Sort + Department + Category Available
           SliverToBoxAdapter(
             child: Column(
               children: [
-
                 SizedBox(
                   height: MediaQuery.of(context).size.height * 0.005,
                 ),
-
-                  CategoriesSelectorWithSort(pageKey: pageKey, listDepartment:   gSpecialLocalDataProvider.ListSettingDepartmentModel.toList(),),
-
-
+                CategoriesSelectorWithSort(
+                  pageKey: pageKey,
+                  listDepartment: gSpecialLocalDataProvider
+                      .ListSettingDepartmentModel.toList(),
+                ),
               ],
             ),
-
           ),
 
           //Reels
@@ -305,77 +312,114 @@ class _AllViewResultFromSearchState extends State<AllViewResultFromSearch> {
             ),
           ),
 
-
-
           Consumer<GCoreMainProvider>(
             builder: (context, gcProvider, child) {
               return SliverList(
                 delegate: SliverChildBuilderDelegate(
-                      (context, index) {
-
-                        getTokenSearchForReels(context);
-                    if(gcProvider.getLocalDataCoreMainModel(pageKey).length==0){
-                      return  gcProvider.isLoading ?
-
-                      Center(
-                        child: Shimmer.fromColors(
-                          baseColor: Colors.grey.withOpacity(0.5),
-                          highlightColor: Colors.white.withOpacity(0.7),
-                          child: Container(
-                            height: MediaQuery.of(context).size.height * 0.51,
-                            width: MediaQuery.of(context).size.width * 0.98,
-                            margin: const EdgeInsets.symmetric(vertical: 20, horizontal: 10),
-                            decoration: BoxDecoration(
-                              color: Colors.white.withOpacity(0.2),
-                              borderRadius: BorderRadius.circular(20),
-                              border: Border.all(
-                                color: Colors.white.withOpacity(0.3),
-                              ),
-                            ),
-                            child: ClipRRect(
-                              borderRadius: BorderRadius.circular(20),
-                              child: BackdropFilter(
-                                filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
+                  (context, index) {
+                    getTokenSearchForReels(context);
+                    if (gcProvider.getLocalDataCoreMainModel(pageKey).length ==
+                        0) {
+                      return gcProvider.isLoading
+                          ? Center(
+                              child: Shimmer.fromColors(
+                                baseColor: Colors.grey.withOpacity(0.5),
+                                highlightColor: Colors.white.withOpacity(0.7),
                                 child: Container(
+                                  height:
+                                      MediaQuery.of(context).size.height * 0.51,
+                                  width:
+                                      MediaQuery.of(context).size.width * 0.98,
+                                  margin: const EdgeInsets.symmetric(
+                                      vertical: 20, horizontal: 10),
                                   decoration: BoxDecoration(
-                                    color: Colors.white.withOpacity(0.1),
+                                    color: Colors.white.withOpacity(0.2),
+                                    borderRadius: BorderRadius.circular(20),
+                                    border: Border.all(
+                                      color: Colors.white.withOpacity(0.3),
+                                    ),
+                                  ),
+                                  child: ClipRRect(
+                                    borderRadius: BorderRadius.circular(20),
+                                    child: BackdropFilter(
+                                      filter: ImageFilter.blur(
+                                          sigmaX: 10, sigmaY: 10),
+                                      child: Container(
+                                        decoration: BoxDecoration(
+                                          color: Colors.white.withOpacity(0.1),
+                                        ),
+                                      ),
+                                    ),
                                   ),
                                 ),
                               ),
-                            ),
-                          ),
-                        ),
-                      )
-                          : Center(child: Padding(
-                            padding: const EdgeInsets.symmetric(vertical: 20.0,horizontal: 8),
-                            child: Text('لاتوجد عناصر لعرضها'),
-                          ));
+                            )
+                          : Center(
+                              child: Padding(
+                              padding: const EdgeInsets.symmetric(
+                                  vertical: 20.0, horizontal: 8),
+                              child: Text('لاتوجد عناصر لعرضها'),
+                            ));
                     }
-                    if (index == gcProvider.getLocalDataCoreMainModel(pageKey).length) {
-                      return gcProvider.isLoading ? Center(child: CircularProgressIndicator()) : SizedBox.shrink();
+                    if (index ==
+                        gcProvider.getLocalDataCoreMainModel(pageKey).length) {
+                      return gcProvider.isLoading
+                          ? Center(child: CircularProgressIndicator())
+                          : SizedBox.shrink();
                     }
 
-                    return
-                      ItemForuserTile(
-                        key: ValueKey(gcProvider.getLocalDataCoreMainModel(pageKey)[index].DateUpdate!.millisecondsSinceEpoch.toString()),//DateTime.now().millisecondsSinceEpoch),
-                        myUsersApp_Provider :myUsersApp_Provider,
-                        coreMainModel: gcProvider.getLocalDataCoreMainModel(pageKey)[index],
-                        index: index,
-                        onRemove: ()
-                        {
+                    return ItemForuserTile(
+                      key: ValueKey(gcProvider
+                          .getLocalDataCoreMainModel(pageKey)[index]
+                          .DateUpdate!
+                          .millisecondsSinceEpoch
+                          .toString()), //DateTime.now().millisecondsSinceEpoch),
+                      myUsersApp_Provider: myUsersApp_Provider,
+                      coreMainModel:
+                          gcProvider.getLocalDataCoreMainModel(pageKey)[index],
+                      index: index,
+                      onRemove: () {
                         gcProvider.removeItem(context, pageKey, true, index);
-                        Provider.of<CountAllTypeProvider>(context, listen: false).addRemoveCore(context, -1);
+                        Provider.of<CountAllTypeProvider>(context,
+                                listen: false)
+                            .addRemoveCore(context, -1);
                       },
-                        token: myUsersApp_Provider.userApp.token.toString(),
-                        imagePath: gcProvider.getLocalDataCoreMainModel(pageKey)[index].ListMedia!.firstWhere((element) => element.ViewerType=='Image',orElse: ()=>CoreMediaTable.fromMap(CoreMediaTable.staticToJsonID())).MediaPath!.filename.toString(),
-                        gSpecialLocalDataProvider: gSpecialLocalDataProvider,
-                        titleValueProperty: CentralGetCOREWithTypeFilter().getValueInfoForTitle(context,'core',gcProvider.getLocalDataCoreMainModel(pageKey)[index], gSpecialLocalDataProvider),
-                        titleDepartment: CentralGetCOREWithTypeFilter().getDepartmentForTitle(context,gcProvider.getLocalDataCoreMainModel(pageKey)[index], gSpecialLocalDataProvider),
-                        titleCategory: CentralGetCOREWithTypeFilter().getCategoriesForTitle(context,gcProvider.getLocalDataCoreMainModel(pageKey)[index], gSpecialLocalDataProvider),
-                        //gSpecialLocalDataProvider.ListSettingCategoriesModel.firstWhere((elementDepartment) => elementDepartment.Categories.toString()== coreMainModel.CategoryId.toString(),orElse: ()=> new SettingCategoriesModel.fromMap(SettingCategoriesModel.staticToJsonID())).CategoriesAr.toString()
-                      );
+                      token: myUsersApp_Provider.userApp.token.toString(),
+                      imagePath: gcProvider
+                          .getLocalDataCoreMainModel(pageKey)[index]
+                          .ListMedia!
+                          .firstWhere(
+                              (element) => element.ViewerType == 'Image',
+                              orElse: () => CoreMediaTable.fromMap(
+                                  CoreMediaTable.staticToJsonID()))
+                          .MediaPath!
+                          .filename
+                          .toString(),
+                      gSpecialLocalDataProvider: gSpecialLocalDataProvider,
+                      titleValueProperty: CentralGetCOREWithTypeFilter()
+                          .getValueInfoForTitle(
+                              context,
+                              'core',
+                              gcProvider
+                                  .getLocalDataCoreMainModel(pageKey)[index],
+                              gSpecialLocalDataProvider),
+                      titleDepartment: CentralGetCOREWithTypeFilter()
+                          .getDepartmentForTitle(
+                              context,
+                              gcProvider
+                                  .getLocalDataCoreMainModel(pageKey)[index],
+                              gSpecialLocalDataProvider),
+                      titleCategory: CentralGetCOREWithTypeFilter()
+                          .getCategoriesForTitle(
+                              context,
+                              gcProvider
+                                  .getLocalDataCoreMainModel(pageKey)[index],
+                              gSpecialLocalDataProvider),
+                      //gSpecialLocalDataProvider.ListSettingCategoriesModel.firstWhere((elementDepartment) => elementDepartment.Categories.toString()== coreMainModel.CategoryId.toString(),orElse: ()=> new SettingCategoriesModel.fromMap(SettingCategoriesModel.staticToJsonID())).CategoriesAr.toString()
+                    );
                   },
-                  childCount: gcProvider.getLocalDataCoreMainModel(pageKey).length + 1,
+                  childCount:
+                      gcProvider.getLocalDataCoreMainModel(pageKey).length + 1,
                 ),
               );
             },
@@ -385,62 +429,56 @@ class _AllViewResultFromSearchState extends State<AllViewResultFromSearch> {
       floatingActionButton: Builder(
         builder: (context) {
           return myUsersApp_Provider.userApp.role.toString() == 'developer' ||
-              myUsersApp_Provider.userApp.role.toString() == 'FullAdmin'
-              ? SizedBox.shrink() // Hide if the role is 'developer' or 'FullAdmin'
+                  myUsersApp_Provider.userApp.role.toString() == 'FullAdmin'
+              ? SizedBox
+                  .shrink() // Hide if the role is 'developer' or 'FullAdmin'
               : GestureDetector(
-            onTap: () {
-              // ShowBottomSheetAddedThreeOption(context);
-              CoreMainModel coreMainModel = new CoreMainModel.fromMap(CoreMainModel.staticToJsonID());
-              AddADSFunServicesG(context,1,coreMainModel,false);
-            },
-            child: Container(
-              padding: const EdgeInsets.all(10),
-              decoration: BoxDecoration(
-                color: Colors.red, // Replace with your color
-                borderRadius: BorderRadius.circular(50),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black26,
-                    blurRadius: 5,
-                    offset: Offset(0, 5),
-                  ),
-                ],
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    'اضافة اعلان',
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
+                  onTap: () {
+                    // ShowBottomSheetAddedThreeOption(context);
+                    CoreMainModel coreMainModel = new CoreMainModel.fromMap(
+                        CoreMainModel.staticToJsonID());
+                    AddADSFunServicesG(context, 1, coreMainModel, false);
+                  },
+                  child: Container(
+                    padding: const EdgeInsets.all(10),
+                    decoration: BoxDecoration(
+                      color: Colors.red, // Replace with your color
+                      borderRadius: BorderRadius.circular(50),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black26,
+                          blurRadius: 5,
+                          offset: Offset(0, 5),
+                        ),
+                      ],
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          'اضافة اعلان',
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 16,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        const SizedBox(width: 4),
+                        SvgPicture.asset(
+                          ImageLinksConstant.siquaradd,
+                          fit: BoxFit.cover,
+                          width: 28,
+                          color: Colors.white, // Optional: To color the icon
+                        ),
+                      ],
                     ),
                   ),
-                  const SizedBox(width: 4),
-                  SvgPicture.asset(
-                    ImageLinksConstant.siquaradd,
-                    fit: BoxFit.cover,
-                    width: 28,
-                    color: Colors.white, // Optional: To color the icon
-                  ),
-                ],
-              ),
-            ),
-          );
+                );
         },
       ),
       floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
     );
   }
-
-
-
-
-
-
-
-
 
   bool isLoading = false;
 
@@ -460,21 +498,41 @@ class _AllViewResultFromSearchState extends State<AllViewResultFromSearch> {
     gCoreMainProvider.clearList(pageKey);
     _showLoadingIndicator();
 
-    FilterProvider filterProviderBySubmit = Provider.of<FilterProvider>(context, listen: false);
-    await Future.microtask(() => gCoreMainProvider.getData(context,pageKey,'core',false,filterProviderBySubmit.StoreID.toString(),filterProviderBySubmit.otherExpr,filterProviderBySubmit.words,filterProviderBySubmit.listAnyListModelSelected,filterProviderBySubmit.sortDir));
+    FilterProvider filterProviderBySubmit =
+        Provider.of<FilterProvider>(context, listen: false);
+    await Future.microtask(() => gCoreMainProvider.getData(
+        context,
+        pageKey,
+        'core',
+        false,
+        filterProviderBySubmit.StoreID.toString(),
+        filterProviderBySubmit.otherExpr,
+        filterProviderBySubmit.words,
+        filterProviderBySubmit.listAnyListModelSelected,
+        filterProviderBySubmit.sortDir));
 
     _hideLoadingIndicator();
   }
 
   void _reloadsearchCorBySubmit(BuildContext context) async {
     _showLoadingIndicator();
-    FilterProvider filterProviderBySubmit = Provider.of<FilterProvider>(context, listen: false);
-    final alreadyLoaded = gCoreMainProvider.getLocalDataCoreMainModel(pageKey).length;
+    FilterProvider filterProviderBySubmit =
+        Provider.of<FilterProvider>(context, listen: false);
+    final alreadyLoaded =
+        gCoreMainProvider.getLocalDataCoreMainModel(pageKey).length;
 
-    await Future.microtask(() => gCoreMainProvider.loadMoreData(context,pageKey,'core',false,filterProviderBySubmit.StoreID.toString(),
-        1,     // offset
-        alreadyLoaded,                // fetch another 20
-      filterProviderBySubmit.otherExpr,filterProviderBySubmit.words,filterProviderBySubmit.listAnyListModelSelected,filterProviderBySubmit.sortDir));
+    await Future.microtask(() => gCoreMainProvider.loadMoreData(
+        context,
+        pageKey,
+        'core',
+        false,
+        filterProviderBySubmit.StoreID.toString(),
+        1, // offset
+        alreadyLoaded, // fetch another 20
+        filterProviderBySubmit.otherExpr,
+        filterProviderBySubmit.words,
+        filterProviderBySubmit.listAnyListModelSelected,
+        filterProviderBySubmit.sortDir));
     _hideLoadingIndicator();
   }
 }
@@ -484,9 +542,8 @@ class StoreImageCover extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-
     MyUsersApp_Provider myUsersApp_Provider =
-    Provider.of<MyUsersApp_Provider>(context, listen: false);
+        Provider.of<MyUsersApp_Provider>(context, listen: false);
     return SizedBox(
       height: 280,
       child: Stack(
@@ -496,45 +553,44 @@ class StoreImageCover extends StatelessWidget {
             width: double.infinity,
             child: Consumer<GSpecialLocalDataProvider>(
                 builder: (context, cart, child) {
-                  return ClipRRect(
-                      borderRadius: const BorderRadius.only(
-                          bottomRight: Radius.circular(50),
-                          bottomLeft: Radius.circular(50)),
-                      child: Image.network(
-                        //userApp.urlImageAvatar!['filename'].toString()
-                        // '$imageload${"thumbnail"+storeModel.StroeLogoImg!['filename'].toString()}',
-                        '$imageload${cart.storesModel.StroeLogoImg!.filename.toString()}',
-                        loadingBuilder: (BuildContext context, Widget child,
-                            ImageChunkEvent? loadingProgress) {
-                          if (loadingProgress == null) {
-                            return child;
-                          }
-                          return Center(
-                            child: CircularProgressIndicator(
-                              value: loadingProgress.expectedTotalBytes != null
-                                  ? loadingProgress.cumulativeBytesLoaded /
+              return ClipRRect(
+                  borderRadius: const BorderRadius.only(
+                      bottomRight: Radius.circular(50),
+                      bottomLeft: Radius.circular(50)),
+                  child: Image.network(
+                    //userApp.urlImageAvatar!['filename'].toString()
+                    // '$imageload${"thumbnail"+storeModel.StroeLogoImg!['filename'].toString()}',
+                    '$imageload${cart.storesModel.StroeLogoImg!.filename.toString()}',
+                    loadingBuilder: (BuildContext context, Widget child,
+                        ImageChunkEvent? loadingProgress) {
+                      if (loadingProgress == null) {
+                        return child;
+                      }
+                      return Center(
+                        child: CircularProgressIndicator(
+                          value: loadingProgress.expectedTotalBytes != null
+                              ? loadingProgress.cumulativeBytesLoaded /
                                   loadingProgress.expectedTotalBytes!
-                                  : null,
-                            ),
-                          );
-                        },
-                        fit: BoxFit.fitHeight,
-                        errorBuilder: (context, exception, stackTrack) => Icon(
-                          Icons.error,
-                          size: 32,
+                              : null,
                         ),
-                        height: 114,
-                        width: 114,
-                        // loadingBuilder: (context, exception, stackTrack) => CircularProgressIndicator(),
-                        headers: {
-                          'Content-Type': 'application/json; charset=UTF-8',
-                          'x-auth-token':
+                      );
+                    },
+                    fit: BoxFit.fitHeight,
+                    errorBuilder: (context, exception, stackTrack) => Icon(
+                      Icons.error,
+                      size: 32,
+                    ),
+                    height: 114,
+                    width: 114,
+                    // loadingBuilder: (context, exception, stackTrack) => CircularProgressIndicator(),
+                    headers: {
+                      'Content-Type': 'application/json; charset=UTF-8',
+                      'x-auth-token':
                           myUsersApp_Provider.userApp.token.toString(),
-                        },
-                      ));
-                }),
+                    },
+                  ));
+            }),
           ),
-
         ],
       ),
     );
@@ -543,7 +599,8 @@ class StoreImageCover extends StatelessWidget {
 
 class ButtonChangeImageStore extends StatefulWidget {
   final bool sttausSilver;
-  const ButtonChangeImageStore({Key? key, required this.sttausSilver}) : super(key: key);
+  const ButtonChangeImageStore({Key? key, required this.sttausSilver})
+      : super(key: key);
 
   @override
   State<ButtonChangeImageStore> createState() => _ButtonChangeImageStoreState();
@@ -554,7 +611,7 @@ class _ButtonChangeImageStoreState extends State<ButtonChangeImageStore> {
   late MyUsersApp_Provider myUsersApp_Provider;
   late GSpecialLocalDataProvider gSpecialLocalDataProvider;
   late StoresModel storeModel =
-  StoresModel.fromMap(StoresModel.staticToJsonID());
+      StoresModel.fromMap(StoresModel.staticToJsonID());
 
   // print(widget.keyFGK.currentState!.validate());
   int AddEditMode = 0;
@@ -585,87 +642,84 @@ class _ButtonChangeImageStoreState extends State<ButtonChangeImageStore> {
             radius: 22,
             backgroundColor: Colors.black.withOpacity(0.5),
             child: editInfo == true
-                ?SizedBox(width: 50,child: Center(child: CircularProgressIndicator()),)
-                :
-
-            Consumer<GSpecialLocalDataProvider>(
-                builder: (context, cart, child) {
-                  return
-                    Container(
+                ? SizedBox(
+                    width: 50,
+                    child: Center(child: CircularProgressIndicator()),
+                  )
+                : Consumer<GSpecialLocalDataProvider>(
+                    builder: (context, cart, child) {
+                    return Container(
                       decoration: BoxDecoration(
                         border: Border.all(
                           color:
-                          Colors.white70, // Set your desired border color
+                              Colors.white70, // Set your desired border color
                           width: 2.0, // Set border thickness
                         ),
                         borderRadius:
-                        BorderRadius.circular(50.0), // Round corners
+                            BorderRadius.circular(50.0), // Round corners
                       ),
-                      child:
-                      widget.sttausSilver==true?
-
-                      ClipRRect(
-                          borderRadius:
-                          const BorderRadius.all(Radius.circular(50)),
-                          child:
-
-                          Image.network(
-                            //userApp.urlImageAvatar!['filename'].toString()
-                            // '$imageload${"thumbnail"+storeModel.StroeLogoImg!['filename'].toString()}',
-                            '${imageload}thumbnail${cart.storesModel.StroeLogoImg!.filename.toString()}',
-                            loadingBuilder: (BuildContext context, Widget child,
-                                ImageChunkEvent? loadingProgress) {
-                              if (loadingProgress == null) {
-                                return child;
-                              }
-                              return Center(
-                                child: CircularProgressIndicator(
-                                  value: loadingProgress.expectedTotalBytes !=
-                                      null
-                                      ? loadingProgress.cumulativeBytesLoaded /
-                                      loadingProgress.expectedTotalBytes!
-                                      : null,
-                                ),
-                              );
-                            },
-                            fit: BoxFit.fitHeight,
-                            errorBuilder: (context, exception, stackTrack) =>
-                                Icon(
+                      child: widget.sttausSilver == true
+                          ? ClipRRect(
+                              borderRadius:
+                                  const BorderRadius.all(Radius.circular(50)),
+                              child: Image.network(
+                                //userApp.urlImageAvatar!['filename'].toString()
+                                // '$imageload${"thumbnail"+storeModel.StroeLogoImg!['filename'].toString()}',
+                                '${imageload}thumbnail${cart.storesModel.StroeLogoImg!.filename.toString()}',
+                                loadingBuilder: (BuildContext context,
+                                    Widget child,
+                                    ImageChunkEvent? loadingProgress) {
+                                  if (loadingProgress == null) {
+                                    return child;
+                                  }
+                                  return Center(
+                                    child: CircularProgressIndicator(
+                                      value:
+                                          loadingProgress.expectedTotalBytes !=
+                                                  null
+                                              ? loadingProgress
+                                                      .cumulativeBytesLoaded /
+                                                  loadingProgress
+                                                      .expectedTotalBytes!
+                                              : null,
+                                    ),
+                                  );
+                                },
+                                fit: BoxFit.fitHeight,
+                                errorBuilder:
+                                    (context, exception, stackTrack) => Icon(
                                   Icons.error,
                                   size: 32,
                                 ),
-                            height: 114,
-                            width: 114,
-                            // loadingBuilder: (context, exception, stackTrack) => CircularProgressIndicator(),
-                            headers: {
-                              'Content-Type': 'application/json; charset=UTF-8',
-                              'x-auth-token':
-                              myUsersApp_Provider.userApp.token.toString(),
-                            },
-                          )
-
-                      )
-                          :
-                      SizedBox(
-                        height: 114,
-                        width: 114,
-                        child: Icon(
-                          Icons.camera_alt,
-                          color: Colors.white,
-                          size: 22,
-                        ),
-                      )
-
-                      ,
+                                height: 114,
+                                width: 114,
+                                // loadingBuilder: (context, exception, stackTrack) => CircularProgressIndicator(),
+                                headers: {
+                                  'Content-Type':
+                                      'application/json; charset=UTF-8',
+                                  'x-auth-token': myUsersApp_Provider
+                                      .userApp.token
+                                      .toString(),
+                                },
+                              ))
+                          : SizedBox(
+                              height: 114,
+                              width: 114,
+                              child: Icon(
+                                Icons.camera_alt,
+                                color: Colors.white,
+                                size: 22,
+                              ),
+                            ),
                     );
-                })
+                  })
 
-          // _isSliverAppBarExpanded ?
-          //   const Icon(
-          // CupertinoIcons.camera_fill,
-          // color: Colors.white,
-          //   ),
-        ),
+            // _isSliverAppBarExpanded ?
+            //   const Icon(
+            // CupertinoIcons.camera_fill,
+            // color: Colors.white,
+            //   ),
+            ),
       ),
     );
   }
@@ -716,7 +770,7 @@ class _ButtonChangeImageStoreState extends State<ButtonChangeImageStore> {
     var fileType = FileMIME!.split('/')[0];
     myimage.Image? image = await myimage.decodeImage(FileData);
     myimage.Image thumbnail =
-    myimage.copyResize(image!, width: 128, height: 128);
+        myimage.copyResize(image!, width: 128, height: 128);
 
 //// Encode the thumbnail as a JPEG file
     List<int> thumbnailData = myimage.encodeJpg(thumbnail);
@@ -779,10 +833,10 @@ class StoreSVGButton extends StatelessWidget {
   final VoidCallback ontap;
   const StoreSVGButton(
       {Key? key,
-        required  this.color,// = Colors.black,
-        required this.ontap,
-        required this.title,
-        required this.icon})
+      required this.color, // = Colors.black,
+      required this.ontap,
+      required this.title,
+      required this.icon})
       : super(key: key);
 
   @override
@@ -795,7 +849,7 @@ class StoreSVGButton extends StatelessWidget {
         height: 44,
         margin: const EdgeInsets.all(5),
         decoration:
-        BoxDecoration(color: color, borderRadius: BorderRadius.circular(8)),
+            BoxDecoration(color: color, borderRadius: BorderRadius.circular(8)),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
@@ -827,29 +881,29 @@ class StoreProfileButton extends StatelessWidget {
   final VoidCallback ontap;
   const StoreProfileButton(
       {Key? key,
-        this.color = Colors.black,
-        this.icon = Icons.person_add_alt_1,
-        required this.ontap})
+      this.color = Colors.black,
+      this.icon = Icons.person_add_alt_1,
+      required this.ontap})
       : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return Expanded(
         child: InkWell(
-          onTap: () {
-            ontap();
-          },
-          child: Container(
-            height: 44,
-            margin: const EdgeInsets.all(5),
-            decoration:
+      onTap: () {
+        ontap();
+      },
+      child: Container(
+        height: 44,
+        margin: const EdgeInsets.all(5),
+        decoration:
             BoxDecoration(color: color, borderRadius: BorderRadius.circular(8)),
-            child: Icon(
-              icon,
-              color: Colors.white,
-            ),
-          ),
-        ));
+        child: Icon(
+          icon,
+          color: Colors.white,
+        ),
+      ),
+    ));
   }
 }
 
@@ -1002,7 +1056,6 @@ class StoreAdminHeaderInfo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       crossAxisAlignment: CrossAxisAlignment.center,
@@ -1010,7 +1063,6 @@ class StoreAdminHeaderInfo extends StatelessWidget {
         const SizedBox(
           width: 10,
         ),
-
         const SizedBox(
           width: 10,
         ),
@@ -1018,5 +1070,3 @@ class StoreAdminHeaderInfo extends StatelessWidget {
     );
   }
 }
-
-
