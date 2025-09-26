@@ -151,7 +151,7 @@ Future<MetaDataModel> getVideoMetadata(String pathV) async {
     const double reelAspectRatio = 9 / 16; // 0.5625
     const double marginOfError = 0.02; // 2% error margin
 
-    if(videoDuration < 30 ){
+    if(videoDuration < 180 ){
       if (isReelsDimmison(metaDataModel.widthMedia ,metaDataModel.heightMedia)){
         print('Assuming it\'s a "reel" type video.');
         checkVideo = 2;

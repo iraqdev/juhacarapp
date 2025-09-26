@@ -1,437 +1,189 @@
-// // import 'dart:io';
-// import 'dart:typed_data';
+// import 'package:provider/provider.dart'; // Make sure provider is imported
+// import 'dart:convert'; // Ensure jsonDecode is available if needed
 //
-// import 'select.dart';
+// // Assuming your Provider and Model classes are imported correctly
+// // import 'package:juhacar/provider/GSpecialLocalDataProvider.dart';
+// // import 'package:juhacar/model/juhacarModels/CoreMainModel.dart';
+// // import 'package:juhacar/model/juhacarModels/CoreDetailesModel.dart';
+// // import 'package:juhacar/model/juhacarModels/AValuePropertyForAllAppModel.dart';
 //
-// class TableRecordModel {
+// // ... Inside your Widget's build method or State class ...
 //
-//   TableRecordModel(
-//       [
-//         this.id,
-//         this.table_name,
-//         this.table_content,
-//         this.have_change,
-//         this.datecreate,
+// // Helper function to extract the car logo URL via the Provider
+// String? _findCarLogoUrlViaProvider(
+//     CoreMainModel? model,
+//     GSpecialLocalDataProvider? dataProvider, // Get provider instance
+//     String imageLoadPrefix) {
 //
-//       ]);
-//
-//   String? id;
-//   String? table_name;
-//   select? table_content;
-//   bool? have_change;
-//   DateTime? datecreate;
-//
-//   File? photoF;
-//   Uint8List? datatoUpload;
-//   Uint8List? thumbaleDatatoUpload;
-//   String? mime = '';
-//   int filesize = 0;
-//   bool isBusyForDelete = false;
-//   int AddEditMode=1;
-//   bool checkForDelete = false;
-//   bool checkForUpdate = false;
-//
-//
-//   String? AllFieldWantSearchToAdminOffice() {
-//     return " ";
-//   }
-//   static String staticNameCollection() {
-//     return 'TableRecordModel';
+//   if (model?.ListAttributes == null || model!.ListAttributes!.isEmpty || dataProvider == null) {
+//     // print("Debug: Missing coreModel.ListAttributes or dataProvider.");
+//     return null;
 //   }
 //
-//   static String  idFN () {
-//     return  'id' ;
-//   }
-//   static String  table_nameFN () {
-//     return  'table_name' ;
-//   }
-//   static String  table_contentFN () {
-//     return  'table_content' ;
-//   }
-//   static String  have_changeFN () {
-//     return  'have_change' ;
-//   }
-//   static String  datecreateFN () {
-//     return  'datecreate' ;
-//   }
-//
-//
-//
-//
-//
-//
-//   void setDynVal(String field, dynamic dynVal) {
-//     switch (field) {
-//
-//
-//       case 'id':
-//         {
-//           this.id = dynVal;
-//           break;
-//         }
-//
-//
-//       case 'table_name':
-//         {
-//           this.table_name = dynVal;
-//           break;
-//         }
-//
-//
-//       case 'table_content':
-//         {
-//           this.table_content = dynVal;
-//           break;
-//         }
-//
-//
-//       case 'have_change':
-//         {
-//           this.have_change = dynVal;
-//           break;
-//         }
-//
-//
-//       case 'datecreate':
-//         {
-//           this.datecreate = dynVal;
-//           break;
-//         }
-//
-//     }
-//   }
-//
-//   dynamic getDynVal(String field) {
-//     switch (field) {
-//
-//
-//       case 'id':
-//         {
-//           return this.id;
-//         }
-//
-//
-//       case 'table_name':
-//         {
-//           return this.table_name;
-//         }
-//
-//
-//       case 'table_content':
-//         {
-//           return this.table_content;
-//         }
-//
-//
-//       case 'have_change':
-//         {
-//           return this.have_change;
-//         }
-//
-//
-//       case 'datecreate':
-//         {
-//           return this.datecreate;
-//         }
-//
-//
-//
-//     }
-//   }
-//
-//   String getTransEnAr(String field, String loc) {
-//     switch (loc) {
-//       case 'en':
-//         {
-//           switch (field) {
-//
-//
-//
-//             case 'id':
-//               {
-//                 return '';
-//               }
-//
-//
-//             case 'table_name':
-//               {
-//                 return '';
-//               }
-//
-//
-//             case 'table_content':
-//               {
-//                 return '';
-//               }
-//
-//
-//             case 'have_change':
-//               {
-//                 return '';
-//               }
-//
-//
-//             case 'datecreate':
-//               {
-//                 return '';
-//               }
-//
-//
-//             default:
-//               return 'non';
-//           }
-//         }
-//       case 'ar':
-//         {
-//           switch (field) {
-//
-//
-//
-//             case 'id':
-//               {
-//                 return '';
-//               }
-//
-//
-//             case 'table_name':
-//               {
-//                 return '';
-//               }
-//
-//
-//             case 'table_content':
-//               {
-//                 return '';
-//               }
-//
-//
-//             case 'have_change':
-//               {
-//                 return '';
-//               }
-//
-//
-//             case 'datecreate':
-//               {
-//                 return '';
-//               }
-//
-//
-//             default:
-//               return 'non';
-//           }
-//         }
-//       case 'kr':
-//         {
-//           switch (field) {
-//
-//
-//
-//             case 'id':
-//               {
-//                 return '';
-//               }
-//
-//
-//             case 'table_name':
-//               {
-//                 return '';
-//               }
-//
-//
-//             case 'table_content':
-//               {
-//                 return '';
-//               }
-//
-//
-//             case 'have_change':
-//               {
-//                 return '';
-//               }
-//
-//
-//             case 'datecreate':
-//               {
-//                 return '';
-//               }
-//
-//
-//             default:
-//               return 'non';
-//           }
-//         }
-//       default:
-//         return 'non';
-//     }
-//   }
-//
-//   static List<String> staticHeaderToCSV() {
-//     return [
-//       'id',
-//       'table_name',
-//       'table_content',
-//       'have_change',
-//       'datecreate',
-//
-//     ];
-//   }
-//   static List<String> ListWhoFromLocal() {
-//     return [
-//
-//
-//     ];
-//   }
-//
-//   static Map<String, dynamic> staticToJsonID() {
-//     return <String, dynamic>{
-//       'id': '',
-//       'table_name': '',
-//       'table_content':null,
-//       'have_change':false,
-//       'datecreate': DateTime.now().toIso8601String(),
-//
-//     };
-//   }
-//
-//
-//   List<dynamic> toDataToCSV() => _itemToDataToCSV(this);
-//   List<dynamic> _itemToDataToCSV(TableRecordModel instance) {
-//
-//     Map<String,dynamic>? table_contenttmp= null;
-//     try{
-//       table_contenttmp = instance.table_content!.toJsonID();
-//     }catch(exp){
-//
+//   try {
+//     // 1. Find the 'MakeBrand' attribute in the coreModel
+//     final makeBrandAttribute = model.ListAttributes!.firstWhere(
+//           (attr) => attr.AProperty == 'MakeBrand',
+//       orElse: () => null,
+//     );
+//
+//     if (makeBrandAttribute == null || makeBrandAttribute.AValueId == null || makeBrandAttribute.AValueId!.isEmpty) {
+//       // print("Debug: 'MakeBrand' attribute or its AValueId not found in coreModel.");
+//       return null; // MakeBrand attribute or its ID is missing
 //     }
 //
-//     return [
-//       instance.id ?? '',
-//       instance.table_name ?? '',
-//       table_contenttmp,
-//       instance.have_change ?? false,
-//       instance.datecreate != null ? instance.datecreate!.toIso8601String() : '',
+//     final String makeBrandValueId = makeBrandAttribute.AValueId!;
+//     // print("Debug: Found MakeBrand AValueId: $makeBrandValueId");
 //
 //
-//     ];
-//   }
-//
-//
-//   Map<String, dynamic>  toJson ()  => _itemtoJson(this);
-//   Map<String, dynamic>  _itemtoJson(TableRecordModel   instance) {
-//
-//     Map<String,dynamic>? table_contenttmp= null;
-//     try{
-//       table_contenttmp = instance.table_content!.toJsonID();
-//     }catch(exp){
-//
+//     // 2. Search the provider's global list for the matching ID
+//     if (dataProvider.lAValuePropertyForAllAppModel.isEmpty) {
+//       // print("Debug: Provider's lAValuePropertyForAllAppModel list is empty.");
+//       return null;
 //     }
 //
-//     return  <String, dynamic>{
+//     final globalValueItem = dataProvider.lAValuePropertyForAllAppModel.firstWhere(
+//           (globalItem) => globalItem.id == makeBrandValueId,
+//       orElse: () {
+//         // print("Debug: No item found in provider list with ID: $makeBrandValueId");
+//         return null; // Explicitly return null if not found
+//       },
+//     );
 //
-//       'table_name':  instance.table_name ?? '',
-//       'table_content': table_contenttmp,
-//       'have_change':  instance.have_change ?? false,
-//       'datecreate': instance.datecreate != null ? instance.datecreate!.toIso8601String() : '',
-//
-//       //without id
-//     };
-//   }
-//
-//   Map<String, dynamic>  toJsonID ()  => _itemtoJsonID(this);
-//   Map<String, dynamic>  _itemtoJsonID(TableRecordModel   instance) {
-//
-//     Map<String,dynamic>? table_contenttmp= null;
-//     try{
-//       table_contenttmp = instance.table_content!.toJsonID();
-//     }catch(exp){
-//
+//     if (globalValueItem == null) {
+//       return null; // No matching item found in the provider's list
 //     }
 //
-//     return  <String, dynamic>{
-//       'id':  instance.id ?? '',
-//       'table_name':  instance.table_name ?? '',
-//       'table_content': table_contenttmp,
-//       'have_change':  instance.have_change ?? false,
-//       'datecreate': instance.datecreate != null ? instance.datecreate!.toIso8601String() : '',
+//     // 3. Extract filename from the found global item's AValueLogo
+//     if (globalValueItem.AValueLogo != null && globalValueItem.AValueLogo is Map) {
+//       // AValueLogo is Map<dynamic, dynamic>? - Safely access 'filename'
+//       final logoFilename = globalValueItem.AValueLogo!['filename']?.toString();
 //
-//       //all
-//     };
-//   }
-//
-//   Map<String, dynamic>  toJsonWithOutImage ()  => _itemtoJsonWithOutImage(this);
-//   Map<String, dynamic>  _itemtoJsonWithOutImage(TableRecordModel   instance) {
-//
-//     Map<String,dynamic>? table_contenttmp= null;
-//     try{
-//       table_contenttmp = instance.table_content!.toJsonID();
-//     }catch(exp){
-//
+//       if (logoFilename != null && logoFilename.isNotEmpty) {
+//         // 4. Construct the full URL
+//         // print("Debug: Found logo filename: $logoFilename");
+//         return '$imageLoadPrefix$logoFilename';
+//       } else {
+//         // print("Debug: Filename key missing or empty in AValueLogo map for ID: $makeBrandValueId");
+//       }
+//     } else {
+//       // print("Debug: AValueLogo is null or not a Map for ID: $makeBrandValueId");
 //     }
 //
-//     return  <String, dynamic>{
-//
-//       'table_name':  instance.table_name ?? '',
-//       'table_content': table_contenttmp,
-//       'have_change':  instance.have_change ?? false,
-//       'datecreate': instance.datecreate != null ? instance.datecreate!.toIso8601String() : '',
-//
-//       //without upload_fields and id
-//     };
+//   } catch (e, stackTrace) {
+//     print("Error looking up car logo via provider: $e\n$stackTrace");
 //   }
 //
-//   Map<String, dynamic>  toJsonToUpload ()  => _itemtoJsonToUpload(this);
-//   Map<String, dynamic>  _itemtoJsonToUpload(TableRecordModel   instance) {
-//
-//     Map<String,dynamic>? table_contenttmp= null;
-//     try{
-//       table_contenttmp = instance.table_content!.toJsonID();
-//     }catch(exp){
-//
-//     }
-//
-//     return  <String, dynamic>{
-//
-//       'table_name':  instance.table_name ?? '',
-//       'table_content': table_contenttmp,
-//       'have_change':  instance.have_change ?? false,
-//       'datecreate': instance.datecreate != null ? instance.datecreate!.toIso8601String() : '',
-//
-//
-//       'isBusyForDelete'  : instance.isBusyForDelete ??  false ,
-//     };
-//   }
-//
-//   TableRecordModel.fromMap(Map<String, dynamic> mapData) {
-//     this.id = mapData['id'] ?? '';
-//     this.table_name = mapData['table_name'] ?? '';
-//     this.table_content = (mapData['table_content'] != null  && mapData['table_content'] !='')?select.fromMap(mapData['table_content']): select.fromMap(select.staticToJsonID()) ;
-//     this.have_change = mapData['have_change'] ?? false;
-//     this.datecreate = mapData['datecreate'] == null ? null : DateTime.parse(mapData['datecreate']);
-//
-//   }
-//
-//   TableRecordModel.fromMapID(String? did, Map<String, dynamic> mapData) {
-//     this.id = did;
-//     this.table_name = mapData['table_name'] ?? '';
-//     this.table_content = (mapData['table_content'] != null  && mapData['table_content'] !='')?select.fromMap(mapData['table_content']): select.fromMap(select.staticToJsonID()) ;
-//     this.have_change = mapData['have_change'] ?? false;
-//     this.datecreate = mapData['datecreate'] == null ? null : DateTime.parse(mapData['datecreate']);
-//
-//   }
-//
-//   TableRecordModel.fromMapFromUpload(String? did, Map<String, dynamic> mapData) {
-//
-//     this.id = did;
-//     this.table_name = mapData['table_name'] ?? '';
-//     this.table_content = (mapData['table_content'] != null  && mapData['table_content'] !='')?select.fromMap(mapData['table_content']): select.fromMap(select.staticToJsonID()) ;
-//     this.have_change = mapData['have_change'] ?? false;
-//     this.datecreate = mapData['datecreate'] == null ? null : DateTime.parse(mapData['datecreate']);
-//
-//     this.datatoUpload  = mapData['datatoUpload'] ;
-//     this.thumbaleDatatoUpload  = mapData['thumbaleDatatoUpload'] ;
-//
-//
-//   }
+//   // Return null if any step failed or on error
+//   return null;
 // }
 //
+//
+// // --- In your build method ---
+// @override
+// Widget build(BuildContext context) {
+//   // Get the provider instance (use listen: false if not reacting to its changes here)
+//   final gSpecialLocalDataProvider = Provider.of<GSpecialLocalDataProvider>(context, listen: false);
+//
+//   // Extract the car logo URL using the revised helper function
+//   final String? carLogoUrl = _findCarLogoUrlViaProvider(
+//     coreMainModel,
+//     gSpecialLocalDataProvider,
+//     imageload, // Your image base URL prefix variable
+//   );
+//   // print("Debug: Final carLogoUrl to use: $carLogoUrl"); // For debugging
+//
+//
+//   return Row(
+//     children: [
+//       // --- First CircleAvatar and Text (Owner Info - Unchanged) ---
+//       CircleAvatar( /* ... Owner Avatar ... */ ),
+//       SizedBox(width: 10),
+//       Expanded( /* ... Owner Name and Date ... */ ),
+//
+//       // --- START: Row containing the image (now potentially car logo) and popup menu ---
+//       Row(
+//         children: [
+//           // Use ClipRRect for rounded corners
+//           ClipRRect(
+//             borderRadius: BorderRadius.circular(8.0),
+//             child: Container(
+//               width: 44,
+//               height: 44,
+//               color: Colors.grey[200], // Background
+//               child: (carLogoUrl != null) // Check if car logo URL was successfully found
+//                   ? Image.network( // *** Display Car Brand Logo ***
+//                   carLogoUrl,
+//                   width: 44,
+//                   height: 44,
+//                   fit: BoxFit.contain, // Best fit for logos
+//                   headers: {
+//                     'Content-Type': 'application/json; charset=UTF-8',
+//                     'x-auth-token': token.toString(),
+//                   },
+//                   loadingBuilder: (context, child, loadingProgress) {
+//                     if (loadingProgress == null) return child;
+//                     return Center(
+//                       child: SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2.0, value: loadingProgress.expectedTotalBytes != null ? loadingProgress.cumulativeBytesLoaded / loadingProgress.expectedTotalBytes! : null)),
+//                     );
+//                   },
+//                   errorBuilder: (context, error, stackTrace) {
+//                     print("Error loading car logo network image: $error");
+//                     // Fallback icon if car logo fails to load
+//                     return Icon(Icons.directions_car_filled_outlined, size: 30, color: Colors.grey[600]);
+//                   }
+//               )
+//                   : Image.asset( // *** Fallback if car logo URL is null ***
+//                   "assets/icons/gallery.png", // Your default placeholder asset
+//                   width: 44,
+//                   height: 44,
+//                   fit: BoxFit.cover,
+//                   errorBuilder: (context, error, stackTrace) {
+//                     print("Error loading fallback asset: $error");
+//                     // Fallback if the asset itself fails
+//                     return Icon(Icons.image_not_supported_outlined, size: 30, color: Colors.grey[600]);
+//                   }
+//               ),
+//             ),
+//           ),
+//           // --- END: Modified image display part ---
+//
+//           // Keep the PopupMenu logic exactly as before
+//           checkOwner.checkOwnerByIDForCore(userAppMain, coreMainModel)
+//               ? _buildPopupMenu(context)
+//               : BuildPopupMenuForFeedBack(
+//             context,
+//             coreMainModel,
+//             expandedAsk: true,
+//             callback: (action, model) {
+//               // ... (existing callback logic) ...
+//               if (action == 'feedback') {
+//                 print('Feedback selected for: ${model.Title}');
+//               } else if (action == 'expand') {
+//                 Navigator.of(context).push(MaterialPageRoute(
+//                   builder: (context) =>
+//                       DetailsAskItemPage(
+//                         key: key,
+//                         IsStore:  IsStore,
+//                         role:role,
+//                         idUSer:idUSer,
+//                         coreMainModel: coreMainModel,
+//                         index: index,
+//                         userAppMain:userAppMain,
+//                         token: token,
+//                         imagePath: imagePath,
+//                         gSpecialLocalDataProvider: gSpecialLocalDataProvider, // Pass provider if needed
+//                         titleValueProperty:titleValueProperty,
+//                         titleDepartment: titleDepartment,
+//                         titleCategory: titleCategory,
+//                       ),
+//                 ));
+//               }
+//             },
+//           )
+//         ],
+//       )
+//       // --- END: Row containing image and popup ---
+//     ],
+//   );
+// }

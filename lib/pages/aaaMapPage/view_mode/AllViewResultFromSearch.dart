@@ -177,12 +177,19 @@ class _AllViewResultFromSearchState extends State<AllViewResultFromSearch> {
   bool lastStatus = true;
 
   void _onScroll() {
+
     final screenHeight = MediaQuery.of(context).size.height;
+    final threshold = MediaQuery.of(context).size.height * 0.15;
     final offset   = screenHeight * 0.15; // 8% of screen height
-    if (_scrollController.position.pixels >= _scrollController.position.maxScrollExtent +offset) {
-      print('begin scroll');
+    if (_scrollController.position.pixels >=
+        _scrollController.position.maxScrollExtent - threshold) {
+      print('begin _reloadsearchCorBySubmit');
       _reloadsearchCorBySubmit(context);
     }
+    // if (_scrollController.position.pixels >= _scrollController.position.maxScrollExtent +offset) {
+    //   print('begin scroll');
+    //   _reloadsearchCorBySubmit(context);
+    // }
 
     if (lastStatus != _isSliverAppBarExpanded) {
       lastStatus = _isSliverAppBarExpanded;
@@ -462,7 +469,12 @@ class _AllViewResultFromSearchState extends State<AllViewResultFromSearch> {
   void _reloadsearchCorBySubmit(BuildContext context) async {
     _showLoadingIndicator();
     FilterProvider filterProviderBySubmit = Provider.of<FilterProvider>(context, listen: false);
-    await Future.microtask(() => gCoreMainProvider.getData(context,pageKey,'core',false,filterProviderBySubmit.StoreID.toString(),filterProviderBySubmit.otherExpr,filterProviderBySubmit.words,filterProviderBySubmit.listAnyListModelSelected,filterProviderBySubmit.sortDir));
+    final alreadyLoaded = gCoreMainProvider.getLocalDataCoreMainModel(pageKey).length;
+
+    await Future.microtask(() => gCoreMainProvider.loadMoreData(context,pageKey,'core',false,filterProviderBySubmit.StoreID.toString(),
+        1,     // offset
+        alreadyLoaded,                // fetch another 20
+      filterProviderBySubmit.otherExpr,filterProviderBySubmit.words,filterProviderBySubmit.listAnyListModelSelected,filterProviderBySubmit.sortDir));
     _hideLoadingIndicator();
   }
 }

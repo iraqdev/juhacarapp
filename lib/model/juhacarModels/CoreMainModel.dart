@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 import 'dart:math';
@@ -2418,10 +2419,59 @@ class CoreMainModel {
     this.UserId = mapData['UserId'] ?? '';
     this.FromStoreOrUser = mapData['FromStoreOrUser'] ?? '';
     this.UserName = mapData['UserName'] ?? '';
-    this.UserImg = (mapData['UserImg'] != null  && mapData['UserImg'] !='')?MetaDataModel.fromMap(mapData['UserImg']): MetaDataModel.fromMap(MetaDataModel.staticToJsonID()) ;
+    // this.UserImg = (mapData['UserImg'] != null  && mapData['UserImg'] !='')?MetaDataModel.fromMap(mapData['UserImg']): MetaDataModel.fromMap(MetaDataModel.staticToJsonID()) ;
+    final rawUserImg = mapData['UserImg'];
+    Map<String, dynamic>? userImgJson;
+
+// 1. If it’s already a Map, use it directly
+    if (rawUserImg is Map<String, dynamic>) {
+      userImgJson = rawUserImg;
+
+// 2. If it’s a non‐empty String, try to JSON‐decode it
+    } else if (rawUserImg is String && rawUserImg.isNotEmpty) {
+      try {
+        userImgJson = jsonDecode(rawUserImg) as Map<String, dynamic>;
+      } catch (_) {
+        // fall through to default
+      }
+    }
+
+// 3. Instantiate MetaDataModel, falling back to your static ID map
+    if (userImgJson != null) {
+      this.UserImg = MetaDataModel.fromMap(userImgJson);
+    } else {
+      this.UserImg = MetaDataModel.fromMap(MetaDataModel.staticToJsonID());
+
+    }
+    //this.StoreImgLogo = (mapData['StoreImgLogo'] != null  && mapData['StoreImgLogo'] !='')?MetaDataModel.fromMap(mapData['StoreImgLogo']): MetaDataModel.fromMap(MetaDataModel.staticToJsonID()) ;
+
+    final rawStoreImgLogo = mapData['StoreImgLogo'];
+    Map<String, dynamic>? storeImgLogoJson;
+
+// 1. If it’s already a Map, use it directly
+    if (rawStoreImgLogo is Map<String, dynamic>) {
+      storeImgLogoJson = rawStoreImgLogo;
+
+// 2. If it’s a non‐empty String, try to JSON‐decode it
+    } else if (rawStoreImgLogo is String && rawStoreImgLogo.isNotEmpty) {
+      try {
+        storeImgLogoJson = jsonDecode(rawStoreImgLogo) as Map<String, dynamic>;
+      } catch (_) {
+        // fall through to default
+      }
+    }
+
+// 3. Instantiate MetaDataModel, falling back to your static ID map
+    if (storeImgLogoJson != null) {
+      this.StoreImgLogo = MetaDataModel.fromMap(storeImgLogoJson);
+    } else {
+      this.StoreImgLogo = MetaDataModel.fromMap(MetaDataModel.staticToJsonID());
+
+    }
     this.StoreId = mapData['StoreId'] ?? '';
     this.StoreName = mapData['StoreName'] ?? '';
-    this.StoreImgLogo = (mapData['StoreImgLogo'] != null  && mapData['StoreImgLogo'] !='')?MetaDataModel.fromMap(mapData['StoreImgLogo']): MetaDataModel.fromMap(MetaDataModel.staticToJsonID()) ;
+
+    
     this.DateCreated = mapData['DateCreated'] == null ? null : DateTime.parse(mapData['DateCreated']);
     this.DateUpdate= mapData['DateCreated'] == null ? null : DateTime.parse(mapData['DateCreated']);
     this.DateReleas = mapData['DateReleas'] == null ? null : DateTime.parse(mapData['DateReleas']);
@@ -2529,10 +2579,60 @@ class CoreMainModel {
     this.UserId = mapData['UserId'] ?? '';
     this.FromStoreOrUser = mapData['FromStoreOrUser'] ?? '';
     this.UserName = mapData['UserName'] ?? '';
-    this.UserImg = (mapData['UserImg'] != null  && mapData['UserImg'] !='')?MetaDataModel.fromMap(mapData['UserImg']): MetaDataModel.fromMap(MetaDataModel.staticToJsonID()) ;
+
+    //this.UserImg = (mapData['UserImg'] != null  && mapData['UserImg'] !='')?MetaDataModel.fromMap(mapData['UserImg']): MetaDataModel.fromMap(MetaDataModel.staticToJsonID()) ;
+    // this.UserImg = (mapData['UserImg'] != null  && mapData['UserImg'] !='')?MetaDataModel.fromMap(mapData['UserImg']): MetaDataModel.fromMap(MetaDataModel.staticToJsonID()) ;
+    final rawUserImg = mapData['UserImg'];
+    Map<String, dynamic>? userImgJson;
+
+// 1. If it’s already a Map, use it directly
+    if (rawUserImg is Map<String, dynamic>) {
+      userImgJson = rawUserImg;
+
+// 2. If it’s a non‐empty String, try to JSON‐decode it
+    } else if (rawUserImg is String && rawUserImg.isNotEmpty) {
+      try {
+        userImgJson = jsonDecode(rawUserImg) as Map<String, dynamic>;
+      } catch (_) {
+        // fall through to default
+      }
+    }
+
+// 3. Instantiate MetaDataModel, falling back to your static ID map
+    if (userImgJson != null) {
+      this.UserImg = MetaDataModel.fromMap(userImgJson);
+    } else {
+      this.UserImg = MetaDataModel.fromMap(MetaDataModel.staticToJsonID());
+
+    }
+    //this.StoreImgLogo = (mapData['StoreImgLogo'] != null  && mapData['StoreImgLogo'] !='')?MetaDataModel.fromMap(mapData['StoreImgLogo']): MetaDataModel.fromMap(MetaDataModel.staticToJsonID()) ;
+
+    final rawStoreImgLogo = mapData['StoreImgLogo'];
+    Map<String, dynamic>? storeImgLogoJson;
+
+// 1. If it’s already a Map, use it directly
+    if (rawStoreImgLogo is Map<String, dynamic>) {
+      storeImgLogoJson = rawStoreImgLogo;
+
+// 2. If it’s a non‐empty String, try to JSON‐decode it
+    } else if (rawStoreImgLogo is String && rawStoreImgLogo.isNotEmpty) {
+      try {
+        storeImgLogoJson = jsonDecode(rawStoreImgLogo) as Map<String, dynamic>;
+      } catch (_) {
+        // fall through to default
+      }
+    }
+
+// 3. Instantiate MetaDataModel, falling back to your static ID map
+    if (storeImgLogoJson != null) {
+      this.StoreImgLogo = MetaDataModel.fromMap(storeImgLogoJson);
+    } else {
+      this.StoreImgLogo = MetaDataModel.fromMap(MetaDataModel.staticToJsonID());
+
+    }
     this.StoreId = mapData['StoreId'] ?? '';
     this.StoreName = mapData['StoreName'] ?? '';
-    this.StoreImgLogo = (mapData['StoreImgLogo'] != null  && mapData['StoreImgLogo'] !='')?MetaDataModel.fromMap(mapData['StoreImgLogo']): MetaDataModel.fromMap(MetaDataModel.staticToJsonID()) ;
+   // this.StoreImgLogo = (mapData['StoreImgLogo'] != null  && mapData['StoreImgLogo'] !='')?MetaDataModel.fromMap(mapData['StoreImgLogo']): MetaDataModel.fromMap(MetaDataModel.staticToJsonID()) ;
     this.DateCreated = mapData['DateCreated'] == null ? null : DateTime.parse(mapData['DateCreated']);
     this.DateUpdate= mapData['DateCreated'] == null ? null : DateTime.parse(mapData['DateCreated']);
     this.DateReleas = mapData['DateReleas'] == null ? null : DateTime.parse(mapData['DateReleas']);
@@ -2641,10 +2741,59 @@ class CoreMainModel {
     this.UserId = mapData['UserId'] ?? '';
     this.FromStoreOrUser = mapData['FromStoreOrUser'] ?? '';
     this.UserName = mapData['UserName'] ?? '';
-    this.UserImg = (mapData['UserImg'] != null  && mapData['UserImg'] !='')?MetaDataModel.fromMap(mapData['UserImg']): MetaDataModel.fromMap(MetaDataModel.staticToJsonID()) ;
+   // this.UserImg = (mapData['UserImg'] != null  && mapData['UserImg'] !='')?MetaDataModel.fromMap(mapData['UserImg']): MetaDataModel.fromMap(MetaDataModel.staticToJsonID()) ;
+    // this.UserImg = (mapData['UserImg'] != null  && mapData['UserImg'] !='')?MetaDataModel.fromMap(mapData['UserImg']): MetaDataModel.fromMap(MetaDataModel.staticToJsonID()) ;
+    final rawUserImg = mapData['UserImg'];
+    Map<String, dynamic>? userImgJson;
+
+// 1. If it’s already a Map, use it directly
+    if (rawUserImg is Map<String, dynamic>) {
+      userImgJson = rawUserImg;
+
+// 2. If it’s a non‐empty String, try to JSON‐decode it
+    } else if (rawUserImg is String && rawUserImg.isNotEmpty) {
+      try {
+        userImgJson = jsonDecode(rawUserImg) as Map<String, dynamic>;
+      } catch (_) {
+        // fall through to default
+      }
+    }
+
+// 3. Instantiate MetaDataModel, falling back to your static ID map
+    if (userImgJson != null) {
+      this.UserImg = MetaDataModel.fromMap(userImgJson);
+    } else {
+      this.UserImg = MetaDataModel.fromMap(MetaDataModel.staticToJsonID());
+
+    }
+    //this.StoreImgLogo = (mapData['StoreImgLogo'] != null  && mapData['StoreImgLogo'] !='')?MetaDataModel.fromMap(mapData['StoreImgLogo']): MetaDataModel.fromMap(MetaDataModel.staticToJsonID()) ;
+
+    final rawStoreImgLogo = mapData['StoreImgLogo'];
+    Map<String, dynamic>? storeImgLogoJson;
+
+// 1. If it’s already a Map, use it directly
+    if (rawStoreImgLogo is Map<String, dynamic>) {
+      storeImgLogoJson = rawStoreImgLogo;
+
+// 2. If it’s a non‐empty String, try to JSON‐decode it
+    } else if (rawStoreImgLogo is String && rawStoreImgLogo.isNotEmpty) {
+      try {
+        storeImgLogoJson = jsonDecode(rawStoreImgLogo) as Map<String, dynamic>;
+      } catch (_) {
+        // fall through to default
+      }
+    }
+
+// 3. Instantiate MetaDataModel, falling back to your static ID map
+    if (storeImgLogoJson != null) {
+      this.StoreImgLogo = MetaDataModel.fromMap(storeImgLogoJson);
+    } else {
+      this.StoreImgLogo = MetaDataModel.fromMap(MetaDataModel.staticToJsonID());
+
+    }
     this.StoreId = mapData['StoreId'] ?? '';
     this.StoreName = mapData['StoreName'] ?? '';
-    this.StoreImgLogo = (mapData['StoreImgLogo'] != null  && mapData['StoreImgLogo'] !='')?MetaDataModel.fromMap(mapData['StoreImgLogo']): MetaDataModel.fromMap(MetaDataModel.staticToJsonID()) ;
+    //this.StoreImgLogo = (mapData['StoreImgLogo'] != null  && mapData['StoreImgLogo'] !='')?MetaDataModel.fromMap(mapData['StoreImgLogo']): MetaDataModel.fromMap(MetaDataModel.staticToJsonID()) ;
     this.DateCreated = mapData['DateCreated'] == null ? null : DateTime.parse(mapData['DateCreated']);
     this.DateReleas = mapData['DateReleas'] == null ? null : DateTime.parse(mapData['DateReleas']);
     this.haveExpired = mapData['haveExpired'] ?? false;

@@ -47,7 +47,7 @@ class JuhaDataBase {
     final path = join(databasePath, 'juhacarssqllite.db');
     return await openDatabase(
       path,
-      version: 7, // Incremented version for new changes
+      version: 9, // Incremented version for new changes
       onCreate: _createDatabase,
       onUpgrade: _upgradeDatabase,
     );
@@ -59,6 +59,17 @@ class JuhaDataBase {
     //   // Add the new column
     //   await db.execute('ALTER TABLE YourTableName ADD COLUMN receiver_id TEXT');
     // }
+    // if (oldVersion < 9) {
+    //   await db.execute(
+    //       'ALTER TABLE ${Updatelogtable().nameCollection()} ADD COLUMN table_content TEXT'
+    //   );
+    //   print('🌱 Added column table_content');
+    // }
+    // final db = await JuhaDataBase.instance.database;
+    // print('PRAGMA');
+    // final info = await db.rawQuery("PRAGMA table_info('Updatelogtable')");
+    // print(info);
+    // print('end PRAGMA');
     if (oldVersion < 7) {
       // Drop the old ConversationsModel table if it exists
       await db.execute('DROP TABLE IF EXISTS NotificationModel');

@@ -98,50 +98,139 @@ class Admin_Services {
     return {"countDocs":countDocs,"lu":lu};
   }
 
-  //add list with id parent
-  Future<List<UserApp>> getAllUserDyn(context,collection, doc,String role,String sort,int page ,int limite,String searchText,List<SearchDynModel>? searchExpr,String token) async {
 
-    List<UserApp> lu =[];
-    try{
-      // Map<String,dynamic>? searchExpr = {"online":{"$ne":true}}
+  // تعديل الدالة لترجع Map وتحصل على countDoc
+  Future<Map<String, dynamic>> getAllUserDyn(
+      context, // Pass BuildContext if needed for Provider or error handling
+      String collection,
+      UserApp doc, // This 'doc' parameter seems unused here? Verify its purpose.
+      String role,
+      String sort,
+      int page,
+      int limite,
+      String searchText, // If using searchExpr, is searchText still needed? Maybe pass ''?
+      List<SearchDynModel>? searchExpr,
+      String token) async {
+
+    List<UserApp> lu = [];
+    int countDocs = 0; // القيمة الافتراضية
+
+    try {
+      // تأكد من أن 'page' هنا هو رقم الصفحة (0, 1, 2...) وليس الـ offset المحسوب
+      // الـ offset سيتم حسابه في الباك إند إذا لزم الأمر، أو أنك ترسله محسوبًا
+      // الكود الأصلي كان يرسل page * limite، تأكد من اتساق هذا
+      // بناءً على كود الباك إند، يبدو أنه يتوقع الـ offset (page * limite)
+      int offset = page * limite;
+
+      print('Calling getAllUserDyn: page=$page, limit=$limite, offset=$offset');
+
       http.Response res = await http.post(
-        Uri.parse(get_getuserdyn),
+        Uri.parse(get_getuserdyn), // نقطة النهاية التي تم تعديلها
         headers: {
           'Content-Type': 'application/json; charset=UTF-8',
           'x-auth-token': token,
         },
-        body: jsonEncode(
-            {"collection":collection,"role":role,"page":page*limite,"limit":limite,"sort":sort,"searchText":searchText, "searchExpr":searchExpr}
-        ),
+        body: jsonEncode({
+          "collection": collection,
+          "role": role,
+          "page": offset, // أرسل الـ offset المحسوب
+          "limit": limite,
+          "sort": sort,
+          // "searchText": searchText, // قد لا تكون ضرورية إذا كان searchExpr يحتوي على البحث
+          "searchExpr": searchExpr?.map((e) => e.toJson()).toList() // تأكد من تحويل searchExpr إلى JSON إذا لزم الأمر
+        }),
       );
 
+      print('Response Status Code: ${res.statusCode}');
+      // print('Response Body: ${res.body}'); // للتحقق من الرد
 
-      if (res.statusCode==200){
-
-        print('return users');
-        // final lju =  jsonDecode(res.body['resDocs']);
-        // lju.forEach((ju){
-        //   UserApp ua=  UserApp.fromMap(ju);
-        //   lu.add(ua);
-        // });
+      if (res.statusCode == 200) {
         final resObj = jsonDecode(res.body);
-       int  countDocs =  resObj["resCountDocs"] ;
-        print(countDocs);
-        final lju =  resObj["resDocs"];
-        lju.forEach((ju){
-          UserApp ua=  UserApp.fromMap(ju);
-          lu.add(ua);
-        });
-        Provider.of<ManageUsersAppAddEditBuffer_Provider>(context, listen: false).setalluser(lu) ;
+
+        // --- الحصول على العدد الإجمالي ---
+        // تحقق من النوع قبل التحويل لـ int بأمان
+        if (resObj["resCountDocs"] != null) {
+          if (resObj["resCountDocs"] is int) {
+            countDocs = resObj["resCountDocs"];
+          } else if (resObj["resCountDocs"] is String) {
+            countDocs = int.tryParse(resObj["resCountDocs"]) ?? 0;
+          } else {
+            countDocs = 0; // قيمة افتراضية إذا كان النوع غير متوقع
+          }
+        } else {
+          countDocs = 0; // قيمة افتراضية إذا كان المفتاح غير موجود
+        }
+        print('Parsed Count Docs: $countDocs');
+        // --- ---
+
+        // --- الحصول على قائمة المستخدمين ---
+        if (resObj["resDocs"] != null && resObj["resDocs"] is List) {
+          final List lju = resObj["resDocs"];
+          lu = lju.map((ju) => UserApp.fromMap(ju as Map<String, dynamic>)).toList();
+        }
+        // --- ---
+
+        // لا تقم بتحديث الـ Provider هنا، اتركه للصفحة لتفعله
+        // Provider.of<ManageUsersAppAddEditBuffer_Provider>(context, listen: false).setalluser(lu);
+
+      } else {
+        // التعامل مع الأخطاء الأخرى (مثل 4xx, 5xx)
+        print('Error from backend: ${res.statusCode} - ${res.body}');
+        // يمكنك إظهار رسالة خطأ للمستخدم هنا إذا أردت
       }
-    }catch(exp){
-      print(exp.toString());
+    } catch (exp) {
+      print('Exception in getAllUserDyn: ${exp.toString()}');
+      // التعامل مع استثناءات الشبكة أو التحويل
+      // يمكنك إظهار رسالة خطأ للمستخدم هنا
     }
 
-
-
-    return lu;
+    // إرجاع الخريطة التي تحتوي على القائمة والعدد
+    return {'lu': lu, 'countDoc': countDocs};
   }
+  //add list with id parent
+  // Future<List<UserApp>> getAllUserDyn(context,collection, doc,String role,String sort,int page ,int limite,String searchText,List<SearchDynModel>? searchExpr,String token) async {
+  //
+  //   List<UserApp> lu =[];
+  //   try{
+  //     // Map<String,dynamic>? searchExpr = {"online":{"$ne":true}}
+  //     http.Response res = await http.post(
+  //       Uri.parse(get_getuserdyn),
+  //       headers: {
+  //         'Content-Type': 'application/json; charset=UTF-8',
+  //         'x-auth-token': token,
+  //       },
+  //       body: jsonEncode(
+  //           {"collection":collection,"role":role,"page":page*limite,"limit":limite,"sort":sort,"searchText":searchText, "searchExpr":searchExpr}
+  //       ),
+  //     );
+  //
+  //
+  //     if (res.statusCode==200){
+  //
+  //       print('return users');
+  //       // final lju =  jsonDecode(res.body['resDocs']);
+  //       // lju.forEach((ju){
+  //       //   UserApp ua=  UserApp.fromMap(ju);
+  //       //   lu.add(ua);
+  //       // });
+  //       final resObj = jsonDecode(res.body);
+  //      int  countDocs =  resObj["resCountDocs"] ;
+  //       print(countDocs);
+  //       final lju =  resObj["resDocs"];
+  //       lju.forEach((ju){
+  //         UserApp ua=  UserApp.fromMap(ju);
+  //         lu.add(ua);
+  //       });
+  //       Provider.of<ManageUsersAppAddEditBuffer_Provider>(context, listen: false).setalluser(lu) ;
+  //     }
+  //   }catch(exp){
+  //     print(exp.toString());
+  //   }
+  //
+  //
+  //
+  //   return lu;
+  // }
 
 
 

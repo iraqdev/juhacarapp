@@ -3,7 +3,6 @@ import 'package:juhacar/constants.dart';
 import 'package:flutter/material.dart';
 
 import 'ListViewUserManagerPage.dart';
-import 'MyUserAppManagertitle.dart';
 class MainViewDataAndSearchPage extends StatelessWidget {
   const MainViewDataAndSearchPage({Key? key}) : super(key: key);
 

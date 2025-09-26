@@ -22,12 +22,13 @@ class AddADS_PanoramaViewer extends StatefulWidget {
 
 class _AddADS_PanoramaViewerState extends State<AddADS_PanoramaViewer> {
   final GlobalKey<PanoramaState> _panoKey = GlobalKey();
-
+  final PanoramaController _controller = PanoramaController();
   void zoomIn() {
     final currentState = _panoKey.currentState;
     if (currentState != null) {
       final currentZoom = currentState.scene!.camera.zoom;
-      currentState.setZoom(currentZoom + 0.3);
+      _controller.setZoom((currentZoom + 0.3).clamp(1.0, 5.0)); // clamp for safety
+      // currentState.setZoom(currentZoom + 0.3);
     }
   }
 
@@ -35,7 +36,8 @@ class _AddADS_PanoramaViewerState extends State<AddADS_PanoramaViewer> {
     final currentState = _panoKey.currentState;
     if (currentState != null) {
       final currentZoom = currentState.scene!.camera.zoom;
-      currentState.setZoom(currentZoom - 0.3);
+      _controller.setZoom((currentZoom - 0.3).clamp(1.0, 5.0));
+      // currentState.setZoom(currentZoom - 0.3);
     }
   }
 
@@ -121,6 +123,7 @@ Future<void>thenreloadWid()async{
             // ):
             PanoramaViewer(
               key: _panoKey,
+              panoramaController: _controller,
               animSpeed: 0.1,
               child:
 

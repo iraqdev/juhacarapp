@@ -512,17 +512,44 @@ class GCoreMainProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> loadMoreData(BuildContext context, String pageKey, String CoreOrAsk, bool JustReelPR, String idStore, int offset, List<SearchDynModel> otherTextExpr, List<String> lsearchText, List<AnyFilterModel> lAnyFilterModel, String sortDir) async {
+  Future<void> loadMoreData(BuildContext context, String pageKey, String CoreOrAsk, bool JustReelPR, String idStore, int offset,int limited, List<SearchDynModel> otherTextExpr, List<String> lsearchText, List<AnyFilterModel> lAnyFilterModel, String sortDir) async {
     if (_isLoadingPerPage[pageKey] == true) return;
 
     _isLoadingPerPage[pageKey] = true;
     notifyListeners();
 
-    _localDataPerPage[pageKey]?.addAll(await CentralGetCOREWithTypeFilter().getCoreMainTable(context, CoreOrAsk, JustReelPR, idStore, offset, 20, otherTextExpr, lsearchText, lAnyFilterModel, sortDir));
+    _localDataPerPage[pageKey]?.addAll(await CentralGetCOREWithTypeFilter().getCoreMainTable(context, CoreOrAsk, JustReelPR, idStore, offset, limited, otherTextExpr, lsearchText, lAnyFilterModel, sortDir));
 
     _isLoadingPerPage[pageKey] = false;
     notifyListeners();
   }
+
+
+  Future<void> getDataConvInCore(BuildContext context, String pageKey,   String IdUser,  ) async {
+    if (_isLoadingPerPage[pageKey] == true) return;
+
+    _isLoadingPerPage[pageKey] = true;
+    notifyListeners();
+
+    _localDataPerPage[pageKey] = await CentralGetCOREWithTypeFilter().getConvInCoreByIdUSer(context,   IdUser, 0, 20,   );
+
+    _isLoadingPerPage[pageKey] = false;
+    notifyListeners();
+  }
+
+  Future<void> loadMoreDataConvInCore(BuildContext context, String pageKey,String IdUser, int offset,int limited,) async {
+    if (_isLoadingPerPage[pageKey] == true) return;
+
+    _isLoadingPerPage[pageKey] = true;
+    notifyListeners();
+
+    _localDataPerPage[pageKey]?.addAll(await CentralGetCOREWithTypeFilter().getConvInCoreByIdUSer(context, IdUser, offset, limited ));
+
+    _isLoadingPerPage[pageKey] = false;
+    notifyListeners();
+  }
+
+
 
   Future<void> removeItem(BuildContext context, String pageKey, bool haveNoti, int index) async {
     CentralGetCOREWithTypeFilter centralGetCOREWithTypeFilter = CentralGetCOREWithTypeFilter();

@@ -598,10 +598,10 @@ class _MainAddEditSettingDepartmentModelPageState extends State<MainAddEditSetti
          final myUsersApp_Provider = Provider.of<MyUsersApp_Provider>(context, listen: false);
          settingDepartmentModelFormData.setDynVal(
              'DepartmentLogoMain',
-             { "filename": Filename,
+             MetaDataModel.fromMap(  { "filename": Filename,
                "mime": FileMIME,
                "filesize": FileSize,
-             });
+             }));
          final listImage = [{ "blop": headerB64,
            "blopthumbnail": thumbnailDataU8HeaderB64,
            "filename": Filename,

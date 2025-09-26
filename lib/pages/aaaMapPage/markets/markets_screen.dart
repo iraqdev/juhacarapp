@@ -105,6 +105,7 @@ class _MarketsScreenState extends State<MarketsScreen> {
             // Use Consumer to listen to GStoreListManagement_provider changes
             Consumer<GStoreListManagement_provider>(
               builder: (context, storeListManager, child) {
+
                 if (storeListManager.isLoading) {
                   return Center(child: Padding(
                     padding: const EdgeInsets.all(8.0),
@@ -115,6 +116,7 @@ class _MarketsScreenState extends State<MarketsScreen> {
                 return ItemGroupListView(
                   key: ValueKey(dateTimeKey),
                   token: token,
+                   isLoading:storeListManager.isLoading,
                   storesList: storeListManager.localDataStoresModel,
                 );
               },
@@ -389,21 +391,26 @@ class MarketsTabBar extends StatelessWidget {
 class ItemGroupListView extends StatelessWidget {
   final String token;
   final List<StoresModel> storesList;
-
-  ItemGroupListView({Key? key, required this.storesList, required this.token}) : super(key: key);
+  final bool isLoading;
+  ItemGroupListView({Key? key, required this.storesList, required this.token, required this.isLoading}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
+    final canLoadMore =  storesList.isNotEmpty &&  storesList.length % 20 == 0;
+    final provider = context.read<GStoreListManagement_provider>();
+
     return SizedBox(
       width: !Responsive.isMobile(context)
           ? (MediaQuery.of(context).size.width / 3)
           : MediaQuery.of(context).size.width,
       child: ListView.builder(
         shrinkWrap: true,
-        itemCount: storesList.length,
+        itemCount: storesList.length + 1,
         physics: const NeverScrollableScrollPhysics(),
         itemBuilder: (context, index) {
-          return GestureDetector(
+          return
+            index<storesList.length?
+            GestureDetector(
             onTap: (){
               print('asd');
               Navigator.push(
@@ -435,112 +442,114 @@ class ItemGroupListView extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.end,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+                    // Expanded(
+                    //   child: Row(
+                    //     mainAxisAlignment: MainAxisAlignment.start,
+                    //     crossAxisAlignment: CrossAxisAlignment.start,
+                    //     children: [
+                    //       Column(
+                    //
+                    //         children: [
+                    //
+                    //           Padding(
+                    //             padding: const EdgeInsets.all(8.0),
+                    //             child: SizedBox(
+                    //                 height:20,
+                    //                 width: 20,
+                    //                 child: Image.asset('assets/icons/crownslore.png')),
+                    //           ),
+                    //         ],
+                    //       ),
+                    //     ],
+                    //   ),
+                    // ),
                     Expanded(
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.start,
-                        crossAxisAlignment: CrossAxisAlignment.start,
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment: CrossAxisAlignment.end,
                         children: [
-                          Column(
 
-                            children: [
-
-                              Padding(
-                                padding: const EdgeInsets.all(8.0),
-                                child: SizedBox(
-                                    height:20,
-                                    width: 20,
-                                    child: Image.asset('assets/icons/crownslore.png')),
+                          Padding(
+                            padding: const EdgeInsets.only(top: 8.0),
+                            child: Text(
+                              storesList[index].TitleStore.toString(),
+                              style: TextStyle(
+                                fontWeight: FontWeight.bold,
+                                fontSize: 18,
+                                color: ColorsConstant.blue,
                               ),
-                            ],
-                          ),
-                        ],
-                      ),
-                    ),
-                    Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      crossAxisAlignment: CrossAxisAlignment.end,
-                      children: [
-
-                        Padding(
-                          padding: const EdgeInsets.only(top: 8.0),
-                          child: Text(
-                            storesList[index].TitleStore.toString(),
-                            style: TextStyle(
-                              fontWeight: FontWeight.bold,
-                              fontSize: 18,
-                              color: ColorsConstant.blue,
                             ),
                           ),
-                        ),
-                        const SizedBox(height: 5),
-                        Text(
-                          "${storesList[index].DepartmentActive.toString()}",
-                          style: TextStyle(
-                            fontSize: 14,
-                            color: Colors.grey[600],
+                          const SizedBox(height: 5),
+                          Text(
+                            "${storesList[index].DepartmentActive.toString()}",
+                            style: TextStyle(
+                              fontSize: 14,
+                              color: Colors.grey[600],
+                            ),
                           ),
-                        ),
-                        const SizedBox(height: 5),
-                        Text(
-                          "${storesList[index].StoreGovernorate.toString()}",
-                          style: TextStyle(
-                            fontSize: 14,
-                            color: Colors.grey[600],
+                          const SizedBox(height: 5),
+                          Text(
+                            "${storesList[index].StoreGovernorate.toString()}",
+                            style: TextStyle(
+                              fontSize: 14,
+                              color: Colors.grey[600],
+                            ),
                           ),
-                        ),
-                        // Row(
-                        //   mainAxisAlignment: MainAxisAlignment.start,
-                        //   crossAxisAlignment: CrossAxisAlignment.center,
-                        //   children: [
-                        //     Text(
-                        //       "(234)",
-                        //       textDirection: TextDirection.rtl,
-                        //       style: TextStyle(
-                        //         color: ColorsConstant.graniteGray2,
-                        //         fontSize: 14,
-                        //         fontWeight: FontWeight.w500,
-                        //       ),
-                        //     ),
-                        //     const SizedBox(width: 5),
-                        //     RatingBar.builder(
-                        //       initialRating: 4.5,
-                        //       minRating: 1,
-                        //       direction: Axis.horizontal,
-                        //       allowHalfRating: true,
-                        //       itemCount: 5,
-                        //       itemSize: 20,
-                        //       itemPadding: const EdgeInsets.symmetric(horizontal: 1.0),
-                        //       unratedColor: ColorsConstant.graniteGray3,
-                        //       ignoreGestures: true,
-                        //       itemBuilder: (context, _) => Icon(
-                        //         Icons.star,
-                        //         color: ColorsConstant.yellow,
-                        //       ),
-                        //       onRatingUpdate: (rating) {},
-                        //     ),
-                        //     const SizedBox(width: 5),
-                        //
-                        //
-                        //
-                        //   ],
-                        // ),
-                        // // const SizedBox(height: 5),
-                        // // Text(
-                        // //   "${storesList[index].StoreGovernorate.toString()} . الاعلانات (200)",
-                        // //   style: TextStyle(
-                        // //     fontSize: 14,
-                        // //     color: Colors.grey[600],
-                        // //   ),
-                        // // ),
-                        // // const SizedBox(height: 2),
-                        // // Text(
-                        // //   "الأعضاء (1.060)",
-                        // //   style: TextStyle(
-                        // //     fontSize: 14,
-                        // //     color: Colors.grey[600],
-                        // //   ),
-                        // // ),
-                      ],
+                          // Row(
+                          //   mainAxisAlignment: MainAxisAlignment.start,
+                          //   crossAxisAlignment: CrossAxisAlignment.center,
+                          //   children: [
+                          //     Text(
+                          //       "(234)",
+                          //       textDirection: TextDirection.rtl,
+                          //       style: TextStyle(
+                          //         color: ColorsConstant.graniteGray2,
+                          //         fontSize: 14,
+                          //         fontWeight: FontWeight.w500,
+                          //       ),
+                          //     ),
+                          //     const SizedBox(width: 5),
+                          //     RatingBar.builder(
+                          //       initialRating: 4.5,
+                          //       minRating: 1,
+                          //       direction: Axis.horizontal,
+                          //       allowHalfRating: true,
+                          //       itemCount: 5,
+                          //       itemSize: 20,
+                          //       itemPadding: const EdgeInsets.symmetric(horizontal: 1.0),
+                          //       unratedColor: ColorsConstant.graniteGray3,
+                          //       ignoreGestures: true,
+                          //       itemBuilder: (context, _) => Icon(
+                          //         Icons.star,
+                          //         color: ColorsConstant.yellow,
+                          //       ),
+                          //       onRatingUpdate: (rating) {},
+                          //     ),
+                          //     const SizedBox(width: 5),
+                          //
+                          //
+                          //
+                          //   ],
+                          // ),
+                          // // const SizedBox(height: 5),
+                          // // Text(
+                          // //   "${storesList[index].StoreGovernorate.toString()} . الاعلانات (200)",
+                          // //   style: TextStyle(
+                          // //     fontSize: 14,
+                          // //     color: Colors.grey[600],
+                          // //   ),
+                          // // ),
+                          // // const SizedBox(height: 2),
+                          // // Text(
+                          // //   "الأعضاء (1.060)",
+                          // //   style: TextStyle(
+                          // //     fontSize: 14,
+                          // //     color: Colors.grey[600],
+                          // //   ),
+                          // // ),
+                        ],
+                      ),
                     ),
 
                     Padding(
@@ -600,7 +609,50 @@ class ItemGroupListView extends StatelessWidget {
                 ),
               ),
             ),
-          );
+          )
+                :
+            canLoadMore==true?
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 12.0),
+              child: TextButton(
+                onPressed: isLoading
+                    ? null
+                : () {
+    // if (textSearch.isNotEmpty) {
+    // SearchDynModel sdm = addToTextExpr(
+    // nameF: StoresModel.TitleStoreFN(), // Filter by store title
+    // typeF: 'string',
+    // haveRange: false,
+    // opr1: 'SIMILARITY', // Use LIKE operator to find matching titles
+    // valueF1: '$textSearch', // Match any store title containing the search text
+    // opr2: '',
+    // valueF2: '',
+    // );
+            // هنا نمرر offset = storesList.length
+            provider.loadMoreData(
+              context,
+              "", false, "",
+              1,
+              storesList.length,
+              [], [], [], 'ASC',
+            );
+
+                  print('more');
+                },
+                style: TextButton.styleFrom(
+                  padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+                ),
+                child: isLoading
+                    ? SizedBox(
+                  width: 16, height: 16,
+                  child: CircularProgressIndicator(strokeWidth: 2),
+                )
+                    : Text('عرض المزيد'),
+              ),
+            )
+                :
+            SizedBox.shrink()
+          ;
         },
       ),
     );

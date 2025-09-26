@@ -29,6 +29,9 @@ String uploadb4sRoute='${Environment.apiUrl}/api/uploadb4s';
 //admin
 String add_userApp='${Environment.apiUrl}/admin/add-userApp';
 ///be/admin/get-getuserdyn
+
+//get-my-convrs
+
 String get_getuserdynInit='${Environment.apiUrl}/admin/get-getuserdyninit';
 String get_getuserdyn='${Environment.apiUrl}/admin/get-getuserdyn';
 String get_getuserdynSearch='${Environment.apiUrl}/admin/get-getuserdynsearch';
@@ -53,6 +56,8 @@ String getReelsQuery='${Environment.apiUrl}/generic/get-getReels';
 
 String getDocs='${Environment.apiUrl}/generic/get-anydocs';
 String getDoc='${Environment.apiUrl}/generic/get-anydoc';
+String get_my_convrs='${Environment.apiUrl}/generic/get-my-convrs';
+
 //add any doc
 String addAnyDoc='${Environment.apiUrl}/generic/add-anydoc';
 String addAnyDocWithRet='${Environment.apiUrl}/generic/add-anydocwithret';

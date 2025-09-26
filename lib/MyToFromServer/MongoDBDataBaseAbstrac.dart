@@ -1084,7 +1084,7 @@ abstract class BaseServiceFutureListDynNextPrev<T> {
       },
       //{'Index':{ '\$gt': 1 }}
       body: jsonEncode(
-          {"collection":collectionRef,"page":offset*limite,"limit":limite,"sort":sort,"searchText":searchText,"searchExpr":searchExpr,'listElementForSearch':listElementForSearch,'AndORSearchDyn':AndORSearchDyn}
+          {"collection":collectionRef,"page":offset*limite,"limit":offset>0?20:limite,"sort":sort,"searchText":searchText,"searchExpr":searchExpr,'listElementForSearch':listElementForSearch,'AndORSearchDyn':AndORSearchDyn}
       ),
     );
     //print('ok4');
@@ -1092,11 +1092,13 @@ abstract class BaseServiceFutureListDynNextPrev<T> {
       //print('ok5');
       int countDocs=0;
       final resObj = jsonDecode(res.body);
+      // print(resObj);
+
       countDocs =  resObj["resCountDocs"] ;
 
       List<T> lt=[];
       final lju =  resObj["resDocs"];
-
+      print(lju.length);
       lju.forEach((doc) {
 
         lt.add(build(doc)) ;
@@ -1114,6 +1116,7 @@ abstract class BaseServiceFutureListDynNextPrev<T> {
 
 
   }
+
 }
 
 

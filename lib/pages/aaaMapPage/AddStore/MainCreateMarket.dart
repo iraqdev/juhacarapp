@@ -110,7 +110,7 @@ class _PageViewExampleState extends State<PageViewExample>
     generalProvider = Provider.of<GeneralProvider_provider>(context, listen: false);
     AddEditMI  = generalProvider.viewStoresModelAddEdit;
     _pageViewController = PageController();
-    _tabController = TabController(length:AddEditMI==1? 7:6, vsync: this);
+    _tabController = TabController(length:AddEditMI==1? 6:5, vsync: this);// _tabController = TabController(length:AddEditMI==1? 7:6, vsync: this);
   }
 
   @override
@@ -155,9 +155,9 @@ class _PageViewExampleState extends State<PageViewExample>
             Center(
               child: CreateMarketAddInfoScreen(),//5
             ),
-            Center(
-              child: CreateMarketMapScreen(),//6
-            ),
+            // Center(
+            //   child: CreateMarketMapScreen(),//6
+            // ),
             Center(
               child: CreateMarketShowYourStoreScreen(),//7
             ),
@@ -256,13 +256,14 @@ class _PageViewExampleState extends State<PageViewExample>
                     child:
                      beginSave==false?
                     Text(
-                      _currentPageIndex ==0  ?
+                      _currentPageIndex ==0?
                       "معلومات متجر"
                       :
                       _currentPageIndex < _tabController.length - 1?
                       'التالي'
                       :
-                      'حفظ',
+                      'حفظ'
+                      ,
                       textDirection: TextDirection.rtl,
                       style: TextStyle(color: Colors.white, fontSize: 20),
                     ):

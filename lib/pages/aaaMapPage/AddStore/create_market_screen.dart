@@ -92,7 +92,7 @@ class _CreateMarketScreenState extends State<CreateMarketScreen> {
 
  Future<void> checkStatus()async {
    Future.delayed(Duration(milliseconds: 500),(){
-     if(_StoresTitle.text.isNotEmpty &&   _DepartmentSelected.text.isNotEmpty && _CategoriesSelected.text.isNotEmpty   ){
+     if(_StoresTitle.text.isNotEmpty &&   _DepartmentSelected.text.isNotEmpty    ){
        globalKeyStatusForm_Provider.setKeyFormStateGK(true);
      }
    });

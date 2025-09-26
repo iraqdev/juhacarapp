@@ -3,8 +3,6 @@ import 'dart:ui';
 
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
-import 'package:intl_phone_number_field/intl_phone_number_field.dart';
-import 'package:juhacar/FunServices/ConvertHindiFarsiToArabic.dart';
 import 'package:juhacar/MyToFromServer/auth_service.dart';
 import 'package:juhacar/provider/MyUsersApp_Provider.dart';
 import 'package:gradient_borders/box_borders/gradient_box_border.dart';
@@ -599,8 +597,10 @@ class _DeleteAccountScreenState extends State<DeleteAccountScreen>  with Widgets
                                   id, token, context);
                               if (resB == true) {
                                 authService.logOut(context, true);
+                              }else{
+                                Navigator.pop(context);
                               }
-                              Navigator.pop(context);
+                              // Navigator.pop(context);
                             },
                             child: Padding(
                               padding: const EdgeInsets.symmetric(horizontal: 4.0),

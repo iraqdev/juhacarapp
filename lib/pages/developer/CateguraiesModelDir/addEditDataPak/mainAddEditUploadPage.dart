@@ -31,7 +31,7 @@ class MainAddEditUploadSettingCategoriesModelPage extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.end,
                   children: [
                     Text(
-                      "اضافة / تعديل",
+                      "بيانات الفئة",
                       style: TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.w500,

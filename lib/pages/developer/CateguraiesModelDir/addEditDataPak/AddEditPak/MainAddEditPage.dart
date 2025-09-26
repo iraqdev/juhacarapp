@@ -15,6 +15,7 @@ import 'package:flutter/services.dart';
 import 'package:juhacar/constants.dart';
 
 import 'package:flutter/material.dart';
+import 'package:juhacar/provider/dataBaseProvider.dart';
 import 'package:provider/provider.dart';
 
 import 'package:juhacar/model/juhacarModels/SettingCategoriesModel.dart';
@@ -48,6 +49,7 @@ class _MainAddEditSettingCategoriesModelPageState extends State<MainAddEditSetti
 
 
   bool beginSave=false;
+  bool beginLoad=false;
   final FocusNode _nameFocusNode = FocusNode();
   // TODO 2: Add a GlobalKey
   final GlobalKey<FormState> _key = GlobalKey<FormState>();
@@ -64,15 +66,15 @@ class _MainAddEditSettingCategoriesModelPageState extends State<MainAddEditSetti
     final provider = Provider.of<GeneralProvider_provider>(context, listen: false);
     myUsersApp_Provider = Provider.of<MyUsersApp_Provider>(context, listen: false);
     gSpecialLocalDataProvider = Provider.of<GSpecialLocalDataProvider>(context, listen: false);
-    LocListSettingDepartmentModel =  gSpecialLocalDataProvider.ListSettingDepartmentModel;
-    LocListSettingActivitiesModel =  gSpecialLocalDataProvider.ListSettingActivitiesModel;
+    // LocListSettingDepartmentModel =  gSpecialLocalDataProvider.ListSettingDepartmentModel;
+    // LocListSettingActivitiesModel =  gSpecialLocalDataProvider.ListSettingActivitiesModel;
     LocListSettingOperationModel = gSpecialLocalDataProvider.ListSettingOperationModel;
     this.settingCategoriesModelFormData  = provider.settingCategoriesModel;
 
 
     AddEditMode = provider.viewSettingCategoriesModelAddEdit;
-    if (AddEditMode == 1) {
 
+    if (AddEditMode == 1) {
 
       settingCategoriesModelFormData.DepartmentId = 'select';
 
@@ -80,11 +82,13 @@ class _MainAddEditSettingCategoriesModelPageState extends State<MainAddEditSetti
 
 
     }
-    getDataListToSet();
+    getDataFutureDepartment();
+    getDataFutureActivities();
+    // getDataListToSet();
 
   }
 
-  getDataListToSet(){
+  getDataListToSetDepartment(){
 
     lddDepartmentId = [CompoModel('select', "select")];
     LocListSettingDepartmentModel.forEach((element) {
@@ -103,8 +107,117 @@ class _MainAddEditSettingCategoriesModelPageState extends State<MainAddEditSetti
 
 
   }
+  getDataListToSetActivities(){
+
+    lddDepartmentId = [CompoModel('select', "select")];
+    LocListSettingDepartmentModel.forEach((element) {
+
+      lddDepartmentId.add(CompoModel(element.Department.toString().trim(), element.Department.toString().trim()));
+
+    });
 
 
+    lddActivitiesId = [CompoModel('select', "select")];
+    LocListSettingActivitiesModel.forEach((element) {
+
+      lddActivitiesId.add(CompoModel(element.ActivitiesSystem.toString().trim(), element.ActivitiesSystem.toString().trim()));
+
+    });
+
+
+  }
+  //getDataFutureDepartment()
+  //getDataFutureActivities()
+  //Department
+  getDataFutureDepartment() async {
+
+    print(' getDataFuture()');
+    beginLoad=true;
+    try{
+      final myUsersApp_Provider = Provider.of<MyUsersApp_Provider>(context, listen: false);
+
+      final providerAddEditBufferProvider = Provider.of<GeneralProvider_provider>(context, listen: false);
+      List<SettingDepartmentModel>? lSettingDepartmentModeltmp =  await dataBaseProvider().getSettingDepartmentModelServiceFutureList(myUsersApp_Provider.userApp.token.toString(),
+          0,
+          200,
+          '',
+          null) ;
+      //lSettingDepartmentModel = (await dataBaseProvider().getSettingDepartmentModelServiceFutureList(myUsersApp_Provider.userApp.token.toString()))!.cast<SettingDepartmentModel>();
+      if(lSettingDepartmentModeltmp!=null){
+
+        LocListSettingDepartmentModel = lSettingDepartmentModeltmp.toList();
+
+        LocListSettingDepartmentModel.sort((a,b)=> a.Index!.compareTo(b.Index!));
+        providerAddEditBufferProvider.setMax_SettingDepartmentModel( LocListSettingDepartmentModel.last.Index!+1 );
+
+      } else{
+        LocListSettingDepartmentModel=[];
+        providerAddEditBufferProvider.setMax_SettingDepartmentModel(1);
+
+      }
+
+      beginLoad=false;
+      setState(() {
+
+      });
+    }catch(exp){
+      beginLoad=false;
+      setState(() {
+
+      });
+    }finally{
+      getDataListToSetDepartment();
+    }
+
+
+
+
+  }
+
+  //Activite
+  getDataFutureActivities() async {
+
+    print(' getDataFuture()');
+    beginLoad=true;
+    try{
+      final myUsersApp_Provider = Provider.of<MyUsersApp_Provider>(context, listen: false);
+
+      final providerAddEditBufferProvider = Provider.of<GeneralProvider_provider>(context, listen: false);
+      List<SettingActivitiesModel>? lSettingActivitiesModeltmp =  await dataBaseProvider().getSettingActivitiesModelServiceFutureList(myUsersApp_Provider.userApp.token.toString(),
+          0,
+          200,
+          '',
+          null) ;
+      //lSettingActivitiesModel = (await dataBaseProvider().getSettingActivitiesModelServiceFutureList(myUsersApp_Provider.userApp.token.toString()))!.cast<SettingActivitiesModel>();
+      if(lSettingActivitiesModeltmp!=null){
+
+        LocListSettingActivitiesModel = lSettingActivitiesModeltmp.toList();
+        LocListSettingActivitiesModel.sort((a,b)=> a.Index!.compareTo(b.Index!));
+        providerAddEditBufferProvider.setMax_SettingActivitiesModel( LocListSettingActivitiesModel.last.Index!+1 );
+
+      } else{
+        LocListSettingActivitiesModel=[];
+        providerAddEditBufferProvider.setMax_SettingActivitiesModel(1);
+
+      }
+
+      beginLoad=false;
+      setState(() {
+
+      });
+    }catch(exp){
+      beginLoad=false;
+      setState(() {
+
+      });
+    }finally{
+      getDataListToSetActivities();
+    }
+
+
+
+
+  }
 
 
 
@@ -478,10 +591,10 @@ class _MainAddEditSettingCategoriesModelPageState extends State<MainAddEditSetti
         child: FormField<String>(
           // 1
           initialValue: lddDepartmentId
-              .firstWhere((element) =>
-          element.id ==
-              ChkSelectItemID(
-                  LID, settingCategoriesModelFormData.DepartmentId))
+              .firstWhere(
+                (element) => element.id == ChkSelectItemID(LID, settingCategoriesModelFormData.DepartmentId),
+            orElse: () => CompoModel('select', 'select'), // يرجع عنصر افتراضي
+          )
               .id,
           onSaved: (String? val) =>
           settingCategoriesModelFormData.DepartmentId = val.toString(),
@@ -594,7 +707,8 @@ class _MainAddEditSettingCategoriesModelPageState extends State<MainAddEditSetti
               .firstWhere((element) =>
           element.id ==
               ChkSelectItemID(
-                  LID, settingCategoriesModelFormData.ActivitiesId))
+                  LID, settingCategoriesModelFormData.ActivitiesId),
+            orElse: () => CompoModel('select', 'select'))
               .id,
           onSaved: (String? val) =>
           settingCategoriesModelFormData.ActivitiesId = val.toString(),
@@ -814,10 +928,11 @@ class _MainAddEditSettingCategoriesModelPageState extends State<MainAddEditSetti
          final myUsersApp_Provider = Provider.of<MyUsersApp_Provider>(context, listen: false);
          settingCategoriesModelFormData.setDynVal(
              'CategoriesLogoMain',
-             { "filename": Filename,
+             MetaDataModel.fromMap(   { "filename": Filename,
                "mime": FileMIME,
                "filesize": FileSize,
-             });
+             })
+             );
          final listImage = [{ "blop": headerB64,
            "blopthumbnail": thumbnailDataU8HeaderB64,
            "filename": Filename,

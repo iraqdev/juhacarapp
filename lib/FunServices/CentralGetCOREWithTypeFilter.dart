@@ -515,7 +515,8 @@ print(ownerCriteria.toJsonID());
         String AndORSearchDyn='And'
 
       ]
-      ) async {
+      ) async
+   {
      List<SearchDynModel> textExpr =  [];
     myUsersApp_Provider =  Provider.of<MyUsersApp_Provider>(context, listen: false);
     // generalProvider     =  Provider.of<GeneralProvider_provider>(context, listen: false);
@@ -613,8 +614,10 @@ print(ownerCriteria.toJsonID());
       //final mres = await dataBaseProvider().getCoreMainModelServiceFutureListDynSerch('\"Index\" DESC ', 0, limit, '', textExpr, token);
       //(sort, page, limite, searchText, searchExpr, token)h
       textExpr.addAll(otherTextExpr);
+      print('core got to 111');
       final mres = await dataBaseProvider().getCoreMainModelServiceFutureListDynNextPrev('\"Index\" $sortDir ',offset, limit, '', textExpr, token,listElementForSearch,AndORSearchDyn);
 
+      print('core ret 111');
 
       List<CoreMainModel>? lcoreMainModeltmp =   mres["lu"];
 
@@ -647,6 +650,65 @@ print(ownerCriteria.toJsonID());
     }
   }
 
+  Future<List<CoreMainModel>> getConvInCoreByIdUSer(
+      BuildContext context,
+      String IdUser ,
+      int offset ,
+      int limit  ,
+
+
+      ) async
+  {
+    List<SearchDynModel> textExpr =  [];
+    myUsersApp_Provider =  Provider.of<MyUsersApp_Provider>(context, listen: false);
+    token = myUsersApp_Provider.userApp.token.toString();
+    try {
+      print('convInCore');
+      lcoreMainModel.clear();
+
+
+
+      textExpr.clear();
+
+
+
+      print('core got to 111');
+      final mres = await dataBaseProvider().getConvInCoreBuIdUser(IdUser,offset, limit ,token);
+
+      print('core ret 111');
+
+      List<CoreMainModel>? lcoreMainModeltmp =   mres["lu"];
+
+      if (lcoreMainModeltmp!.length>0) {
+
+        lcoreMainModel = lcoreMainModeltmp;
+        print(lcoreMainModel.length);
+        for(int i=0;i<lcoreMainModel.length;++i){
+          lcoreMainModel[i].AddEditMode=2;
+          for(int j=0;j< lcoreMainModel[i].ListMedia!.length;++j){
+            lcoreMainModel[i].ListMedia![j].AddEditMode=2;
+          }
+
+        }
+
+      } else{
+        lcoreMainModel=[];
+
+      }
+
+
+      beginLoad=false;
+
+    }catch(exp){
+      print(exp.toString());
+      beginLoad=false;
+      lcoreMainModel=[];
+    }finally{
+      return lcoreMainModel;
+    }
+  }
+
+
   Future<int> getCountCoreMainTable(
       BuildContext context,
       String CoreOrAsk,
@@ -662,7 +724,8 @@ print(ownerCriteria.toJsonID());
         String AndORSearchDyn='And'
 
       ]
-      ) async {
+      ) async
+  {
     int countDocs=0;
     List<SearchDynModel> textExpr =  [];
     myUsersApp_Provider =  Provider.of<MyUsersApp_Provider>(context, listen: false);

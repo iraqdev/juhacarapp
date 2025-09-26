@@ -6,7 +6,9 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:juhacar/FunServices/AddASKFunServicesG.dart';
 import 'package:juhacar/FunServices/CentralGetCOREWithTypeFilter.dart';
 import 'package:juhacar/MyToFromServer/addQuery.dart';
+import 'package:juhacar/model/generateMOd/AnyFilterModel.dart';
 import 'package:juhacar/model/generateMOd/searchDynModel.dart';
+import 'package:juhacar/model/juhacarModels/CoreDetailesModel.dart';
 import 'package:juhacar/model/juhacarModels/CoreMainModel.dart';
 import 'package:juhacar/model/juhacarModels/CoreMediaTable.dart';
 import 'package:juhacar/model/juhacarModels/StoresModel.dart';
@@ -16,6 +18,7 @@ import 'package:juhacar/pages/aaaMapPage/Add_Ask_juha/AskWid/AskJuhaContainer.da
 import 'package:juhacar/pages/aaaMapPage/Add_Ask_juha/itemAskInSearchResultViwe/Item_Ask_View_widget.dart';
 import 'package:juhacar/pages/aaaMapPage/ZStatistcs/StatisticsPage.dart';
 import 'package:juhacar/provider/AskCoreBtnBar_provider.dart';
+import 'package:juhacar/provider/AskTabFilterProvider.dart';
 import 'package:juhacar/provider/CountAllTypeProvider.dart';
 import 'package:juhacar/provider/GCoreMainProvider.dart';
 import 'package:juhacar/provider/GSpecialLocalData_Provider.dart';
@@ -43,7 +46,7 @@ class MainAskStageCreateAndListView extends StatefulWidget {
 class _MainAskStageCreateAndListViewState extends State<MainAskStageCreateAndListView>{
     // with TickerProviderStateMixin {
   // late TabController _tabController;
-
+  bool hasMoreData = true;
   late MyUsersApp_Provider myUsersApp_Provider;
   late String IdOwner;
   late GSpecialLocalDataProvider gSpecialLocalDataProvider;
@@ -74,7 +77,16 @@ class _MainAskStageCreateAndListViewState extends State<MainAskStageCreateAndLis
     final offset   = screenHeight * 0.15; // 8% of screen height
     if (_mainScrollController.position.pixels >= _mainScrollController.position.maxScrollExtent +offset) {
       print('begin scroll');
-      _reloadsearchCorBySubmit(context);
+      final askCore = Provider.of<AskCoreBtnBar_provider>(context, listen: false);
+      final AskTabFilterProviderTmp = Provider.of<AskTabFilterProvider>(context, listen: false);
+
+      if (askCore.indBtn == 101 &&AskTabFilterProviderTmp.selectedIndex==2 ){
+        _reloadsearchgetDataConvInCoreBySubmit(context);
+
+      }else{
+        _reloadsearchCorBySubmit(context);
+      }
+
     }
 
     if (lastStatus != _isSliverAppBarExpanded) {
@@ -85,6 +97,8 @@ class _MainAskStageCreateAndListViewState extends State<MainAskStageCreateAndLis
 
   //---
   List<SearchDynModel> otherTextExpr=[];
+  List<AnyFilterModel> AnyFilterModelMakeBrandOfStroe = [];
+
   String role='';
   String idUSer='';
   @override
@@ -101,22 +115,41 @@ class _MainAskStageCreateAndListViewState extends State<MainAskStageCreateAndLis
 
     // if (myUsersApp_Provider.userApp.role.toString() == 'user'){
 
-      SearchDynModel sdm =   addToTextExpr(
-        nameF: CoreMainModel.UserIdFN(),
-        typeF: 'string',
-        haveRange: false,
-        opr1: '=',
-        valueF1: myUsersApp_Provider.userApp.id.toString(),
-        opr2: '',
-        valueF2: '',
-      );
-      otherTextExpr.clear();
-      otherTextExpr.add(sdm);
+
 
 
     // }else
       if (myUsersApp_Provider.userApp.role.toString() == 'store') {
       storeModel = StoresModel.fromMap(gSpecialLocalDataProvider.storesModel.toJsonID());
+      AnyFilterModelMakeBrandOfStroe.clear();
+     List<CoreDetailesModel> ListAttributesOfStore =  storeModel.ListAttributes!.where((itemFMB)=>itemFMB.AProperty.toString().trim()=='MakeBrand').toList();
+      if(ListAttributesOfStore.length>0){
+
+
+
+        // Create a list of AnyFilterModel based on the filtered values
+        ListAttributesOfStore.forEach((elementAValueSelected) {
+          AnyFilterModel anyListModel = AnyFilterModel.fromMap(AnyFilterModel.staticToJsonID());
+          anyListModel.idaVAlaue = elementAValueSelected.AValueId.toString().trim();
+          anyListModel.Index = elementAValueSelected.Index;
+          anyListModel.ValueTitle = elementAValueSelected.AValueString.toString().trim();
+          anyListModel.FilterVal = elementAValueSelected.AValueString.toString() + ' ' + elementAValueSelected.AProperty.toString() + ' ' + elementAValueSelected.AProperty.toString();
+          anyListModel.idProperty = elementAValueSelected.AProperty.toString().trim();
+          anyListModel.TitleProperty =  elementAValueSelected.AProperty.toString().trim();
+          anyListModel.isSelect = true;
+
+          AnyFilterModelMakeBrandOfStroe.add(anyListModel);
+        });
+
+
+      }
+      //AnyFilterModel.fromMap(AnyFilterModel.staticToJsonID())
+
+      otherTextExpr.clear();
+
+
+
+
       //
       // SearchDynModel sdm =   addToTextExpr(
       //   nameF: CoreMainModel.DepartmentIdFN(),
@@ -130,7 +163,21 @@ class _MainAskStageCreateAndListViewState extends State<MainAskStageCreateAndLis
       //
       // otherTextExpr.clear();//.removeWhere((element) => element.nameF ==  CoreMainModel.DepartmentIdFN());
       // otherTextExpr.add(sdm);
-    }
+
+      }else{
+        SearchDynModel sdm =   addToTextExpr(
+          nameF: CoreMainModel.UserIdFN(),
+          typeF: 'string',
+          haveRange: false,
+          opr1: '=',
+          valueF1: myUsersApp_Provider.userApp.id.toString(),
+          opr2: '',
+          valueF2: '',
+        );
+        otherTextExpr.clear();
+        otherTextExpr.add(sdm);
+
+      }
 
     // _tabController = TabController(length: 2, initialIndex: 0, vsync: this);
     // _tabController.addListener(_handleTabSelection);
@@ -154,10 +201,27 @@ class _MainAskStageCreateAndListViewState extends State<MainAskStageCreateAndLis
       otherTextExpr.add(sdm);
       _searchCorBySubmit
      */
+
+    // استخدم إضافة callback لما بعد الإطار الأول:
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final askCore = Provider.of<AskCoreBtnBar_provider>(context, listen: false);
+      if (myUsersApp_Provider.userApp.role == 'store') {
+        askCore.setIndexMenu(101);
+      } else {
+        // إذا أردت تحدد قيمة أولية أخرى في الوضع الافتراضي:
+        askCore.setIndexMenu(100);
+      }
+    });
     getDataInit();
 
 
   }
+  getDataInit() async {
+    Future.microtask(() => gCoreMainProvider.getData(context,pageKey,'ask',false,'',otherTextExpr,[],[],'DESC'));
+  }
+
+
+
   @override
   void dispose() {
     _debounce?.cancel();
@@ -179,6 +243,8 @@ class _MainAskStageCreateAndListViewState extends State<MainAskStageCreateAndLis
   ];
   @override
   Widget build(BuildContext context) {
+    final askCore = context.watch<AskCoreBtnBar_provider>();
+
     return Scaffold(
 
       backgroundColor: Colors.white,
@@ -298,7 +364,81 @@ class _MainAskStageCreateAndListViewState extends State<MainAskStageCreateAndLis
 
           ),
 
-            if(words.length>0)
+
+          //AskTabFilter
+
+          // <-- only show this tabs row if the “اسئلة المشتركين” button (index 101) is active
+          if (askCore.indBtn == 101)
+            SliverToBoxAdapter(
+              child:Directionality(
+                textDirection: TextDirection.rtl,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 8.0),
+                  child: Consumer<AskTabFilterProvider>(
+                    builder: (context, tabs, _) {
+                      final labels = ['All', 'تخصصك', 'اجوبتك'];
+                      return Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                        children: List.generate(3, (i) {
+                          final isSelected = tabs.selectedIndex == i;
+                          return ElevatedButton(
+                            onPressed: () {
+                              tabs.selectIndex(i);
+                              // … your existing logic to rebuild filters & re‐query
+                              otherTextExpr.clear();
+                              switch (i) {
+                                case 0:
+                                  {
+                                    _searchCorBySubmit(context);
+                                    }
+                                    break;
+                                case 1:
+                                  {
+                                    SearchDynModel sdm =   addToTextExpr(
+                                      nameF: CoreMainModel.DepartmentIdFN(),
+                                      typeF: 'string',
+                                      haveRange: false,
+                                      opr1: '=',
+                                      valueF1: storeModel.ListDepartmentActive![0].Department,
+                                      opr2: '',
+                                      valueF2: '',
+                                    );
+
+                                    otherTextExpr.clear();//.removeWhere((element) => element.nameF ==  CoreMainModel.DepartmentIdFN());
+                                    otherTextExpr.add(sdm);
+                                    _searchCorBySubmit(context);
+                                  }
+                                  break;
+                                case 2:
+                                  {
+                                    _searchgetDataConvInCoreBySubmit(context);
+                                    //add MarkBrand
+                                  }
+                                  break;
+                              }
+
+                            },
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor:
+                              isSelected ? Colors.grey[700] : Colors.grey[300],
+                              foregroundColor:
+                              isSelected ? Colors.white : Colors.black87,
+                              elevation: 0,
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(20),
+                              ),
+                            ),
+                            child: Text(labels[i]),
+                          );
+                        }),
+                      );
+                    },
+                  ),
+                ),
+              ),
+            ),
+
+          if(words.length>0)
             SliverToBoxAdapter(
               child: Container(
                 height: 50,
@@ -465,6 +605,7 @@ class _MainAskStageCreateAndListViewState extends State<MainAskStageCreateAndLis
                         role:role,
                         idUSer:idUSer,
                         coreMainModel: gcProvider.getLocalDataCoreMainModel(pageKey)[index],
+
                         index: index,
                         onRemove: ()
                         {
@@ -486,7 +627,25 @@ class _MainAskStageCreateAndListViewState extends State<MainAskStageCreateAndLis
                 );
             },
           ),
+          if (hasMoreData && !gCoreMainProvider.getIsLoading(pageKey))
+            SliverToBoxAdapter(
+              child: Center(
+                child: TextButton(
+                  onPressed: () {
+                    final askCore = Provider.of<AskCoreBtnBar_provider>(context, listen: false);
+                    final AskTabFilterProviderTmp = Provider.of<AskTabFilterProvider>(context, listen: false);
 
+                    if (askCore.indBtn == 101 &&AskTabFilterProviderTmp.selectedIndex==2 ){
+                      _reloadsearchgetDataConvInCoreBySubmit(context);
+
+                    }else{
+                      _reloadsearchCorBySubmit(context);
+                    }
+                  },
+                  child: Text('عرض المزيد', style: TextStyle(fontSize: 16)),
+                ),
+              ),
+            ),
         ],
       ),
       floatingActionButton: FloatingActionButton.extended(
@@ -528,54 +687,8 @@ class _MainAskStageCreateAndListViewState extends State<MainAskStageCreateAndLis
 
   List<Widget> listbuttonBuild() {
     List<Widget> Lw=[];
-    Lw =
-    [
-      // Container(
-      //   width: 1,
-      //   height: 40,
-      //   color: Colors.black,
-      // ),
-      SizedBox(width: 5,),
-      Consumer<GCoreMainProvider>(
-          builder: (context, gcProvider, child) {
-
-            return
 
 
-
-              StoreSVGButton(
-                isLoading: gcProvider.getIsLoading(pageKey),
-
-
-                indBtn: 100,
-                color: Colors.white,
-                icon: ImageLinksConstant.askJuhaIcon,
-                title:  "اسئلتك",
-                onTap: () {
-                  //AskCoreBtnBar_provider
-                  AskCoreBtnBar_provider askCoreBtnBar_provider = Provider.of<AskCoreBtnBar_provider>(context, listen: false);
-                  askCoreBtnBar_provider.setIndexMenu(100);
-
-                  SearchDynModel sdm =   addToTextExpr(
-                    nameF: CoreMainModel.UserIdFN(),
-                    typeF: 'string',
-                    haveRange: false,
-                    opr1: '=',
-                    valueF1: myUsersApp_Provider.userApp.id.toString(),
-                    opr2: '',
-                    valueF2: '',
-                  );
-
-                  otherTextExpr.clear();
-                  otherTextExpr.add(sdm);
-                  _searchCorBySubmit(context);
-
-                },
-              );
-          }
-      ),
-
-    ];
     if(myUsersApp_Provider.userApp.role=='user'){
 
 
@@ -600,24 +713,24 @@ class _MainAskStageCreateAndListViewState extends State<MainAskStageCreateAndLis
                   indBtn: 101,
                   color: Colors.white,
                   icon: ImageLinksConstant.askJuhaIcon,
-                  title:  "اسئلة موجهة لك",
+                  title:  "اسئلة المشتركين",
                   onTap: () {
                     //AskCoreBtnBar_provider
                     AskCoreBtnBar_provider askCoreBtnBar_provider = Provider.of<AskCoreBtnBar_provider>(context, listen: false);
                     askCoreBtnBar_provider.setIndexMenu(101);
 
-                    SearchDynModel sdm =   addToTextExpr(
-                      nameF: CoreMainModel.DepartmentIdFN(),
-                      typeF: 'string',
-                      haveRange: false,
-                      opr1: '=',
-                      valueF1: storeModel.ListDepartmentActive![0].Department,
-                      opr2: '',
-                      valueF2: '',
-                    );
+                    // SearchDynModel sdm =   addToTextExpr(
+                    //   nameF: CoreMainModel.DepartmentIdFN(),
+                    //   typeF: 'string',
+                    //   haveRange: false,
+                    //   opr1: '=',
+                    //   valueF1: storeModel.ListDepartmentActive![0].Department,
+                    //   opr2: '',
+                    //   valueF2: '',
+                    // );
 
                     otherTextExpr.clear();//.removeWhere((element) => element.nameF ==  CoreMainModel.DepartmentIdFN());
-                    otherTextExpr.add(sdm);
+                    // otherTextExpr.add(sdm);
 
                     _searchCorBySubmit(context);
 
@@ -730,6 +843,48 @@ class _MainAskStageCreateAndListViewState extends State<MainAskStageCreateAndLis
         ),
        */
     }
+    Lw.add( SizedBox(width: 5,),);
+    Lw.add(Consumer<GCoreMainProvider>(
+        builder: (context, gcProvider, child) {
+
+          return
+
+
+
+            StoreSVGButton(
+              isLoading: gcProvider.getIsLoading(pageKey),
+
+
+              indBtn: 100,
+              color: Colors.white,
+              icon: ImageLinksConstant.askJuhaIcon,
+              title:  "اسئلتك",
+              onTap: () {
+                //AskCoreBtnBar_provider
+                AskCoreBtnBar_provider askCoreBtnBar_provider = Provider.of<AskCoreBtnBar_provider>(context, listen: false);
+                askCoreBtnBar_provider.setIndexMenu(100);
+
+                SearchDynModel sdm =   addToTextExpr(
+                  nameF: CoreMainModel.UserIdFN(),
+                  typeF: 'string',
+                  haveRange: false,
+                  opr1: '=',
+                  valueF1: myUsersApp_Provider.userApp.id.toString(),
+                  opr2: '',
+                  valueF2: '',
+                );
+
+                otherTextExpr.clear();
+                otherTextExpr.add(sdm);
+                _searchCorBySubmit(context);
+
+              },
+            );
+        }
+    ),);
+
+
+
     return Lw;
   }
 
@@ -802,26 +957,88 @@ class _MainAskStageCreateAndListViewState extends State<MainAskStageCreateAndLis
     });
   }
 
-   getDataInit() async {
-     Future.microtask(() => gCoreMainProvider.getData(context,pageKey,'ask',false,'',otherTextExpr,[],[],'DESC'));
-  }
+
   void _searchCorBySubmit(BuildContext context) async {
     gCoreMainProvider.clearList(pageKey);
     _showLoadingIndicator();
 
     FilterProvider filterProvider = Provider.of<FilterProvider>(context, listen: false);
 
-    await Future.microtask(() => gCoreMainProvider.getData(context,pageKey,'ask',false, '', otherTextExpr,words, filterProvider.listAnyListModelSelected,filterProvider.sortDir));
+    List<AnyFilterModel> AllFilterByAttribute = [];
+    if(filterProvider.listAnyListModelSelected.length>0){
+      AllFilterByAttribute.addAll(filterProvider.listAnyListModelSelected);
+    }
+
+    final askTabFilterProvider = Provider.of<AskTabFilterProvider>(context, listen: false);
+
+    if(AnyFilterModelMakeBrandOfStroe.length>0 && askTabFilterProvider.selectedIndex==1){
+
+      AllFilterByAttribute.addAll(AnyFilterModelMakeBrandOfStroe);
+    }
+    await Future.microtask(() => gCoreMainProvider.getData(context,pageKey,'ask',false, '', otherTextExpr,words,AllFilterByAttribute ,filterProvider.sortDir));
     _hideLoadingIndicator();
   }
-
   void _reloadsearchCorBySubmit(BuildContext context) async {
     print('reload');
     _showLoadingIndicator();
     FilterProvider filterProvider = Provider.of<FilterProvider>(context, listen: false);
-    await Future.microtask(() => gCoreMainProvider.loadMoreData(context,pageKey,'ask',false, '', gCoreMainProvider.getLocalDataCoreMainModel(pageKey).length,otherTextExpr, words, filterProvider.listAnyListModelSelected,filterProvider.sortDir));
+    int oldLength = gCoreMainProvider.getLocalDataCoreMainModel(pageKey).length;
+
+    List<AnyFilterModel> AllFilterByAttribute = [];
+    if(filterProvider.listAnyListModelSelected.length>0){
+      AllFilterByAttribute.addAll(filterProvider.listAnyListModelSelected);
+    }
+
+    final askTabFilterProvider = Provider.of<AskTabFilterProvider>(context, listen: false);
+
+    if(AnyFilterModelMakeBrandOfStroe.length>0 && askTabFilterProvider.selectedIndex==1){
+
+      AllFilterByAttribute.addAll(AnyFilterModelMakeBrandOfStroe);
+    }
+
+    await Future.microtask(() => gCoreMainProvider.loadMoreData(context,pageKey,'ask',false, '',1, gCoreMainProvider.getLocalDataCoreMainModel(pageKey).length,otherTextExpr, words, AllFilterByAttribute,filterProvider.sortDir));
+
+    int newLength = gCoreMainProvider.getLocalDataCoreMainModel(pageKey).length;
+    print('newLength');
+    print(newLength);
+    // فحص اذا لم يتم اضافة عناصر جديدة، معناه مافي المزيد
+    if (newLength - oldLength == 0) {
+      setState(() {
+        hasMoreData = false;
+      });
+    }
     _hideLoadingIndicator();
   }
+
+  void _searchgetDataConvInCoreBySubmit(BuildContext context) async {
+    gCoreMainProvider.clearList(pageKey);
+    _showLoadingIndicator();
+
+
+    await Future.microtask(() => gCoreMainProvider.getDataConvInCore(context,pageKey, idUSer));
+    _hideLoadingIndicator();
+  }
+  void _reloadsearchgetDataConvInCoreBySubmit(BuildContext context) async {
+    print('reload');
+    _showLoadingIndicator();
+
+    int oldLength = gCoreMainProvider.getLocalDataCoreMainModel(pageKey).length;
+
+    await Future.microtask(() => gCoreMainProvider.loadMoreDataConvInCore(context,pageKey , idUSer  ,1, gCoreMainProvider.getLocalDataCoreMainModel(pageKey).length ));
+
+    int newLength = gCoreMainProvider.getLocalDataCoreMainModel(pageKey).length;
+    print('newLength');
+    print(newLength);
+    // فحص اذا لم يتم اضافة عناصر جديدة، معناه مافي المزيد
+    if (newLength - oldLength == 0) {
+      setState(() {
+        hasMoreData = false;
+      });
+    }
+    _hideLoadingIndicator();
+  }
+
+  //
 }
 
 

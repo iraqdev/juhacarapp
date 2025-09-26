@@ -4,6 +4,7 @@ import 'package:juhacar/MyToFromServer/addQuery.dart';
 import 'package:juhacar/constants/global_variables.dart';
 import 'package:juhacar/model/generateMOd/searchDynModel.dart';
 import 'package:juhacar/model/juhacarModels/CoreMainModel.dart';
+import 'package:juhacar/model/juhacarModels/CoreMediaTable.dart';
 import 'package:juhacar/model/juhacarModels/SettingCategoriesModel.dart';
 import 'package:juhacar/model/juhacarModels/StoresModel.dart';
 import 'package:juhacar/pages/aaaMapPage/view_mode/post_details_view_mode/PostDetailsScreen.dart';
@@ -177,49 +178,191 @@ class SellCar extends StatelessWidget {
           ),
           Directionality(
             textDirection: TextDirection.rtl, // Set RTL direction here
-            child: GridView.builder(
-                padding: const EdgeInsets.only(top: 5),
-                physics: const NeverScrollableScrollPhysics(),
-                shrinkWrap: true,
-                gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
-                    maxCrossAxisExtent: 123,
-                    childAspectRatio: 1,
-                    crossAxisSpacing: 10,
-                    mainAxisSpacing: 10),
-                itemCount: lCoreMainModel.length,
-                itemBuilder: (BuildContext ctx, index) {
-                  return GestureDetector(
-                    onTap: (){
-                      Navigator.of(context).push(MaterialPageRoute(
-                        builder: (context) => PostDetailsScreen(CoreId: lCoreMainModel[index].id.toString(),),
-                      ));
-                    },
-                    child: Container(
-                      height: 123,
-                      alignment: Alignment.bottomCenter,
-                      decoration: BoxDecoration(
-                          color: Colors.grey,
-                          image:   DecorationImage(
-                              image:  NetworkImage(
-                          '$imageload${lCoreMainModel[index].ListMedia!.firstWhere((Felement) => Felement.ViewerType.toString() == 'Image').MediaPath!.filename.toString()}', // Ensure 'url' or relevant property is used correctly here.
-                                  headers: {
-                                  'Content-Type': 'application/json; charset=UTF-8',
-                                  'x-auth-token': token,
-                                  },
-                                  ),
-                              fit: BoxFit.cover),
-                          borderRadius: BorderRadius.circular(15)),
-                      child:   Text(
-                        lCoreMainModel[index].PriceVal != null && lCoreMainModel[index].PriceVal!>0?
-                        lCoreMainModel[index].ShowPrice.toString() == 'private' ? 'السعر خاص' : '${lCoreMainModel[index].PriceVal != null ?lCoreMainModel[index].PriceVal!>0? lCoreMainModel[index].PriceVal!.toInt().toString():'':''}'+' '+'${lCoreMainModel[index].currencyType.toString()}'
-                            :
-                        'السعر خاص',
-                        textDirection: TextDirection.rtl,
-                        style: TextStyle(color: Colors.white),
-                      ),
-                    ),
+            child:
+            GridView.builder(
+              padding: const EdgeInsets.only(top: 5),
+              physics: const NeverScrollableScrollPhysics(),
+              shrinkWrap: true,
+              gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+                maxCrossAxisExtent: 123,
+                childAspectRatio: 1,
+                crossAxisSpacing: 10,
+                mainAxisSpacing: 10,
+              ),
+              itemCount: lCoreMainModel.length,
+              itemBuilder: (BuildContext ctx, int index) {
+                // 1. Safely get the media list (may be null)
+                final mediaList = lCoreMainModel[index].ListMedia ?? [];
+
+                // 2. Check if there's at least one Image media with a non-empty filename
+                final hasValidImage = mediaList.any((m) =>
+                m.ViewerType.toString() == 'Image' &&
+                    m.MediaPath?.filename?.isNotEmpty == true
+                );
+
+                // 3. If we found one, grab it
+                DecorationImage? decorationImage;
+                if (hasValidImage) {
+                  final imageMedia = mediaList.firstWhere((m) =>
+                  m.ViewerType.toString() == 'Image' &&
+                      m.MediaPath!.filename!.isNotEmpty
                   );
-                }),
+                  decorationImage = DecorationImage(
+                    image: NetworkImage(
+                      '$imageload${imageMedia.MediaPath!.filename}',
+                      headers: {
+                        'Content-Type': 'application/json; charset=UTF-8',
+                        'x-auth-token': token,
+                      },
+                    ),
+                    fit: BoxFit.cover,
+                  );
+                }
+
+                return GestureDetector(
+                  onTap: () {
+                    Navigator.of(context).push(MaterialPageRoute(
+                      builder: (_) => PostDetailsScreen(
+                        CoreId: lCoreMainModel[index].id.toString(),
+                      ),
+                    ));
+                  },
+                  child: Container(
+                    height: 123,
+                    alignment: Alignment.bottomCenter,
+                    decoration: BoxDecoration(
+                      // Light grey placeholder if no valid image was found:
+                      color: decorationImage == null ? Colors.grey.shade300 : null,
+                      image: decorationImage,
+                      borderRadius: BorderRadius.circular(15),
+                    ),
+                    child: Text(
+                      lCoreMainModel[index].PriceVal != null && lCoreMainModel[index].PriceVal! > 0
+                          ? (lCoreMainModel[index].ShowPrice == 'private'
+                          ? 'السعر خاص'
+                          : '${lCoreMainModel[index].PriceVal!.toInt()} ${lCoreMainModel[index].currencyType}')
+                          : 'السعر خاص',
+                      textDirection: TextDirection.rtl,
+                      style: const TextStyle(color: Colors.white),
+                    ),
+                  ),
+                );
+              },
+            )
+
+            // GridView.builder(
+            //   padding: const EdgeInsets.only(top: 5),
+            //   physics: const NeverScrollableScrollPhysics(),
+            //   shrinkWrap: true,
+            //   gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+            //     maxCrossAxisExtent: 123,
+            //     childAspectRatio: 1,
+            //     crossAxisSpacing: 10,
+            //     mainAxisSpacing: 10,
+            //   ),
+            //   itemCount: lCoreMainModel.length,
+            //   itemBuilder: (BuildContext ctx, int index) {
+            //     // 1. Safely get the media list (may be null)
+            //     final mediaList = lCoreMainModel[index].ListMedia ?? [];
+            //
+            //     // 2. Try to find the first image; return null if none match
+            //     final imageMedia = mediaList.firstWhere(
+            //           (e) => e.ViewerType.toString() == 'Image',
+            //       orElse: () => CoreMediaTable.fromMap(CoreMediaTable.staticToJsonID()),
+            //     );
+            //
+            //     // 3. Build a DecorationImage only if we found a valid image path
+            //     DecorationImage? decorationImage;
+            //     if (imageMedia != null && imageMedia.MediaPath?.filename != null) {
+            //       decorationImage = DecorationImage(
+            //         image: NetworkImage(
+            //           '$imageload${imageMedia.MediaPath!.filename}',
+            //           headers: {
+            //             'Content-Type': 'application/json; charset=UTF-8',
+            //             'x-auth-token': token,
+            //           },
+            //         ),
+            //         fit: BoxFit.cover,
+            //       );
+            //     }
+            //
+            //     return GestureDetector(
+            //       onTap: () {
+            //         Navigator.of(context).push(MaterialPageRoute(
+            //           builder: (_) => PostDetailsScreen(
+            //             CoreId: lCoreMainModel[index].id.toString(),
+            //           ),
+            //         ));
+            //       },
+            //       child: Container(
+            //         height: 123,
+            //         alignment: Alignment.bottomCenter,
+            //         decoration: BoxDecoration(
+            //           // Use a light grey placeholder color if no image was found
+            //           color: decorationImage == null ? Colors.grey.shade300 : null,
+            //           image: decorationImage,
+            //           borderRadius: BorderRadius.circular(15),
+            //         ),
+            //         child: Text(
+            //           lCoreMainModel[index].PriceVal != null && lCoreMainModel[index].PriceVal! > 0
+            //               ? (lCoreMainModel[index].ShowPrice == 'private'
+            //               ? 'السعر خاص'
+            //               : '${lCoreMainModel[index].PriceVal!.toInt()} ${lCoreMainModel[index].currencyType}')
+            //               : 'السعر خاص',
+            //           textDirection: TextDirection.rtl,
+            //           style: const TextStyle(color: Colors.white),
+            //         ),
+            //       ),
+            //     );
+            //   },
+            // )
+
+            // GridView.builder(
+            //     padding: const EdgeInsets.only(top: 5),
+            //     physics: const NeverScrollableScrollPhysics(),
+            //     shrinkWrap: true,
+            //     gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+            //         maxCrossAxisExtent: 123,
+            //         childAspectRatio: 1,
+            //         crossAxisSpacing: 10,
+            //         mainAxisSpacing: 10),
+            //     itemCount: lCoreMainModel.length,
+            //     itemBuilder: (BuildContext ctx, index) {
+            //       final mediaList = lCoreMainModel[index].ListMedia ?? [];
+            //       DecorationImage? decorationImage;
+            //
+            //       return GestureDetector(
+            //         onTap: (){
+            //           Navigator.of(context).push(MaterialPageRoute(
+            //             builder: (context) => PostDetailsScreen(CoreId: lCoreMainModel[index].id.toString(),),
+            //           ));
+            //         },
+            //         child: Container(
+            //           height: 123,
+            //           alignment: Alignment.bottomCenter,
+            //           decoration: BoxDecoration(
+            //               color: Colors.grey,
+            //               image:   DecorationImage(
+            //                   image:  NetworkImage(
+            //               '$imageload${lCoreMainModel[index].ListMedia!.firstWhere((Felement) => Felement.ViewerType.toString() == 'Image').MediaPath!.filename.toString()}', // Ensure 'url' or relevant property is used correctly here.
+            //                       headers: {
+            //                       'Content-Type': 'application/json; charset=UTF-8',
+            //                       'x-auth-token': token,
+            //                       },
+            //                       ),
+            //                   fit: BoxFit.cover),
+            //               borderRadius: BorderRadius.circular(15)),
+            //           child:   Text(
+            //             lCoreMainModel[index].PriceVal != null && lCoreMainModel[index].PriceVal!>0?
+            //             lCoreMainModel[index].ShowPrice.toString() == 'private' ? 'السعر خاص' : '${lCoreMainModel[index].PriceVal != null ?lCoreMainModel[index].PriceVal!>0? lCoreMainModel[index].PriceVal!.toInt().toString():'':''}'+' '+'${lCoreMainModel[index].currencyType.toString()}'
+            //                 :
+            //             'السعر خاص',
+            //             textDirection: TextDirection.rtl,
+            //             style: TextStyle(color: Colors.white),
+            //           ),
+            //         ),
+            //       );
+            //     }),
           )
         ],
       ),

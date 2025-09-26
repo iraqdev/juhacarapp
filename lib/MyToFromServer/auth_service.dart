@@ -358,7 +358,9 @@ class AuthService {
        // Navigator.of(context).pushAndRemoveUntil( MaterialPageRoute(builder: (_) =>  WhatsAppLoginSignup()  ), (Route<dynamic> route) => false);
      // Navigator.of(context).pushNamedAndRemoveUntil('/', (route) => false);
 
-        Future.delayed(Duration(milliseconds: 300),(){  Navigator.of(context).pushNamedAndRemoveUntil('/', (route) => false);});
+       await Future.delayed(Duration(milliseconds: 300),(){
+         Navigator.of(context).pushNamedAndRemoveUntil('/', (route) => false);}
+       );
 
 
     } catch (e) {
@@ -459,8 +461,10 @@ class AuthService {
     }catch(exp){
       print(exp.toString());
       itsdel=false;
+    }finally{
+      return itsdel;
     }
-    return itsdel;
+
   }
 
   Future<void > sendMessageByPhoneNum(BuildContext context, String token ,   String StrOPT,String number) async {

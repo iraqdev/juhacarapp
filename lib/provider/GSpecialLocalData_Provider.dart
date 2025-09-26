@@ -56,12 +56,10 @@ class GSpecialLocalDataProvider extends ChangeNotifier {
      await getNotificationModelFromServerById(token, UserId);
      await GCoreMainProvider().getYoutReactOnCore(token, UserId);
 
-     await getLocalUpdateLogTable(token);
-
-     await syncDataBasedOnUpdateStatus(token);
-
-     getDetailesForMainValue();
    }
+   await getLocalUpdateLogTable(token);
+   await syncDataBasedOnUpdateStatus(token);
+   getDetailesForMainValue();
    print('end date');
     print(DateTime.now());
    // // if(_listLocalUpdatelogtable.firstWhere((test)=>test.table_name.toString()=='BannerItemModel').checkForUpdate==true)
@@ -160,19 +158,47 @@ class GSpecialLocalDataProvider extends ChangeNotifier {
             } else {
 
 
-              final tmpv = _listLocalUpdatelogtable.firstWhere((test)=>test.table_name.toString()=='ATitlePropertyForAllAppModel').table_content!['listContent'];
-              final var1 = jsonDecode(tmpv)['l1'];
-              print('var 11');
-              // print(var1[0]);
-              print('----');
-              print(tmpv);
-              lATitlePropertyForAllAppModel=[];
-              var1.forEach((item){
-                ATitlePropertyForAllAppModel itemConv = new ATitlePropertyForAllAppModel.fromMap(item as Map<String, dynamic>);
-                lATitlePropertyForAllAppModel.add(itemConv);// = var1.map((item) => AValuePropertyForAllAppModel.fromMap(item as Map<String, dynamic>)).toList();
-              });
-              lATitlePropertyForAllAppModel.sort((a, b) => a.Index!.compareTo(b.Index!));
+              // final tmpv = _listLocalUpdatelogtable.firstWhere((test)=>test.table_name.toString()=='ATitlePropertyForAllAppModel').table_content!['listContent'];
+              // final var1 = jsonDecode(tmpv)['l1'];
+              // print('var 11');
+              // // print(var1[0]);
+              // print('----');
+              // print(tmpv);
+              // lATitlePropertyForAllAppModel=[];
+              // var1.forEach((item){
+              //   ATitlePropertyForAllAppModel itemConv = new ATitlePropertyForAllAppModel.fromMap(item as Map<String, dynamic>);
+              //   lATitlePropertyForAllAppModel.add(itemConv);// = var1.map((item) => AValuePropertyForAllAppModel.fromMap(item as Map<String, dynamic>)).toList();
+              // });
+              // lATitlePropertyForAllAppModel.sort((a, b) => a.Index!.compareTo(b.Index!));
 
+// 1) جلب السجل الخاصّ بـ ATitlePropertyForAllAppModel
+              final record = _listLocalUpdatelogtable
+                  .firstWhere((t) => t.table_name == 'ATitlePropertyForAllAppModel');
+
+// 2) جلب نصّ الـ JSON بأمان (قد يكون null أو غير موجود)
+              final jsonString = record.table_content?['listContent'] as String?;
+
+// 3) فكّ الترميز وبناء القائمة فقط إذا كان النص موجوداً وغير فارغ
+              if (jsonString != null && jsonString.isNotEmpty) {
+                // 3.1) فكّ الترميز إلى Map<String, dynamic>
+                final decoded = jsonDecode(jsonString);
+
+                // 3.2) الحصول على القائمة ضمن المفتاح "l1"
+                final List<dynamic> items = decoded['l1'] as List<dynamic>;
+
+                // 3.3) تحويل كل عنصر إلى نموذج ATitlePropertyForAllAppModel
+                lATitlePropertyForAllAppModel = items
+                    .map((item) => ATitlePropertyForAllAppModel.fromMap(item as Map<String, dynamic>))
+                    .toList()
+                // 3.4) ترتيب القائمة حسب الحقل Index
+                  ..sort((a, b) => a.Index!.compareTo(b.Index!));
+
+                print('✅ Loaded ${lATitlePropertyForAllAppModel.length} items for ATitlePropertyForAllAppModel');
+              } else {
+                // 4) في حال لم تكن هناك بيانات محفوظة أو كانت القيمة فارغة
+                lATitlePropertyForAllAppModel = [];
+                print('⚠️ لا توجد بيانات table_content لـ ATitlePropertyForAllAppModel أو أنها فارغة');
+              }
 
             }
             break;
@@ -191,15 +217,43 @@ class GSpecialLocalDataProvider extends ChangeNotifier {
                 await storeUpdateOnceLogDataLocally(action);
               }else{
 
-                final tmpv = _listLocalUpdatelogtable.firstWhere((test)=>test.table_name.toString()=='AValuePropertyForAllAppModel').table_content!['listContent'];
-                final var1 = jsonDecode(tmpv)['l1'];
-                // print(var1[0]);
-                lAValuePropertyForAllAppModel=[];
-                var1.forEach((item){
-                  AValuePropertyForAllAppModel itemConv = new AValuePropertyForAllAppModel.fromMap(item as Map<String, dynamic>);
-                  lAValuePropertyForAllAppModel.add(itemConv);// = var1.map((item) => AValuePropertyForAllAppModel.fromMap(item as Map<String, dynamic>)).toList();
-                });
-                lAValuePropertyForAllAppModel.sort((a, b) => a.Index!.compareTo(b.Index!));
+                // final tmpv = _listLocalUpdatelogtable.firstWhere((test)=>test.table_name.toString()=='AValuePropertyForAllAppModel').table_content!['listContent'];
+                // final var1 = jsonDecode(tmpv)['l1'];
+                // // print(var1[0]);
+                // lAValuePropertyForAllAppModel=[];
+                // var1.forEach((item){
+                //   AValuePropertyForAllAppModel itemConv = new AValuePropertyForAllAppModel.fromMap(item as Map<String, dynamic>);
+                //   lAValuePropertyForAllAppModel.add(itemConv);// = var1.map((item) => AValuePropertyForAllAppModel.fromMap(item as Map<String, dynamic>)).toList();
+                // });
+                // lAValuePropertyForAllAppModel.sort((a, b) => a.Index!.compareTo(b.Index!));
+// 1) جلب السجل الخاصّ بـ AValuePropertyForAllAppModel
+                final record = _listLocalUpdatelogtable
+                    .firstWhere((t) => t.table_name == 'AValuePropertyForAllAppModel');
+
+// 2) جلب نصّ الـ JSON بأمان (قد يكون null أو غير موجود)
+                final jsonString = record.table_content?['listContent'] as String?;
+
+// 3) فكّ الترميز وبناء القائمة فقط إذا كان النص موجوداً وغير فارغ
+                if (jsonString != null && jsonString.isNotEmpty) {
+                  // 3.1) فكّ الترميز إلى Map<String, dynamic>
+                  final decoded = jsonDecode(jsonString);
+
+                  // 3.2) الحصول على القائمة ضمن المفتاح "l1"
+                  final List<dynamic> items = decoded['l1'] as List<dynamic>;
+
+                  // 3.3) تحويل كل عنصر إلى نموذج AValuePropertyForAllAppModel
+                  lAValuePropertyForAllAppModel = items
+                      .map((item) => AValuePropertyForAllAppModel.fromMap(item as Map<String, dynamic>))
+                      .toList()
+                  // 3.4) ترتيب القائمة حسب الحقل Index
+                    ..sort((a, b) => a.Index!.compareTo(b.Index!));
+
+                  print('✅ Loaded ${lAValuePropertyForAllAppModel.length} items for AValuePropertyForAllAppModel');
+                } else {
+                  // 4) في حال لم تكن هناك بيانات محفوظة أو كانت القيمة فارغة
+                  lAValuePropertyForAllAppModel = [];
+                  print('⚠️ لا توجد بيانات table_content لـ AValuePropertyForAllAppModel أو أنها فارغة');
+                }
 
               }
 
@@ -220,17 +274,45 @@ class GSpecialLocalDataProvider extends ChangeNotifier {
 
                 await storeUpdateOnceLogDataLocally(action);
               }else{
-                final tmpv= _listLocalUpdatelogtable.firstWhere((test)=>test.table_name.toString()=='SubLinkModel').table_content!['listContent'];
-                final var1 = jsonDecode(tmpv)['l1'];
-                print('var 12');
-                // print(var1[0]);
+                // final tmpv= _listLocalUpdatelogtable.firstWhere((test)=>test.table_name.toString()=='SubLinkModel').table_content!['listContent'];
+                // final var1 = jsonDecode(tmpv)['l1'];
+                // print('var 12');
+                // // print(var1[0]);
+                //
+                //  lSubLinkModel=[];
+                // var1.forEach((item){
+                //   SubLinkModel itemConv = new SubLinkModel.fromMap(item as Map<String, dynamic>);
+                //   lSubLinkModel.add(itemConv);// = var1.map((item) => AValuePropertyForAllAppModel.fromMap(item as Map<String, dynamic>)).toList();
+                // });
+                // lSubLinkModel.sort((a, b) => a.Index!.compareTo(b.Index!));
+// 1) جلب السجل الخاصّ بـ SubLinkModel
+                final record = _listLocalUpdatelogtable
+                    .firstWhere((t) => t.table_name == 'SubLinkModel');
 
-                 lSubLinkModel=[];
-                var1.forEach((item){
-                  SubLinkModel itemConv = new SubLinkModel.fromMap(item as Map<String, dynamic>);
-                  lSubLinkModel.add(itemConv);// = var1.map((item) => AValuePropertyForAllAppModel.fromMap(item as Map<String, dynamic>)).toList();
-                });
-                lSubLinkModel.sort((a, b) => a.Index!.compareTo(b.Index!));
+// 2) جلب نص JSON بأمان (String? قد يكون null أو غير موجود)
+                final jsonString = record.table_content?['listContent'] as String?;
+
+// 3) فكّ الترميز وبناء القائمة فقط إذا كان النص موجوداً وغير فارغ
+                if (jsonString != null && jsonString.isNotEmpty) {
+                  // 3.1) فكّ الترميز إلى Map
+                  final decoded = jsonDecode(jsonString);
+
+                  // 3.2) الحصول على القائمة ضمن المفتاح "l1"
+                  final List<dynamic> items = decoded['l1'] as List<dynamic>;
+
+                  // 3.3) تحويل كل عنصر إلى نموذج SubLinkModel
+                  lSubLinkModel = items
+                      .map((item) => SubLinkModel.fromMap(item as Map<String, dynamic>))
+                      .toList()
+                  // 3.4) ترتيب القائمة حسب الحقل Index
+                    ..sort((a, b) => a.Index!.compareTo(b.Index!));
+
+                  print('✅ Loaded ${lSubLinkModel.length} items for SubLinkModel');
+                } else {
+                  // 4) في حال لم تكن هناك بيانات محفوظة أو كانت القيمة فارغة
+                  lSubLinkModel = [];
+                  print('⚠️ لا توجد بيانات table_content لـ SubLinkModel أو أنها فارغة');
+                }
 
               }
 
@@ -251,17 +333,44 @@ class GSpecialLocalDataProvider extends ChangeNotifier {
 
                 await storeUpdateOnceLogDataLocally(action);
               }else{
-                final tmpv= _listLocalUpdatelogtable.firstWhere((test)=>test.table_name.toString()=='ATypePropertyModel').table_content!['listContent'];
+                // final tmpv= _listLocalUpdatelogtable.firstWhere((test)=>test.table_name.toString()=='ATypePropertyModel').table_content!['listContent'];
+                //
+                // final var1 = jsonDecode(tmpv)['l1'];
+                // print('var 13');
+                // // print(var1[0]);
+                // lATypePropertyModel =[];
+                // var1.forEach((item){
+                //   ATypePropertyModel itemConv = new ATypePropertyModel.fromMap(item as Map<String, dynamic>);
+                //   lATypePropertyModel.add(itemConv);// = var1.map((item) => AValuePropertyForAllAppModel.fromMap(item as Map<String, dynamic>)).toList();
+                // });
+                // lATypePropertyModel.sort((a, b) => a.Index!.compareTo(b.Index!));
+// 1) جلب السجل الخاصّ بـ ATypePropertyModel
+                final record = _listLocalUpdatelogtable
+                    .firstWhere((t) => t.table_name == 'ATypePropertyModel');
 
-                final var1 = jsonDecode(tmpv)['l1'];
-                print('var 13');
-                // print(var1[0]);
-                lATypePropertyModel =[];
-                var1.forEach((item){
-                  ATypePropertyModel itemConv = new ATypePropertyModel.fromMap(item as Map<String, dynamic>);
-                  lATypePropertyModel.add(itemConv);// = var1.map((item) => AValuePropertyForAllAppModel.fromMap(item as Map<String, dynamic>)).toList();
-                });
-                lATypePropertyModel.sort((a, b) => a.Index!.compareTo(b.Index!));
+// 2) جلب نص JSON بأمان (قد يكون null أو غير موجود)
+                final jsonString = record.table_content?['listContent'] as String?;
+
+// 3) فكّ الترميز وبناء القائمة فقط إذا كان النص موجوداً وغير فارغ
+                if (jsonString != null && jsonString.isNotEmpty) {
+                  // 3.1) فكّ الترميز إلى Map
+                  final decoded = jsonDecode(jsonString);
+                  // 3.2) الحصول على القائمة ضمن المفتاح "l1"
+                  final List<dynamic> items = decoded['l1'] as List<dynamic>;
+
+                  // 3.3) تحويل كل عنصر إلى نموذج ATypePropertyModel
+                  lATypePropertyModel = items
+                      .map((item) => ATypePropertyModel.fromMap(item as Map<String, dynamic>))
+                      .toList()
+                  // 3.4) ترتيب القائمة حسب الحقل Index
+                    ..sort((a, b) => a.Index!.compareTo(b.Index!));
+
+                  print('✅ Loaded ${lATypePropertyModel.length} items for lATypePropertyModel');
+                } else {
+                  // 4) في حال لم تكن هناك بيانات محفوظة
+                  lATypePropertyModel = [];
+                  print('⚠️ لا توجد بيانات table_content لـ ATypePropertyModel أو أنها فارغة');
+                }
 
               }
             }
@@ -281,16 +390,44 @@ class GSpecialLocalDataProvider extends ChangeNotifier {
 
                 await storeUpdateOnceLogDataLocally(action);
               }else{
-                final tmpv= _listLocalUpdatelogtable.firstWhere((test)=>test.table_name.toString()=='SettingDepartmentModel').table_content!['listContent'];
-                final var1 = jsonDecode(tmpv)['l1'];
-                print('var 14');
-                // print(var1[0]);
-                listSettingDepartmentModel =[];
-                var1.forEach((item){
-                  SettingDepartmentModel itemConv = new SettingDepartmentModel.fromMap(item as Map<String, dynamic>);
-                  listSettingDepartmentModel.add(itemConv);// = var1.map((item) => AValuePropertyForAllAppModel.fromMap(item as Map<String, dynamic>)).toList();
-                });
-                listSettingDepartmentModel.sort((a, b) => a.Index!.compareTo(b.Index!));
+                // final tmpv= _listLocalUpdatelogtable.firstWhere((test)=>test.table_name.toString()=='SettingDepartmentModel').table_content!['listContent'];
+                // final var1 = jsonDecode(tmpv)['l1'];
+                // print('var 14');
+                // // print(var1[0]);
+                // listSettingDepartmentModel =[];
+                // var1.forEach((item){
+                //   SettingDepartmentModel itemConv = new SettingDepartmentModel.fromMap(item as Map<String, dynamic>);
+                //   listSettingDepartmentModel.add(itemConv);// = var1.map((item) => AValuePropertyForAllAppModel.fromMap(item as Map<String, dynamic>)).toList();
+                // });
+                // listSettingDepartmentModel.sort((a, b) => a.Index!.compareTo(b.Index!));
+// 1) جلب السجل الخاصّ بـ SettingDepartmentModel
+                final record = _listLocalUpdatelogtable
+                    .firstWhere((t) => t.table_name == 'SettingDepartmentModel');
+
+// 2) جلب نص JSON بأمان (قد يكون null أو غير موجود)
+                final jsonString = record.table_content?['listContent'] as String?;
+
+// 3) فكّ الترميز وبناء القائمة فقط إذا كان النص موجوداً وغير فارغ
+                if (jsonString != null && jsonString.isNotEmpty) {
+                  // 3.1) فكّ الترميز إلى Map
+                  final decoded = jsonDecode(jsonString);
+
+                  // 3.2) الحصول على القائمة ضمن المفتاح "l1"
+                  final List<dynamic> items = decoded['l1'] as List<dynamic>;
+
+                  // 3.3) تحويل كل عنصر إلى نموذج SettingDepartmentModel
+                  listSettingDepartmentModel = items
+                      .map((item) => SettingDepartmentModel.fromMap(item as Map<String, dynamic>))
+                      .toList()
+                  // 3.4) ترتيب القائمة حسب الحقل Index
+                    ..sort((a, b) => a.Index!.compareTo(b.Index!));
+
+                  print('✅ Loaded ${listSettingDepartmentModel.length} items for SettingDepartmentModel');
+                } else {
+                  // 4) في حال لم تكن هناك بيانات محفوظة
+                  listSettingDepartmentModel = [];
+                  print('⚠️ لا توجد بيانات table_content لـ SettingDepartmentModel أو أنها فارغة');
+                }
 
               }
             }
@@ -310,18 +447,38 @@ class GSpecialLocalDataProvider extends ChangeNotifier {
 
                 await storeUpdateOnceLogDataLocally(action);
               }else{
-                final tmpv= _listLocalUpdatelogtable.firstWhere((test)=>test.table_name.toString()=='SettingActivitiesModel').table_content!['listContent'];
-                final var1 = jsonDecode(tmpv)['l1'];
+                // final tmpv= _listLocalUpdatelogtable.firstWhere((test)=>test.table_name.toString()=='SettingActivitiesModel').table_content!['listContent'];
+                // final var1 = jsonDecode(tmpv)['l1'];
+                //
+                // print('var 15');
+                // // print(var1[0]);
+                // listSettingActivitiesModel  =[];
+                // var1.forEach((item){
+                //   SettingActivitiesModel itemConv = new SettingActivitiesModel.fromMap(item as Map<String, dynamic>);
+                //   listSettingActivitiesModel.add(itemConv);// = var1.map((item) => AValuePropertyForAllAppModel.fromMap(item as Map<String, dynamic>)).toList();
+                // });
+                // listSettingActivitiesModel.sort((a, b) => a.Index!.compareTo(b.Index!));
+// 1) جلب السجل
+                final record = _listLocalUpdatelogtable
+                    .firstWhere((t) => t.table_name == 'ATitlePropertyForAllAppModel');
 
-                print('var 15');
-                // print(var1[0]);
-                listSettingActivitiesModel  =[];
-                var1.forEach((item){
-                  SettingActivitiesModel itemConv = new SettingActivitiesModel.fromMap(item as Map<String, dynamic>);
-                  listSettingActivitiesModel.add(itemConv);// = var1.map((item) => AValuePropertyForAllAppModel.fromMap(item as Map<String, dynamic>)).toList();
-                });
-                listSettingActivitiesModel.sort((a, b) => a.Index!.compareTo(b.Index!));
+// 2) جلب نص الـ JSON بأمان مع تحويله إلى String?
+                final jsonString = record.table_content?['listContent'] as String?;
 
+// 3) فحص القيمة قبل فكّ الترميز
+                if (jsonString != null && jsonString.isNotEmpty) {
+                  final decoded = jsonDecode(jsonString);
+                  final List<dynamic> listData = decoded['l1'] as List<dynamic>;
+                  // تابع إعادة بناء قائمة ATitlePropertyForAllAppModel
+                  lATitlePropertyForAllAppModel = listData
+                      .map((item) => ATitlePropertyForAllAppModel.fromMap(item as Map<String, dynamic>))
+                      .toList();
+                  lATitlePropertyForAllAppModel.sort((a, b) => a.Index!.compareTo(b.Index!));
+                } else {
+                  // لا يوجد بيانات محفوظة، يمكنك التجاوز أو ملء القائمة فارغة
+                  lATitlePropertyForAllAppModel = [];
+                  print('⚠️ لا توجد table_content لـ ATitlePropertyForAllAppModel');
+                }
               }
             }
             break;
@@ -340,17 +497,46 @@ class GSpecialLocalDataProvider extends ChangeNotifier {
 
                 await storeUpdateOnceLogDataLocally(action);
               }else{
-                final tmpv= _listLocalUpdatelogtable.firstWhere((test)=>test.table_name.toString()=='SettingOperationModel').table_content!['listContent'];
-                final var1 = jsonDecode(tmpv)['l1'];
+                // final tmpv= _listLocalUpdatelogtable.firstWhere((test)=>test.table_name.toString()=='SettingOperationModel').table_content!['listContent'];
+                // final var1 = jsonDecode(tmpv)['l1'];
+                //
+                // print('var 16');
+                // // print(var1[0]);
+                // listSettingOperationModel =[];
+                // var1.forEach((item){
+                //   SettingOperationModel itemConv = new SettingOperationModel.fromMap(item as Map<String, dynamic>);
+                //   listSettingOperationModel.add(itemConv);// = var1.map((item) => AValuePropertyForAllAppModel.fromMap(item as Map<String, dynamic>)).toList();
+                // });
+                // listSettingOperationModel.sort((a, b) => a.Index!.compareTo(b.Index!));
 
-                print('var 16');
-                // print(var1[0]);
-                listSettingOperationModel =[];
-                var1.forEach((item){
-                  SettingOperationModel itemConv = new SettingOperationModel.fromMap(item as Map<String, dynamic>);
-                  listSettingOperationModel.add(itemConv);// = var1.map((item) => AValuePropertyForAllAppModel.fromMap(item as Map<String, dynamic>)).toList();
-                });
-                listSettingOperationModel.sort((a, b) => a.Index!.compareTo(b.Index!));
+                // 1) جلب السجل الخاصّ بـ SettingOperationModel
+                final record = _listLocalUpdatelogtable
+                    .firstWhere((t) => t.table_name == 'SettingOperationModel');
+
+// 2) جلب نصّ JSON بأمان (قد يكون null أو غير موجود)
+                final jsonString = record.table_content?['listContent'] as String?;
+
+// 3) فكّ الترميز وبناء القائمة فقط إذا كان النص موجوداً وغير فارغ
+                if (jsonString != null && jsonString.isNotEmpty) {
+                  // 3.1) فكّ الترميز إلى Map<String, dynamic>
+                  final decoded = jsonDecode(jsonString);
+
+                  // 3.2) الحصول على القائمة ضمن المفتاح "l1"
+                  final List<dynamic> items = decoded['l1'] as List<dynamic>;
+
+                  // 3.3) تحويل كل عنصر إلى نموذج SettingOperationModel
+                  listSettingOperationModel = items
+                      .map((item) => SettingOperationModel.fromMap(item as Map<String, dynamic>))
+                      .toList()
+                  // 3.4) ترتيب القائمة حسب الحقل Index
+                    ..sort((a, b) => a.Index!.compareTo(b.Index!));
+
+                  print('✅ Loaded ${listSettingOperationModel.length} items for SettingOperationModel');
+                } else {
+                  // 4) في حال لم تكن هناك بيانات محفوظة أو كانت القيمة فارغة
+                  listSettingOperationModel = [];
+                  print('⚠️ لا توجد بيانات table_content لـ SettingOperationModel أو أنها فارغة');
+                }
 
               }
             }
@@ -370,17 +556,42 @@ class GSpecialLocalDataProvider extends ChangeNotifier {
 
                 await storeUpdateOnceLogDataLocally(action);
               }else{
-                final tmpv= _listLocalUpdatelogtable.firstWhere((test)=>test.table_name.toString()=='SettingCategoriesModel').table_content!['listContent'];
-                final var1 = jsonDecode(tmpv)['l1'];
+                // final tmpv= _listLocalUpdatelogtable.firstWhere((test)=>test.table_name.toString()=='SettingCategoriesModel').table_content!['listContent'];
+                // final var1 = jsonDecode(tmpv)['l1'];
+                //
+                // print('var 17');
+                // // print(var1[0]);
+                // listSettingCategoriesModel  =[];
+                // var1.forEach((item){
+                //   SettingCategoriesModel itemConv = new SettingCategoriesModel.fromMap(item as Map<String, dynamic>);
+                //   listSettingCategoriesModel.add(itemConv);// = var1.map((item) => AValuePropertyForAllAppModel.fromMap(item as Map<String, dynamic>)).toList();
+                // });
+                // listSettingCategoriesModel.sort((a, b) => a.Index!.compareTo(b.Index!));
 
-                print('var 17');
-                // print(var1[0]);
-                listSettingCategoriesModel  =[];
-                var1.forEach((item){
-                  SettingCategoriesModel itemConv = new SettingCategoriesModel.fromMap(item as Map<String, dynamic>);
-                  listSettingCategoriesModel.add(itemConv);// = var1.map((item) => AValuePropertyForAllAppModel.fromMap(item as Map<String, dynamic>)).toList();
-                });
-                listSettingCategoriesModel.sort((a, b) => a.Index!.compareTo(b.Index!));
+
+// 1) جلب السجل من القائمة
+                final record = _listLocalUpdatelogtable
+                    .firstWhere((t) => t.table_name == 'SettingCategoriesModel');
+
+// 2) جلب النص بأمان (String?) من table_content
+                final jsonString = record.table_content?['listContent'] as String?;
+
+// 3) فكّ الترميز فقط إذا النص غير null وغير فارغ
+                if (jsonString != null && jsonString.isNotEmpty) {
+                final decoded = jsonDecode(jsonString);
+                final List<dynamic> items = decoded['l1'] as List<dynamic>;
+
+                // 4) إعادة بناء القائمة وترتيبها
+                listSettingCategoriesModel = items
+                    .map((item) => SettingCategoriesModel.fromMap(item as Map<String, dynamic>))
+                    .toList()
+                ..sort((a, b) => a.Index!.compareTo(b.Index!));
+
+                } else {
+                // لا توجد بيانات محفوظة
+                listSettingCategoriesModel = [];
+                print('⚠️ لا توجد table_content لـ SettingCategoriesModel');
+                }
 
               }
             }
@@ -402,17 +613,45 @@ class GSpecialLocalDataProvider extends ChangeNotifier {
 
                 await storeUpdateOnceLogDataLocally(action);
               }else{
-                final tmpv= _listLocalUpdatelogtable.firstWhere((test)=>test.table_name.toString()=='SettingSchemaModel').table_content!['listContent'];
-                final var1 = jsonDecode(tmpv)['l1'];
+                // final tmpv= _listLocalUpdatelogtable.firstWhere((test)=>test.table_name.toString()=='SettingSchemaModel').table_content!['listContent'];
+                // final var1 = jsonDecode(tmpv)['l1'];
+                //
+                // print('var 18');
+                // // print(var1[0]);
+                // listSettingSchemaModel =[];
+                // var1.forEach((item){
+                //   SettingSchemaModel itemConv = new SettingSchemaModel.fromMap(item as Map<String, dynamic>);
+                //   listSettingSchemaModel.add(itemConv);// = var1.map((item) => AValuePropertyForAllAppModel.fromMap(item as Map<String, dynamic>)).toList();
+                // });
+                // listSettingSchemaModel.sort((a, b) => a.Index!.compareTo(b.Index!));
+// 1) جلب السجل الخاصّ بـ SettingSchemaModel
+                final record = _listLocalUpdatelogtable
+                    .firstWhere((t) => t.table_name == 'SettingSchemaModel');
 
-                print('var 18');
-                // print(var1[0]);
-                listSettingSchemaModel =[];
-                var1.forEach((item){
-                  SettingSchemaModel itemConv = new SettingSchemaModel.fromMap(item as Map<String, dynamic>);
-                  listSettingSchemaModel.add(itemConv);// = var1.map((item) => AValuePropertyForAllAppModel.fromMap(item as Map<String, dynamic>)).toList();
-                });
-                listSettingSchemaModel.sort((a, b) => a.Index!.compareTo(b.Index!));
+// 2) جلب نص JSON بأمان (قد يكون null أو غير موجود)
+                final jsonString = record.table_content?['listContent'] as String?;
+
+// 3) فكّ الترميز وبناء القائمة فقط إذا كان النص موجوداً وغير فارغ
+                if (jsonString != null && jsonString.isNotEmpty) {
+                  // 3.1) فكّ الترميز إلى Map
+                  final decoded = jsonDecode(jsonString);
+
+                  // 3.2) الحصول على القائمة ضمن المفتاح "l1"
+                  final List<dynamic> items = decoded['l1'] as List<dynamic>;
+
+                  // 3.3) تحويل كل عنصر إلى نموذج SettingSchemaModel
+                  listSettingSchemaModel = items
+                      .map((item) => SettingSchemaModel.fromMap(item as Map<String, dynamic>))
+                      .toList()
+                  // 3.4) ترتيب القائمة حسب الحقل Index
+                    ..sort((a, b) => a.Index!.compareTo(b.Index!));
+
+                  print('✅ Loaded ${listSettingSchemaModel.length} items for SettingSchemaModel');
+                } else {
+                  // 4) في حال لم تكن هناك بيانات محفوظة
+                  listSettingSchemaModel = [];
+                  print('⚠️ لا توجد بيانات table_content لـ SettingSchemaModel أو أنها فارغة');
+                }
 
               }
             }

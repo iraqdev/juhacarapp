@@ -91,7 +91,7 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
   Color _textColor = Colors.black54;
   double offset = 150;
 
-  double sizeSilver = 360;
+  double sizeSilver =  360;
   bool get _isSliverAppBarExpanded {
     return _mainScrollController.hasClients && _mainScrollController.offset > (sizeSilver - kToolbarHeight);
   }
@@ -196,6 +196,8 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
         widget.StoreIdOut,
         RoleOfYou,
         RoleOfYou == 'store' ? IdOfYouStore : IdOfYou);
+
+
     var keyboardVisibilityController = KeyboardVisibilityController();
     // Subscribe to keyboard visibility changes
     keyboardVisibilityController.onChange.listen((bool visible) {
@@ -433,6 +435,7 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
         CoreOrAsk,
         JustReelPR,
         '',
+        1,
         gCoreMainProvider.getLocalDataCoreMainModel(pageKey).length,
         otherTextExpr,
         [],
@@ -460,7 +463,13 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
     } else {
       responsiveHeight = responsiveWidth / aspectRatio;
     }
-    sizeSilver = MediaQuery.of(context).size.height * 0.48;
+   double  sizeSilverFix =360;
+    if(RoleOfYou=='store' && YourOwnerOnThisData==true){
+      sizeSilverFix =  MediaQuery.of(context).size.height * 0.30;
+    }else{
+      sizeSilverFix =  MediaQuery.of(context).size.height * 0.48;
+    }
+    sizeSilver =sizeSilverFix;
     return Scaffold(
       backgroundColor: Colors.white,
       body: CustomScrollView(
@@ -518,38 +527,46 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
                         )
                       : SizedBox.shrink(),
 
-                  (YourOwnerOnThisData == true && !(myUsersApp_Provider.userApp.role == 'developer' || myUsersApp_Provider.userApp.role == 'FullAdmin'))
-                      ?
-                  Padding(
-                    padding: const EdgeInsets.all(8.0),
-                    child: GestureDetector(
-                      onTap: () {
-                        ShowBottomSheetsettingThreeOption(context);
-                      },
-                      child: Row(
-                        children: [
-                          Text('ادارة'),
-                          SizedBox(
-                            width: 4,
-                          ),
-                          Container(
-                              height: 28,
-                              width: 28,
-                              child: SvgPicture.asset(
-                                ImageLinksConstant.storePlanIcon,
-                              )),
-                        ],
-                      ),
-                    ),
-                  )
-                      : SizedBox.shrink(),
+
+                  // جزء جداً مهم وهو الذهاب للبحث والتصفية ضمن منتجاتنا وعرفة الاحصائيات الخاصة بالمتجر
+                  // (YourOwnerOnThisData == true && !(myUsersApp_Provider.userApp.role == 'user'  || myUsersApp_Provider.userApp.role == 'developer' || myUsersApp_Provider.userApp.role == 'FullAdmin'   ))
+                  //     ?
+                  // Padding(
+                  //   padding: const EdgeInsets.all(8.0),
+                  //   child: GestureDetector(
+                  //     onTap: () {
+                  //       // ShowBottomSheetsettingThreeOption(context);
+                  //       Navigator.of(context).pushNamed('/yourMarket');
+                  //     },
+                  //     child: Row(
+                  //       children: [
+                  //         Text('ادارة'),
+                  //         SizedBox(
+                  //           width: 4,
+                  //         ),
+                  //         Container(
+                  //             height: 28,
+                  //             width: 28,
+                  //             child: SvgPicture.asset(
+                  //               ImageLinksConstant.storePlanIcon,
+                  //             )),
+                  //       ],
+                  //     ),
+                  //   ),
+                  // )
+                  //     :
+                  // SizedBox.shrink(),
+
+
+
                     (myUsersApp_Provider.userApp.role == 'developer' || myUsersApp_Provider.userApp.role == 'FullAdmin')
                       ?
                   Padding(
                     padding: const EdgeInsets.all(8.0),
                     child: GestureDetector(
                       onTap: () {
-                        ShowBottomSheetForBackOffice(context,_gStoreListManagement.storesModelOfJuhaProfile);
+                        // ShowBottomSheetForBackOffice(context,_gStoreListManagement.storesModelOfJuhaProfile);
+                        Navigator.of(context).pushNamed('/yourMarket');
                       },
                       child: Row(
                         children: [
@@ -654,7 +671,6 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
               ),
             ),
           ),
-
 
           // PageView inside SliverToBoxAdapter
           SliverToBoxAdapter(
@@ -1419,15 +1435,15 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
                             _buildProfileButton('تعديل المعلومات', ()async {
                                     if (RoleOfYou == 'store') {
 
-                                      bool granted =await PermissionHelper.requestLocationPermission(context);
-                                      if(granted){
+                                      // bool granted =await PermissionHelper.requestLocationPermission(context);
+                                      // if(granted){
                                         StoresModel storeModel =
                                         StoresModel.fromMap(gSpecialLocalDataProvider.storesModel.toJsonID());
                                         generalProvider.setViewStoresModelAddEdit(2, storeModel);
                                         Navigator.of(context).push(MaterialPageRoute(builder: (context) => MainCreateMarket()));
-                                      }else{
-                                        Navigator.of(context).push(MaterialPageRoute(builder: (context)=>  PermissionAndroidPage()));
-                                      }
+                                      // }else{
+                                      //   Navigator.of(context).push(MaterialPageRoute(builder: (context)=>  PermissionAndroidPage()));
+                                      // }
 
 
                                       //
@@ -1441,7 +1457,7 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
                                 :
                             SizedBox.shrink(),
                             //_buildProfileButton('مشاركة الصفحة', () {}),
-                            // SizedBox(width: 4),
+                            SizedBox(width: 4),
 
                             _buildProfileButton('وسائل الاتصال', () {
                               showModalBottomSheet(
@@ -1462,11 +1478,13 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
                 ],
               ),
             ),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16.0),
-              child: Container(
-                height: sizeSilver * 0.4,
-                child: Column(
+
+
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                child:
+                Column(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -1506,9 +1524,13 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
                           ExpandableText(
                               text:
                               widget.typeObjectComT == 'store'
-                              ? gStoreListManagementPRo
+                              ? '${gStoreListManagementPRo
+                                  .storesModelOfJuhaProfile.DepartmentActive
+                                  .toString()} \n ${gStoreListManagementPRo
                                   .storesModelOfJuhaProfile.DescriptionStore
-                                  .toString()
+                                  .toString()}'
+
+
                               : '',
                             textDirection: TextDirection.rtl,
                             color:  ColorsConstant.graniteGray,
@@ -1516,43 +1538,43 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
                         ],
                       ),
                     ),
-                    if (YourOwnerOnThisData == true && RoleOfYou == 'store')
-                      GestureDetector(
-                        onTap: () {
-                          if (YourOwnerOnThisData == true && RoleOfYou == 'store')
-                            ShowBottomSheetsettingThreeOption(context);
-                            // Navigator.of(context).pushNamed('/yourMarket');
-                        },
-                        child: Container(
-                          padding: const EdgeInsets.all(12),
-                          decoration: BoxDecoration(
-                            color: Color(0xFFF5FAFF),
-                            borderRadius: BorderRadius.circular(8),
-                          ),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Expanded(
-                                child: Row(
-                                  mainAxisAlignment: MainAxisAlignment.start,
-                                  children: [
-                                    SvgPicture.asset(
-                                      ImageLinksConstant.Marketblue,
-                                    ),
-                                    SizedBox(
-                                      width: 8,
-                                    ),
-                                    Text('ادارة المتجر',
-                                        style: TextStyle(
-                                            fontWeight: FontWeight.bold)),
-                                  ],
-                                ),
-                              ),
-                              Icon(Icons.arrow_forward_ios, size: 12),
-                            ],
-                          ),
-                        ),
-                      ),
+                    // if (YourOwnerOnThisData == true && RoleOfYou == 'store')
+                    //   GestureDetector(
+                    //     onTap: () {
+                    //       if (YourOwnerOnThisData == true && RoleOfYou == 'store')
+                    //         // ShowBottomSheetsettingThreeOption(context);
+                    //         Navigator.of(context).pushNamed('/yourMarket');
+                    //     },
+                    //     child: Container(
+                    //       padding: const EdgeInsets.all(12),
+                    //       decoration: BoxDecoration(
+                    //         color: Color(0xFFF5FAFF),
+                    //         borderRadius: BorderRadius.circular(8),
+                    //       ),
+                    //       child: Row(
+                    //         mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    //         children: [
+                    //           Expanded(
+                    //             child: Row(
+                    //               mainAxisAlignment: MainAxisAlignment.start,
+                    //               children: [
+                    //                 SvgPicture.asset(
+                    //                   ImageLinksConstant.Marketblue,
+                    //                 ),
+                    //                 SizedBox(
+                    //                   width: 8,
+                    //                 ),
+                    //                 Text('ادارة المتجر',
+                    //                     style: TextStyle(
+                    //                         fontWeight: FontWeight.bold)),
+                    //               ],
+                    //             ),
+                    //           ),
+                    //           Icon(Icons.arrow_forward_ios, size: 12),
+                    //         ],
+                    //       ),
+                    //     ),
+                    //   ),
                     if (YourOwnerOnThisData == true && RoleOfYou == 'user')
                       GestureDetector(
                         onTap: () async {
@@ -1562,16 +1584,16 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
                             GSpecialLocalDataProvider gSpecialLocalDataProvider = Provider.of<GSpecialLocalDataProvider>(context, listen: false);
                             if (myUsersApp_Provider.userApp.role == 'user') {
 
-                              bool granted =await PermissionHelper.requestLocationPermission(context);
-                              if(granted){
+                              // bool granted =await PermissionHelper.requestLocationPermission(context);
+                              // if(granted){
                                 StoresModel storeModel = StoresModel.fromMap(StoresModel.staticToJsonID());
                                 storeModel.UserId = myUsersApp_Provider.userApp.id;
                                 generalProvider.setViewStoresModelAddEdit(1, storeModel);
                                 Navigator.of(context).push(MaterialPageRoute(builder: (context) => Add_Store_Short()));
 
-                              }else{
-                                Navigator.of(context).push(MaterialPageRoute(builder: (context)=>  PermissionAndroidPage()));
-                              }
+                              // }else{
+                              //   Navigator.of(context).push(MaterialPageRoute(builder: (context)=>  PermissionAndroidPage()));
+                              // }
 
 
 
@@ -1674,7 +1696,14 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
             borderRadius: BorderRadius.circular(8),
           ),
         ),
-        child: Text(text),
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text(
+            text,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
+        ),
       ),
     );
   }

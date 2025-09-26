@@ -1,4 +1,8 @@
+import 'dart:convert';
+
+import 'package:http/http.dart' as http;
 import 'package:juhacar/MyToFromServer/MongoDBDataBaseAbstrac.dart';
+import 'package:juhacar/constants/global_variables.dart';
 
 import 'package:juhacar/model/generateMOd/searchDynModel.dart';
 import 'package:juhacar/model/generateMOd/MainTableModel.dart';
@@ -1221,13 +1225,73 @@ class dataBaseProvider extends ChangeNotifier {
       [String AndORSearchDyn='And']
 
       ) async {
+    print('core 111');
     Map<String, dynamic> CoreMainModelFuture =
     await CoreMainModelServiceFutureListDynNextPrev()
         .find(sort, offset, limite, searchText, searchExpr, token,listElementForSearch);
-
+    print('core ret 12');
     //print('ok6');
     return CoreMainModelFuture;
   }
+  Future<Map<String, dynamic>> getConvInCoreBuIdUser(
+      String IdUser,
+      int offset,
+      int limite,
+      String token
+
+      ) async {
+    print('core 111');
+    Map<String, dynamic> CoreMainModelFuture =
+    await  find(IdUser, offset, limite,token);
+    print('core ret 12');
+    //print('ok6');
+    return CoreMainModelFuture;
+  }
+  Future<Map<String,dynamic>> find( String IdUser,int offset ,int limite ,String token) async {
+
+    //print('ok3');
+    http.Response res =
+    await http.post(
+      Uri.parse(get_my_convrs),
+      headers: {
+        'Content-Type': 'application/json; charset=UTF-8',
+        'x-auth-token':  token,
+      },
+      //{'Index':{ '\$gt': 1 }}
+      body: jsonEncode(
+          {"id":IdUser,"page":offset*limite,"limit":limite }
+      ),
+    );
+    //print('ok4');
+    if(res.statusCode==200){
+      //print('ok5');
+      int countDocs=0;
+      final resObj = jsonDecode(res.body);
+      // print(resObj);
+
+      countDocs =  resObj["resCountDocs"] ;
+
+      List<CoreMainModel> lt=[];
+      final lju =  resObj["resDocs"];
+      print(lju.length);
+      lju.forEach((doc) {
+
+        lt.add(CoreMainModel.fromMap(doc)) ;
+      });
+      return {"countDocs":countDocs,"lu":lt};
+      // return lt;
+    }else{
+      // //print('else');
+      // //print(jsonDecode(res.body));
+      return {"countDocs":0,"lu":[]};
+      // return null;
+    }
+
+
+
+
+  }
+
   Future<int> getCountCoreMainModelServiceFutureListDynNextPrev(
       String sort,
       int offset,

@@ -1614,7 +1614,7 @@ class _MainAddEditATitlePropertyForAllAppModelPageState extends State<MainAddEdi
         decoration: BoxDecoration(color: Colors.white,borderRadius: BorderRadius.all(Radius.circular(20))),
         child: FormField<String>(
           // 1
-          initialValue:  lATypePropertyModel.firstWhere((element) =>  element.ATypeProperty.toString().trim() == aTitlePropertyForAllAppModelFormData.ATypePropertyId.toString().trim()).ATypeProperty,
+          initialValue:  lATypePropertyModel.firstWhere((element) =>  element.ATypeProperty.toString().trim() == aTitlePropertyForAllAppModelFormData.ATypePropertyId.toString().trim(),orElse: ()=>ATypePropertyModel.fromMap(ATypePropertyModel.staticToJsonID())).ATypeProperty,
           onSaved: (String? val) =>
           aTitlePropertyForAllAppModelFormData.ATypePropertyId =val.toString().trim(),
           builder: (FormFieldState<String> state) {

@@ -190,14 +190,14 @@ import GoogleMaps
                         icon: Icon(Icons.edit, color: Colors.white, size: 22),
                         onPressed: () async {
 
-                          bool granted =await PermissionHelper.requestLocationPermission(context);
-                          if(granted){
+                          // bool granted =await PermissionHelper.requestLocationPermission(context);
+                          // if(granted){
                             StoresModel storeModel = StoresModel.fromMap(gSpecialLocalDataProvider.storesModel.toJsonID());
                             generalProvider.setViewStoresModelAddEdit(2, storeModel);
                             Navigator.of(context).push(MaterialPageRoute(builder: (context) => MainCreateMarket()));
-                          }else{
-                            Navigator.of(context).push(MaterialPageRoute(builder: (context)=>  PermissionAndroidPage()));
-                          }
+                          // }else{
+                          //   Navigator.of(context).push(MaterialPageRoute(builder: (context)=>  PermissionAndroidPage()));
+                          // }
 
 
 
@@ -635,7 +635,7 @@ import GoogleMaps
   void _reloadsearchCorBySubmit(BuildContext context) async {
     _showLoadingIndicator();
     FilterProvider filterProvider = Provider.of<FilterProvider>(context, listen: false);
-    await Future.microtask(() => gCoreMainProvider.loadMoreData(context,pageKey,'core',false, gSpecialLocalDataProvider.storesModel.id.toString(), gCoreMainProvider.getLocalDataCoreMainModel(pageKey).length,[], words, filterProvider.listAnyListModelSelected,filterProvider.sortDir));
+    await Future.microtask(() => gCoreMainProvider.loadMoreData(context,pageKey,'core',false, gSpecialLocalDataProvider.storesModel.id.toString(), 1,gCoreMainProvider.getLocalDataCoreMainModel(pageKey).length,[], words, filterProvider.listAnyListModelSelected,filterProvider.sortDir));
     _hideLoadingIndicator();
   }
 }

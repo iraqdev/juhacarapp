@@ -108,13 +108,13 @@ class GStoreListManagement_provider extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> loadMoreData(BuildContext context,String CoreOrAsk,bool JustReelPR,String idStore,int offset, List<SearchDynModel> otherTextExpr  ,List<String> lsearchText, List<AnyFilterModel> lAnyFilterModel,String sortDir) async {
+  Future<void> loadMoreData(BuildContext context,String CoreOrAsk,bool JustReelPR,String idStore,int offset,int limmite, List<SearchDynModel> otherTextExpr  ,List<String> lsearchText, List<AnyFilterModel> lAnyFilterModel,String sortDir) async {
     if (_isLoading) return;
 
     _isLoading = true;
     notifyListeners();
 
-    _localDataStoresModel.addAll(await CentralGETStoresWithtypeFilter().getStoresTable(context,CoreOrAsk,JustReelPR, idStore, offset,   20,otherTextExpr,lsearchText,lAnyFilterModel,sortDir));
+    _localDataStoresModel.addAll(await CentralGETStoresWithtypeFilter().getStoresTable(context,CoreOrAsk,JustReelPR, idStore, offset,   limmite,otherTextExpr,lsearchText,lAnyFilterModel,sortDir));
 
     _isLoading = false;
     notifyListeners();

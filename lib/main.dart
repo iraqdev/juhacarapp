@@ -34,6 +34,7 @@ import 'package:juhacar/pages/developer/MainDeveloperAdminGroupPage.dart';
 import 'package:juhacar/provider/ActionBar_provider.dart';
 import 'package:juhacar/provider/AdminOrganization_Provider.dart';
 import 'package:juhacar/provider/AskCoreBtnBar_provider.dart';
+import 'package:juhacar/provider/AskTabFilterProvider.dart';
 import 'package:juhacar/provider/CountAllTypeProvider.dart';
 import 'package:juhacar/provider/DepartmentAndCategory_Provider.dart';
 import 'package:juhacar/provider/EIMSDefine_Provider.dart';
@@ -512,7 +513,7 @@ class _MyAppState extends State<MyApp>   with WidgetsBindingObserver{
         ChangeNotifierProvider<EIMSDefine_Provider>(create: (_) => EIMSDefine_Provider()),
         ChangeNotifierProvider<AdminOrganization_Provider3>(create: (_) => AdminOrganization_Provider3()),
         ChangeNotifierProvider<GAChatListenerAndRoomId>(create: (_) => GAChatListenerAndRoomId()),
-
+        ChangeNotifierProvider(create: (_) => AskTabFilterProvider()),
         ChangeNotifierProxyProvider<SocketService, GeneralProvider_provider>(
           create: (_) => GeneralProvider_provider(null),
           update: (_, socketService, generalProvider) => generalProvider!..updateSocketService(socketService),

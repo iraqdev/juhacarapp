@@ -342,7 +342,8 @@ class ItemGroupListView extends StatelessWidget {
                   children: [
                     Padding(
                       padding: const EdgeInsets.all(8.0),
-                      child: Row(
+                      child:
+                      Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
@@ -389,44 +390,7 @@ class ItemGroupListView extends StatelessWidget {
                               ),
                             ],
                           ),
-                          Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            crossAxisAlignment: CrossAxisAlignment.end,
-                            children: [
-                              Text(
-                                storesList[index].TitleStore.toString(),
-                                style: TextStyle(
-                                  fontWeight: FontWeight.bold,
-                                  fontSize: 18,
-                                  color: ColorsConstant.blue,
-                                ),
-                              ),
-                              const SizedBox(height: 5),
-                              Text(
-                                "${storesList[index].DepartmentActive.toString()} . ${storesList[index].StoreGovernorate.toString()}",
-                                style: TextStyle(
-                                  fontSize: 14,
-                                  color: Colors.grey[600],
-                                ),
-                              ),
-                              // const SizedBox(height: 5),
-                              // Text(
-                              //   "${storesList[index].StoreGovernorate.toString()} . الاعلانات (200)",
-                              //   style: TextStyle(
-                              //     fontSize: 14,
-                              //     color: Colors.grey[600],
-                              //   ),
-                              // ),
-                              // const SizedBox(height: 2),
-                              // Text(
-                              //   "الأعضاء (1.060)",
-                              //   style: TextStyle(
-                              //     fontSize: 14,
-                              //     color: Colors.grey[600],
-                              //   ),
-                              // ),
-                            ],
-                          ),
+
                           Container(
                             height: 80,
                             width: 80,
@@ -474,6 +438,38 @@ class ItemGroupListView extends StatelessWidget {
                                   'x-auth-token': token.toString(),
                                 },
                               ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.end,
+                        children: [
+                          Text(
+                            storesList[index].TitleStore.toString(),
+                            style: TextStyle(
+                              fontWeight: FontWeight.bold,
+                              fontSize: 18,
+                              color: ColorsConstant.blue,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.end,
+                        children: [
+                          const SizedBox(height: 5),
+                          Text(
+                            "${storesList[index].DepartmentActive.toString()} . ${storesList[index].StoreGovernorate.toString()}",
+                            style: TextStyle(
+                              fontSize: 14,
+                              color: Colors.grey[600],
                             ),
                           ),
                         ],

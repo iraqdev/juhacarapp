@@ -39,7 +39,10 @@ class CreateMarketMapScreen extends StatefulWidget {
       _CreateMarketMapScreenState();
 }
 
-class _CreateMarketMapScreenState extends State<CreateMarketMapScreen> {
+class _CreateMarketMapScreenState extends State<CreateMarketMapScreen>
+    with AutomaticKeepAliveClientMixin {
+  @override
+  bool get wantKeepAlive => true;
 
   final TextEditingController _StoresLocation=TextEditingController();
 
@@ -157,6 +160,7 @@ class _CreateMarketMapScreenState extends State<CreateMarketMapScreen> {
 
   @override
   Widget build(BuildContext context) {
+    super.build(context);  // ← don’t forget this!
     return
       Form(
         onChanged: () {
@@ -199,7 +203,8 @@ class _CreateMarketMapScreenState extends State<CreateMarketMapScreen> {
                 // on below line setting user location enabled.
                 myLocationEnabled: true,
                 myLocationButtonEnabled: true,
-
+                // androidUseSurfaceView: true,
+                //   useAndroidViewSurface:false,
                 compassEnabled: true,
                 mapType: MapType.normal,
                 markers:Set.from(myMarker),
