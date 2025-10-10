@@ -11,7 +11,8 @@ class PermissionAndroidPage extends StatefulWidget {
   _PermissionAndroidPageState createState() => _PermissionAndroidPageState();
 }
 
-class _PermissionAndroidPageState extends State<PermissionAndroidPage> with WidgetsBindingObserver {
+class _PermissionAndroidPageState extends State<PermissionAndroidPage>
+    with WidgetsBindingObserver {
   String notificationStatus = "Unknown";
   String mediaStatus = "Unknown";
   String locationStatus = "Unknown";
@@ -22,7 +23,8 @@ class _PermissionAndroidPageState extends State<PermissionAndroidPage> with Widg
   @override
   void initState() {
     super.initState();
-    myUsersApp_Provider = Provider.of<MyUsersApp_Provider>(context, listen: false);
+    myUsersApp_Provider =
+        Provider.of<MyUsersApp_Provider>(context, listen: false);
     WidgetsBinding.instance.addObserver(this);
     updateStatuses();
   }
@@ -67,45 +69,42 @@ class _PermissionAndroidPageState extends State<PermissionAndroidPage> with Widg
     if (mounted) {
       setState(() {});
     }
-
   }
 
   void toggleLanguage() {
-
-      isArabic = !isArabic;
-      updateStatuses();
-
-
+    isArabic = !isArabic;
+    updateStatuses();
   }
+
   void OpenSettingFun() {
     openAppSettingsDialog();
   }
-    void openAppSettingsDialog() async {
-      final result = await showDialog<bool>(
-        context: context,
-        builder: (context) =>
-            AlertDialog(
-              title: Text(
-                  isArabic ? "الانتقال إلى الإعدادات" : "Go to Settings"),
-              content: Text(isArabic
-                  ? "يرجى منح الأذونات المطلوبة من الإعدادات."
-                  : "Please grant the required permissions in settings."),
-              actions: [
-                TextButton(
-                  onPressed: () => Navigator.of(context).pop(false),
-                  child: Text(isArabic ? "إلغاء" : "Cancel"),
-                ),
-                TextButton(
-                  onPressed: () async {
-                    Navigator.of(context).pop(true);
-                    await openAppSettings();
-                  },
-                  child: Text(isArabic ? "فتح الإعدادات" : "Open Settings"),
-                ),
-              ],
-            ),
-      );
-    }
+
+  void openAppSettingsDialog() async {
+    final result = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(isArabic ? "الانتقال إلى الإعدادات" : "Go to Settings"),
+        content: Text(isArabic
+            ? "يرجى منح الأذونات المطلوبة من الإعدادات."
+            : "Please grant the required permissions in settings."),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: Text(isArabic ? "إلغاء" : "Cancel"),
+          ),
+          TextButton(
+            onPressed: () async {
+              Navigator.of(context).pop(true);
+              await openAppSettings();
+            },
+            child: Text(isArabic ? "فتح الإعدادات" : "Open Settings"),
+          ),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Directionality(
@@ -139,7 +138,8 @@ class _PermissionAndroidPageState extends State<PermissionAndroidPage> with Widg
                 icon: Icons.notifications,
                 onRequest: () async {
                   bool granted =
-                  await PermissionHelper.requestNotificationPermission(context);
+                      await PermissionHelper.requestNotificationPermission(
+                          context);
                   setState(() {
                     notificationStatus = granted
                         ? (isArabic ? "مسموح" : "Granted")
@@ -147,6 +147,7 @@ class _PermissionAndroidPageState extends State<PermissionAndroidPage> with Widg
                   });
                 },
               ),
+              // if (Platform.isIOS)
               buildPermissionGroup(
                 title: isArabic
                     ? "إذن الوسائط، الكاميرا، والصوت"
@@ -155,7 +156,7 @@ class _PermissionAndroidPageState extends State<PermissionAndroidPage> with Widg
                 icon: Icons.camera_alt_outlined,
                 onRequest: () async {
                   bool granted =
-                  await PermissionHelper.requestMediaPermissions(context);
+                      await PermissionHelper.requestMediaPermissions(context);
                   setState(() {
                     mediaStatus = granted
                         ? (isArabic ? "مسموح" : "Granted")
@@ -163,31 +164,32 @@ class _PermissionAndroidPageState extends State<PermissionAndroidPage> with Widg
                   });
                 },
               ),
-              if (myUsersApp_Provider.userApp.role.toString()=='store')
-              buildPermissionGroup(
-                title: isArabic ? "إذن الموقع" : "Location Permission",
-                status: locationStatus,
-                icon: Icons.location_on,
-                onRequest: () async {
-                  bool granted =
-                  await PermissionHelper.requestLocationPermission(context);
-                  setState(() {
-                    locationStatus = granted
-                        ? (isArabic ? "مسموح" : "Granted")
-                        : (isArabic ? "مرفوض" : "Denied");
-                  });
-                },
-              ),
-
-
+              if (myUsersApp_Provider.userApp.role.toString() == 'store')
+                buildPermissionGroup(
+                  title: isArabic ? "إذن الموقع" : "Location Permission",
+                  status: locationStatus,
+                  icon: Icons.location_on,
+                  onRequest: () async {
+                    bool granted =
+                        await PermissionHelper.requestLocationPermission(
+                            context);
+                    setState(() {
+                      locationStatus = granted
+                          ? (isArabic ? "مسموح" : "Granted")
+                          : (isArabic ? "مرفوض" : "Denied");
+                    });
+                  },
+                ),
               if (Platform.isAndroid)
                 buildPermissionGroup(
-                  title: isArabic ? "إذن المكالمات الهاتفية" : "Phone Call Permission",
+                  title: isArabic
+                      ? "إذن المكالمات الهاتفية"
+                      : "Phone Call Permission",
                   status: callStatus,
                   icon: Icons.phone,
                   onRequest: () async {
                     bool granted =
-                    await PermissionHelper.requestCallPermission(context);
+                        await PermissionHelper.requestCallPermission(context);
                     setState(() {
                       callStatus = granted
                           ? (isArabic ? "مسموح" : "Granted")
@@ -195,20 +197,23 @@ class _PermissionAndroidPageState extends State<PermissionAndroidPage> with Widg
                     });
                   },
                 ),
-              buildPermissionGroup(
-                title: isArabic ? "إذن الصور والفيديوهات" : "Photos and Videos Permission",
-                status: photosStatus,
-                icon: Icons.photo,
-                onRequest: () async {
-                  bool granted =
-                  await PermissionHelper.requestPhotosPermission(context);
-                  setState(() {
-                    photosStatus = granted
-                        ? (isArabic ? "مسموح" : "Granted")
-                        : (isArabic ? "مرفوض" : "Denied");
-                  });
-                },
-              ),
+              if (Platform.isIOS)
+                buildPermissionGroup(
+                  title: isArabic
+                      ? "إذن الصور والفيديوهات"
+                      : "Photos and Videos Permission",
+                  status: photosStatus,
+                  icon: Icons.photo,
+                  onRequest: () async {
+                    bool granted =
+                        await PermissionHelper.requestPhotosPermission(context);
+                    setState(() {
+                      photosStatus = granted
+                          ? (isArabic ? "مسموح" : "Granted")
+                          : (isArabic ? "مرفوض" : "Denied");
+                    });
+                  },
+                ),
             ],
           ),
         ),
@@ -222,9 +227,8 @@ class _PermissionAndroidPageState extends State<PermissionAndroidPage> with Widg
     required IconData icon,
     required VoidCallback onRequest,
   }) {
-    Color statusColor = status == (isArabic ? "مسموح" : "Granted")
-        ? Colors.green
-        : Colors.red;
+    Color statusColor =
+        status == (isArabic ? "مسموح" : "Granted") ? Colors.green : Colors.red;
 
     return Card(
       color: Colors.white,
@@ -257,10 +261,14 @@ class _PermissionAndroidPageState extends State<PermissionAndroidPage> with Widg
               onPressed: onRequest,
               child: Text(
                 isArabic ? "طلب الإذن" : "Request",
-                style: TextStyle(fontSize: 12,color: Colors.white,fontWeight: FontWeight.bold),
+                style: TextStyle(
+                    fontSize: 12,
+                    color: Colors.white,
+                    fontWeight: FontWeight.bold),
               ),
               style: ElevatedButton.styleFrom(
-                backgroundColor: ColorsConstant.appGreen, // Set the background color to white
+                backgroundColor: ColorsConstant
+                    .appGreen, // Set the background color to white
               ),
             ),
           ],
@@ -269,8 +277,6 @@ class _PermissionAndroidPageState extends State<PermissionAndroidPage> with Widg
     );
   }
 }
-
-
 
 // import 'dart:io';
 //

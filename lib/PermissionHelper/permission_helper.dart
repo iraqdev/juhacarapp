@@ -167,43 +167,44 @@ class PermissionHelper {
 
   /// Check Photos and Videos permission
   static Future<bool> checkPhotosPermission() async {
-    if (Platform.isAndroid) {
-      int androidVersion = await _getAndroidVersion();
+    // if (Platform.isAndroid) {
+    //   int androidVersion = await _getAndroidVersion();
 
-      print('androidVersion');
-      print(androidVersion);
-      // Android 13+ (API 33 and above)
-      if (androidVersion >= 33) {
-        bool photosGranted = await Permission.photos.isGranted ||
-            (await Permission.photos.request()).isGranted;
-        bool videosGranted = await Permission.videos.isGranted ||
-            (await Permission.videos.request()).isGranted;
+    //   print('androidVersion');
+    //   print(androidVersion);
+    //   // Android 13+ (API 33 and above)
+    //   if (androidVersion >= 33) {
+    //     bool photosGranted = await Permission.photos.isGranted ||
+    //         (await Permission.photos.request()).isGranted;
+    //     bool videosGranted = await Permission.videos.isGranted ||
+    //         (await Permission.videos.request()).isGranted;
 
-        if (photosGranted && videosGranted) {
-          return true;
-        }
-      }
+    //     if (photosGranted && videosGranted) {
+    //       return true;
+    //     }
+    //   }
 
-      // Android 10-12 (API 29-32) - Scoped Storage
-      if (androidVersion >= 29 && androidVersion < 33) {
-        bool storageGranted = await Permission.storage.isGranted ||
-            (await Permission.storage.request()).isGranted;
+    //   // Android 10-12 (API 29-32) - Scoped Storage
+    //   if (androidVersion >= 29 && androidVersion < 33) {
+    //     bool storageGranted = await Permission.storage.isGranted ||
+    //         (await Permission.storage.request()).isGranted;
 
-        if (storageGranted) {
-          return true;
-        }
-      }
+    //     if (storageGranted) {
+    //       return true;
+    //     }
+    //   }
 
-      // Android <10 (API 28 and below)
-      if (androidVersion < 29) {
-        bool readStorageGranted = await Permission.storage.isGranted ||
-            (await Permission.storage.request()).isGranted;
+    //   // Android <10 (API 28 and below)
+    //   if (androidVersion < 29) {
+    //     bool readStorageGranted = await Permission.storage.isGranted ||
+    //         (await Permission.storage.request()).isGranted;
 
-        if (readStorageGranted) {
-          return true;
-        }
-      }
-    } else if (Platform.isIOS) {
+    //     if (readStorageGranted) {
+    //       return true;
+    //     }
+    //   }
+    // } else
+    if (Platform.isIOS) {
       // Handle iOS photos permission
       var status = await Permission.photos.status;
       if (status.isGranted || status.isLimited) {
@@ -211,6 +212,8 @@ class PermissionHelper {
       } else if ((await Permission.photos.request()).isGranted) {
         return true;
       }
+    } else if (Platform.isAndroid) {
+      return true;
     }
 
     // Permission not granted
@@ -221,9 +224,9 @@ class PermissionHelper {
 
   static Future<bool> requestPhotosPermission(BuildContext context) async {
     if (Platform.isAndroid) {
-      // Request necessary permissions individually
-      var statuses = await checkPhotosPermission();
-      if (!statuses) openAppSettings();
+      // // Request necessary permissions individually
+      // var statuses = await checkPhotosPermission();
+      // if (!statuses) openAppSettings();
 
       return true;
     } else if (Platform.isIOS) {
