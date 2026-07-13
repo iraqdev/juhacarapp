@@ -312,7 +312,7 @@ class _MainConversationCenterState extends State<MainConversationCenter> {
                                   // ListTile(
                                   //   contentPadding: EdgeInsets.only(right: 16,left: 16),
                                   //   leading: CircleAvatar(
-                                  //     backgroundImage: NetworkImage('$imageload${otherURLAvatar["filename"]}',
+                                  //     backgroundImage: NetworkImage('${firebaseUploadPublicUrl(otherURLAvatar["filename"])}',
                                   //       headers: {
                                   //         'Content-Type': 'application/json; charset=UTF-8',
                                   //         'x-auth-token': token.toString(),
@@ -415,9 +415,9 @@ class _MainConversationCenterState extends State<MainConversationCenter> {
                                                         null
                                                     ? Image.network(
                                                         //userApp.urlImageAvatar!['filename'].toString()
-                                                        // '$imageload${"thumbnail"+cart.userApp.urlImageAvatar!['filename'].toString()}',
-                                                        '$imageload${otherURLAvatar["filename"]}',
-                                                        // '$imageload${conversation.}',
+                                                        // '${firebaseUploadPublicUrl("thumbnail"+cart.userApp.urlImageAvatar!['filename'].toString())}',
+                                                        '${firebaseUploadPublicUrl(otherURLAvatar["filename"])}',
+                                                        // '${firebaseUploadPublicUrl(conversation.)}',
                                                         loadingBuilder:
                                                             (BuildContext
                                                                     context,

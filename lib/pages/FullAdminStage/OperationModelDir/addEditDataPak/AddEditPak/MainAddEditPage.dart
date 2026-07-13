@@ -580,8 +580,8 @@ class _MainAddEditSettingOperationModelPageState extends State<MainAddEditSettin
 //                       settingOperationModelFormData.OperationTypeLogoMain!=null ?
 //                       Image.network(
 //                         //userApp.urlImageAvatar!['filename'].toString()
-//                         // '$imageload${"thumbnail"+settingOperationModelFormData.OperationTypeLogoMain!['filename'].toString()}',
-//                         '$imageload${settingOperationModelFormData.OperationTypeLogoMain!['filename'].toString()}',
+//                         // '${firebaseUploadPublicUrl("thumbnail"+settingOperationModelFormData.OperationTypeLogoMain!['filename'].toString())}',
+//                         '${firebaseUploadPublicUrl(settingOperationModelFormData.OperationTypeLogoMain!['filename'].toString())}',
 //                         loadingBuilder: (BuildContext context, Widget child,
 //                             ImageChunkEvent? loadingProgress) {
 //                           if (loadingProgress == null) {

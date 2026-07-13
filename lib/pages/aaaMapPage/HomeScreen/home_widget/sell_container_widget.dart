@@ -1,21 +1,34 @@
 import 'package:flutter/material.dart';
 import 'package:juhacar/MyToFromServer/addQuery.dart';
-import 'package:juhacar/constants/global_variables.dart';
 import 'package:juhacar/model/generateMOd/searchDynModel.dart';
 import 'package:juhacar/model/juhacarModels/CoreMainModel.dart';
 import 'package:juhacar/model/juhacarModels/SettingCategoriesModel.dart';
 import 'package:juhacar/model/juhacarModels/StoresModel.dart';
-import 'package:juhacar/pages/aaaMapPage/view_mode/post_details_view_mode/PostDetailsScreen.dart';
 import 'package:juhacar/provider/GRefreshWidget_provider.dart';
 import 'package:juhacar/provider/GSpecialLocalData_Provider.dart';
 import 'package:juhacar/provider/GeneralProvider_provider.dart';
 import 'package:juhacar/provider/MyUsersApp_Provider.dart';
 import 'package:juhacar/provider/fillter_provider.dart';
-import 'package:juhacar/ramiwork/app_constants/colorsConstant.dart';
+import 'package:juhacar/ramiwork/app_theme/app_design_tokens.dart';
+import 'package:juhacar/widgets/shared_widgets/car_grid_card.dart';
 import 'package:provider/provider.dart';
 
 class SellContainer extends StatefulWidget {
-  const SellContainer({super.key});
+  final String departmentIdFilter;
+  final String filterTitle;
+  final String filterModel;
+  final String filterGovernorate;
+  final double? filterMaxPrice;
+  final int? filterMaxKm;
+  const SellContainer({
+    super.key,
+    this.departmentIdFilter = '',
+    this.filterTitle = '',
+    this.filterModel = '',
+    this.filterGovernorate = '',
+    this.filterMaxPrice,
+    this.filterMaxKm,
+  });
 
   @override
   State<SellContainer> createState() => _SellContainerState();
@@ -44,11 +57,68 @@ class _SellContainerState extends State<SellContainer> {
     GRefreshWidget_provider gRefreshWidget_providerProv =
         Provider.of<GRefreshWidget_provider>(context, listen: false);
     gRefreshWidget_providerProv.get_CartCatagurySellConainer(
-        context, gSpecialLocalDataProvider.ListSettingCategoriesModel.toList());
+        context,
+        gSpecialLocalDataProvider.ListSettingCategoriesModel.toList(),
+        widget.departmentIdFilter);
   }
 
   List<Widget> BuildCategoryHaveCore(
       Map<String, List<CoreMainModel>> maplistCoreMain) {
+    bool matchesFilters(CoreMainModel item) {
+      final titleOk = widget.filterTitle.trim().isEmpty ||
+          item.Title
+              .toString()
+              .toLowerCase()
+              .contains(widget.filterTitle.trim().toLowerCase());
+      final modelOk = widget.filterModel.trim().isEmpty ||
+          item.Description
+              .toString()
+              .toLowerCase()
+              .contains(widget.filterModel.trim().toLowerCase());
+      final govFilter = widget.filterGovernorate.trim().toLowerCase();
+      final govOk =
+          govFilter.isEmpty || item.Governorate.toString().trim().toLowerCase() == govFilter;
+      final priceOk =
+          widget.filterMaxPrice == null || (item.PriceVal ?? 0) <= widget.filterMaxPrice!;
+      final kmRaw = item.NumberForContant.toString();
+      final kmParsed = int.tryParse(kmRaw.replaceAll(RegExp(r'[^0-9]'), '')) ?? 0;
+      final kmOk = widget.filterMaxKm == null || kmParsed <= widget.filterMaxKm!;
+      return titleOk && modelOk && govOk && priceOk && kmOk;
+    }
+
+    // شاشة بيع/شراء السيارات: عرض قسم واحد مباشر بدون "قديم" وبدون تكرار.
+    if (widget.departmentIdFilter.trim().isNotEmpty) {
+      final mergedById = <String, CoreMainModel>{};
+      for (final entry in maplistCoreMain.entries) {
+        final key = entry.key;
+        // اخفاء القسم القديم فقط، مع السماح بـ __cars_all__ لأنه يحمل
+        // أحدث النتائج المجمّعة لقسم السيارات.
+        if (key == '__legacy_uncategorized__') continue;
+        for (final item in entry.value) {
+          if (!matchesFilters(item)) continue;
+          final id = item.id.toString().trim();
+          if (id.isEmpty) continue;
+          mergedById[id] = item;
+        }
+      }
+      final allCars = mergedById.values.toList()
+        ..sort((a, b) => (b.DateCreated ?? DateTime.fromMillisecondsSinceEpoch(0))
+            .compareTo(a.DateCreated ?? DateTime.fromMillisecondsSinceEpoch(0)));
+      if (allCars.isEmpty) return [];
+      return [
+        Padding(
+          padding: const EdgeInsets.symmetric(vertical: 8.0),
+          child: SellCar(
+            CategoriesTitle: 'إعلانات بيع وشراء السيارات',
+            lCoreMainModel: allCars,
+            token: token,
+            Categories: '',
+            DepartmentId: widget.departmentIdFilter,
+          ),
+        ),
+      ];
+    }
+
     List<Widget> lWidgetTmp = [];
 
     // Convert map entries to a list and sort by the length of the list in descending order
@@ -61,24 +131,39 @@ class _SellContainerState extends State<SellContainer> {
       String key = entry.key;
       List<CoreMainModel> listCoreMainTmp = entry.value;
 
-      if (listCoreMainTmp.isNotEmpty) {
-        SettingCategoriesModel elementCategories =
-            gSpecialLocalDataProvider.ListSettingCategoriesModel.toList()
+      final filtered = listCoreMainTmp.where(matchesFilters).toList();
+
+      if (filtered.isNotEmpty) {
+        final isLegacyUncategorized = key == '__legacy_uncategorized__';
+        final isCarsAllFallback = key == '__cars_all__';
+        SettingCategoriesModel elementCategories = isLegacyUncategorized
+            ? SettingCategoriesModel.fromMap(
+                SettingCategoriesModel.staticToJsonID())
+            : isCarsAllFallback
+            ? SettingCategoriesModel.fromMap(
+                SettingCategoriesModel.staticToJsonID())
+            : gSpecialLocalDataProvider.ListSettingCategoriesModel.toList()
                 .firstWhere(
-          (test) => test.Categories.toString().trim() == key.toString(),
-          orElse: () => SettingCategoriesModel.fromMap(
-              SettingCategoriesModel.staticToJsonID()),
-        );
+                (test) => test.Categories.toString().trim() == key.toString(),
+                orElse: () => SettingCategoriesModel.fromMap(
+                    SettingCategoriesModel.staticToJsonID()),
+              );
 
         lWidgetTmp.add(
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 8.0),
             child: SellCar(
-              CategoriesTitle: elementCategories.CategoriesAr.toString(),
-              lCoreMainModel: listCoreMainTmp,
+              CategoriesTitle: isLegacyUncategorized
+                  ? 'إعلانات سيارات قديمة'
+                  : isCarsAllFallback
+                  ? 'إعلانات بيع وشراء السيارات'
+                  : elementCategories.CategoriesAr.toString(),
+              lCoreMainModel: filtered,
               token: token,
               Categories: elementCategories.Categories.toString(),
-              DepartmentId: elementCategories.DepartmentId.toString(),
+              DepartmentId: isLegacyUncategorized
+                  ? widget.departmentIdFilter
+                  : elementCategories.DepartmentId.toString(),
             ),
           ),
         );
@@ -143,113 +228,39 @@ class SellCar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      margin: const EdgeInsets.only(left: 18, right: 18, top: 15),
-      padding: const EdgeInsets.all(10),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(20),
-        color: const Color(0xFFF7F7F7),
+    return Padding(
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppDesignTokens.spaceLg,
+        vertical: AppDesignTokens.spaceSm,
       ),
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          GestureDetector(
-            onTap: () {
-              goToViewModeStage(context, Categories, CategoriesTitle);
-            },
-            child: Container(
-              margin: const EdgeInsets.only(left: 14, right: 14),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  Text(
-                    "المزيد",
-                    style: TextStyle(
-                        decoration: TextDecoration.underline,
-                        color: ColorsConstant.appBlue,
-                        fontSize: 12,
-                        fontWeight: FontWeight.bold),
-                  ),
-                  Text(
-                    CategoriesTitle,
-                    style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12),
-                  ),
-                ],
+          Padding(
+            padding: const EdgeInsets.only(bottom: 6),
+            child: Text(
+              CategoriesTitle,
+              textDirection: TextDirection.rtl,
+              textAlign: TextAlign.right,
+              style: const TextStyle(
+                fontFamily: 'Cairo',
+                fontWeight: FontWeight.w800,
+                fontSize: 18,
               ),
             ),
           ),
           Directionality(
               textDirection: TextDirection.rtl, // Set RTL direction here
-              child: GridView.builder(
-                padding: const EdgeInsets.only(top: 5),
+              child: ListView.separated(
+                padding: const EdgeInsets.only(top: 8),
                 physics: const NeverScrollableScrollPhysics(),
                 shrinkWrap: true,
-                gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
-                  maxCrossAxisExtent: 123,
-                  childAspectRatio: 1,
-                  crossAxisSpacing: 10,
-                  mainAxisSpacing: 10,
-                ),
                 itemCount: lCoreMainModel.length,
-                itemBuilder: (BuildContext ctx, int index) {
-                  // 1. Safely get the media list (may be null)
-                  final mediaList = lCoreMainModel[index].ListMedia ?? [];
-
-                  // 2. Check if there's at least one Image media with a non-empty filename
-                  final hasValidImage = mediaList.any((m) =>
-                      m.ViewerType.toString() == 'Image' &&
-                      m.MediaPath?.filename?.isNotEmpty == true);
-
-                  // 3. If we found one, grab it
-                  DecorationImage? decorationImage;
-                  if (hasValidImage) {
-                    final imageMedia = mediaList.firstWhere((m) =>
-                        m.ViewerType.toString() == 'Image' &&
-                        m.MediaPath!.filename!.isNotEmpty);
-                    decorationImage = DecorationImage(
-                      image: NetworkImage(
-                        '$imageload${imageMedia.MediaPath!.filename}',
-                        headers: {
-                          'Content-Type': 'application/json; charset=UTF-8',
-                          'x-auth-token': token,
-                        },
-                      ),
-                      fit: BoxFit.cover,
-                    );
-                  }
-
-                  return GestureDetector(
-                    onTap: () {
-                      Navigator.of(context).push(MaterialPageRoute(
-                        builder: (_) => PostDetailsScreen(
-                          CoreId: lCoreMainModel[index].id.toString(),
-                        ),
-                      ));
-                    },
-                    child: Container(
-                      height: 123,
-                      alignment: Alignment.bottomCenter,
-                      decoration: BoxDecoration(
-                        // Light grey placeholder if no valid image was found:
-                        color: decorationImage == null
-                            ? Colors.grey.shade300
-                            : null,
-                        image: decorationImage,
-                        borderRadius: BorderRadius.circular(15),
-                      ),
-                      child: Text(
-                        lCoreMainModel[index].PriceVal != null &&
-                                lCoreMainModel[index].PriceVal! > 0
-                            ? (lCoreMainModel[index].ShowPrice == 'private'
-                                ? 'السعر خاص'
-                                : '${lCoreMainModel[index].PriceVal!.toInt()} ${lCoreMainModel[index].currencyType}')
-                            : 'السعر خاص',
-                        textDirection: TextDirection.rtl,
-                        style: const TextStyle(color: Colors.white),
-                      ),
-                    ),
-                  );
-                },
+                separatorBuilder: (_, __) => const SizedBox(height: 10),
+                itemBuilder: (BuildContext ctx, int index) => CarGridCard(
+                  coreItem: lCoreMainModel[index],
+                  token: token,
+                ),
               )
 
               // GridView.builder(
@@ -278,7 +289,7 @@ class SellCar extends StatelessWidget {
               //     if (imageMedia != null && imageMedia.MediaPath?.filename != null) {
               //       decorationImage = DecorationImage(
               //         image: NetworkImage(
-              //           '$imageload${imageMedia.MediaPath!.filename}',
+              //           '${firebaseUploadPublicUrl(imageMedia.MediaPath!.filename)}',
               //           headers: {
               //             'Content-Type': 'application/json; charset=UTF-8',
               //             'x-auth-token': token,
@@ -346,7 +357,7 @@ class SellCar extends StatelessWidget {
               //               color: Colors.grey,
               //               image:   DecorationImage(
               //                   image:  NetworkImage(
-              //               '$imageload${lCoreMainModel[index].ListMedia!.firstWhere((Felement) => Felement.ViewerType.toString() == 'Image').MediaPath!.filename.toString()}', // Ensure 'url' or relevant property is used correctly here.
+              //               '${firebaseUploadPublicUrl(lCoreMainModel[index].ListMedia!.firstWhere((Felement) => Felement.ViewerType.toString() == 'Image').MediaPath!.filename.toString())}', // Ensure 'url' or relevant property is used correctly here.
               //                       headers: {
               //                       'Content-Type': 'application/json; charset=UTF-8',
               //                       'x-auth-token': token,

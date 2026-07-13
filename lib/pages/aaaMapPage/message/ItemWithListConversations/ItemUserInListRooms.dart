@@ -210,8 +210,8 @@ class _ItemUserInListRoomsState extends State<ItemUserInListRooms> {
                               null
                           ? Image.network(
                               //userApp.urlImageAvatar!['filename'].toString()
-                              // '$imageload${"thumbnail"+cart.userApp.urlImageAvatar!['filename'].toString()}',
-                              '$imageload${widget.WhoInConverstion.role.toString() == 'store' ? widget.WhoInConverstion.StoreUrlLogo!['filename'].toString() : widget.WhoInConverstion.urlImageAvatar!['filename'].toString()}',
+                              // '${firebaseUploadPublicUrl("thumbnail"+cart.userApp.urlImageAvatar!['filename'].toString())}',
+                              '${firebaseUploadPublicUrl(widget.WhoInConverstion.role.toString() == 'store' ? widget.WhoInConverstion.StoreUrlLogo!['filename'].toString() : widget.WhoInConverstion.urlImageAvatar!['filename'].toString())}',
                               loadingBuilder: (BuildContext context,
                                   Widget child,
                                   ImageChunkEvent? loadingProgress) {

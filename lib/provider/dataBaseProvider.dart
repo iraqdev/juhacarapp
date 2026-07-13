@@ -1,8 +1,6 @@
-import 'dart:convert';
-
-import 'package:http/http.dart' as http;
 import 'package:juhacar/MyToFromServer/MongoDBDataBaseAbstrac.dart';
-import 'package:juhacar/constants/global_variables.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:juhacar/constants/firebase_schema.dart';
 
 import 'package:juhacar/model/generateMOd/searchDynModel.dart';
 import 'package:juhacar/model/generateMOd/MainTableModel.dart';
@@ -1248,48 +1246,23 @@ class dataBaseProvider extends ChangeNotifier {
     return CoreMainModelFuture;
   }
   Future<Map<String,dynamic>> find( String IdUser,int offset ,int limite ,String token) async {
-
-    //print('ok3');
-    http.Response res =
-    await http.post(
-      Uri.parse(get_my_convrs),
-      headers: {
-        'Content-Type': 'application/json; charset=UTF-8',
-        'x-auth-token':  token,
-      },
-      //{'Index':{ '\$gt': 1 }}
-      body: jsonEncode(
-          {"id":IdUser,"page":offset*limite,"limit":limite }
-      ),
-    );
-    //print('ok4');
-    if(res.statusCode==200){
-      //print('ok5');
-      int countDocs=0;
-      final resObj = jsonDecode(res.body);
-      // print(resObj);
-
-      countDocs =  resObj["resCountDocs"] ;
-
-      List<CoreMainModel> lt=[];
-      final lju =  resObj["resDocs"];
-      print(lju.length);
-      lju.forEach((doc) {
-
-        lt.add(CoreMainModel.fromMap(doc)) ;
-      });
-      return {"countDocs":countDocs,"lu":lt};
-      // return lt;
-    }else{
-      // //print('else');
-      // //print(jsonDecode(res.body));
+    try {
+      final snap = await FirebaseFirestore.instance
+          .collection(FirebaseSchema.coreItems)
+          .get();
+      final docs = snap.docs.where((d) {
+        final dataText = d.data().toString();
+        return dataText.contains(IdUser);
+      }).toList();
+      final result = docs.skip(offset * limite).take(limite).map((d) {
+        final data = d.data();
+        data['id'] ??= d.id;
+        return CoreMainModel.fromMap(data);
+      }).toList();
+      return {"countDocs": docs.length, "lu": result};
+    } catch (_) {
       return {"countDocs":0,"lu":[]};
-      // return null;
     }
-
-
-
-
   }
 
   Future<int> getCountCoreMainModelServiceFutureListDynNextPrev(

@@ -11,7 +11,8 @@ import 'package:juhacar/provider/GeneralProvider_provider.dart';
 import 'package:juhacar/provider/MyUsersApp_Provider.dart';
 import 'package:provider/provider.dart';
 import 'dart:math';
-void  AddADSFunServicesG(BuildContext context, int AddEditMode,CoreMainModel coreMainModel,bool itsCopy) {
+Future<void> AddADSFunServicesG(
+    BuildContext context, int AddEditMode, CoreMainModel coreMainModel, bool itsCopy) async {
 
 
   MyUsersApp_Provider userProviderTst = Provider.of<MyUsersApp_Provider>(context, listen: false);
@@ -47,7 +48,11 @@ void  AddADSFunServicesG(BuildContext context, int AddEditMode,CoreMainModel cor
         StoresModel storeModel    = myUsersApp_Provider.userApp.role.toString()=='store'?  StoresModel.fromMap(gSpecialLocalDataProvider.storesModel.toJsonID()):StoresModel.fromMap(StoresModel.staticToJsonID());
         print( 'storeModel.ListDepartmentActive!.length');
 
-        coreMainModel.DepartmentId  = myUsersApp_Provider.userApp.role.toString()=='store'? storeModel.ListDepartmentActive![0].Department.toString() : gSpecialLocalDataProvider.ListSettingDepartmentModel.firstWhere((test)=>test.Index==4,orElse: ()=> SettingDepartmentModel.fromMap(SettingDepartmentModel.staticToJsonID())).Department.toString();
+        coreMainModel.DepartmentId  = coreMainModel.DepartmentId.toString().trim().isNotEmpty
+            ? coreMainModel.DepartmentId.toString().trim()
+            : (myUsersApp_Provider.userApp.role.toString()=='store'
+                ? storeModel.ListDepartmentActive![0].Department.toString()
+                : gSpecialLocalDataProvider.ListSettingDepartmentModel.firstWhere((test)=>test.Index==4,orElse: ()=> SettingDepartmentModel.fromMap(SettingDepartmentModel.staticToJsonID())).Department.toString());
         coreMainModel.CategoryId = '';
         print(  coreMainModel.DepartmentId);
         coreMainModel.StoreId=myUsersApp_Provider.userApp.role.toString()=='store'?storeModel.id:myUsersApp_Provider.userApp.id;
@@ -71,10 +76,10 @@ void  AddADSFunServicesG(BuildContext context, int AddEditMode,CoreMainModel cor
         coreMainModel.Phone_Contact=myUsersApp_Provider.userApp.role.toString()=='store'?storeModel.StoreMob1WhatsApp.toString():myUsersApp_Provider.userApp.MobileUser.toString();
       }
       generalProvider.setViewCoreMainModelAddEdit(AddEditMode, coreMainModel);
-      Navigator.of(context).pushNamed('/AddAdsScreen');
+      await Navigator.of(context).pushNamed('/AddAdsScreen');
     }else {
       generalProvider.setViewCoreMainModelEdit(AddEditMode, coreMainModel,CoreMainModel.fromMap(coreMainModel.toJsonID()));
-      Navigator.of(context).pushNamed('/AddAdsScreen');
+      await Navigator.of(context).pushNamed('/AddAdsScreen');
     }
 
   }

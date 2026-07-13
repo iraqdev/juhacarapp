@@ -275,8 +275,8 @@ class _StoreSelectorState extends State<StoreSelector> {
                                     backgroundImage:
                                     store.StroeLogoImg != null?
                                     Image.network(
-                                      // '$imageload${'thumbnail'}${coreMainModel.UserOrStore=='store'?coreMainModel.StoreImgLogo!.filename.toString():coreMainModel.UserImg!.filename.toString()}',
-                                      '$imageload${'thumbnail'}${store.StroeLogoImg!.filename.toString()}',
+                                      // '${firebaseUploadPublicUrl("thumbnail" + coreMainModel.UserOrStore=='store'?coreMainModel.StoreImgLogo!.filename.toString():coreMainModel.UserImg!.filename.toString())}',
+                                      '${firebaseUploadThumbnailPublicUrl(store.StroeLogoImg!.filename.toString())}',
                                       loadingBuilder:
                                           (BuildContext context,
                                           Widget child,
@@ -379,8 +379,8 @@ class _StoreSelectorState extends State<StoreSelector> {
                           backgroundColor: Colors.black,
                           backgroundImage:
                           Image.network(
-                            // '$imageload${'thumbnail'}${coreMainModel.UserOrStore=='store'?coreMainModel.StoreImgLogo!.filename.toString():coreMainModel.UserImg!.filename.toString()}',
-                            '$imageload${'thumbnail'}${store.StroeLogoImg!.filename.toString()}',
+                            // '${firebaseUploadPublicUrl("thumbnail" + coreMainModel.UserOrStore=='store'?coreMainModel.StoreImgLogo!.filename.toString():coreMainModel.UserImg!.filename.toString())}',
+                            '${firebaseUploadThumbnailPublicUrl(store.StroeLogoImg!.filename.toString())}',
                             loadingBuilder:
                                 (BuildContext context,
                                 Widget child,

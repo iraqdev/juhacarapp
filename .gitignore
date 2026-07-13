@@ -44,3 +44,21 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# أداة ترحيل Firebase (أسرار محلية)
+tools/firebase-migrate/.env
+tools/firebase-migrate/serviceAccount*.json
+tools/firebase-migrate/*-adminsdk-*.json
+# مفتاح Firebase Admin في جذر المشروع (لا ترفعه إلى Git)
+juha-456e1-firebase-adminsdk*.json
+*-firebase-adminsdk-*.json
+
+# Firebase Hosting cache
+.firebase/
+
+# Local secrets / temp
+prudact.xlsm
+*.xlsm
+
+functions/node_modules/
+

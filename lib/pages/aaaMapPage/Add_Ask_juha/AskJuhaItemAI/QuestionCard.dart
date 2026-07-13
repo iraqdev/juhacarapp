@@ -96,9 +96,9 @@ class QuestionCard extends StatelessWidget {
 
   // Helper function to extract the car logo URL via the Provider
   String? _findCarLogoUrlViaProvider(
-      CoreMainModel? model,
-      GSpecialLocalDataProvider? dataProvider, // Get provider instance
-      String imageLoadPrefix) {
+    CoreMainModel? model,
+    GSpecialLocalDataProvider? dataProvider,
+  ) {
     if (model?.ListAttributes == null ||
         model!.ListAttributes!.isEmpty ||
         dataProvider == null) {
@@ -154,7 +154,7 @@ class QuestionCard extends StatelessWidget {
         if (logoFilename != null && logoFilename.isNotEmpty) {
           // 4. Construct the full URL
           // print("Debug: Found logo filename: $logoFilename");
-          return '$imageLoadPrefix$logoFilename';
+          return firebaseUploadPublicUrl(logoFilename);
         } else {
           // print("Debug: Filename key missing or empty in AValueLogo map for ID: $makeBrandValueId");
         }
@@ -197,8 +197,11 @@ class QuestionCard extends StatelessWidget {
     }
     final loadingProvider = Provider.of<LoadingProvider>(context);
     final isLoading = loadingProvider.isLoading(index);
-    final String? carLogoUrl = _findCarLogoUrlViaProvider(
-        coreMainModel, gSpecialLocalDataProvider, imageload);
+    final replyText = coreMainModel.ActionBOMessage.toString().trim();
+    final hasWorkshopReply = replyText.isNotEmpty &&
+        coreMainModel.Close_From_How.toString().trim() == 'answered_by_workshop';
+    final String? carLogoUrl =
+        _findCarLogoUrlViaProvider(coreMainModel, gSpecialLocalDataProvider);
     print('carLogoUrl');
     print(carLogoUrl);
     return Directionality(
@@ -238,8 +241,8 @@ class QuestionCard extends StatelessWidget {
                               backgroundImage: URlAvataOwner.isNotEmpty
                                   ? Image.network(
                                       //userApp.urlImageAvatar!['filename'].toString()
-                                      // '$imageload${"thumbnail"+cart.userApp.urlImageAvatar!['filename'].toString()}',
-                                      '$imageload${URlAvataOwner.toString()}',
+                                      // '${firebaseUploadPublicUrl("thumbnail"+cart.userApp.urlImageAvatar!['filename'].toString())}',
+                                      '${firebaseUploadPublicUrl(URlAvataOwner.toString())}',
                                       loadingBuilder: (BuildContext context,
                                           Widget child,
                                           ImageChunkEvent? loadingProgress) {
@@ -483,6 +486,34 @@ class QuestionCard extends StatelessWidget {
                         lastReplayText: '${convMessageModel.msg_Content}',
                       )
                     : SizedBox.shrink(),
+                if (hasWorkshopReply)
+                  Container(
+                    width: double.infinity,
+                    margin: const EdgeInsets.only(top: 8, bottom: 4),
+                    padding: const EdgeInsets.all(10),
+                    decoration: BoxDecoration(
+                      color: Colors.green.withOpacity(0.08),
+                      borderRadius: BorderRadius.circular(10),
+                      border: Border.all(color: Colors.green.withOpacity(0.35)),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Text(
+                          'رد الورشة:',
+                          style: TextStyle(
+                            fontWeight: FontWeight.w800,
+                            color: Colors.green,
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          replyText,
+                          style: const TextStyle(height: 1.4),
+                        ),
+                      ],
+                    ),
+                  ),
                 // Divider(),
                 Row(
                   children: [

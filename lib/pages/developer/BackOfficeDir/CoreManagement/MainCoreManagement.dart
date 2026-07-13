@@ -82,7 +82,7 @@ class MainCoreManagement extends StatelessWidget {
                                             onTap: () async {
 
                                               ////if(_myLReelsInCoreMainModel[index].ActionBackOffice.toString()=='accept') return;
-                                              dataB.AcceptRejectPending( context, providerG.coreMainModel.id.toString(), myUsersApp_Provider.userApp.token.toString(),'accept','accept');
+                                              dataB.AcceptRejectPending( context, providerG.coreMainModel.id.toString(), myUsersApp_Provider.userApp.token.toString(),'accept','accept', providerG.coreMainModel);
                                             },
                                             child:
                                             SizedBox(
@@ -120,7 +120,7 @@ class MainCoreManagement extends StatelessWidget {
                                               // MDbBasicInfoFun basicInfo = new  MDbBasicInfoFun();
                                               // await basicInfo.updateDocFun(CoreMainModel.staticNameCollection(), _myLReelsInCoreMainModel[index].id.toString(),{'ActionBackOffice':'accept'},myUsersApp_Provider.userApp.token.toString() ,context);
                                               ////if(_myLReelsInCoreMainModel[index].ActionBackOffice.toString()=='pending') return;
-                                              dataB.AcceptRejectPending( context, providerG.coreMainModel.id.toString(), myUsersApp_Provider.userApp.token.toString(),'pending','pending');
+                                              dataB.AcceptRejectPending( context, providerG.coreMainModel.id.toString(), myUsersApp_Provider.userApp.token.toString(),'pending','pending', providerG.coreMainModel);
                                             },
                                             child: SizedBox(
                                               height: 27,
@@ -191,7 +191,7 @@ class MainCoreManagement extends StatelessWidget {
                                                   // MDbBasicInfoFun basicInfo = new  MDbBasicInfoFun();
                                                   // await basicInfo.updateDocFun(CoreMainModel.staticNameCollection(), _myLReelsInCoreMainModel[index].id.toString(),{'ActionBackOffice':'reject'},myUsersApp_Provider.userApp.token.toString() ,context);
                                                   //if(_myLReelsInCoreMainModel[index].ActionBackOffice.toString()=='reject') return;
-                                                  dataB.AcceptRejectPending( context, providerG.coreMainModel.id.toString(), myUsersApp_Provider.userApp.token.toString(),'reject','المنشور لا يتناسب مع خصوصية التطبيق');
+                                                  dataB.AcceptRejectPending( context, providerG.coreMainModel.id.toString(), myUsersApp_Provider.userApp.token.toString(),'reject','المنشور لا يتناسب مع خصوصية التطبيق', providerG.coreMainModel);
                                                 },
                                                 child: SizedBox(
                                                   height: 27,
@@ -256,7 +256,7 @@ class MainCoreManagement extends StatelessWidget {
                                                   // MDbBasicInfoFun basicInfo = new  MDbBasicInfoFun();
                                                   // await basicInfo.updateDocFun(CoreMainModel.staticNameCollection(), _myLReelsInCoreMainModel[index].id.toString(),{'ActionBackOffice':'reject'},myUsersApp_Provider.userApp.token.toString() ,context);
                                                   //if(_myLReelsInCoreMainModel[index].ActionBackOffice.toString()=='reject') return;
-                                                  dataB.AcceptRejectPending( context, providerG.coreMainModel.id.toString(), myUsersApp_Provider.userApp.token.toString(),'reject','الصور والفديوهات لا تتناسب مع معلومات المنشور');
+                                                  dataB.AcceptRejectPending( context, providerG.coreMainModel.id.toString(), myUsersApp_Provider.userApp.token.toString(),'reject','الصور والفديوهات لا تتناسب مع معلومات المنشور', providerG.coreMainModel);
                                                 },
                                                 child: SizedBox(
                                                   height: 27,
@@ -325,7 +325,7 @@ class MainCoreManagement extends StatelessWidget {
                                                   // MDbBasicInfoFun basicInfo = new  MDbBasicInfoFun();
                                                   // await basicInfo.updateDocFun(CoreMainModel.staticNameCollection(), _myLReelsInCoreMainModel[index].id.toString(),{'ActionBackOffice':'reject'},myUsersApp_Provider.userApp.token.toString() ,context);
                                                   //if(_myLReelsInCoreMainModel[index].ActionBackOffice.toString()=='reject') return;
-                                                  dataB.AcceptRejectPending( context, providerG.coreMainModel.id.toString(), myUsersApp_Provider.userApp.token.toString(),'reject','ملعومات المنشور غير منطقية');
+                                                  dataB.AcceptRejectPending( context, providerG.coreMainModel.id.toString(), myUsersApp_Provider.userApp.token.toString(),'reject','ملعومات المنشور غير منطقية', providerG.coreMainModel);
                                                 },
                                                 child: SizedBox(
                                                   height: 27,

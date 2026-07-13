@@ -1373,7 +1373,7 @@ const getuserdyn = async (req, res) => {
                 Flexible(
                     child: user.urlImageAvatar != null
                         ? Image.network(
-                            '$imageload${user.urlImageAvatar!['filename'].toString()}',
+                            '${firebaseUploadPublicUrl(user.urlImageAvatar!['filename'].toString())}',
                             loadingBuilder: (BuildContext context, Widget child,
                                 ImageChunkEvent? loadingProgress) {
                               if (loadingProgress == null) {
@@ -1454,7 +1454,7 @@ const getuserdyn = async (req, res) => {
             //     ClipOval(
             //       child: user.urlImageAvatar != null
             //           ? Image.network(
-            //         '$imageload${user.urlImageAvatar!['filename']}',
+            //         '${firebaseUploadPublicUrl(user.urlImageAvatar!['filename'])}',
             //         width: 32,
             //         height: 32,
             //         fit: BoxFit.cover,
@@ -1583,7 +1583,7 @@ const getuserdyn = async (req, res) => {
               Flexible(
                   child: userApp.urlImageAvatar != null
                       ? Image.network(
-                          '$imageload${userApp.urlImageAvatar!['filename'].toString()}',
+                          '${firebaseUploadPublicUrl(userApp.urlImageAvatar!['filename'].toString())}',
                           loadingBuilder: (BuildContext context, Widget child,
                               ImageChunkEvent? loadingProgress) {
                             if (loadingProgress == null) {

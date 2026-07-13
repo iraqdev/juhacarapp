@@ -88,7 +88,7 @@ class _EditimageProfileScreenState extends State<EditimageProfileScreen> {
                   backgroundColor: Colors.white,
                   child: CircleAvatar(
                     radius: 10.6,
-                    backgroundColor: const Color(0xFF0B090A),
+                    backgroundColor: const Color(0xFF3B82F6),
                     child:  const Icon(Icons.camera_alt,color: Colors.amber,size: 20,),
                   ),
                 ))

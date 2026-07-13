@@ -49,7 +49,7 @@ class _ViewStagePageState extends State<ViewStagePage> {
                             .trim()
                             .isNotEmpty
                     ? Image.network(
-                        '$imageload${manageUsersAppAddEditBuffer_Provider.userApp.urlImageAvatar.toString()}',
+                        '${firebaseUploadPublicUrl(manageUsersAppAddEditBuffer_Provider.userApp.urlImageAvatar.toString())}',
                         fit: BoxFit.fitHeight,
                         headers: {
                           'Content-Type': 'application/json; charset=UTF-8',

@@ -192,7 +192,7 @@
 //                     child:
 //
 //                     Image.network(
-//                       '$imageload${userApp.urlImageAvatar.toString()}',
+//                       '${firebaseUploadPublicUrl(userApp.urlImageAvatar.toString())}',
 //                       loadingBuilder: (BuildContext context, Widget child,
 //                           ImageChunkEvent? loadingProgress) {
 //                         if (loadingProgress == null) {

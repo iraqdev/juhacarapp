@@ -173,8 +173,8 @@ class DetailsAskItemPage extends StatelessWidget {
                             backgroundImage: URlAvataOwner.isNotEmpty
                                 ? Image.network(
                                     //userApp.urlImageAvatar!['filename'].toString()
-                                    // '$imageload${"thumbnail"+cart.userApp.urlImageAvatar!['filename'].toString()}',
-                                    '$imageload${URlAvataOwner.toString()}',
+                                    // '${firebaseUploadPublicUrl("thumbnail"+cart.userApp.urlImageAvatar!['filename'].toString())}',
+                                    '${firebaseUploadPublicUrl(URlAvataOwner.toString())}',
                                     loadingBuilder: (BuildContext context,
                                         Widget child,
                                         ImageChunkEvent? loadingProgress) {
@@ -242,6 +242,36 @@ class DetailsAskItemPage extends StatelessWidget {
                         ),
                       ),
                     ),
+                    if (coreMainModel.ActionBOMessage.toString().trim().isNotEmpty &&
+                        coreMainModel.Close_From_How.toString().trim() ==
+                            'answered_by_workshop')
+                      Container(
+                        width: double.infinity,
+                        margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                        padding: const EdgeInsets.all(12),
+                        decoration: BoxDecoration(
+                          color: Colors.green.withOpacity(0.08),
+                          borderRadius: BorderRadius.circular(10),
+                          border: Border.all(color: Colors.green.withOpacity(0.35)),
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            const Text(
+                              'رد الورشة:',
+                              style: TextStyle(
+                                fontWeight: FontWeight.w800,
+                                color: Colors.green,
+                              ),
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              coreMainModel.ActionBOMessage.toString(),
+                              textDirection: TextDirection.rtl,
+                            ),
+                          ],
+                        ),
+                      ),
                     Container(
                       margin: const EdgeInsets.all(10),
                       child: const Text(
@@ -353,7 +383,7 @@ class DetailsAskItemPage extends StatelessWidget {
             ),
             child: imagePath.isNotEmpty
                 ? Image.network(
-                    '$imageload${imagePath.toString()}',
+                    '${firebaseUploadPublicUrl(imagePath.toString())}',
                     loadingBuilder: (BuildContext context, Widget child,
                         ImageChunkEvent? loadingProgress) {
                       if (loadingProgress == null) {

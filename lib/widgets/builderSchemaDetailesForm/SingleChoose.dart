@@ -101,7 +101,7 @@ import 'package:juhacar/FunServices/convertStringToHixInt.dart';
 
 
                          Image.network(
-                           '$imageload${LocListAnyListModel[index].ImageInfo!['filename'].toString()}',
+                           '${firebaseUploadPublicUrl(LocListAnyListModel[index].ImageInfo!['filename'].toString())}',
                            loadingBuilder: (BuildContext context, Widget child,
                                ImageChunkEvent? loadingProgress) {
                              if (loadingProgress == null) {

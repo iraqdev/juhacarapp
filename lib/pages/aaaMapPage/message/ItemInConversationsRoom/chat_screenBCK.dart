@@ -516,7 +516,7 @@
 //
 //                         URlAvataOwner.isNotEmpty?
 //                         Image.network(
-//                           '$imageload${URlAvataOwner.toString()}',
+//                           '${firebaseUploadPublicUrl(URlAvataOwner.toString())}',
 //                           loadingBuilder: (BuildContext context, Widget child,
 //                               ImageChunkEvent? loadingProgress) {
 //                             if (loadingProgress == null) {

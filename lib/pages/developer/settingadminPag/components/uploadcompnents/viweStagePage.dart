@@ -46,7 +46,7 @@ class _ViewStagePageGCESState extends State<ViewStagePageGCES> {
                       child:
                       myUsersApp_Provider.userApp.id!.isNotEmpty
                           ?
-                      Image.network( '$imageload${myUsersApp_Provider.userApp.urlImageAvatar.toString()}'
+                      Image.network( '${firebaseUploadPublicUrl(myUsersApp_Provider.userApp.urlImageAvatar.toString())}'
                         ,
                         fit: BoxFit.fitHeight,
 

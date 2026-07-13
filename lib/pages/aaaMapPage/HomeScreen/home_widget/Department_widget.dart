@@ -1,11 +1,8 @@
 import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
-import 'package:juhacar/MyToFromServer/addQuery.dart';
-import 'package:juhacar/model/generateMOd/searchDynModel.dart';
-import 'package:juhacar/model/juhacarModels/CoreMainModel.dart';
-import 'package:juhacar/model/juhacarModels/SettingCategoriesModel.dart';
+import 'package:juhacar/pages/aaaMapPage/home_hub/navigate_department_view_mode.dart';
+import 'package:juhacar/ramiwork/app_theme/app_theme.dart';
 import 'package:juhacar/provider/GSpecialLocalData_Provider.dart';
-import 'package:juhacar/provider/fillter_provider.dart';
 import 'package:provider/provider.dart';
 
 class Department extends StatelessWidget {
@@ -47,11 +44,10 @@ class Department extends StatelessWidget {
     List<Widget> listWD = [];
 
     final List<Color> transitionColors = [
-      Color(0xFF050505), // Green
-      Color(0xFF050505), // Blue
-
-      Color(0xFF050505), // Red
-      Color(0xFF050505), // Yellow
+      AppTheme.pearlElectricBlue,
+      const Color(0xFF6366F1),
+      const Color(0xFF0EA5E9),
+      const Color(0xFF7C3AED),
     ];
 
     // // Function to interpolate between two colors
@@ -76,14 +72,14 @@ class Department extends StatelessWidget {
         Provider.of<GSpecialLocalDataProvider>(context, listen: false);
     gSpecialLocalDataProvider.ListSettingDepartmentModel.reversed
         .forEachIndexed((indexD, department) {
-      Color dynamicColor = Colors
-          .black; // getColorFromIndex(indexD,  gSpecialLocalDataProvider.ListSettingDepartmentModel.length - 1);
+      final Color dynamicColor =
+          transitionColors[indexD % transitionColors.length];
 
       if (indexD == 0) {
         listWD.add(Expanded(
             child: InkWell(
           onTap: () {
-            goToViewModeStage(context, department.Department.toString(),
+            openDepartmentInViewMode(context, department.Department.toString(),
                 department.DepartmentAr.toString());
           },
           child: Container(
@@ -93,8 +89,10 @@ class Department extends StatelessWidget {
                 borderRadius: const BorderRadius.only(
                     // topLeft: Radius.circular(20),
                     bottomLeft: Radius.circular(20)),
-                border: Border.all(color: Colors.white, width: 2),
-                color: const Color(0xFFF7F7F7)),
+                border: Border.all(
+                    color: AppTheme.pearlOutline.withValues(alpha: 0.65),
+                    width: 1.5),
+                color: AppTheme.pearlSnow),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.center,
@@ -137,7 +135,10 @@ class Department extends StatelessWidget {
                   child: Text(
                     department.DepartmentAr.toString(),
                     style: TextStyle(
-                        fontWeight: FontWeight.bold, fontSize: fontSize),
+                      fontWeight: FontWeight.bold,
+                      fontSize: fontSize,
+                      color: AppTheme.pearlSlate,
+                    ),
                   ),
                 )
               ],
@@ -149,7 +150,7 @@ class Department extends StatelessWidget {
         listWD.add(Expanded(
             child: InkWell(
           onTap: () {
-            goToViewModeStage(context, department.Department.toString(),
+            openDepartmentInViewMode(context, department.Department.toString(),
                 department.DepartmentAr.toString());
           },
           child: Container(
@@ -158,8 +159,10 @@ class Department extends StatelessWidget {
                 borderRadius: const BorderRadius.only(
                     // topRight: Radius.circular(20),
                     bottomRight: Radius.circular(20)),
-                border: Border.all(color: Colors.white, width: 2),
-                color: const Color(0xFFF7F7F7)),
+                border: Border.all(
+                    color: AppTheme.pearlOutline.withValues(alpha: 0.65),
+                    width: 1.5),
+                color: AppTheme.pearlSnow),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.center,
@@ -199,7 +202,10 @@ class Department extends StatelessWidget {
                     // "قطع غيار",
                     department.DepartmentAr.toString(),
                     style: TextStyle(
-                        fontWeight: FontWeight.bold, fontSize: fontSize),
+                      fontWeight: FontWeight.bold,
+                      fontSize: fontSize,
+                      color: AppTheme.pearlSlate,
+                    ),
                   ),
                 )
               ],
@@ -210,15 +216,17 @@ class Department extends StatelessWidget {
         listWD.add(Expanded(
             child: InkWell(
           onTap: () {
-            goToViewModeStage(context, department.Department.toString(),
+            openDepartmentInViewMode(context, department.Department.toString(),
                 department.DepartmentAr.toString());
           },
           child: Container(
             // margin: const EdgeInsets.only(right: 1),
             height: containerHeight,
             decoration: BoxDecoration(
-                border: Border.all(color: Colors.white, width: 2),
-                color: const Color(0xFFF7F7F7)),
+                border: Border.all(
+                    color: AppTheme.pearlOutline.withValues(alpha: 0.65),
+                    width: 1.5),
+                color: AppTheme.pearlSnow),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.center,
@@ -260,7 +268,10 @@ class Department extends StatelessWidget {
                   child: Text(
                     department.DepartmentAr.toString(),
                     style: TextStyle(
-                        fontWeight: FontWeight.bold, fontSize: fontSize),
+                      fontWeight: FontWeight.bold,
+                      fontSize: fontSize,
+                      color: AppTheme.pearlSlate,
+                    ),
                   ),
                 )
               ],
@@ -272,68 +283,6 @@ class Department extends StatelessWidget {
     return listWD;
   }
 
-  goToViewModeStage(
-      BuildContext context, String department, String departmentAr) {
-    final gSpecialLocalDataProvider =
-        Provider.of<GSpecialLocalDataProvider>(context, listen: false);
-
-    FilterProvider filterProvider =
-        Provider.of<FilterProvider>(context, listen: false);
-    List<SearchDynModel>? textExpr = [];
-    SearchDynModel sdm = addToTextExpr(
-      nameF: CoreMainModel.DepartmentIdFN(),
-      typeF: 'string',
-      haveRange: false,
-      opr1: '=',
-      valueF1: department.toString(),
-      opr2: '',
-      valueF2: '',
-    );
-
-    textExpr.removeWhere(
-        (element) => element.nameF == CoreMainModel.DepartmentIdFN());
-    textExpr.add(sdm);
-    SearchDynModel sdm3 = addToTextExpr(
-      nameF: CoreMainModel.Status_ShowFN(),
-      typeF: 'string',
-      haveRange: false,
-      opr1: '=',
-      valueF1: 'online',
-      opr2: '',
-      valueF2: '',
-    );
-    textExpr.removeWhere(
-        (element) => element.nameF == CoreMainModel.Status_ShowFN());
-    textExpr.add(sdm3);
-
-    SearchDynModel sdm4 = addToTextExpr(
-      nameF: CoreMainModel.ActionBackOfficeFN(),
-      typeF: 'string',
-      haveRange: false,
-      opr1: '!=',
-      valueF1: 'reject',
-      opr2: '',
-      valueF2: '',
-    );
-    textExpr.removeWhere(
-        (element) => element.nameF == CoreMainModel.ActionBackOfficeFN());
-    textExpr.add(sdm4);
-    List<DeclareBasicField> listDeclareBasicField = [];
-    listDeclareBasicField.add(new DeclareBasicField(
-        typeProperty: CoreMainModel.DepartmentIdFN(),
-        idProperty: department,
-        titleProperty: departmentAr,
-        Lock: false,
-        indexProperty: 0));
-    List<SettingCategoriesModel> listCategoriesAvailable =
-        gSpecialLocalDataProvider.ListSettingCategoriesModel.where(
-                (test) => test.DepartmentId.toString() == department.toString())
-            .toList();
-    filterProvider.setListCategoriesAvailable(listCategoriesAvailable);
-    filterProvider.setOtherExpr(1, textExpr, listDeclareBasicField);
-
-    Navigator.of(context).pushNamed('/viewmode');
-  }
 }
 
 extension on int {

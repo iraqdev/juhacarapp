@@ -10,7 +10,6 @@ import 'package:juhacar/MyToFromServer/uploadservices/uint8listToBase64.dart';
 import 'package:mime/mime.dart';
 import 'package:path/path.dart' as pathF;
 import 'package:image/image.dart' as myimage;
-import 'dart:ui' as ui;
 // bool editInfo = false;
 Future<MetaDataModel> getImageMetadata(BuildContext context,imagePAth) async {
 
@@ -29,59 +28,72 @@ Future<MetaDataModel> getImageMetadata(BuildContext context,imagePAth) async {
   try{
     String Filename = pathF.basename(_photo.path);
 
-    var FileMIME = lookupMimeType(Filename); //_photo.absolute;// await controller1.getFileMIME(event);
-    var FileSize = await _photo.length();
-    var FileData = await _photo.readAsBytes();
-    var FileUrl = _photo.path;
-    var custom_length_id = nanoid(10);
+    final FileData = await _photo.readAsBytes();
+    final FileUrl = _photo.path;
+    final custom_length_id = nanoid(10);
 
-
-
-    // print(FileData);
     print(FileUrl);
     print(custom_length_id);
-    var fileType = FileMIME!.split('/')[0];
-    myimage.Image? image = await myimage.decodeImage(FileData);
-    myimage.Image thumbnail = myimage.copyResize( image!, width: 128, height: 128);
 
-//// Encode the thumbnail as a JPEG file
-    List<int> thumbnailData = myimage.encodeJpg(thumbnail);
-    Uint8List? thumbnailDataU8 = Uint8List.fromList(thumbnailData);
+    final headerLen = FileData.length > 32 ? 32 : FileData.length;
+    final FileMIME = lookupMimeType(
+          Filename,
+          headerBytes: headerLen > 0 ? FileData.sublist(0, headerLen) : null,
+        ) ??
+        lookupMimeType(_photo.path) ??
+        'image/jpeg';
+    final fileType = FileMIME.contains('/') ? FileMIME.split('/')[0] : 'image';
 
+    myimage.Image? decoded = myimage.decodeImage(FileData);
+    if (decoded == null) {
+      print('getImageMetadata: decodeImage returned null');
+      metaDataModel.checkAspectRatio = 0;
+      return metaDataModel;
+    }
 
-    metaDataModel.mainBase64 = uint8ListTob64(FileData);
+    // تقليل حجم الصورة قبل base64 لتجنب نفاد الذاكرة وإغلاق التطبيق (OOM) على الصور الكبيرة
+    const int maxSide = 1280;
+    myimage.Image work = decoded;
+    if (work.width > maxSide || work.height > maxSide) {
+      if (work.width >= work.height) {
+        work = myimage.copyResize(work, width: maxSide, interpolation: myimage.Interpolation.linear);
+      } else {
+        work = myimage.copyResize(work, height: maxSide, interpolation: myimage.Interpolation.linear);
+      }
+    }
 
+    final thumb = myimage.copyResize(work, width: 128, height: 128, interpolation: myimage.Interpolation.linear);
+    final thumbnailData = myimage.encodeJpg(thumb, quality: 80);
+    final thumbnailDataU8 = Uint8List.fromList(thumbnailData);
+
+    final mainJpg = myimage.encodeJpg(work, quality: 82);
+    final mainU8 = Uint8List.fromList(mainJpg);
+
+    metaDataModel.mainBase64 = uint8ListTob64(mainU8);
     metaDataModel.thumbnailBase64 = uint8ListTob64(thumbnailDataU8);
 
     Filename = (custom_length_id + Filename);
     metaDataModel.filename = Filename;
-    metaDataModel.mime=FileMIME;
+    metaDataModel.mime = 'image/jpeg';
+    metaDataModel.filesize = mainU8.length;
+    metaDataModel.filetypa = fileType;
 
-    metaDataModel.filesize=FileSize;
-    metaDataModel.filetypa=fileType;
+    metaDataModel.durationMedia = 0;
+    metaDataModel.sizeMedia = mainU8.length.toDouble();
 
-
-
-    metaDataModel.durationMedia=0;
-    metaDataModel.sizeMedia=FileSize.toDouble();
-
-
-    ui.Codec codec = await ui.instantiateImageCodec(FileData);
-    ui.FrameInfo frameInfo = await codec.getNextFrame();
-
-    // Get image dimensions
-    double aspectRatio = frameInfo.image.width / frameInfo.image.height;
-
-    metaDataModel.aspectRatio =aspectRatio;
-    metaDataModel.heightMedia=frameInfo.image.height;
-    metaDataModel.widthMedia= frameInfo.image.width ;
-    metaDataModel.checkAspectRatio=aspectRatio < 2.0?1:2;
+    final w = work.width.toDouble();
+    final h = work.height.toDouble();
+    final aspectRatio = h > 0 ? w / h : 1.0;
+    metaDataModel.aspectRatio = aspectRatio;
+    metaDataModel.heightMedia = work.height;
+    metaDataModel.widthMedia = work.width;
+    metaDataModel.checkAspectRatio = aspectRatio < 2.0 ? 1 : 2;
     //1 normal image
     //2 panorama
 
-
   }catch(exp){
     print(exp.toString());
+    metaDataModel.checkAspectRatio = 0;
   }finally{
 
     return metaDataModel;

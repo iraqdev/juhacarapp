@@ -94,7 +94,7 @@ class _MainAddEditBannerItemModelPageState
                             width: 500,
                           )
                     : Image.network(
-                        '$imageload${bannerItemModelFormData.FullMedia!.filename.toString()}',
+                        '${firebaseUploadPublicUrl(bannerItemModelFormData.FullMedia!.filename.toString())}',
                         loadingBuilder: (BuildContext context, Widget child,
                             ImageChunkEvent? loadingProgress) {
                           if (loadingProgress == null) {

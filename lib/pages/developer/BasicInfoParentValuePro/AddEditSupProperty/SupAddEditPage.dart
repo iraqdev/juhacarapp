@@ -248,7 +248,7 @@ class _ListSubAddEditPageState extends State<ListSubAddEditPage> {
                                 null
                             ? ClipOval(
                                 child: Image.network(
-                                '$imageload${aTitlePropertyForAllAppModel.ATitlePropertyLogo!['filename'].toString()}',
+                                '${firebaseUploadPublicUrl(aTitlePropertyForAllAppModel.ATitlePropertyLogo!['filename'].toString())}',
                                 loadingBuilder: (BuildContext context,
                                     Widget child,
                                     ImageChunkEvent? loadingProgress) {
@@ -1498,7 +1498,7 @@ class _ListSubAddEditPageState extends State<ListSubAddEditPage> {
                                         .AValueLogo !=
                                     null
                                 ? Image.network(
-                                    '$imageload${lAValuePropertyForAllAppModel.firstWhere((element) => element.Index == Index).AValueLogo!['filename'].toString()}',
+                                    '${firebaseUploadPublicUrl(lAValuePropertyForAllAppModel.firstWhere((element) => element.Index == Index).AValueLogo!['filename'].toString())}',
                                     loadingBuilder: (BuildContext context,
                                         Widget child,
                                         ImageChunkEvent? loadingProgress) {

@@ -97,7 +97,7 @@ class _VideoGeneralJuhaPlayerState extends State<VideoGeneralJuhaPlayer> with Ro
     }
     else {
       videoPlayerController =
-          VideoPlayerController.networkUrl(Uri.parse('$imageload${widget.videoUrl}'),
+          VideoPlayerController.networkUrl(Uri.parse('${firebaseUploadPublicUrl(widget.videoUrl)}'),
             httpHeaders: {
               'Content-Type': 'application/json; charset=UTF-8',
               'x-auth-token': widget.token.toString(),

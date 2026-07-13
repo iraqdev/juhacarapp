@@ -216,7 +216,7 @@ class TopItemCoreViewWidget extends StatelessWidget {
                         child: ClipRRect(
                           borderRadius: BorderRadius.circular(10),
                           child: Image.network(
-                            '$imageload${gCoreMainProvider.coreMainModel.ListMedia!.firstWhere((element) => element.ViewerType == 'Image', orElse: () => CoreMediaTable.fromMap(CoreMediaTable.staticToJsonID())).MediaPath!.filename.toString()}',
+                            '${firebaseUploadPublicUrl(gCoreMainProvider.coreMainModel.ListMedia!.firstWhere((element) => element.ViewerType == 'Image', orElse: () => CoreMediaTable.fromMap(CoreMediaTable.staticToJsonID())).MediaPath!.filename.toString())}',
                             loadingBuilder: (BuildContext context, Widget child,
                                 ImageChunkEvent? loadingProgress) {
                               if (loadingProgress == null) {
@@ -379,7 +379,7 @@ class TopItemCoreViewWidget extends StatelessWidget {
                                 }
 
                                 // Share.share(
-                                //     '$imageload${coreMainModel.ListMedia!.firstWhere((elementM)=> elementM.ViewerType.toString()=='Image', orElse:()=>CoreMediaTable.fromMap(CoreMediaTable.staticToJsonID())).MediaPath!.filename.toString()}'
+                                //     '${firebaseUploadPublicUrl(coreMainModel.ListMedia!.firstWhere((elementM)=> elementM.ViewerType.toString()=='Image', orElse:()=>CoreMediaTable.fromMap(CoreMediaTable.staticToJsonID())).MediaPath!.filename.toString())}'
                                 // );
                                 // if(Platform.isAndroid){
                                 //   bool granted =await PermissionHelper.requestCallPermission(context);

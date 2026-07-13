@@ -558,8 +558,8 @@ void onselect(AValuePropertyForAllAppModel selection,String textProperty){
                 myVehicleModelFormData.GalleryOfImages!=null ?
                 Image.network(
                   //userApp.urlImageAvatar!['filename'].toString()
-                  // '$imageload${"thumbnail"+myVehicleModelFormData.ATitlePropertyLogo!['filename'].toString()}',
-                  '$imageload${myVehicleModelFormData.GalleryOfImages![0]['filename'].toString()}',
+                  // '${firebaseUploadPublicUrl("thumbnail"+myVehicleModelFormData.ATitlePropertyLogo!['filename'].toString())}',
+                  '${firebaseUploadPublicUrl(myVehicleModelFormData.GalleryOfImages![0]['filename'].toString())}',
                   loadingBuilder: (BuildContext context, Widget child,
                       ImageChunkEvent? loadingProgress) {
                     if (loadingProgress == null) {
@@ -607,7 +607,7 @@ void onselect(AValuePropertyForAllAppModel selection,String textProperty){
                   backgroundColor: Colors.white,
                   child: CircleAvatar(
                     radius: 10.6,
-                    backgroundColor: const Color(0xFF0B090A),
+                    backgroundColor: const Color(0xFF3B82F6),
                     child:  const Icon(Icons.camera_alt,color: Colors.amber,size: 20,),
                   ),
                 ))

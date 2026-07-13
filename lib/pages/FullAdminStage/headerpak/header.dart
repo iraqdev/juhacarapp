@@ -102,8 +102,8 @@ class HeaderCBI extends StatelessWidget {
                                         myUsersAppProvider.userApp.urlImageAvatar!=null ?
                                         Image.network(
                                           //userApp.urlImageAvatar!['filename'].toString()
-                                          // '$imageload${"thumbnail"+cart.userApp.urlImageAvatar!['filename'].toString()}',
-                                          '$imageload${myUsersAppProvider.userApp.urlImageAvatar!['filename'].toString()}',
+                                          // '${firebaseUploadPublicUrl("thumbnail"+cart.userApp.urlImageAvatar!['filename'].toString())}',
+                                          '${firebaseUploadPublicUrl(myUsersAppProvider.userApp.urlImageAvatar!['filename'].toString())}',
                                           loadingBuilder: (BuildContext context, Widget child,
                                               ImageChunkEvent? loadingProgress) {
                                             if (loadingProgress == null) {

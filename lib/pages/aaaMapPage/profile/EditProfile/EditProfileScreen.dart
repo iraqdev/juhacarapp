@@ -303,7 +303,28 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                                 value: 'واسط',
                                 alignment: Alignment.centerRight),
                           ],
-                          initialValue: cart.userApp.RegionCode,
+                          initialValue: const <String>{
+                            'بغداد',
+                            'البصرة',
+                            'نينوى',
+                            'أربيل',
+                            'السليمانية',
+                            'دهوك',
+                            'كركوك',
+                            'صلاح الدين',
+                            'ديالى',
+                            'الأنبار',
+                            'كربلاء',
+                            'بابل',
+                            'النجف',
+                            'القادسية',
+                            'المثنى',
+                            'ذي قار',
+                            'ميسان',
+                            'واسط',
+                          }.contains(cart.userApp.RegionCode)
+                              ? cart.userApp.RegionCode
+                              : null,
                           onChanged: (value) {
                             // setState(() {
                             cart.userApp.RegionCode = value;

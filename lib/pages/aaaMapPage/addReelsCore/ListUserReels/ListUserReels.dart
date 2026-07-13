@@ -253,7 +253,7 @@ class _ListuserreelsState extends State<Listuserreels>
             //                     borderRadius: BorderRadius.circular(10),
             //                     image: DecorationImage(
             //                       image: NetworkImage(
-            //                         '$imageload${_MyLReelsInCoreMainModel![index-1].ListMedia!.firstWhere((Felement) => Felement.ViewerType.toString() == 'Image').MediaPath!.filename.toString()}',
+            //                         '${firebaseUploadPublicUrl(_MyLReelsInCoreMainModel![index-1].ListMedia!.firstWhere((Felement) => Felement.ViewerType.toString() == 'Image').MediaPath!.filename.toString())}',
             //                         headers: {
             //                           'Content-Type': 'application/json; charset=UTF-8',
             //                           'x-auth-token': userProvider.userApp.token.toString(),
@@ -395,7 +395,7 @@ class _ListuserreelsState extends State<Listuserreels>
                                                         .AddEditMode ==
                                                     2
                                                 ? NetworkImage(
-                                                    '$imageload${_MyLReelsInCoreMainModel[dataIndex].ListMedia!.firstWhere((Felement) => Felement.ViewerType.toString() == 'Image').MediaPath!.filename.toString()}',
+                                                    '${firebaseUploadPublicUrl(_MyLReelsInCoreMainModel[dataIndex].ListMedia!.firstWhere((Felement) => Felement.ViewerType.toString() == 'Image').MediaPath!.filename.toString())}',
                                                     headers: {
                                                       'Content-Type':
                                                           'application/json; charset=UTF-8',

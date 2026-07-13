@@ -38,7 +38,7 @@ class ContactWid extends StatelessWidget {
     void _handleWhatsAppTap(CoreMainModel coreMainModel) {
       if (coreMainModel.AddEditMode == 2) {
         String title = coreMainModel.Title.toString();
-        String description = coreMainModel.Title.toString();
+        String description = coreMainModel.Description.toString();
         String mediaUrl = coreMainModel.ListMedia!
             .firstWhere((element) => element.ViewerType == 'Image',
                 orElse: () =>

@@ -316,7 +316,7 @@ class _MaangaeReelsAdminState extends State<MaangaeReelsAdmin>
                                                               .AddEditMode ==
                                                           2
                                                       ? NetworkImage(
-                                                          '$imageload${_myLReelsInCoreMainModel[dataIndex].ListMedia!.firstWhere((Felement) => Felement.ViewerType.toString() == 'Image').MediaPath!.filename.toString()}',
+                                                          '${firebaseUploadPublicUrl(_myLReelsInCoreMainModel[dataIndex].ListMedia!.firstWhere((Felement) => Felement.ViewerType.toString() == 'Image').MediaPath!.filename.toString())}',
                                                           headers: {
                                                             'Content-Type':
                                                                 'application/json; charset=UTF-8',

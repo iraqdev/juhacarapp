@@ -1,14 +1,10 @@
 import 'dart:io';
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:csv/csv.dart';
-import 'package:http/http.dart' as http;
-import 'package:juhacar/constants/error_handling.dart';
-import 'dart:convert';
-
-import 'package:juhacar/constants/global_variables.dart';
-import 'package:juhacar/provider/MyUsersApp_Provider.dart';
-import 'package:provider/provider.dart';
+import 'package:juhacar/constants/utils.dart';
 
 class MobiSenderpage extends StatefulWidget {
   const MobiSenderpage({super.key});
@@ -20,12 +16,8 @@ class MobiSenderpage extends StatefulWidget {
 class _MobiSenderpageState extends State<MobiSenderpage> {
   List<List<dynamic>> _csvData = [];
   bool _isUploading = false;
-  late MyUsersApp_Provider myUsersApp_Provider;
-  @override
-  void initState() {
-    super.initState();
-    myUsersApp_Provider = Provider.of<MyUsersApp_Provider>(context, listen: false);
-  } // Function to pick and parse CSV file
+  final FirebaseFirestore _firestore = FirebaseFirestore.instance;
+
   Future<void> _pickFile() async {
     FilePickerResult? result = await FilePicker.platform.pickFiles(
       type: FileType.custom,
@@ -35,7 +27,8 @@ class _MobiSenderpageState extends State<MobiSenderpage> {
     if (result != null) {
       File file = File(result.files.single.path!);
       String fileContent = await file.readAsString();
-      List<List<dynamic>> csvTable = const CsvToListConverter().convert(fileContent);
+      List<List<dynamic>> csvTable =
+          const CsvToListConverter().convert(fileContent);
 
       setState(() {
         _csvData = csvTable;
@@ -43,7 +36,6 @@ class _MobiSenderpageState extends State<MobiSenderpage> {
     }
   }
 
-  // Function to send WhatsApp messages via Node.js backend
   Future<void> _sendMessages() async {
     if (_csvData.isEmpty) {
       print('Empty');
@@ -55,43 +47,34 @@ class _MobiSenderpageState extends State<MobiSenderpage> {
     });
     print('begin');
     print(_csvData);
+    final uid = FirebaseAuth.instance.currentUser?.uid ?? '';
     for (var row in _csvData) {
-      try{
+      try {
         print(row);
-        String name = row[0];
+        String name = row[0].toString();
         String number = row[1].toString();
 
         String message = "Hello $name, JuhaCar app is coming soon!";
 
         print(message);
 
-
-        String colData = jsonEncode({'mob':number,'msg':message});
-        http.Response res = await http.post(
-          Uri.parse(MobiSender),
-          headers: {
-            'Content-Type': 'application/json; charset=UTF-8',
-            'x-auth-token': myUsersApp_Provider.userApp.token.toString(),
-          },
-          body: colData,
-        );
-
-
-        print(res.body);
-        httpErrorHandle(
-          response: res,
-          context: context,
-          onSuccess: () {
-            // if(showmsg==1)
-            //   showSnackBar(context, 'Doc Added Successfully!');
-
-          },
-        );
-
-      }catch(exp){
-        print('${exp.toString()}');
+        await _firestore.collection('sms_requests').add({
+          'phone': number,
+          'message': message,
+          'source': 'mobi_sender_csv',
+          'requestedByUid': uid,
+          'createdAt': DateTime.now().toIso8601String(),
+        });
+      } catch (exp) {
+        print(exp.toString());
+        if (mounted) {
+          showSnackBar(context, exp.toString());
+        }
       }
+    }
 
+    if (mounted) {
+      showSnackBar(context, 'تمت إضافة طلبات الإرسال إلى قائمة المعالجة.');
     }
 
     setState(() {
@@ -101,7 +84,7 @@ class _MobiSenderpageState extends State<MobiSenderpage> {
 
   @override
   Widget build(BuildContext context) {
-    return   Padding(
+    return Padding(
       padding: const EdgeInsets.all(16.0),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.center,
@@ -116,7 +99,9 @@ class _MobiSenderpageState extends State<MobiSenderpage> {
             const SizedBox(height: 20),
             ElevatedButton(
               onPressed: _isUploading ? null : _sendMessages,
-              child: _isUploading ? CircularProgressIndicator() : Text("Send Messages"),
+              child: _isUploading
+                  ? CircularProgressIndicator()
+                  : Text("Send Messages"),
             ),
           ]
         ],

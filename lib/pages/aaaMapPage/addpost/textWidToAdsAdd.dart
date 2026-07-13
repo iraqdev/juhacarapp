@@ -93,9 +93,9 @@ class _TextFieldContainerGPTState extends State<TextFieldContainerGPT> {
                   ? const TextInputType.numberWithOptions(decimal: true)
                   : TextInputType.text,
               textInputAction: TextInputAction.done,
-              onFieldSubmitted: (value) {
-                if (!widget.isReadOnly && widget.inputType == 'String') {
-                  Navigator.pop(context);
+              onFieldSubmitted: (_) {
+                if (!widget.isReadOnly) {
+                  FocusScope.of(context).unfocus();
                 }
               },
               decoration: InputDecoration(
@@ -231,9 +231,9 @@ class _TextFieldContainerWithFoucsState extends State<TextFieldContainerWithFouc
                   ? const TextInputType.numberWithOptions(decimal: true)
                   : TextInputType.text,
               textInputAction: TextInputAction.done,
-              onFieldSubmitted: (value) {
-                if (!widget.isReadOnly && widget.inputType == 'String') {
-                  Navigator.pop(context);
+              onFieldSubmitted: (_) {
+                if (!widget.isReadOnly) {
+                  FocusScope.of(context).unfocus();
                 }
               },
               decoration: InputDecoration(

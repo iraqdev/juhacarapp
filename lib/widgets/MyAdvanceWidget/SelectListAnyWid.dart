@@ -104,7 +104,7 @@ class _ListValueOfPropertyViewWidCusState extends State<SelectListAnyWid> {
                             LocListAnyListModel[index].ImageInfo != null ?
 
                             Image.network(
-                              '$imageload${LocListAnyListModel[index].ImageInfo!['filename'].toString()}',
+                              '${firebaseUploadPublicUrl(LocListAnyListModel[index].ImageInfo!['filename'].toString())}',
                               loadingBuilder: (BuildContext context, Widget child,
                                   ImageChunkEvent? loadingProgress) {
                                 if (loadingProgress == null) {
@@ -224,7 +224,7 @@ class _ListValueOfPropertyViewWidCusState extends State<SelectListAnyWid> {
   //                           LocListAnyListModel[index].ImageInfo != null ?
   //
   //                           Image.network(
-  //                             '$imageload${LocListAnyListModel[index].ImageInfo!['filename'].toString()}',
+  //                             '${firebaseUploadPublicUrl(LocListAnyListModel[index].ImageInfo!['filename'].toString())}',
   //                             loadingBuilder: (BuildContext context, Widget child,
   //                                 ImageChunkEvent? loadingProgress) {
   //                               if (loadingProgress == null) {

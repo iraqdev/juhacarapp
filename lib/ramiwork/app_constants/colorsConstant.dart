@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:juhacar/ramiwork/app_theme/app_theme.dart';
 
 class ColorsConstant {
   static Color graniteGray = const Color(0xFF606060);
@@ -6,18 +7,19 @@ class ColorsConstant {
   static Color graniteGray3 = const Color(0xFFE6E6E6);
   static Color graniteGray4 = const Color(0xFFD9D9D9);
 
-  static Color background = Colors.white;
-  static Color whiteWithGray = const Color(0xFFF7F7F7);
-  static Color eerieBlack = const Color(0xFF1E1E1E);
-  static Color myBlack2 = const Color(0xFF000000);
+  /// شفاف ليظهر تدرّج Pearl Drive خلف الشاشات.
+  static Color background = Colors.transparent;
+  static Color whiteWithGray = AppTheme.pearlSnow;
+  static Color eerieBlack = AppTheme.pearlSlate;
+  static Color myBlack2 = AppTheme.pearlSlate;
 
-  static Color appBlue = const Color(0xFF0A84FF);
-  static Color appBlue2 = const Color(0xFF3EADFF);
-  static Color blue = const Color(0xFF0A84FF);
-  static Color blueAccent = const Color(0xFFE8F4FE);
+  static Color appBlue = AppTheme.brandMaroon;
+  static Color appBlue2 = AppTheme.brandRed;
+  static Color blue = AppTheme.brandMaroon;
+  static Color blueAccent = AppTheme.pearlBlue50;
   static List<Color> gradientBlue = const [
-    Color(0xFF43B6FF),
-    Color(0xFF207DFF),
+    Color(0xFFB91C1C),
+    Color(0xFF7A1212),
   ];
 
   static Color appGreen = const Color(0xFF159954);

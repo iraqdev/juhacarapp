@@ -133,7 +133,7 @@ class _LoadAPropertylistModelState extends State<LoadAPropertylistModel> {
                           null
                           ?
                       Image.network(
-                        '$imageload${element.ATitlePropertyLogo!['filename'].toString()}',
+                        '${firebaseUploadPublicUrl(element.ATitlePropertyLogo!['filename'].toString())}',
                         loadingBuilder: (BuildContext context, Widget child,   ImageChunkEvent? loadingProgress) {
                                                                 if (loadingProgress == null) {
                                                                   return child;

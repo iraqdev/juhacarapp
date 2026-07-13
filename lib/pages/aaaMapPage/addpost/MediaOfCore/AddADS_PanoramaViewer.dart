@@ -61,7 +61,7 @@ class _AddADS_PanoramaViewerState extends State<AddADS_PanoramaViewer> {
     print(widget.token.toString());
 
     if (widget.FilePathOrURLServer == 2) {
-      print('$imageload${widget.PanoramahUrl}');
+      print('${firebaseUploadPublicUrl(widget.PanoramahUrl)}');
       //   tiktok=true;
       //   progress = 0.0;
       //   thenreloadWid();
@@ -134,7 +134,7 @@ class _AddADS_PanoramaViewerState extends State<AddADS_PanoramaViewer> {
                       },
                     )
                   : Image.network(
-                      '$imageload${widget.PanoramahUrl}',
+                      '${firebaseUploadPublicUrl(widget.PanoramahUrl)}',
                       loadingBuilder: (BuildContext context, Widget child,
                           ImageChunkEvent? loadingProgress) {
                         if (loadingProgress == null) {

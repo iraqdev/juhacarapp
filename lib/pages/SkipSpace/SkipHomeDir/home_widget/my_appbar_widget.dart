@@ -4,12 +4,13 @@ import 'package:juhacar/pages/SkipSpace/GotoForLogintoGeustUser.dart';
 
 import 'package:juhacar/provider/GSpecialLocalData_Provider.dart';
 import 'package:juhacar/ramiwork/app_constants/image_links_constant.dart';
+import 'package:juhacar/ramiwork/app_theme/app_theme.dart';
 import 'package:provider/provider.dart';
 
 class SkipMyAppBar extends StatelessWidget {
   const SkipMyAppBar({Key? key}) : super(key: key);
 
-  static const colorHeader = Color(0xFF282828);
+  static const colorHeader = AppTheme.pearlSlate;
   @override
   Widget build(BuildContext context) {
     return Container(

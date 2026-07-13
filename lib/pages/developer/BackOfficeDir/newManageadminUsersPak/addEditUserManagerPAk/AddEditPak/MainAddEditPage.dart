@@ -205,8 +205,8 @@ class _MainAddEditPageState extends State<MainAddEditPage> {
                     UserAppFormData.urlImageAvatar!['filename'].toString().trim().isNotEmpty?
                 Image.network(
                   //userApp.urlImageAvatar!['filename'].toString()
-                  // '$imageload${"thumbnail"+UserAppFormData.urlImageAvatar!['filename'].toString()}',
-                  '$imageload${UserAppFormData.urlImageAvatar!['filename'].toString()}',
+                  // '${firebaseUploadPublicUrl("thumbnail"+UserAppFormData.urlImageAvatar!['filename'].toString())}',
+                  '${firebaseUploadPublicUrl(UserAppFormData.urlImageAvatar!['filename'].toString())}',
                   loadingBuilder: (BuildContext context, Widget child,
                       ImageChunkEvent? loadingProgress) {
                     if (loadingProgress == null) {
@@ -254,7 +254,7 @@ class _MainAddEditPageState extends State<MainAddEditPage> {
                   backgroundColor: Colors.white,
                   child: CircleAvatar(
                     radius: 10.6,
-                    backgroundColor: const Color(0xFF0B090A),
+                    backgroundColor: const Color(0xFF3B82F6),
                     child:  const Icon(Icons.camera_alt,color: Colors.amber,size: 20,),
                   ),
                 ))

@@ -69,6 +69,17 @@ class _ImagesSliderReviewerState extends State<ImagesSliderReviewer> {
 
   @override
   Widget build(BuildContext context) {
+    if (images.isEmpty) {
+      return Container(
+        height: MediaQuery.of(context).size.height * 0.20,
+        color: ColorsConstant.graniteGray,
+        alignment: Alignment.center,
+        child: const Text(
+          'لا توجد صور مرفقة',
+          style: TextStyle(color: Colors.white, fontWeight: FontWeight.w700),
+        ),
+      );
+    }
 
     return
       //SizedBox(height: 100,child: Text('asd'),);
@@ -202,7 +213,7 @@ class _ImagesSliderReviewerState extends State<ImagesSliderReviewer> {
             coreMediaTable.AddEditMode==1?
             Image.file( coreMediaTable.photoF!):
             Image.network(
-              '$imageload${ coreMediaTable.MediaPath!.filename.toString()}',
+              '${firebaseUploadPublicUrl( coreMediaTable.MediaPath!.filename.toString())}',
               loadingBuilder: (BuildContext context, Widget child,
                   ImageChunkEvent? loadingProgress) {
                 if (loadingProgress == null) {
@@ -273,7 +284,7 @@ class _ImagesSliderReviewerState extends State<ImagesSliderReviewer> {
                 child:
                 coreMediaTable.AddEditMode==1?
                 Image.file( coreMediaTable.photoF!):
-                Image.network( '$imageload${ coreMediaTable.MediaPath!.filename.toString()}',
+                Image.network( '${firebaseUploadPublicUrl( coreMediaTable.MediaPath!.filename.toString())}',
                   loadingBuilder: (BuildContext context, Widget child,
                       ImageChunkEvent? loadingProgress) {
                     if (loadingProgress == null) {

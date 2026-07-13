@@ -115,8 +115,8 @@
 //                     backgroundColor: Colors.black,
 //                     backgroundImage:Image.network(
 //                       //userApp.urlImageAvatar!.filename.toString()
-//                       // '$imageload${"thumbnail"+storeModel.StroeLogoImg!.filename.toString()}',
-//                       '$imageload${'thumbnail'}${ coreMainModel.StoreImgLogo!.filename.toString()}',
+//                       // '${firebaseUploadPublicUrl("thumbnail"+storeModel.StroeLogoImg!.filename.toString())}',
+//                       '${firebaseUploadPublicUrl("thumbnail" +  coreMainModel.StoreImgLogo!.filename.toString())}',
 //                       loadingBuilder:
 //                           (BuildContext context,
 //                           Widget child,

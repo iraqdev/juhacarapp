@@ -2,13 +2,16 @@ import 'dart:convert';
 
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 
 import 'package:juhacar/main.dart';
 import 'package:juhacar/buildSqlLiteBuilder/JuhaDataBase.dart';
 import 'package:juhacar/model/juhacarModels/NotificationModel.dart';
+import 'package:juhacar/FunServices/workshop_ask_notification_service.dart';
 import 'package:juhacar/pages/aaaMapPage/message/toWhere.dart';
+import 'package:juhacar/pages/aaaMapPage/view_mode/post_details_view_mode/PostDetailsScreen.dart';
 import 'package:juhacar/provider/GSpecialLocalData_Provider.dart';
 import 'package:provider/provider.dart';
 
@@ -54,6 +57,7 @@ class NotificationApi {
   }
 
   static void clearAlNotiBadge() {
+    if (kIsWeb) return;
     _notification.cancelAll();
   }
 
@@ -131,7 +135,35 @@ class NotificationApi {
           case 'ask':
             {
               String CoreId = notiForReceiver['idObject'] ?? '';
-              ToWhereListOrRoomFromIneerOurOuter(CoreId);
+              final workshopOpened =
+                  await WorkshopAskNotificationService.tryOpenWorkshopAskForOwner(
+                currentContext,
+                CoreId,
+              );
+              if (!workshopOpened) {
+                final ownerOpened =
+                    await WorkshopAskNotificationService.tryOpenAskThreadForQuestionOwner(
+                  currentContext,
+                  CoreId,
+                );
+                if (!ownerOpened) {
+                  ToWhereListOrRoomFromIneerOurOuter(CoreId);
+                }
+              }
+              await gSpecialLocalDataProvider
+                  .updateLocalNotificationModelSetSeen(notiForReceiver['id']);
+              break;
+            }
+          case 'core_moderate':
+            {
+              final coreId = (notiForReceiver['idObject'] ?? '').toString();
+              if (coreId.isNotEmpty) {
+                await Navigator.of(currentContext).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => PostDetailsScreen(CoreId: coreId),
+                  ),
+                );
+              }
               await gSpecialLocalDataProvider
                   .updateLocalNotificationModelSetSeen(notiForReceiver['id']);
               break;
@@ -187,7 +219,35 @@ class NotificationApi {
           case 'ask':
             {
               String CoreId = notiForReceiver['idObject'] ?? '';
-              ToWhereListOrRoomFromIneerOurOuter(CoreId);
+              final workshopOpened =
+                  await WorkshopAskNotificationService.tryOpenWorkshopAskForOwner(
+                currentContext,
+                CoreId,
+              );
+              if (!workshopOpened) {
+                final ownerOpened =
+                    await WorkshopAskNotificationService.tryOpenAskThreadForQuestionOwner(
+                  currentContext,
+                  CoreId,
+                );
+                if (!ownerOpened) {
+                  ToWhereListOrRoomFromIneerOurOuter(CoreId);
+                }
+              }
+              await gSpecialLocalDataProvider
+                  .updateLocalNotificationModelSetSeen(notiForReceiver['id']);
+              break;
+            }
+          case 'core_moderate':
+            {
+              final coreId = (notiForReceiver['idObject'] ?? '').toString();
+              if (coreId.isNotEmpty) {
+                await Navigator.of(currentContext).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => PostDetailsScreen(CoreId: coreId),
+                  ),
+                );
+              }
               await gSpecialLocalDataProvider
                   .updateLocalNotificationModelSetSeen(notiForReceiver['id']);
               break;

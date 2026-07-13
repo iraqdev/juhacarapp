@@ -565,8 +565,9 @@ class GCoreMainProvider extends ChangeNotifier {
 
   Future<void> addItem(BuildContext context, String pageKey, CoreMainModel coreMainModel) async {
     print('try insert');
+    _localDataPerPage.putIfAbsent(pageKey, () => <CoreMainModel>[]);
     print(_localDataPerPage[pageKey]!.length);
-    _localDataPerPage[pageKey]?.insert(0, coreMainModel);
+    _localDataPerPage[pageKey]!.insert(0, coreMainModel);
     notifyListeners();
   }
 

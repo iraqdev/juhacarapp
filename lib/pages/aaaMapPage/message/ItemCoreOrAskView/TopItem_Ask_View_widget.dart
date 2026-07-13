@@ -201,8 +201,8 @@ class TopItem_Ask_View extends StatelessWidget {
                     backgroundImage: URlAvataOwner.isNotEmpty
                         ? Image.network(
                             //userApp.urlImageAvatar!['filename'].toString()
-                            // '$imageload${"thumbnail"+cart.userApp.urlImageAvatar!['filename'].toString()}',
-                            '$imageload${URlAvataOwner.toString()}',
+                            // '${firebaseUploadPublicUrl("thumbnail"+cart.userApp.urlImageAvatar!['filename'].toString())}',
+                            '${firebaseUploadPublicUrl(URlAvataOwner.toString())}',
                             loadingBuilder: (BuildContext context, Widget child,
                                 ImageChunkEvent? loadingProgress) {
                               if (loadingProgress == null) {
@@ -390,7 +390,7 @@ class TopItem_Ask_View extends StatelessWidget {
                                 }
 
                                 // Share.share(
-                                //     '$imageload${coreMainModel.ListMedia!.firstWhere((elementM)=> elementM.ViewerType.toString()=='Image', orElse:()=>CoreMediaTable.fromMap(CoreMediaTable.staticToJsonID())).MediaPath!.filename.toString()}'
+                                //     '${firebaseUploadPublicUrl(coreMainModel.ListMedia!.firstWhere((elementM)=> elementM.ViewerType.toString()=='Image', orElse:()=>CoreMediaTable.fromMap(CoreMediaTable.staticToJsonID())).MediaPath!.filename.toString())}'
                                 // );
                                 // if(Platform.isAndroid){
                                 //   bool granted =await PermissionHelper.requestCallPermission(context);
@@ -526,7 +526,7 @@ class TopItem_Ask_View extends StatelessWidget {
               topLeft: Radius.circular(10),
             ),
             child: Image.network(
-              '$imageload${imagePath.toString()}',
+              '${firebaseUploadPublicUrl(imagePath.toString())}',
               loadingBuilder: (BuildContext context, Widget child,
                   ImageChunkEvent? loadingProgress) {
                 if (loadingProgress == null) {

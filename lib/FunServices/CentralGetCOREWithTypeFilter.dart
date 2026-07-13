@@ -1,8 +1,9 @@
 //getCoreWithTypeFilter
+import 'dart:async';
+
 import 'package:flutter/cupertino.dart';
 import 'package:juhacar/MyToFromServer/MDbBasicInfo.dart';
 import 'package:juhacar/MyToFromServer/addQuery.dart';
-import 'package:juhacar/constants/global_variables.dart';
 import 'package:juhacar/constants/utils.dart';
 import 'package:juhacar/model/generateMOd/AnyFilterModel.dart';
 import 'package:juhacar/model/generateMOd/GroupForListViewModel.dart';
@@ -11,7 +12,9 @@ import 'package:juhacar/model/juhacarModels/ATitlePropertyForAllAppModel.dart';
 import 'package:juhacar/model/juhacarModels/AValuePropertyForAllAppModel.dart';
 import 'package:juhacar/model/juhacarModels/ConvMessageModel.dart';
 import 'package:juhacar/model/juhacarModels/ConversationsModel.dart';
+import 'package:juhacar/constants/reel_expiry.dart';
 import 'package:juhacar/model/juhacarModels/CoreMainModel.dart';
+import 'package:juhacar/myService/reel_expiry_purge.dart';
 import 'package:juhacar/model/juhacarModels/CoreReactUserModel.dart';
 import 'package:juhacar/model/juhacarModels/SettingCategoriesModel.dart';
 import 'package:juhacar/model/juhacarModels/SettingDepartmentModel.dart';
@@ -20,8 +23,6 @@ import 'package:juhacar/provider/GSpecialLocalData_Provider.dart';
 import 'package:juhacar/provider/MyUsersApp_Provider.dart';
 import 'package:juhacar/provider/dataBaseProvider.dart';
 import 'package:provider/provider.dart';
-import 'package:http/http.dart' as http;
-import 'dart:convert';
 
 class CentralGetCOREWithTypeFilter {
   int AddEditMode = 0;
@@ -428,41 +429,7 @@ class CentralGetCOREWithTypeFilter {
   /// API for testing reels
   Future<List<CoreMainModel>> getShortsData(
       String token, int page, int limit, List<SearchDynModel>? textExpr) async {
-    List<CoreMainModel> lt = [];
-    http.Response res = await http.post(
-      Uri.parse(getReelsQuery),
-      headers: {
-        'Content-Type': 'application/json; charset=UTF-8',
-        'x-auth-token': token,
-      },
-      body: jsonEncode({
-        "collection": CoreMainModel.staticNameCollection(),
-        "page": page, //0
-        "limit": limit, //30
-        "sort": "\"Index\" DESC ",
-        "searchText": '',
-        "searchExpr": textExpr,
-        'listElementForSearch': null
-      }),
-    );
-
-    if (res.statusCode == 200) {
-      final resObj = jsonDecode(res.body);
-      final lju = resObj["resDocs"];
-
-      lju.forEach((doc) {
-        lt.add(CoreMainModel.fromMap(doc));
-      });
-      lt.forEach((element) {
-        element.AddEditMode = 2;
-        element.ListMedia!.forEach((elementM) {
-          elementM.AddEditMode = 2;
-        });
-      });
-      return lt;
-    } else {
-      return lt;
-    }
+    return getMyShortsData(token, page, limit, textExpr);
   }
 
   /// API for testing reels
@@ -484,7 +451,17 @@ class CentralGetCOREWithTypeFilter {
             elementM.AddEditMode = 2;
           });
         });
-        return lt;
+
+        // ريلز: إخفاء ما تجاوز 24 ساعة منذ الإنشاء، وجدولة حذف التخزين + المستند.
+        final kept = <CoreMainModel>[];
+        for (final element in lt) {
+          if (reelHasPassedTtl(element)) {
+            scheduleMicrotask(() => ReelExpiryPurge.purgeExpiredReel(element));
+          } else {
+            kept.add(element);
+          }
+        }
+        return kept;
       } else {
         return lt;
       }
@@ -629,6 +606,19 @@ class CentralGetCOREWithTypeFilter {
           for (int j = 0; j < lcoreMainModel[i].ListMedia!.length; ++j) {
             lcoreMainModel[i].ListMedia![j].AddEditMode = 2;
           }
+        }
+
+        if (JustReelPR == true && lcoreMainModel.isNotEmpty) {
+          final filtered = <CoreMainModel>[];
+          for (final element in lcoreMainModel) {
+            if (reelHasPassedTtl(element)) {
+              scheduleMicrotask(
+                  () => ReelExpiryPurge.purgeExpiredReel(element));
+            } else {
+              filtered.add(element);
+            }
+          }
+          lcoreMainModel = filtered;
         }
       } else {
         lcoreMainModel = [];

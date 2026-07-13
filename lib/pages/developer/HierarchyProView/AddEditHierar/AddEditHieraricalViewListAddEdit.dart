@@ -1364,7 +1364,7 @@ class _AddEditHieraricalViewListState extends State<AddEditHieraricalViewList> {
                 :
             lHierarchyPropertyModel.firstWhere((element) => element.Index==Index).ImagePath!=null ?
             Image.network(
-              '$imageload${lHierarchyPropertyModel.firstWhere((element) => element.Index==Index).ImagePath!['filename'].toString()}',
+              '${firebaseUploadPublicUrl(lHierarchyPropertyModel.firstWhere((element) => element.Index==Index).ImagePath!['filename'].toString())}',
               loadingBuilder: (BuildContext context, Widget child,
                   ImageChunkEvent? loadingProgress) {
                 if (loadingProgress == null) {

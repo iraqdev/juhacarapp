@@ -11,19 +11,23 @@ import 'package:flutter/services.dart';
 import 'package:juhacar/MyConfigFCM/NotificationApi.dart';
 import 'package:juhacar/constants/global_variables.dart';
 import 'package:juhacar/model/juhacarModels/ConvMessageModel.dart';
-import 'package:juhacar/pages/aaaMapPage/Add_Ask_juha/AddEditAsk/Add_Juha_ASK_AI.dart';
+import 'package:juhacar/pages/aaaMapPage/Add_Ask_juha/AddEditAsk/ask_juha_simple_question_screen.dart';
 import 'package:juhacar/pages/aaaMapPage/HomeScreen/HomeScreenPage.dart';
+import 'package:juhacar/pages/aaaMapPage/home_hub/app_startup_hub_screen.dart';
+import 'package:juhacar/pages/aaaMapPage/home_hub/app_startup_shell_screen.dart';
 import 'package:juhacar/pages/aaaMapPage/addReelsCore/ADdJustReels.dart';
 import 'package:juhacar/pages/aaaMapPage/addReelsCore/ListUserReels/ListUserReels.dart';
 import 'package:juhacar/pages/aaaMapPage/addpost/MainSteperADSAddEdit.dart';
 import 'package:juhacar/pages/aaaMapPage/Add_Ask_juha/mainASKStage.dart';
 import 'package:juhacar/pages/aaaMapPage/message/ItemInConversationsRoom/chat_screen.dart';
 import 'package:juhacar/pages/aaaMapPage/message/toWhere.dart';
+import 'package:juhacar/pages/aaaMapPage/view_mode/post_details_view_mode/PostDetailsScreen.dart';
 import 'package:juhacar/pages/aaaMapPage/notifcation/notifcation_mainscreen.dart';
 import 'package:juhacar/pages/aaaMapPage/plan/MainWalletStage.dart';
 import 'package:juhacar/pages/aaaMapPage/plan/plans_screen.dart';
 import 'package:juhacar/pages/aaaMapPage/profile/MyCarDir/MyCarMainPage.dart';
 import 'package:juhacar/pages/aaaMapPage/profile/profile_screen.dart';
+import 'package:juhacar/admin_dashboard/pages/admin_dashboard_web.dart';
 import 'package:juhacar/hayderWid/AdvanceKeybord.dart';
 import 'package:juhacar/pages/developer/MainDeveloperAdminGroupPage.dart';
 import 'package:juhacar/provider/ActionBar_provider.dart';
@@ -56,6 +60,8 @@ import 'package:juhacar/provider/dataBaseProvider.dart';
 import 'package:juhacar/provider/GRefreshWidget_provider.dart';
 import 'package:juhacar/ramiwork/provider/markets/markets_provider.dart';
 import 'package:juhacar/ramiwork/provider/plan/plan_provider.dart';
+import 'package:juhacar/ramiwork/app_theme/app_theme.dart';
+import 'package:juhacar/ramiwork/app_theme/pearl_drive_ambient_background.dart';
 import 'package:juhacar/provider/fillter_provider.dart';
 import 'package:juhacar/provider/search_provider.dart';
 import 'package:provider/provider.dart';
@@ -86,6 +92,17 @@ import 'package:intl/date_symbol_data_local.dart';
 
 var uuid = Uuid();
 int idNoti = 100;
+
+PageRouteBuilder _buildFadeRoute(Widget page) {
+  return PageRouteBuilder(
+    pageBuilder: (_, animation, __) => FadeTransition(      opacity: animation,
+      child: page,
+    ),
+    transitionDuration: const Duration(milliseconds: 180),
+    reverseTransitionDuration: const Duration(milliseconds: 140),
+  );
+}
+
 Future<void> saveIntToSharedPreferences(String key, int value) async {
   SharedPreferences prefs = await SharedPreferences.getInstance();
   await prefs.setInt(key, value); // Save the int value
@@ -192,11 +209,12 @@ void main() async {
   await initializeDateFormatting('ar', null);
 
   // NotificationApi.init();
+  if (Firebase.apps.isEmpty) {
+    await Firebase.initializeApp(
+      options: DefaultFirebaseOptions.currentPlatform,
+    );
+  }
   if (kIsWeb == false) {
-    if (Firebase.apps.isEmpty) {
-      await Firebase.initializeApp(
-          name: "juhacar", options: DefaultFirebaseOptions.currentPlatform);
-    }
     NotificationApi.init();
     FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
     // Read from SharedPreferences
@@ -229,9 +247,14 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
   //  final RouteObserver<PageRoute> routeObserver = RouteObserver<PageRoute>();
 
   AppLifecycleState? _appLifecycleState;
+
+  /// بعد أول [resumed]؛ عند [paused] ثم عودة المستخدم نُظهر شاشة الاختيارات الأربع.
+  bool _lifecycleHasSeenFirstResume = false;
+  bool _lifecyclePausedSinceLastResume = false;
 //create a method that handles notification
 
   void notificationHandler() {
+    if (kIsWeb) return;
     NotificationApi.setupInteractedMessage();
     FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
     FirebaseMessaging.onMessage.listen((event) async {
@@ -320,7 +343,7 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
               icon: CircleAvatar(
                 backgroundColor: Colors.black,
                 backgroundImage: NetworkImage(
-                  '$imageload${notiForReceiver['sender_image'].toString()}', // Ensure 'url' or relevant property is used correctly here.
+                  '${firebaseUploadPublicUrl(notiForReceiver['sender_image'].toString())}', // Ensure 'url' or relevant property is used correctly here.
                   headers: {
                     'Content-Type': 'application/json; charset=UTF-8',
                     'x-auth-token': 'token'.toString(),
@@ -375,6 +398,19 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
                         String CoreId = notiForReceiver['idObject'] ?? '';
                         ToWhereListOrRoomFromIneerOurOuter(
                             CoreId, notiForReceiver['titleObject']);
+                        break;
+                      }
+                    case 'core_moderate':
+                      {
+                        final coreId =
+                            (notiForReceiver['idObject'] ?? '').toString();
+                        if (coreId.isNotEmpty) {
+                          Navigator.of(currentContext).push(
+                            MaterialPageRoute<void>(
+                              builder: (_) => PostDetailsScreen(CoreId: coreId),
+                            ),
+                          );
+                        }
                         break;
                       }
                     default:
@@ -438,10 +474,59 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
     super.dispose();
   }
 
+  void _navigateToStartupHubAfterReturnFromBackground() {
+    if (kIsWeb) return;
+    final ctx = MyApp.navigatorKey.currentContext;
+    if (ctx == null) return;
+
+    final routeName = ModalRoute.of(ctx)?.settings.name;
+    if (routeName == '/' ||
+        routeName == '/login' ||
+        routeName == '/startupHub' ||
+        routeName == '/homedeveloper' ||
+        routeName == '/admin-dashboard') {
+      return;
+    }
+
+    try {
+      final userProv = Provider.of<MyUsersApp_Provider>(ctx, listen: false);
+      final role = userProv.userApp.role?.toString() ?? '';
+      if (role == 'developer') return;
+
+      final token = userProv.userApp.token;
+      final target = (token != null && token.isNotEmpty)
+          ? StartupHubTarget.authenticated
+          : StartupHubTarget.guest;
+
+      Navigator.of(ctx).pushNamedAndRemoveUntil(
+        '/startupHub',
+        (route) => false,
+        arguments: target,
+      );
+    } catch (e, st) {
+      debugPrint('Startup hub on resume: $e\n$st');
+    }
+  }
+
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     super.didChangeAppLifecycleState(state);
-    if (state == AppLifecycleState.resumed) {
+    if (state == AppLifecycleState.paused ||
+        state == AppLifecycleState.hidden) {
+      if (_lifecycleHasSeenFirstResume) {
+        _lifecyclePausedSinceLastResume = true;
+      }
+    } else if (state == AppLifecycleState.resumed) {
+      if (!kIsWeb &&
+          _lifecycleHasSeenFirstResume &&
+          _lifecyclePausedSinceLastResume) {
+        _lifecyclePausedSinceLastResume = false;
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          _navigateToStartupHubAfterReturnFromBackground();
+        });
+      }
+      _lifecycleHasSeenFirstResume = true;
+
       Future.delayed(Duration(milliseconds: 500), () {
         WidgetsBinding.instance.addPostFrameCallback((_) async {
           final currentContext = MyApp.navigatorKey.currentContext;
@@ -554,21 +639,9 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
           debugShowCheckedModeBanner: false,
           scrollBehavior: MyCustomScrollBehavior(),
           title: 'JuhaCar',
-          theme: ThemeData(
-            fontFamily: 'Cairo', // اسم العائلة كما في pubspec.yaml
-            primaryColor: Colors.white,
-            primarySwatch: Colors.blue,
-            textTheme: TextTheme(
-              displayLarge:
-                  TextStyle(fontSize: 72.0, fontWeight: FontWeight.bold),
-              displayMedium:
-                  TextStyle(fontSize: 36.0, fontWeight: FontWeight.bold),
-              titleLarge:
-                  TextStyle(fontSize: 24.0, fontWeight: FontWeight.bold),
-              bodyLarge: TextStyle(fontSize: 16.0, fontFamily: 'Cairo'),
-              bodyMedium: TextStyle(fontSize: 14.0, fontFamily: 'Cairo'),
-            ),
-          ),
+          theme: AppTheme.pearlDrive(),
+          darkTheme: AppTheme.pearlDrive(),
+          themeMode: ThemeMode.light,
           navigatorKey: MyApp.navigatorKey,
           builder: (context, child) {
             return ToastificationConfigProvider(
@@ -578,10 +651,16 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
                 itemWidth: 440, // Width of each toast notification
                 animationDuration: Duration(milliseconds: 500),
               ),
-              child: child!,
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  const PearlDriveAmbientBackground(),
+                  if (child != null) child,
+                ],
+              ),
             );
           },
-          initialRoute: '/',
+          initialRoute: kIsWeb ? '/admin-dashboard' : '/',
           onGenerateRoute: (settings) {
             switch (settings.name) {
               case '/':
@@ -601,28 +680,39 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
                 });
               case '/login':
                 // return MaterialPageRoute(builder: (context) => WhatsAppLoginSignup());
-                return MaterialPageRoute(builder: (context) => LoginAIPage());
+                return _buildFadeRoute(LoginAIPage());
               // return MaterialPageRoute(builder: (context) => EditUserInfoPage());
               //EditUserInfoPage
+              case '/startupHub':
+                final hubTarget = settings.arguments is StartupHubTarget
+                    ? settings.arguments as StartupHubTarget
+                    : StartupHubTarget.authenticated;
+                return _buildFadeRoute(
+                    AppStartupShellScreen(target: hubTarget));
               case '/SkipHomeScreenPage':
-                return MaterialPageRoute(
-                    builder: (context) => SkipHomeScreenPage());
+                final skipShortcut = settings.arguments is String
+                    ? settings.arguments as String
+                    : null;
+                return _buildFadeRoute(
+                    SkipHomeScreenPage(startupShortcutId: skipShortcut));
               case '/LoginOtpScreen/:MobNum/:id':
                 final args = settings.arguments as LoginOtpScreen;
                 return MaterialPageRoute(
                     builder: (context) =>
                         LoginOtpScreen(MobNum: args.MobNum, id: args.id));
               case '/home':
-                return MaterialPageRoute(
-                    builder: (context) => MainHomeScreen());
+                final homeShortcut = settings.arguments is String
+                    ? settings.arguments as String
+                    : null;
+                return _buildFadeRoute(
+                    MainHomeScreen(startupShortcutId: homeShortcut));
               case '/homedeveloper':
                 return MaterialPageRoute(
                     builder: (context) => MainDeveloperAdminGroupPage());
               case '/profile':
-                return MaterialPageRoute(builder: (context) => ProfileScreen());
+                return _buildFadeRoute(ProfileScreen());
               case '/skipprofile':
-                return MaterialPageRoute(
-                    builder: (context) => SkipProfileScreen());
+                return _buildFadeRoute(SkipProfileScreen());
               case '/mycar':
                 return MaterialPageRoute(builder: (context) => MyCarMainPAge());
               case '/ASKStage':
@@ -635,7 +725,7 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
 
               case '/AskJJuhaAddQuestionScreen':
                 return MaterialPageRoute(
-                    builder: (context) => Add_Juha_ASK_AI());
+                    builder: (context) => const AskJuhaSimpleQuestionScreen());
               case '/AskUserDetailsScreen':
                 return MaterialPageRoute(
                     builder: (context) => AskUserDetailsScreen());
@@ -656,13 +746,15 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
                 return MaterialPageRoute(
                     builder: (context) => MainSteperADSAddEdit());
               case '/viewmode':
-                return MaterialPageRoute(
-                    builder: (context) => AllViewResultFromSearch());
+                return _buildFadeRoute(AllViewResultFromSearch());
               case '/planscreen':
                 return MaterialPageRoute(builder: (context) => PlansScreen());
               case '/MainWalletStage':
                 return MaterialPageRoute(
                     builder: (context) => MainWalletStage());
+              case '/admin-dashboard':
+                return MaterialPageRoute(
+                    builder: (context) => const AdminDashboardWebPage());
               default:
                 assert(false, 'Page ${settings.name} not found');
                 return MaterialPageRoute(

@@ -3,27 +3,14 @@
 import 'package:flutter/cupertino.dart';
 import 'package:juhacar/MyToFromServer/MDbBasicInfo.dart';
 import 'package:juhacar/MyToFromServer/addQuery.dart';
-import 'package:juhacar/constants/global_variables.dart';
 import 'package:juhacar/constants/utils.dart';
 import 'package:juhacar/model/generateMOd/AnyFilterModel.dart';
-import 'package:juhacar/model/generateMOd/GroupForListViewModel.dart';
 import 'package:juhacar/model/generateMOd/searchDynModel.dart';
-import 'package:juhacar/model/juhacarModels/ATitlePropertyForAllAppModel.dart';
-import 'package:juhacar/model/juhacarModels/AValuePropertyForAllAppModel.dart';
-import 'package:juhacar/model/juhacarModels/ConvMessageModel.dart';
-import 'package:juhacar/model/juhacarModels/ConversationsModel.dart';
-import 'package:juhacar/model/juhacarModels/CoreReactUserModel.dart';
-import 'package:juhacar/model/juhacarModels/SettingCategoriesModel.dart';
-import 'package:juhacar/model/juhacarModels/SettingDepartmentModel.dart';
-import 'package:juhacar/model/juhacarModels/SettingSchemaModel.dart';
 import 'package:juhacar/model/juhacarModels/StoresModel.dart';
 import 'package:juhacar/model/userapp.dart';
-import 'package:juhacar/provider/GSpecialLocalData_Provider.dart';
 import 'package:juhacar/provider/MyUsersApp_Provider.dart';
 import 'package:juhacar/provider/dataBaseProvider.dart';
 import 'package:provider/provider.dart';
-import 'package:http/http.dart' as http;
-import 'dart:convert';
 
 class CentralGETStoresWithtypeFilter {
   int AddEditMode = 0;

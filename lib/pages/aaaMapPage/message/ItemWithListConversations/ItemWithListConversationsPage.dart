@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
+import 'package:juhacar/FunServices/ask_view_helpers.dart';
 import 'package:juhacar/FunServices/CentralGetCOREWithTypeFilter.dart';
 import 'package:juhacar/SocketServices/socket.dart';
 import 'package:juhacar/model/juhacarModels/ConvMessageModel.dart';
@@ -161,21 +162,17 @@ class _ListConversationsItemWithPageState
                   // titleValueProperty: CentralGetCOREWithTypeFilter().getValueInfoForTitle(context, 'ask', gCoreMainProvider.coreMainModel, gSpecialLocalDataProvider),
                   // titleDepartment: CentralGetCOREWithTypeFilter().getDepartmentForTitle(context, gCoreMainProvider.coreMainModel, gSpecialLocalDataProvider),
                   // titleCategory: CentralGetCOREWithTypeFilter().getCategoriesForTitle(context, gCoreMainProvider.coreMainModel, gSpecialLocalDataProvider),
-                  key: ValueKey(coreMainModel.DateUpdate!.millisecondsSinceEpoch
-                      .toString()), //DateTime.now().millisecondsSinceEpoch),
+                  key: ValueKey(
+                      safeAskWidgetKeyTime(coreMainModel)
+                          .millisecondsSinceEpoch
+                          .toString()),
                   IsStore: myUsersApp_Provider.userApp.StoreID.toString(),
                   role: myUsersApp_Provider.userApp.role.toString(),
                   idUSer: myUsersApp_Provider.userApp.id.toString(),
                   coreMainModel: coreMainModel,
 
                   token: myUsersApp_Provider.userApp.token.toString(),
-                  imagePath: coreMainModel.ListMedia!
-                      .firstWhere((element) => element.ViewerType == 'Image',
-                          orElse: () => CoreMediaTable.fromMap(
-                              CoreMediaTable.staticToJsonID()))
-                      .MediaPath!
-                      .filename
-                      .toString(),
+                  imagePath: safeAskImageFilename(coreMainModel),
 
                   userAppMain: myUsersApp_Provider.userApp,
                   gSpecialLocalDataProvider: gSpecialLocalDataProvider,

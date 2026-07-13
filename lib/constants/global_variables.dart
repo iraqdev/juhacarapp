@@ -1,6 +1,51 @@
 import 'package:flutter/material.dart';
+import 'package:juhacar/firebase_options.dart';
 
 import 'environment.dart';
+
+/// رابط عرض ملف مخزَّن تحت `uploads/...` في Firebase Storage (يتطلّب قواعد قراءة مناسبة للمسار).
+String firebaseUploadPublicUrl(String relativeFilenameOrUrl) {
+  if (relativeFilenameOrUrl.isEmpty) return '';
+  final s = relativeFilenameOrUrl.trim();
+  if (s.startsWith('http://') || s.startsWith('https://')) return s;
+  final bucket = DefaultFirebaseOptions.currentPlatform.storageBucket!;
+  final objectPath = s.startsWith('uploads/') ? s : 'uploads/$s';
+  return 'https://firebasestorage.googleapis.com/v0/b/$bucket/o/${Uri.encodeComponent(objectPath)}?alt=media';
+}
+
+String firebaseUploadThumbnailPublicUrl(String relativeFilenameOrUrl) {
+  final normalized = _normalizeStorageObjectPath(relativeFilenameOrUrl);
+  if (normalized.isEmpty) return '';
+  final thumbnailObjectPath = _thumbnailObjectPath(normalized);
+  if (thumbnailObjectPath.isEmpty) return '';
+  return firebaseUploadPublicUrl(thumbnailObjectPath);
+}
+
+String _normalizeStorageObjectPath(String relativeFilenameOrUrl) {
+  final value = relativeFilenameOrUrl.trim();
+  if (value.isEmpty) return '';
+  if (value.startsWith('http://') || value.startsWith('https://')) {
+    return value;
+  }
+  return value.startsWith('uploads/') ? value : 'uploads/$value';
+}
+
+String _thumbnailObjectPath(String normalizedPath) {
+  if (normalizedPath.startsWith('http://') || normalizedPath.startsWith('https://')) {
+    return normalizedPath;
+  }
+  final parts = normalizedPath.split('/');
+  if (parts.isEmpty) return '';
+  final file = parts.removeLast().trim();
+  if (file.isEmpty || file == 'thumbnail') return '';
+  if (file.startsWith('thumbnail_')) {
+    return [...parts, file].join('/');
+  }
+  return [...parts, 'thumbnail_$file'].join('/');
+}
+
+/// رقم واتساب الدعم/الطلبات الثابت في التطبيق.
+const String kAppWhatsAppNumber = '07891040673';
 
 
 
@@ -14,10 +59,6 @@ String tokenIsValid= '${Environment.apiUrl}/tokenIsValid';
 String UserDataRoute = '${Environment.apiUrl}/';
 String delete_MyAccount='${Environment.apiUrl}/api/delete-myaccount';
 
-
-
-//imageload
-String imageload = '${Environment.apiUrl}/uploads/';
 
 
 //imageupload
@@ -72,8 +113,6 @@ String deleteCondition='${Environment.apiUrl}/generic/deleteCondition';
 
 String updateDoc='${Environment.apiUrl}/generic/update-anydoc';
 
-String update_viewsCore='${Environment.apiUrl}/generic/update_views';
-
 String QueryAddElements='${Environment.apiUrl}/generic/add-elements';
 String QueryRemoveElements='${Environment.apiUrl}/generic/remove-elements';
 
@@ -85,10 +124,6 @@ String setAddListImage = '${Environment.apiUrl}/generic/set-add-list-image';
 String addDocImage='${Environment.apiUrl}/generic/addDocImage-anydoc';
 String deleteOnceImage='${Environment.apiUrl}/generic/delete-once-image';
 String deleteListImageInList='${Environment.apiUrl}/generic/delete-list-image-in-list';
-
-String MobiSender='${Environment.apiUrl}/mobiSend/sendmsg';
-//String sendOTPtoDeleteUser ='${Environment.apiUrl}/api/sendoptdeleteUser';
-
 
 class GlobalVariables {
   // COLORS

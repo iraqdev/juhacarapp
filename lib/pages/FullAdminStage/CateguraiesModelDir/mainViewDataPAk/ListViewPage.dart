@@ -364,7 +364,7 @@ if(lSettingCategoriesModeltmp!=null){
 
               settingCategoriesModel.CategoriesLogoMain!=null ?
               Image.network(
-                '$imageload${settingCategoriesModel.CategoriesLogoMain!.filename.toString()}',
+                '${firebaseUploadPublicUrl(settingCategoriesModel.CategoriesLogoMain!.filename.toString())}',
                 loadingBuilder: (BuildContext context, Widget child,
                     ImageChunkEvent? loadingProgress) {
                   if (loadingProgress == null) {

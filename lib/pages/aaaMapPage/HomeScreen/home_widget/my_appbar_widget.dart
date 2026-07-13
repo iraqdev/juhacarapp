@@ -8,13 +8,14 @@ import 'package:juhacar/pages/aaaMapPage/ConversationCenter/MainConversationCent
 
 import 'package:juhacar/provider/GSpecialLocalData_Provider.dart';
 import 'package:juhacar/ramiwork/app_constants/image_links_constant.dart';
+import 'package:juhacar/ramiwork/app_theme/app_theme.dart';
 import 'package:juhacar/widgets/AddThreeOptionCoreAskReels.dart';
 import 'package:provider/provider.dart';
 
 class MyAppBar extends StatelessWidget {
   const MyAppBar({Key? key}) : super(key: key);
 
-  static const colorHeader = Color(0xFF282828);
+  static const colorHeader = AppTheme.pearlSlate;
   @override
   Widget build(BuildContext context) {
     return Container(

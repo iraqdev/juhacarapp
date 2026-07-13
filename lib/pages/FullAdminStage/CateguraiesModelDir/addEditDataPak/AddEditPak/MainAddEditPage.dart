@@ -946,8 +946,8 @@ class _MainAddEditSettingCategoriesModelPageState extends State<MainAddEditSetti
                       settingCategoriesModelFormData.CategoriesLogoMain!=null ?
                       Image.network(
                         //userApp.urlImageAvatar!['filename'].toString()
-                        // '$imageload${"thumbnail"+settingCategoriesModelFormData.CategoriesLogoMain!['filename'].toString()}',
-                        '$imageload${settingCategoriesModelFormData.CategoriesLogoMain!.filename.toString()}',
+                        // '${firebaseUploadPublicUrl("thumbnail"+settingCategoriesModelFormData.CategoriesLogoMain!['filename'].toString())}',
+                        '${firebaseUploadPublicUrl(settingCategoriesModelFormData.CategoriesLogoMain!.filename.toString())}',
                         loadingBuilder: (BuildContext context, Widget child,
                             ImageChunkEvent? loadingProgress) {
                           if (loadingProgress == null) {
@@ -995,7 +995,7 @@ class _MainAddEditSettingCategoriesModelPageState extends State<MainAddEditSetti
                   backgroundColor: Colors.white,
                   child: CircleAvatar(
                     radius: 10.6,
-                    backgroundColor: const Color(0xFF0B090A),
+                    backgroundColor: const Color(0xFF3B82F6),
                     child:  const Icon(Icons.camera_alt,color: Colors.amber,size: 20,),
                   ),
                 ))

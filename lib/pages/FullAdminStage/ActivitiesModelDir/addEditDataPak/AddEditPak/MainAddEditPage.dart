@@ -580,8 +580,8 @@ class _MainAddEditSettingActivitiesModelPageState extends State<MainAddEditSetti
 //                       settingActivitiesModelFormData.ActivitiesSystemLogoMain!=null ?
 //                       Image.network(
 //                         //userApp.urlImageAvatar!['filename'].toString()
-//                         // '$imageload${"thumbnail"+settingActivitiesModelFormData.ActivitiesSystemLogoMain!['filename'].toString()}',
-//                         '$imageload${settingActivitiesModelFormData.ActivitiesSystemLogoMain!['filename'].toString()}',
+//                         // '${firebaseUploadPublicUrl("thumbnail"+settingActivitiesModelFormData.ActivitiesSystemLogoMain!['filename'].toString())}',
+//                         '${firebaseUploadPublicUrl(settingActivitiesModelFormData.ActivitiesSystemLogoMain!['filename'].toString())}',
 //                         loadingBuilder: (BuildContext context, Widget child,
 //                             ImageChunkEvent? loadingProgress) {
 //                           if (loadingProgress == null) {

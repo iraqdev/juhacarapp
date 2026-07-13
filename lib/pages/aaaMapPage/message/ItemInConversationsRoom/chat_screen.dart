@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_keyboard_visibility/flutter_keyboard_visibility.dart';
 import 'package:intl/intl.dart' as intelD;
+import 'package:juhacar/FunServices/ask_view_helpers.dart';
 import 'package:juhacar/FunServices/CentralGetCOREWithTypeFilter.dart';
 import 'package:juhacar/buildSqlLiteBuilder/JuhaDataBase.dart';
 import 'package:juhacar/SocketServices/socket.dart';
@@ -628,7 +629,7 @@ class _ChatScreenJuhaState extends State<ChatScreenJuha>
                         radius: 22,
                         backgroundImage: otherURlAvataOwner.isNotEmpty
                             ? Image.network(
-                                '$imageload${otherURlAvataOwner.toString()}',
+                                '${firebaseUploadPublicUrl(otherURlAvataOwner.toString())}',
                                 loadingBuilder: (BuildContext context,
                                     Widget child,
                                     ImageChunkEvent? loadingProgress) {
@@ -766,23 +767,17 @@ class _ChatScreenJuhaState extends State<ChatScreenJuha>
                       // titleValueProperty: CentralGetCOREWithTypeFilter().getValueInfoForTitle(context, 'ask', coreMainModel, gSpecialLocalDataProvider),
                       // titleDepartment: CentralGetCOREWithTypeFilter().getDepartmentForTitle(context, coreMainModel, gSpecialLocalDataProvider),
                       // titleCategory: CentralGetCOREWithTypeFilter().getCategoriesForTitle(context, coreMainModel, gSpecialLocalDataProvider),
-                      key: ValueKey(coreMainModel
-                          .DateUpdate!.millisecondsSinceEpoch
-                          .toString()), //DateTime.now().millisecondsSinceEpoch),
+                      key: ValueKey(
+                          safeAskWidgetKeyTime(coreMainModel)
+                              .millisecondsSinceEpoch
+                              .toString()),
                       IsStore: myUsersApp_Provider.userApp.StoreID.toString(),
                       role: myUsersApp_Provider.userApp.role.toString(),
                       idUSer: myUsersApp_Provider.userApp.id.toString(),
                       coreMainModel: coreMainModel,
 
                       token: myUsersApp_Provider.userApp.token.toString(),
-                      imagePath: coreMainModel.ListMedia!
-                          .firstWhere(
-                              (element) => element.ViewerType == 'Image',
-                              orElse: () => CoreMediaTable.fromMap(
-                                  CoreMediaTable.staticToJsonID()))
-                          .MediaPath!
-                          .filename
-                          .toString(),
+                      imagePath: safeAskImageFilename(coreMainModel),
 
                       userAppMain: myUsersApp_Provider.userApp,
                       gSpecialLocalDataProvider: gSpecialLocalDataProvider,

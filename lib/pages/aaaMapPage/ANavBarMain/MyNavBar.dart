@@ -4,11 +4,13 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:juhacar/constants/global_variables.dart';
 import 'package:juhacar/pages/aaaMapPage/ProfileStoreOrUserDir/MainProfileStoreOrUser.dart';
 import 'package:juhacar/pages/aaaMapPage/search/search_screen.dart';
+import 'package:juhacar/pages/aaaMapPage/spare_parts_store/spare_parts_store_screen.dart';
 import 'package:juhacar/provider/GRefreshWidget_provider.dart';
 import 'package:juhacar/provider/GSpecialLocalData_Provider.dart';
 import 'package:juhacar/provider/MyUsersApp_Provider.dart';
 import 'package:juhacar/ramiwork/app_constants/image_links_constant.dart';
 import 'package:juhacar/responsive.dart';
+import 'package:juhacar/ramiwork/app_theme/app_theme.dart';
 import 'package:provider/provider.dart';
 
 class MyNavBar extends StatefulWidget {
@@ -99,8 +101,8 @@ class _MyNavBarState extends State<MyNavBar> {
                       radius: Responsive.isTablet(context) ? 24 : 14,
                       child: CachedNetworkImage(
                         imageUrl: userProviderC.userApp.role == 'store'
-                            ? "$imageload${userProviderC.userApp.StoreUrlLogo!['filename']}"
-                            : "$imageload${userProviderC.userApp.urlImageAvatar!['filename']}",
+                            ? "${firebaseUploadPublicUrl(userProviderC.userApp.StoreUrlLogo!['filename'])}"
+                            : "${firebaseUploadPublicUrl(userProviderC.userApp.urlImageAvatar!['filename'])}",
                         imageBuilder: (context, imageProvider) => Container(
                           decoration: BoxDecoration(
                             shape: BoxShape.circle,
@@ -206,16 +208,35 @@ class _MyNavBarState extends State<MyNavBar> {
           // ),
           // const SizedBox(width: 20),
 
-          Column(
-            mainAxisSize: MainAxisSize.min,
-            mainAxisAlignment: MainAxisAlignment.end,
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              Container(
-                width: 60,
-                height: 60,
+          Transform.translate(
+            offset: const Offset(0, -18),
+            child: InkWell(
+              borderRadius: BorderRadius.circular(30),
+              onTap: () {
+                Navigator.of(context).push(MaterialPageRoute(
+                    builder: (context) => const SparePartsStoreScreen()));
+              },
+              child: Container(
+                width: 58,
+                height: 58,
+                decoration: BoxDecoration(
+                  color: AppTheme.pearlElectricBlue,
+                  shape: BoxShape.circle,
+                  boxShadow: [
+                    BoxShadow(
+                      color: AppTheme.pearlShadowIndigo.withValues(alpha: 0.22),
+                      blurRadius: 14,
+                      offset: const Offset(0, 5),
+                    ),
+                  ],
+                ),
+                child: const Icon(
+                  Icons.settings,
+                  color: Colors.white,
+                  size: 30,
+                ),
               ),
-            ],
+            ),
           ),
           const SizedBox(width: 20),
 

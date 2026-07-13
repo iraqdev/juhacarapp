@@ -46,6 +46,10 @@ class _AddMediaForCoreADSAllTypeState extends State<AddMediaForCoreADSAllType> {
 
   String token='';
   int AddEditMode = 0;
+  bool get _isCarsFlow {
+    final dep = coreMainModelFormData.DepartmentId.toString().toLowerCase();
+    return dep.contains('sellingvehicle') || dep.contains('cars') || dep.contains('car');
+  }
 
   @override
   void initState() {
@@ -126,15 +130,20 @@ class _AddMediaForCoreADSAllTypeState extends State<AddMediaForCoreADSAllType> {
 
 
   void _showOverlay() {
+    if (!mounted) return;
     if (_overlayEntry != null) {
       _overlayEntry?.remove();
     }
     _overlayEntry = _createOverlayEntry();
-    Overlay.of(context).insert(_overlayEntry!);
+    final overlay = Overlay.maybeOf(context);
+    if (overlay == null) return;
+    overlay.insert(_overlayEntry!);
   }
 
   void _removeOverlay() {
-    _overlayEntry?.remove();
+    try {
+      _overlayEntry?.remove();
+    } catch (_) {}
     _overlayEntry = null;
   }
   @override
@@ -154,64 +163,23 @@ class _AddMediaForCoreADSAllTypeState extends State<AddMediaForCoreADSAllType> {
 
                      await   RemoveMediaFrom(coreMediaTable);
           }),
-       if(AddEditMode==2)
-          InkWell(onTap:()async{
-
-
-            bool granted =await PermissionHelper.requestPhotosPermission(context);
-            if(granted){
-              if(coreMainModelFormData.ListMedia!.where((element) => element.ViewerType=='Video').toList().length==0)
-                MypickImage(context,'Video','Video');
-
-            }else{
-              Navigator.of(context).push(MaterialPageRoute(builder: (context)=>  PermissionAndroidPage()));
-            }
-          },child: AddVideoButtons(lengthType: coreMainModelFormData.ListMedia!.where((element) => element.ViewerType=='Video').toList().length,)),
-
-
-          if(AddEditMode==2)
           InkWell(onTap:()async{
 
             bool granted =await PermissionHelper.requestPhotosPermission(context);
             if(granted){
-              if(coreMainModelFormData.ListMedia!.where((element) => element.ViewerType=='Reels').toList().length==0)
-                MypickImage(context,'Video','Reels');
-
-
-            }else{
-              Navigator.of(context).push(MaterialPageRoute(builder: (context)=>  PermissionAndroidPage()));
-            }
-
-          },child: AddReelsButtons(lengthType: coreMainModelFormData.ListMedia!.where((element) => element.ViewerType=='Reels').toList().length,)),
-
-
-          InkWell(onTap:()async{
-
-            bool granted =await PermissionHelper.requestPhotosPermission(context);
-            if(granted){
-              if(coreMainModelFormData.ListMedia!.where((element) => element.ViewerType=='Image').toList().length<5)
+              final maxAllowed = _isCarsFlow ? 6 : 8;
+              if(coreMainModelFormData.ListMedia!.where((element) => element.ViewerType=='Image').toList().length < maxAllowed)
                 MypickImage(context,'Image','Image');
 
 
             }else{
               Navigator.of(context).push(MaterialPageRoute(builder: (context)=>  PermissionAndroidPage()));
             }
-          },child: AddImageButtons(lengthType: coreMainModelFormData.ListMedia!.where((element) => element.ViewerType=='Image').toList().length,)),
+          },child: AddImageButtons(
+            lengthType: coreMainModelFormData.ListMedia!.where((element) => element.ViewerType=='Image').toList().length,
+            isCarsFlow: _isCarsFlow,
+          )),
 
-
-          InkWell(onTap:()async{
-
-
-            bool granted =await PermissionHelper.requestPhotosPermission(context);
-            if(granted){
-              if(coreMainModelFormData.ListMedia!.where((element) => element.ViewerType=='Panorama').toList().length==0)
-                MypickImage(context,'Image','Panorama');
-
-            }else{
-              Navigator.of(context).push(MaterialPageRoute(builder: (context)=>  PermissionAndroidPage()));
-            }
-
-          },child: AddPanoramaButtons(lengthType: coreMainModelFormData.ListMedia!.where((element) => element.ViewerType=='Panorama').toList().length,)),
 
           const SizedBox(
             height: 150,
@@ -251,7 +219,6 @@ class _AddMediaForCoreADSAllTypeState extends State<AddMediaForCoreADSAllType> {
             setState(() {
               loaderTest=2;
             });
-            _showOverlay();
             if(MediaType=='Image'  && ViewerType=='Image'){
               List<XFile> xfilePick = pickedFile;
 
@@ -259,11 +226,13 @@ class _AddMediaForCoreADSAllTypeState extends State<AddMediaForCoreADSAllType> {
               // all images in selectedImages
               // variable so that we can easily show them in UI
               if (xfilePick.isNotEmpty) {
-                if(xfilePick.length + coreMainModelFormData.ListMedia!.where((element) => element.ViewerType=='Image').toList().length>4) {
+                final maxAllowed = _isCarsFlow ? 6 : 8;
+                if(xfilePick.length + coreMainModelFormData.ListMedia!.where((element) => element.ViewerType=='Image').toList().length > maxAllowed) {
                   ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text('اكثر من المسموح')));
+                      SnackBar(content: Text(_isCarsFlow ? 'الحد الأعلى لصور السيارة 6' : 'اكثر من المسموح')));
               return;
             }
+            _showOverlay();
             bool itsAllImage=true;
                 for (var i = 0; i < xfilePick.length; i++) {
                   final MetaDataModel metaDataModel = await getImageMetadata(context,xfilePick[i].path);
@@ -284,6 +253,7 @@ class _AddMediaForCoreADSAllTypeState extends State<AddMediaForCoreADSAllType> {
 
 
             }else if(ViewerType=='Panorama'){
+              _showOverlay();
 
               ///add check
               final MetaDataModel metaDataModel = await getImageMetadata(context,pickedFile.path);
@@ -298,6 +268,7 @@ class _AddMediaForCoreADSAllTypeState extends State<AddMediaForCoreADSAllType> {
 
 
             }else{
+              _showOverlay();
 
               final MetaDataModel metaDataModel = await getVideoMetadata(pickedFile.path);
 
@@ -627,7 +598,8 @@ class AddReelsButtons extends StatelessWidget {
 
 class AddImageButtons extends StatelessWidget {
   final int lengthType;
-  const AddImageButtons({Key? key, required this.lengthType}) : super(key: key);
+  final bool isCarsFlow;
+  const AddImageButtons({Key? key, required this.lengthType, this.isCarsFlow = false}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -712,7 +684,7 @@ class AddImageButtons extends StatelessWidget {
           children: [
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 18.0,vertical: 6),
-              child: Text('اربع صور كحد اعلى'),
+              child: Text(isCarsFlow ? 'من 1 الى 6 صور لاعلان السيارة' : 'اربع صور كحد اعلى'),
             ),
           ],
         ),

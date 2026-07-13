@@ -131,7 +131,7 @@ class _ImageCarouselState extends State<ImageCarousel> {
                   coreMediaTable.AddEditMode==1?
                   Image.file( coreMediaTable.photoF!):
                   Image.network(
-                    '$imageload${coreMediaTable.MediaPath!.filename.toString()}',
+                    '${firebaseUploadPublicUrl(coreMediaTable.MediaPath!.filename.toString())}',
                     loadingBuilder: (BuildContext context, Widget child,
                         ImageChunkEvent? loadingProgress) {
                       if (loadingProgress == null) {
@@ -204,7 +204,7 @@ class _ImageCarouselState extends State<ImageCarousel> {
                   coreMediaTable.AddEditMode==1?
                   Image.file( coreMediaTable.photoF!):
                   Image.network(
-                    '$imageload${coreMediaTable.MediaPath!.filename.toString()}',
+                    '${firebaseUploadPublicUrl(coreMediaTable.MediaPath!.filename.toString())}',
                     loadingBuilder: (BuildContext context, Widget child,
                         ImageChunkEvent? loadingProgress) {
                       if (loadingProgress == null) {

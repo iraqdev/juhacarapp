@@ -48,6 +48,78 @@ class _ImagesSliderReviewerState extends State<ImagesSliderReviewer> {
 
   List<CoreMediaTable> images = [];
 
+  List<String> _buildImageCandidates(String rawFilenameOrUrl) {
+    final raw = rawFilenameOrUrl.trim();
+    if (raw.isEmpty) return const [];
+    if (raw.startsWith('http://') || raw.startsWith('https://')) {
+      return [raw];
+    }
+    final normalized = raw.replaceAll('\\', '/');
+    final parts = normalized.split('/');
+    final base = parts.isNotEmpty ? parts.last : normalized;
+    final candidates = <String>[
+      firebaseUploadPublicUrl(normalized),
+      firebaseUploadPublicUrl(base),
+      firebaseUploadPublicUrl('cars_ads/$base'),
+      firebaseUploadPublicUrl('uploads/cars_ads/$base'),
+      firebaseUploadPublicUrl('uploads/$base'),
+    ];
+    final unique = <String>{};
+    return candidates.where((e) => unique.add(e)).toList();
+  }
+
+  Image _imageWithFallback({
+    required List<String> urls,
+    required BoxFit fit,
+    required double height,
+    required double width,
+    int index = 0,
+  }) {
+    if (urls.isEmpty) {
+      return Image.asset(
+        'assets/juhacarimg/car.png',
+        fit: fit,
+        height: height,
+        width: width,
+      );
+    }
+    return Image.network(
+      urls[index],
+      loadingBuilder: (BuildContext context, Widget child,
+          ImageChunkEvent? loadingProgress) {
+        if (loadingProgress == null) return child;
+        return Center(
+          child: CircularProgressIndicator(
+            value: loadingProgress.expectedTotalBytes != null
+                ? loadingProgress.cumulativeBytesLoaded /
+                    loadingProgress.expectedTotalBytes!
+                : null,
+          ),
+        );
+      },
+      fit: fit,
+      height: height,
+      width: width,
+      errorBuilder: (context, exception, stackTrack) {
+        if (index < urls.length - 1) {
+          return _imageWithFallback(
+            urls: urls,
+            fit: fit,
+            height: height,
+            width: width,
+            index: index + 1,
+          );
+        }
+        return Image.asset(
+          'assets/juhacarimg/car.png',
+          fit: fit,
+          height: height,
+          width: width,
+        );
+      },
+    );
+  }
+
   @override
   void initState() {
     super.initState();
@@ -73,6 +145,17 @@ class _ImagesSliderReviewerState extends State<ImagesSliderReviewer> {
 
   @override
   Widget build(BuildContext context) {
+    if (images.isEmpty) {
+      return Container(
+        height: MediaQuery.of(context).size.height * 0.40,
+        color: ColorsConstant.graniteGray,
+        alignment: Alignment.center,
+        child: const Text(
+          'لا توجد وسائط لهذا المنشور',
+          style: TextStyle(color: Colors.white, fontWeight: FontWeight.w700),
+        ),
+      );
+    }
 
     return
       //SizedBox(height: 100,child: Text('asd'),);
@@ -271,6 +354,8 @@ class _ImagesSliderReviewerState extends State<ImagesSliderReviewer> {
     );
     switch (coreMediaTable.ViewerType){
       case 'Image' :{
+        final imageCandidates =
+            _buildImageCandidates(coreMediaTable.MediaPath!.filename.toString());
         Wid = Container(
 
           margin: const EdgeInsets.all(4),
@@ -279,36 +364,11 @@ class _ImagesSliderReviewerState extends State<ImagesSliderReviewer> {
             child:
             coreMediaTable.AddEditMode==1?
             Image.file( coreMediaTable.photoF!):
-            Image.network(
-                // coreMediaTable.MediaPath!.filename.toString()
-                '$imageload${ coreMediaTable.MediaPath!.filename.toString()}',
-            loadingBuilder: (BuildContext context, Widget child,
-                ImageChunkEvent? loadingProgress) {
-              if (loadingProgress == null) {
-                return child;
-              }
-              return Center(
-                child: CircularProgressIndicator(
-                  value: loadingProgress.expectedTotalBytes != null
-                      ? loadingProgress.cumulativeBytesLoaded /
-                      loadingProgress.expectedTotalBytes!
-                      : null,
-                ),
-              );
-            },
-            fit: BoxFit.cover,
-            errorBuilder: (context, exception, stackTrack) => Icon(
-              Icons.error,
-              size: 32,
-            ),
-            // height: 114,
-            height:(MediaQuery.of(context).size.height *0.55)/2.2,
-            width: double.infinity,
-            // loadingBuilder: (context, exception, stackTrack) => CircularProgressIndicator(),
-            headers: {
-              'Content-Type': 'application/json; charset=UTF-8',
-              'x-auth-token': myUsersApp_Provider.userApp.token.toString(),
-            },
+            _imageWithFallback(
+              urls: imageCandidates,
+              fit: BoxFit.cover,
+              height: (MediaQuery.of(context).size.height *0.55)/2.2,
+              width: double.infinity,
             ),
           ),
         );
@@ -343,7 +403,9 @@ class _ImagesSliderReviewerState extends State<ImagesSliderReviewer> {
       case 'Panorama':{
 print('panorama');
 print(coreMediaTable.AddEditMode);
-// print('$imageload${coreMediaTable.MediaPath!.filename.toString()}');
+// print('${firebaseUploadPublicUrl(coreMediaTable.MediaPath!.filename.toString())}');
+        final imageCandidates =
+            _buildImageCandidates(coreMediaTable.MediaPath!.filename.toString());
         Wid = Container(
           margin: const EdgeInsets.all(4),
           width: MediaQuery.of(context).size.width-40,
@@ -355,35 +417,11 @@ print(coreMediaTable.AddEditMode);
                 child:
                 coreMediaTable.AddEditMode==1?
                 Image.file( coreMediaTable.photoF!):
-                Image.network(
-                  '$imageload${coreMediaTable.MediaPath!.filename.toString()}',
-                  loadingBuilder: (BuildContext context, Widget child,
-                      ImageChunkEvent? loadingProgress) {
-                    if (loadingProgress == null) {
-                      return child;
-                    }
-                    return Center(
-                      child: CircularProgressIndicator(
-                        value: loadingProgress.expectedTotalBytes != null
-                            ? loadingProgress.cumulativeBytesLoaded /
-                            loadingProgress.expectedTotalBytes!
-                            : null,
-                      ),
-                    );
-                  },
+                _imageWithFallback(
+                  urls: imageCandidates,
                   fit: BoxFit.cover,
-                  errorBuilder: (context, exception, stackTrack) => Icon(
-                    Icons.error,
-                    size: 32,
-                  ),
-                  // height: 114,
-                  height:(MediaQuery.of(context).size.height *0.55)/2.2,
+                  height: (MediaQuery.of(context).size.height *0.55)/2.2,
                   width: double.infinity,
-                  // loadingBuilder: (context, exception, stackTrack) => CircularProgressIndicator(),
-                  headers: {
-                    'Content-Type': 'application/json; charset=UTF-8',
-                    'x-auth-token': myUsersApp_Provider.userApp.token.toString(),
-                  },
                 ),
                 // Image.network(coreMediaTable.MediaPath!.filename.toString()),
               )

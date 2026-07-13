@@ -165,8 +165,8 @@ class Item_Ask_View extends StatelessWidget {
             //                 ?
             //             Image.network(
             //                     //userApp.urlImageAvatar!['filename'].toString()
-            //                     // '$imageload${"thumbnail"+cart.userApp.urlImageAvatar!['filename'].toString()}',
-            //                     '$imageload${URlAvataOwner.toString()}',
+            //                     // '${firebaseUploadPublicUrl("thumbnail"+cart.userApp.urlImageAvatar!['filename'].toString())}',
+            //                     '${firebaseUploadPublicUrl(URlAvataOwner.toString())}',
             //                     loadingBuilder: (BuildContext context,
             //                         Widget child,
             //                         ImageChunkEvent? loadingProgress) {
@@ -440,8 +440,8 @@ class Item_Ask_View extends StatelessWidget {
               backgroundImage: URlAvataOwner.isNotEmpty
                   ? Image.network(
                       //userApp.urlImageAvatar!['filename'].toString()
-                      // '$imageload${"thumbnail"+cart.userApp.urlImageAvatar!['filename'].toString()}',
-                      '$imageload${URlAvataOwner.toString()}',
+                      // '${firebaseUploadPublicUrl("thumbnail"+cart.userApp.urlImageAvatar!['filename'].toString())}',
+                      '${firebaseUploadPublicUrl(URlAvataOwner.toString())}',
                       loadingBuilder: (BuildContext context, Widget child,
                           ImageChunkEvent? loadingProgress) {
                         if (loadingProgress == null) {
@@ -586,7 +586,7 @@ class Item_Ask_View extends StatelessWidget {
               topLeft: Radius.circular(10),
             ),
             child: Image.network(
-              '$imageload${imagePath.toString()}',
+              '${firebaseUploadPublicUrl(imagePath.toString())}',
               loadingBuilder: (BuildContext context, Widget child,
                   ImageChunkEvent? loadingProgress) {
                 if (loadingProgress == null) {
@@ -903,7 +903,7 @@ class Item_Ask_View extends StatelessWidget {
               topLeft: Radius.circular(10),
             ),
             child: Image.network(
-              '$imageload${imagePath.toString()}',
+              '${firebaseUploadPublicUrl(imagePath.toString())}',
               loadingBuilder: (BuildContext context, Widget child,
                   ImageChunkEvent? loadingProgress) {
                 if (loadingProgress == null) {

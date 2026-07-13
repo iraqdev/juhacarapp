@@ -150,8 +150,8 @@ class _PermissionAndroidPageState extends State<PermissionAndroidPage>
               // if (Platform.isIOS)
               buildPermissionGroup(
                 title: isArabic
-                    ? "إذن الوسائط، الكاميرا، والصوت"
-                    : "Media, Camera, and Audio Permissions",
+                    ? "إذن  الكاميرا، والصوت"
+                    : "Camera, and Audio Permissions",
                 status: mediaStatus,
                 icon: Icons.camera_alt_outlined,
                 onRequest: () async {

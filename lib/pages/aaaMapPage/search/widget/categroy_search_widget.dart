@@ -247,8 +247,8 @@ class MyCategoryContainer extends StatelessWidget {
                   child:
                   Image.network(
                     //userApp.urlImageAvatar!['filename'].toString()
-                    // '$imageload${"thumbnail"+storeModel.StroeLogoImg!['filename'].toString()}',
-                    '$imageload${icon}',//storeModel.StroeLogoImg!['filename'].toString()}',
+                    // '${firebaseUploadPublicUrl("thumbnail"+storeModel.StroeLogoImg!['filename'].toString())}',
+                    '${firebaseUploadPublicUrl(icon)}',//storeModel.StroeLogoImg!['filename'].toString()}',
                     loadingBuilder: (BuildContext context, Widget child,
                         ImageChunkEvent? loadingProgress) {
                       if (loadingProgress == null) {

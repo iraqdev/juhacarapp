@@ -1009,168 +1009,107 @@ globalKeyStatusForm_Provider.setKeyFormStateGK(keyFS.currentState!.validate());
           child: Column(
             mainAxisAlignment: MainAxisAlignment.start,
             children: [
-              //القسم
-              TextFieldContainerGPT(
-                inputType: 'String',
-                maxLines: 1,
-                maxLength: 80,
-                isRequired: true,
-                title: "القسم",
-                isReadOnly: true,
-                controller: _DepartmentSelected,
-                label: "حدد القسم المعني",
-                onTap: () {
-                  showModalBottomSheet(
-                    isDismissible: true,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(20.0),
+              Container(
+                margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                padding: const EdgeInsets.all(10),
+                decoration: BoxDecoration(
+                  color: Colors.grey.shade50,
+                  borderRadius: BorderRadius.circular(14),
+                  border: Border.all(color: Colors.grey.shade300),
+                ),
+                child: TextFormField(
+                  controller: _DepartmentSelected,
+                  maxLines: 1,
+                  maxLength: 80,
+                  textDirection: TextDirection.rtl,
+                  decoration: InputDecoration(
+                    labelText: 'القسم',
+                    hintText: 'اكتب القسم بشكل مباشر',
+                    prefixIcon: const Icon(Icons.category_outlined),
+                    filled: true,
+                    fillColor: Colors.white,
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
                     ),
-                    context: context,
-                    builder: (context) {
-                      return FractionallySizedBox(
-                        heightFactor: 0.8,
-                        child: Wrap(
-                          alignment: WrapAlignment.center,
-                          children: [
-                            Container(
-                              margin: const EdgeInsets.symmetric(vertical: 5),
-                              width: 30,
-                              height: 5,
-                              decoration: BoxDecoration(
-                                  color: Colors.grey,
-                                  borderRadius: BorderRadius.circular(10)),
-                            ),
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                SizedBox(
-                                  width:
-                                      MediaQuery.of(context).size.width * 0.10,
-                                ),
-                                const Text(
-                                  "مالذي ترغب بالاستشارة عنه",
-                                  style: TextStyle(
-                                      fontWeight: FontWeight.bold,
-                                      fontSize: 16),
-                                ),
-                                IconButton(
-                                    onPressed: () {
-                                      Navigator.pop(context);
-                                    },
-                                    icon:
-                                        const Icon(Icons.arrow_forward_rounded))
-                              ],
-                            ),
-                            const Divider(
-                              thickness: 1,
-                            ),
-                            const SizedBox(
-                              height: 32,
-                            ),
-                            Column(
-                              crossAxisAlignment: CrossAxisAlignment.center,
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: BuildDepartmentWid,
-                            ),
-                            Container(
-                              height: MediaQuery.of(context).size.height * 0.4,
-                            ),
-                          ],
-                        ),
-                      );
-                    },
-                    isScrollControlled: true,
-                  );
-                },
+                    contentPadding:
+                        const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+                  ),
+                  onChanged: (value) {
+                    final typed = value.trim();
+                    coreMainModelFromData.DepartmentId = typed;
+                    final selected = ListDepartment.firstWhere(
+                      (d) =>
+                          d.DepartmentAr.toString().trim() == typed ||
+                          d.Department.toString().trim() == typed,
+                      orElse: () => SettingDepartmentModel.fromMap(
+                          SettingDepartmentModel.staticToJsonID()),
+                    );
+                    if (selected.Department.toString().trim().isNotEmpty) {
+                      coreMainModelFromData.DepartmentId =
+                          selected.Department.toString();
+                      settingSchemaModel = gSpecialLocalDataProvider
+                          .ListSettingSchemaModel
+                          .firstWhere(
+                              (element) =>
+                                  (element.DepartmentId ==
+                                          coreMainModelFromData.DepartmentId
+                                              .toString() &&
+                                      element.SchemaStatus == 'Ready'),
+                              orElse: () => SettingSchemaModel.fromMap(
+                                  SettingSchemaModel.staticToJsonID()));
+                      buildFormFun(0);
+                    } else {
+                      setState(() {
+                        ListFieldWidget = [];
+                      });
+                    }
+                  },
+                  validator: (value) {
+                    if ((value ?? '').trim().isEmpty) {
+                      return 'يرجى كتابة القسم';
+                    }
+                    return null;
+                  },
+                ),
               ),
 
-              //الوصف
-              TextFieldContainerGPT(
-                  inputType: 'String',
-                  maxLines: 2,
-                  maxLength: 255,
-                  title: "ماهو السؤال",
-                  isReadOnly: true,
+              Container(
+                margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                padding: const EdgeInsets.all(10),
+                decoration: BoxDecoration(
+                  color: Colors.grey.shade50,
+                  borderRadius: BorderRadius.circular(14),
+                  border: Border.all(color: Colors.grey.shade300),
+                ),
+                child: TextFormField(
                   controller: _CoreTitle,
-                  label: 'وصف الموضوع (سؤال، استفسار، طلب)',
-                  isRequired: true,
-                  onTap: () {
-                    showModalBottomSheet(
-                      isDismissible: true,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(20.0),
-                      ),
-                      context: context,
-                      builder: (context) {
-                        return FractionallySizedBox(
-                          heightFactor: 0.8,
-                          child: Wrap(
-                            alignment: WrapAlignment.center,
-                            children: [
-                              Container(
-                                margin: const EdgeInsets.symmetric(vertical: 5),
-                                width: 30,
-                                height: 5,
-                                decoration: BoxDecoration(
-                                    color: Colors.grey,
-                                    borderRadius: BorderRadius.circular(10)),
-                              ),
-                              Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                children: [
-                                  SizedBox(
-                                    width: MediaQuery.of(context).size.width *
-                                        0.10,
-                                  ),
-                                  const Text(
-                                    'وصف السؤال',
-                                    style: TextStyle(
-                                        fontWeight: FontWeight.bold,
-                                        fontSize: 16),
-                                  ),
-                                  IconButton(
-                                      onPressed: () {
-                                        Navigator.pop(context);
-                                      },
-                                      icon: const Icon(Icons.close))
-                                ],
-                              ),
-                              const Divider(
-                                thickness: 1,
-                              ),
-                              const SizedBox(
-                                height: 32,
-                              ),
-                              Column(
-                                children: [
-                                  Padding(
-                                    padding: const EdgeInsets.all(8.0),
-                                    child: TextFieldContainerGPT(
-                                      inputType: 'String',
-                                      maxLines: 2,
-                                      maxLength: 255,
-                                      title: "وصف السؤال",
-                                      isReadOnly: false,
-                                      controller: _CoreTitle,
-                                      label: 'وصف الموضوع (سؤال، استفسار، طلب)',
-                                      isRequired: false,
-                                      onTap: () {},
-                                    ),
-                                  ),
-                                ],
-                              ),
-                              Container(
-                                height:
-                                    MediaQuery.of(context).size.height * 0.4,
-                              ),
-                            ],
-                          ),
-                        );
-                      },
-                      isScrollControlled: true,
-                    );
-                  }),
+                  maxLines: 4,
+                  maxLength: 255,
+                  textDirection: TextDirection.rtl,
+                  decoration: InputDecoration(
+                    labelText: 'ماهو السؤال',
+                    hintText: 'اكتب سؤالك بشكل واضح ومباشر',
+                    alignLabelWithHint: true,
+                    prefixIcon: const Icon(Icons.help_outline),
+                    filled: true,
+                    fillColor: Colors.white,
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    contentPadding:
+                        const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+                  ),
+                  onChanged: (value) {
+                    coreMainModelFromData.Title = value.trim();
+                  },
+                  validator: (value) {
+                    if ((value ?? '').trim().isEmpty) {
+                      return 'يرجى كتابة السؤال';
+                    }
+                    return null;
+                  },
+                ),
+              ),
 
               ListViewMedia(
                   coreMainModelFormData: coreMainModelFromData,
@@ -1906,7 +1845,7 @@ globalKeyStatusForm_Provider.setKeyFormStateGK(keyFS.currentState!.validate());
           });
         }
       });
-      String idtmp = uuid.v4();
+      String idtmp = const Uuid().v4();
       NotificationModel notificationModel = NotificationModel.fromMapID(
           idtmp, NotificationModel.staticToJsonID());
       notificationModel.Index = 0;

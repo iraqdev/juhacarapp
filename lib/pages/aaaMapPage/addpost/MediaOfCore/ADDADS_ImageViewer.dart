@@ -23,7 +23,7 @@ class ADDADS_ImageViewer extends StatelessWidget {
       Image.network(
 
 
-          '$imageload${ImageUrl.toString()}',
+          '${firebaseUploadPublicUrl(ImageUrl.toString())}',
       loadingBuilder: (BuildContext context, Widget child,
           ImageChunkEvent? loadingProgress) {
         if (loadingProgress == null) {

@@ -54,7 +54,7 @@ class _CreateMarketShowYourStoreScreenState
 
     AddEditMode = generalProvider.viewStoresModelAddEdit;
     print(storeModel.TitleStore);
-    print('$imageload${storeModel.StroeLogoImg!.filename.toString()}');
+    print('${firebaseUploadPublicUrl(storeModel.StroeLogoImg!.filename.toString())}');
 //
   }
 
@@ -121,8 +121,8 @@ class _CreateMarketShowYourStoreScreenState
                 :
                 Image.network(
                   //userApp.urlImageAvatar!['filename'].toString()
-                  // '$imageload${"thumbnail"+storeModel.StroeLogoImg!['filename'].toString()}',
-                  '$imageload${storeModel.StroeLogoImg!.filename.toString()}',
+                  // '${firebaseUploadPublicUrl("thumbnail"+storeModel.StroeLogoImg!['filename'].toString())}',
+                  '${firebaseUploadPublicUrl(storeModel.StroeLogoImg!.filename.toString())}',
                   loadingBuilder: (BuildContext context, Widget child,
                       ImageChunkEvent? loadingProgress) {
                     if (loadingProgress == null) {

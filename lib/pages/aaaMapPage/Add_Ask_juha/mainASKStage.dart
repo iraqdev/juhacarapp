@@ -12,7 +12,6 @@ import 'package:juhacar/model/juhacarModels/CoreMainModel.dart';
 import 'package:juhacar/model/juhacarModels/CoreMediaTable.dart';
 import 'package:juhacar/model/juhacarModels/StoresModel.dart';
 import 'package:juhacar/pages/SkipSpace/GotoForLogintoGeustUser.dart';
-import 'package:juhacar/pages/aaaMapPage/FilterStageDir/FilterStagePageMain.dart';
 import 'package:juhacar/provider/AskCoreBtnBar_provider.dart';
 import 'package:juhacar/provider/AskTabFilterProvider.dart';
 import 'package:juhacar/provider/CountAllTypeProvider.dart';
@@ -28,6 +27,7 @@ import 'package:shimmer/shimmer.dart';
 
 import 'AskJuhaItemAI/QuestionCard.dart';
 import 'AskWid/EmptyListASK.dart';
+import 'ask_juha_public_screen.dart';
 
 class MainAskStageCreateAndListView extends StatefulWidget {
   const MainAskStageCreateAndListView({Key? key}) : super(key: key);
@@ -215,6 +215,19 @@ class _MainAskStageCreateAndListViewState
   }
 
   getDataInit() async {
+    if (myUsersApp_Provider.userApp.role != 'store') {
+      final sdm = addToTextExpr(
+        nameF: CoreMainModel.UserIdFN(),
+        typeF: 'string',
+        haveRange: false,
+        opr1: '=',
+        valueF1: myUsersApp_Provider.userApp.id.toString(),
+        opr2: '',
+        valueF2: '',
+      );
+      otherTextExpr.clear();
+      otherTextExpr.add(sdm);
+    }
     Future.microtask(() => gCoreMainProvider.getData(
         context, pageKey, 'ask', false, '', otherTextExpr, [], [], 'DESC'));
   }
@@ -257,68 +270,10 @@ class _MainAskStageCreateAndListViewState
             backgroundColor: Colors.white,
             centerTitle: true,
             title: Text('اسال جحا'),
-            leading: PopupMenuButton<String>(
-              color: Colors.white,
-              icon: Icon(
-                Icons.tune,
-                color: Colors.black87,
-                size: 32,
-              ), // Customize your icon here
-              // onSelected: (int result) {
-              //   // Handle your selection
-              //   print(result);
-              // },
-              onSelected: (String result) {
-                // Handle your selection
-                switch (result) {
-                  case 'search':
-                    _showSearchDialog(context);
-                    break;
-                  case 'filter':
-                    print('Filter selected');
-                    _showFilterDialog(context);
-                    break;
-                    // case 'statistics':
-                    //   Navigator.push(
-                    //     context,
-                    //     MaterialPageRoute(
-                    //       builder: (context) => StatisticsPage(),
-                    //     ),
-                    //   );
-                    break;
-                  default:
-                    break;
-                }
-              },
-              itemBuilder: (BuildContext context) => <PopupMenuEntry<String>>[
-                PopupMenuItem<String>(
-                  value: 'search',
-                  child: ListTile(
-                    leading: Icon(Icons.search),
-                    title: Text('Search'),
-                  ),
-                ),
-                PopupMenuItem<String>(
-                  value: 'filter',
-                  child: ListTile(
-                    leading: Icon(Icons.filter_list),
-                    title: Text('Filter'),
-                  ),
-                ),
-                PopupMenuItem<String>(
-                  value: 'statistics',
-                  child: ListTile(
-                    leading: Icon(Icons.bar_chart),
-                    title: Text('Statistics'),
-                  ),
-                ),
-              ],
-            ),
-            actions: [
-              if (!(myUsersApp_Provider.userApp.role.toString() ==
-                      'developer' ||
-                  myUsersApp_Provider.userApp.role.toString() == 'FullAdmin'))
-                IconButton(
+            leading: !(myUsersApp_Provider.userApp.role.toString() ==
+                        'developer' ||
+                    myUsersApp_Provider.userApp.role.toString() == 'FullAdmin')
+                ? IconButton(
                     onPressed: () {
                       AskCoreBtnBar_provider askCoreBtnBar_provider =
                           Provider.of<AskCoreBtnBar_provider>(context,
@@ -330,8 +285,9 @@ class _MainAskStageCreateAndListViewState
                       Icons.arrow_forward,
                       color: ColorsConstant.eerieBlack,
                       size: 30,
-                    )),
-            ],
+                    ),
+                  )
+                : null,
             bottom: PreferredSize(
               preferredSize: Size.fromHeight(50.0),
               child: Directionality(
@@ -885,67 +841,30 @@ class _MainAskStageCreateAndListViewState
         );
       }),
     );
+    Lw.add(
+      const SizedBox(width: 5),
+    );
+    Lw.add(
+      StoreSVGButton(
+        isLoading: false,
+        indBtn: 102,
+        color: Colors.white,
+        icon: ImageLinksConstant.askJuhaIcon,
+        title: "عام",
+        onTap: () {
+          Navigator.of(context).push(
+            MaterialPageRoute<void>(
+              builder: (_) => const AskJuhaPublicScreen(),
+            ),
+          );
+        },
+      ),
+    );
 
     return Lw;
   }
 
-  void _showFilterDialog(BuildContext context) {
-    words = [];
-    words.clear();
-    Navigator.of(context).push(
-      MaterialPageRoute(
-        builder: (context) => FilterStagePageMain(
-          onFilterApplied: () => _searchCorBySubmit(context),
-        ),
-      ),
-    );
-  }
-
-  void _showSearchDialog(BuildContext context) {
-    showDialog(
-      context: context,
-      builder: (BuildContext context) {
-        TextEditingController searchController = TextEditingController();
-
-        return AlertDialog(
-          title: Text('Search'),
-          content: TextField(
-            controller: searchController,
-            decoration: InputDecoration(hintText: 'Enter search term'),
-          ),
-          actions: <Widget>[
-            TextButton(
-              child: Text('Cancel'),
-              onPressed: () {
-                Navigator.of(context).pop();
-              },
-            ),
-            TextButton(
-              child: Text('Search'),
-              onPressed: () {
-                String searchTerm = searchController.text;
-                Navigator.of(context).pop();
-                SearchCore(searchTerm, context);
-              },
-            ),
-          ],
-        );
-      },
-    );
-  }
-
   List<String> words = [];
-
-  void SearchCore(String searchTerm, BuildContext context) {
-    words.clear();
-    words = searchTerm
-        .trim()
-        .split(RegExp(r'\s+'))
-        .where((word) => word.isNotEmpty)
-        .toList();
-    setState(() {});
-    _searchCorBySubmit(context);
-  }
 
   bool isLoading = false;
 

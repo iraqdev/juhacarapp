@@ -89,7 +89,7 @@ class _MainAddEditBubbleItemModelPageState
                             width: 500,
                           )
                     : Image.network(
-                        '$imageload${bubbleItemModelFormData.FullMedia!.filename.toString()}',
+                        '${firebaseUploadPublicUrl(bubbleItemModelFormData.FullMedia!.filename.toString())}',
                         loadingBuilder: (BuildContext context, Widget child,
                             ImageChunkEvent? loadingProgress) {
                           if (loadingProgress == null) {

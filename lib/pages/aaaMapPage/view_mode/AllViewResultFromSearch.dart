@@ -559,8 +559,8 @@ class StoreImageCover extends StatelessWidget {
                       bottomLeft: Radius.circular(50)),
                   child: Image.network(
                     //userApp.urlImageAvatar!['filename'].toString()
-                    // '$imageload${"thumbnail"+storeModel.StroeLogoImg!['filename'].toString()}',
-                    '$imageload${cart.storesModel.StroeLogoImg!.filename.toString()}',
+                    // '${firebaseUploadPublicUrl("thumbnail"+storeModel.StroeLogoImg!['filename'].toString())}',
+                    '${firebaseUploadPublicUrl(cart.storesModel.StroeLogoImg!.filename.toString())}',
                     loadingBuilder: (BuildContext context, Widget child,
                         ImageChunkEvent? loadingProgress) {
                       if (loadingProgress == null) {
@@ -664,8 +664,8 @@ class _ButtonChangeImageStoreState extends State<ButtonChangeImageStore> {
                                   const BorderRadius.all(Radius.circular(50)),
                               child: Image.network(
                                 //userApp.urlImageAvatar!['filename'].toString()
-                                // '$imageload${"thumbnail"+storeModel.StroeLogoImg!['filename'].toString()}',
-                                '${imageload}thumbnail${cart.storesModel.StroeLogoImg!.filename.toString()}',
+                                // '${firebaseUploadPublicUrl("thumbnail"+storeModel.StroeLogoImg!['filename'].toString())}',
+                                '${firebaseUploadThumbnailPublicUrl(cart.storesModel.StroeLogoImg!.filename.toString())}',
                                 loadingBuilder: (BuildContext context,
                                     Widget child,
                                     ImageChunkEvent? loadingProgress) {

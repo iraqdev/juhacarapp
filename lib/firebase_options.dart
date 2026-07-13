@@ -6,14 +6,7 @@ import 'package:flutter/foundation.dart'
 
 /// Default [FirebaseOptions] for use with your Firebase apps.
 ///
-/// Example:
-/// ```dart
-/// import 'firebase_options.dart';
-/// // ...
-/// await Firebase.initializeApp(
-///   options: DefaultFirebaseOptions.currentPlatform,
-/// );
-/// ```
+/// مزامنة مع مشروع juha (juha-456e1) — android: google-services.json ، ios: GoogleService-Info.plist
 class DefaultFirebaseOptions {
   static FirebaseOptions get currentPlatform {
     if (kIsWeb) {
@@ -41,56 +34,47 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyCGroQe_KZ7c3RaveXjoIqFcCnXJ5IsFQc',
-    appId: '1:941819315206:android:4f2825c14ee89a5c6c6f87',
-    messagingSenderId: '941819315206',
-    projectId: 'juhacarfcm',
-    databaseURL: 'https://juhacarfcm-default-rtdb.firebaseio.com',
-    storageBucket: 'juhacarfcm.appspot.com',
+    apiKey: 'AIzaSyA6u0Waz4796VgJLXZQ3cE0GhxarWbii2Y',
+    appId: '1:1064217618767:android:ba08aa31bdb756796e3d3a',
+    messagingSenderId: '1064217618767',
+    projectId: 'juha-456e1',
+    storageBucket: 'juha-456e1.firebasestorage.app',
   );
 
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyDinoHvwyKhPkSiG05aRnpEhHJPDeaDT6c',
-    appId: '1:941819315206:ios:3dc7016431470a716c6f87',
-    messagingSenderId: '941819315206',
-    projectId: 'juhacarfcm',
-    databaseURL: 'https://juhacarfcm-default-rtdb.firebaseio.com',
-    storageBucket: 'juhacarfcm.appspot.com',
-    iosClientId: '941819315206-aqinlj8guec88ctn889tlkc7jvgdr9pj.apps.googleusercontent.com',
+    apiKey: 'AIzaSyDBCVZ4VOAykGAor8LRH3dmtxcb3WUhu94',
+    appId: '1:1064217618767:ios:0a5c91b0a16ba4536e3d3a',
+    messagingSenderId: '1064217618767',
+    projectId: 'juha-456e1',
+    storageBucket: 'juha-456e1.firebasestorage.app',
     iosBundleId: 'com.ALLBOOKLLC.juhacars',
   );
 
+  /// Web: أضف تطبيق Web في Firebase ثم أعد توليد الملف؛ مؤقتاً نفس مشروع juha.
   static const FirebaseOptions web = FirebaseOptions(
-    apiKey: 'AIzaSyAFnQuVX-1ssya_iHM38YVc6fPnD7ZfBTw',
-    appId: '1:941819315206:web:9d1c227519892fd86c6f87',
-    messagingSenderId: '941819315206',
-    projectId: 'juhacarfcm',
-    authDomain: 'juhacarfcm.firebaseapp.com',
-    databaseURL: 'https://juhacarfcm-default-rtdb.firebaseio.com',
-    storageBucket: 'juhacarfcm.appspot.com',
-    measurementId: 'G-FKHQ31ZEN2',
+    apiKey: 'AIzaSyA6u0Waz4796VgJLXZQ3cE0GhxarWbii2Y',
+    appId: '1:1064217618767:android:ba08aa31bdb756796e3d3a',
+    messagingSenderId: '1064217618767',
+    projectId: 'juha-456e1',
+    authDomain: 'juha-456e1.firebaseapp.com',
+    storageBucket: 'juha-456e1.firebasestorage.app',
   );
 
   static const FirebaseOptions macos = FirebaseOptions(
-    apiKey: 'AIzaSyDinoHvwyKhPkSiG05aRnpEhHJPDeaDT6c',
-    appId: '1:941819315206:ios:3dc7016431470a716c6f87',
-    messagingSenderId: '941819315206',
-    projectId: 'juhacarfcm',
-    databaseURL: 'https://juhacarfcm-default-rtdb.firebaseio.com',
-    storageBucket: 'juhacarfcm.appspot.com',
-    iosClientId: '941819315206-aqinlj8guec88ctn889tlkc7jvgdr9pj.apps.googleusercontent.com',
+    apiKey: 'AIzaSyDBCVZ4VOAykGAor8LRH3dmtxcb3WUhu94',
+    appId: '1:1064217618767:ios:0a5c91b0a16ba4536e3d3a',
+    messagingSenderId: '1064217618767',
+    projectId: 'juha-456e1',
+    storageBucket: 'juha-456e1.firebasestorage.app',
     iosBundleId: 'com.ALLBOOKLLC.juhacars',
   );
 
   static const FirebaseOptions windows = FirebaseOptions(
-    apiKey: 'AIzaSyCSn2GNmZE3cF6JmdUr1c3rr9LmLxKsc3g',
-    appId: '1:941819315206:web:cceef4a489abdd536c6f87',
-    messagingSenderId: '941819315206',
-    projectId: 'juhacarfcm',
-    authDomain: 'juhacarfcm.firebaseapp.com',
-    databaseURL: 'https://juhacarfcm-default-rtdb.firebaseio.com',
-    storageBucket: 'juhacarfcm.appspot.com',
-    measurementId: 'G-6VBV67B1W3',
+    apiKey: 'AIzaSyA6u0Waz4796VgJLXZQ3cE0GhxarWbii2Y',
+    appId: '1:1064217618767:android:ba08aa31bdb756796e3d3a',
+    messagingSenderId: '1064217618767',
+    projectId: 'juha-456e1',
+    authDomain: 'juha-456e1.firebaseapp.com',
+    storageBucket: 'juha-456e1.firebasestorage.app',
   );
-
 }

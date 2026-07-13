@@ -115,8 +115,8 @@ class _ButtonChangeImageGeneraleProfileState
                                   const BorderRadius.all(Radius.circular(50)),
                               child: Image.network(
                                 widget.roleOfProfileJuha == 'store'
-                                    ? '${imageload}thumbnail${cart.storesModelOfJuhaProfile.StroeLogoImg!.filename.toString()}'
-                                    : '${imageload}thumbnail${cart.userOfJuhaProfile.urlImageAvatar!['filename'].toString()}',
+                                    ? '${firebaseUploadThumbnailPublicUrl(cart.storesModelOfJuhaProfile.StroeLogoImg!.filename.toString())}'
+                                    : '${firebaseUploadThumbnailPublicUrl(cart.userOfJuhaProfile.urlImageAvatar!['filename'].toString())}',
                                 loadingBuilder: (BuildContext context,
                                     Widget child,
                                     ImageChunkEvent? loadingProgress) {

@@ -1,45 +1,37 @@
-import 'dart:convert';
-
-import 'package:juhacar/constants/environment.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:juhacar/constants/firebase_schema.dart';
 import 'package:juhacar/model/socket/room_model.dart';
-import 'package:juhacar/model/socket/rooms_response.dart';
 import 'package:flutter/material.dart';
-import 'package:http/http.dart' as http;
 
 class RoomService with ChangeNotifier {
   //late User userFrom;
+  final FirebaseFirestore _firestore = FirebaseFirestore.instance;
 
   Future createRoom(String name,String token) async {
-    //logeando = true;
-
-    final request = {'groupname': name};
-
-    final response = await http.post(Uri.parse('${Environment.apiUrl}/groups'),
-        body: jsonEncode(request),
-        headers: {
-          'Content-Type': 'application/json',
-          'x-auth-token': token,
-        });
-    //logeando = false;
-
-    if (response.statusCode == 200) {
+    try {
+      final ref = _firestore.collection(FirebaseSchema.conversations).doc();
+      await ref.set({
+        'id': ref.id,
+        'groupname': name,
+        'uid': token,
+        'createdAt': DateTime.now().toIso8601String(),
+      }, SetOptions(merge: true));
       return true;
-    } else {
-      return; // jsonDecode(response.body)['msg']
+    } catch (_) {
+      return false;
     }
   }
 
   Future<List<Room>> getRooms(String token) async {
     try {
-      final response = await http
-          .get(Uri.parse('${Environment.socketUrl}/api/groups'), headers: {
-        'Content-Type': 'application/json',
-        'x-auth-token': token ,
-      });
-
-      final data = roomsResponseFromJson(response.body);
-
-      return data.rooms;
+      final response = await _firestore.collection(FirebaseSchema.conversations).get();
+      return response.docs.map((d) {
+        final data = d.data();
+        return Room(
+          groupname: (data['groupname'] ?? '').toString(),
+          uid: (data['uid'] ?? d.id).toString(),
+        );
+      }).toList();
     } catch (e) {
       return [];
     }

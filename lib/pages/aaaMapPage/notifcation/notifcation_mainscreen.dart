@@ -5,7 +5,9 @@ import 'package:juhacar/constants/global_variables.dart';
 import 'package:juhacar/model/juhacarModels/NotificationModel.dart';
 import 'package:juhacar/pages/SkipSpace/GotoForLogintoGeustUser.dart';
 import 'package:juhacar/pages/aaaMapPage/Add_Ask_juha/AskJuhaItemAI/ExpandableText.dart';
+import 'package:juhacar/FunServices/workshop_ask_notification_service.dart';
 import 'package:juhacar/pages/aaaMapPage/message/toWhere.dart';
+import 'package:juhacar/pages/aaaMapPage/view_mode/post_details_view_mode/PostDetailsScreen.dart';
 import 'package:juhacar/provider/GSpecialLocalData_Provider.dart';
 import 'package:juhacar/provider/MyUsersApp_Provider.dart';
 import 'package:juhacar/ramiwork/app_constants/colorsConstant.dart';
@@ -338,10 +340,37 @@ class _NotificationListViewState extends State<NotificationListView> {
             break;
           case 'ask':
             String CoreId = notification.idObject.toString();
-            await ToWhereListOrRoomFromIneerOurOuter(CoreId);
+            final workshopOpened =
+                await WorkshopAskNotificationService.tryOpenWorkshopAskForOwner(
+              context,
+              CoreId,
+            );
+            if (!workshopOpened) {
+              final ownerOpened =
+                  await WorkshopAskNotificationService.tryOpenAskThreadForQuestionOwner(
+                context,
+                CoreId,
+              );
+              if (!ownerOpened) {
+                await ToWhereListOrRoomFromIneerOurOuter(CoreId);
+              }
+            }
             widget.MgSpecialLocalDataProvider
                 .updateLocalNotificationModelSetSeen(
                 notification.id.toString());
+            break;
+          case 'core_moderate':
+            final coreId = notification.idObject.toString();
+            if (coreId.isNotEmpty) {
+              await Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => PostDetailsScreen(CoreId: coreId),
+                ),
+              );
+            }
+            widget.MgSpecialLocalDataProvider
+                .updateLocalNotificationModelSetSeen(
+                    notification.id.toString());
             break;
           default:
             widget.MgSpecialLocalDataProvider
@@ -373,7 +402,7 @@ class _NotificationListViewState extends State<NotificationListView> {
         // Get the current notification model from the list
         final notification = widget.listLocalNotificationModel[index];
    print('notification.sender_image');
-   print( '$imageload${notification.sender_image.toString()}');
+   print( '${firebaseUploadPublicUrl(notification.sender_image.toString())}');
         print( '${notification.sender_name}');
         return Directionality(
           textDirection: TextDirection.ltr,
@@ -465,7 +494,7 @@ class _NotificationListViewState extends State<NotificationListView> {
                         child: CircleAvatar(
                           backgroundColor: Colors.black,
                           backgroundImage: NetworkImage(
-                            '$imageload${notification.sender_image.toString()}', // Ensure 'url' or relevant property is used correctly here.
+                            '${firebaseUploadPublicUrl(notification.sender_image.toString())}', // Ensure 'url' or relevant property is used correctly here.
                             headers: {
                               'Content-Type': 'application/json; charset=UTF-8',
                               'x-auth-token': widget.token.toString(),

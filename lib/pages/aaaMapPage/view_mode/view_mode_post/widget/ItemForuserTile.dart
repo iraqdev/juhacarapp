@@ -3,7 +3,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:juhacar/FunServices/AddADSFunServicesG.dart';
 import 'package:juhacar/FunServices/ArabicDateView.dart';
 import 'package:juhacar/FunServices/checkOwner.dart';
-import 'package:juhacar/SocketServices/socket.dart';
+import 'package:juhacar/MyToFromServer/MDbBasicInfo.dart';
 import 'package:juhacar/constants/global_variables.dart';
 import 'package:juhacar/model/juhacarModels/CoreMainModel.dart';
 import 'package:juhacar/pages/SkipSpace/GotoForLogintoGeustUser.dart';
@@ -21,9 +21,6 @@ import 'package:juhacar/provider/MyUsersApp_Provider.dart';
 import 'package:juhacar/ramiwork/app_constants/colorsConstant.dart';
 import 'package:juhacar/ramiwork/app_constants/image_links_constant.dart';
 import 'package:provider/provider.dart';
-import 'package:http/http.dart' as http;
-
-import 'dart:convert';
 
 class ItemForuserTile extends StatelessWidget {
   final MyUsersApp_Provider myUsersApp_Provider;
@@ -183,8 +180,8 @@ class ItemForuserTile extends StatelessWidget {
               backgroundImage: URlAvataOwner.isNotEmpty
                   ? Image.network(
                       //userApp.urlImageAvatar!['filename'].toString()
-                      // '$imageload${"thumbnail"+cart.userApp.urlImageAvatar!['filename'].toString()}',
-                      '$imageload${URlAvataOwner.toString()}',
+                      // '${firebaseUploadPublicUrl("thumbnail"+cart.userApp.urlImageAvatar!['filename'].toString())}',
+                      '${firebaseUploadPublicUrl(URlAvataOwner.toString())}',
                       loadingBuilder: (BuildContext context, Widget child,
                           ImageChunkEvent? loadingProgress) {
                         if (loadingProgress == null) {
@@ -309,7 +306,7 @@ class ItemForuserTile extends StatelessWidget {
               topLeft: Radius.circular(10),
             ),
             child: Image.network(
-              '$imageload${imagePath.toString()}',
+              '${firebaseUploadPublicUrl(imagePath.toString())}',
               loadingBuilder: (BuildContext context, Widget child,
                   ImageChunkEvent? loadingProgress) {
                 if (loadingProgress == null) {
@@ -384,31 +381,34 @@ class ItemForuserTile extends StatelessWidget {
 
   Widget _buildTitle() {
     return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 10),
+      margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
       alignment: Alignment.centerRight,
       child: ExpandableText(
           text: coreMainModel.Title.toString(),
           numberLine: 1,
           isExpanded: true,
           color: Colors.black,
-          fontSize: 12,
+          fontSize: 15,
           fontWeight: FontWeight.bold),
     );
   }
 
   Widget _buildSubtitle() {
+    final subtitle = titleValueProperty.toString().trim().isNotEmpty
+        ? titleValueProperty.toString().trim()
+        : coreMainModel.Description.toString().trim();
     return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 10),
+      margin: const EdgeInsets.symmetric(horizontal: 12),
       alignment: Alignment.centerRight,
       child: Text(
-        titleValueProperty.toString(),
+        subtitle,
         textDirection: TextDirection.rtl,
-        maxLines: 1,
+        maxLines: 2,
         overflow: TextOverflow.ellipsis,
-        softWrap: false,
         style: TextStyle(
             color: ColorsConstant.graniteGray,
-            fontSize: 12,
+            fontSize: 13,
+            height: 1.35,
             fontWeight: FontWeight.normal),
       ),
     );
@@ -441,41 +441,38 @@ class ItemForuserTile extends StatelessWidget {
   }
 
   Widget _buildPrice(BuildContext context) {
+    final String priceLabel =
+        coreMainModel.PriceVal != null && coreMainModel.PriceVal! > 0
+            ? coreMainModel.ShowPrice.toString() == 'private'
+                ? 'السعر خاص'
+                : '${coreMainModel.PriceVal!.toInt()} ${coreMainModel.currencyType.toString()}'
+            : 'السعر خاص';
     return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 0),
+      margin: const EdgeInsets.fromLTRB(10, 8, 10, 2),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: ColorsConstant.whiteWithGray),
+      ),
       child: Row(
-        mainAxisAlignment: MainAxisAlignment.end,
-        crossAxisAlignment: CrossAxisAlignment.center,
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Container(
-            margin: const EdgeInsets.symmetric(horizontal: 10),
-            alignment: Alignment.centerRight,
-            child: Text(
-              coreMainModel.Governorate.toString(),
-              textDirection: TextDirection.rtl,
-              style: TextStyle(
-                  color: ColorsConstant.graniteGray,
-                  fontSize: 12,
-                  fontWeight: FontWeight.normal),
+          Text(
+            coreMainModel.Governorate.toString(),
+            textDirection: TextDirection.rtl,
+            style: TextStyle(
+              color: ColorsConstant.graniteGray,
+              fontSize: 12,
             ),
           ),
-          Text('|'),
-          Container(
-            margin: const EdgeInsets.symmetric(horizontal: 10),
-            alignment: Alignment.centerRight,
-            child: Text(
-              coreMainModel.PriceVal != null && coreMainModel.PriceVal! > 0
-                  ? coreMainModel.ShowPrice.toString() == 'private'
-                      ? 'السعر خاص'
-                      : '${coreMainModel.PriceVal != null ? coreMainModel.PriceVal! > 0 ? coreMainModel.PriceVal!.toInt().toString() : '' : ''}' +
-                          ' ' +
-                          '${coreMainModel.currencyType.toString()}'
-                  : 'السعر خاص',
-              textDirection: TextDirection.rtl,
-              style: TextStyle(
-                  color: ColorsConstant.appRed,
-                  fontSize: 13,
-                  fontWeight: FontWeight.normal),
+          Text(
+            priceLabel,
+            textDirection: TextDirection.rtl,
+            style: TextStyle(
+              color: ColorsConstant.appRed,
+              fontSize: 15,
+              fontWeight: FontWeight.w700,
             ),
           ),
         ],
@@ -917,37 +914,17 @@ class ItemForuserTile extends StatelessWidget {
   // }
 
   Future<void> incrementViews(String itemId, BuildContext context) async {
-    // Create a background task to handle the update.
     Future(() async {
-      String colData = jsonEncode({'itemId': itemId});
-      http.Response res = await http.post(
-        Uri.parse(update_viewsCore),
-        headers: {
-          'Content-Type': 'application/json; charset=UTF-8',
-          'x-auth-token': token,
-        },
-        body: colData,
-      );
-
-      if (res.statusCode == 200) {
-        // Successfully updated views
-        print('update view');
-
-        final socketService =
-            Provider.of<SocketService>(context, listen: false);
-        print('update');
-        socketService.socket.emit('updateCoreForAll', {
-          'collection': CoreMainModel.staticNameCollection(),
-          'DateUpdate': DateTime.now().toIso8601String(),
-          'doc': {'minused_Number_Views': 1}, // Doc Id
-          'id': itemId, // Room Id
-          'typeAct': 'update',
-          'typeOpj': CoreMainModel.staticNameCollection(),
-          'sender': token,
-        });
-      } else {
-        // Handle error
-        print('not update view');
+      try {
+        await MDbBasicInfoFun().incViewCountFun(
+          CoreMainModel.staticNameCollection(),
+          itemId,
+          <String, dynamic>{},
+          token,
+          context,
+        );
+      } catch (e) {
+        print('incrementViews: $e');
       }
     });
   }

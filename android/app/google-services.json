@@ -1,44 +1,26 @@
 {
   "project_info": {
-    "project_number": "941819315206",
-    "firebase_url": "https://juhacarfcm-default-rtdb.firebaseio.com",
-    "project_id": "juhacarfcm",
-    "storage_bucket": "juhacarfcm.appspot.com"
+    "project_number": "1064217618767",
+    "project_id": "juha-456e1",
+    "storage_bucket": "juha-456e1.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:941819315206:android:4f2825c14ee89a5c6c6f87",
+        "mobilesdk_app_id": "1:1064217618767:android:ba08aa31bdb756796e3d3a",
         "android_client_info": {
           "package_name": "com.hayderoz.juhacarapp"
         }
       },
-      "oauth_client": [
-        {
-          "client_id": "941819315206-ue0bcnugd669hck3u8e5vs0khqa5ilav.apps.googleusercontent.com",
-          "client_type": 3
-        }
-      ],
+      "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyCGroQe_KZ7c3RaveXjoIqFcCnXJ5IsFQc"
+          "current_key": "AIzaSyA6u0Waz4796VgJLXZQ3cE0GhxarWbii2Y"
         }
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": [
-            {
-              "client_id": "941819315206-ue0bcnugd669hck3u8e5vs0khqa5ilav.apps.googleusercontent.com",
-              "client_type": 3
-            },
-            {
-              "client_id": "941819315206-aqinlj8guec88ctn889tlkc7jvgdr9pj.apps.googleusercontent.com",
-              "client_type": 2,
-              "ios_info": {
-                "bundle_id": "com.ALLBOOKLLC.juhacars"
-              }
-            }
-          ]
+          "other_platform_oauth_client": []
         }
       }
     }

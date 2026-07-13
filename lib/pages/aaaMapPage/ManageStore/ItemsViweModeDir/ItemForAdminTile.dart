@@ -173,7 +173,7 @@ class ItemForAdminTile extends StatelessWidget {
               topLeft: Radius.circular(10),
             ),
             child: Image.network(
-              '$imageload${imagePath.toString()}',
+              '${firebaseUploadPublicUrl(imagePath.toString())}',
               loadingBuilder: (BuildContext context, Widget child,
                   ImageChunkEvent? loadingProgress) {
                 if (loadingProgress == null) {

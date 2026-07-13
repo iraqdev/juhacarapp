@@ -1,12 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:intl_phone_number_field/intl_phone_number_field.dart';
 import 'package:juhacar/FunServices/ConvertHindiFarsiToArabic.dart';
 import 'package:juhacar/MyToFromServer/auth_service.dart';
 import 'package:juhacar/pages/SkipSpace/SkipSplashintro.dart';
 import 'package:juhacar/ramiwork/app_constants/image_links_constant.dart';
-
-import 'OptAIWithBlackCard.dart';
+import 'package:juhacar/ramiwork/app_theme/app_design_tokens.dart';
+import 'package:juhacar/widgets/shared_widgets/app_text_field.dart';
+import 'package:juhacar/widgets/shared_widgets/note_text.dart';
+import 'package:juhacar/widgets/shared_widgets/primary_button.dart';
 
 class LoginAIPage extends StatefulWidget {
   @override
@@ -15,8 +18,12 @@ class LoginAIPage extends StatefulWidget {
 
 class _LoginAIPageState extends State<LoginAIPage> {
   final FocusNode phoneFocusNode = FocusNode();
+  final FocusNode passwordFocusNode = FocusNode();
   String selectedCountryCode = '+964';
   final TextEditingController phoneController = TextEditingController();
+  final TextEditingController passwordController = TextEditingController();
+  bool obscurePassword = true;
+  final FirebaseAuth _firebaseAuth = FirebaseAuth.instance;
 
   @override
   void initState() {
@@ -29,16 +36,17 @@ class _LoginAIPageState extends State<LoginAIPage> {
   @override
   void dispose() {
     phoneFocusNode.dispose();
+    passwordFocusNode.dispose();
     phoneController.dispose();
+    passwordController.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
       body: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 24.0),
+        padding: AppDesignTokens.pagePadding,
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.center,
@@ -47,65 +55,85 @@ class _LoginAIPageState extends State<LoginAIPage> {
               ImageLinksConstant.logoforlogin,
               height: 75,
             ),
-            SizedBox(height: 24),
+            const SizedBox(height: AppDesignTokens.spaceLg),
             Text(
-              'للوصول إلى حسابك، يرجى إدخال رقم هاتفك وسنرسل لك رمز تأكيد سريع.',
+              'ادخل رقم الهاتف وكلمة السر لتسجيل الدخول او إنشاء الحساب مباشرة.',
               textAlign: TextAlign.center,
-              style: TextStyle(
-                fontSize: 16,
-                color: Colors.black,
+              style: const TextStyle(
+                fontSize: AppDesignTokens.textMd,
               ),
             ),
-            SizedBox(height: 32),
-            Text(
+            const SizedBox(height: AppDesignTokens.spaceXl),
+            const Text(
               'يرجى إدخال رقم جوالك',
               textAlign: TextAlign.start,
               style: TextStyle(
-                fontSize: 14,
-                color: Colors.black,
+                fontSize: AppDesignTokens.textSm,
                 fontWeight: FontWeight.bold,
               ),
             ),
-            SizedBox(height: 16),
-            Focus(
-              focusNode: phoneFocusNode,
-              child: InternationalPhoneNumberInput(
-                controller: phoneController,
-                onInputChanged: (phone) {
-                  print(phone.rawFullNumber);
-                  selectedCountryCode = phone.dial_code;
-                },
-                initCountry: CountryCodeModel(
-                    name: "Iraq", dial_code: "+964", code: "IQ"),
-              ),
-            ),
-            SizedBox(height: 16),
-            Text(
-              'ملاحظة: نضمن أمان معلوماتك الشخصية وخصوصيتك.',
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                fontSize: 12,
-                color: Colors.grey,
-              ),
-            ),
-            SizedBox(height: 32),
-            ElevatedButton(
-              onPressed: () => beginReg == false ? signupAI(context) : null,
-              style: ElevatedButton.styleFrom(
-                minimumSize: Size(double.infinity, 48),
-                backgroundColor: Colors.blue,
-              ),
-              child: beginReg == true
-                  ? CircularProgressIndicator()
-                  : Text(
-                      'التالي',
-                      style: TextStyle(
-                        fontSize: 18,
-                        color: Colors.white,
+            const SizedBox(height: AppDesignTokens.spaceMd),
+            Container(
+              decoration: AppDesignTokens.glassSurface(context),
+              padding: const EdgeInsets.all(AppDesignTokens.spaceMd),
+              child: Column(
+                children: [
+                  Focus(
+                    focusNode: phoneFocusNode,
+                    child: InternationalPhoneNumberInput(
+                      controller: phoneController,
+                      onInputChanged: (phone) {
+                        print(phone.rawFullNumber);
+                        selectedCountryCode = phone.dial_code;
+                      },
+                      initCountry: CountryCodeModel(
+                          name: "Iraq", dial_code: "+964", code: "IQ"),
+                    ),
+                  ),
+                  const SizedBox(height: AppDesignTokens.spaceMd),
+                  AppTextField(
+                    focusNode: passwordFocusNode,
+                    controller: passwordController,
+                    labelText: 'كلمة السر',
+                    obscureText: obscurePassword,
+                    suffixIcon: IconButton(
+                      onPressed: () {
+                        setState(() {
+                          obscurePassword = !obscurePassword;
+                        });
+                      },
+                      icon: Icon(
+                        obscurePassword
+                            ? Icons.visibility_off_outlined
+                            : Icons.visibility_outlined,
                       ),
                     ),
+                  ),
+                ],
+              ),
             ),
-            SizedBox(height: 16),
+            const SizedBox(height: AppDesignTokens.spaceMd),
+            const NoteText(
+              text: 'ملاحظة: نضمن أمان معلوماتك الشخصية وخصوصيتك.',
+            ),
+            const SizedBox(height: AppDesignTokens.spaceXl),
+            Align(
+              alignment: Alignment.centerRight,
+              child: TextButton(
+                onPressed: _openForgotPasswordFlow,
+                child: const Text(
+                  'نسيت كلمة المرور؟',
+                  style: TextStyle(fontWeight: FontWeight.w700),
+                ),
+              ),
+            ),
+            const SizedBox(height: AppDesignTokens.spaceSm),
+            PrimaryButton(
+              title: 'التالي',
+              loading: beginReg,
+              onPressed: () => signupAI(context),
+            ),
+            const SizedBox(height: AppDesignTokens.spaceMd),
             // ElevatedButton(
             //   onPressed: () =>gotoSkip() ,
             //
@@ -133,8 +161,8 @@ class _LoginAIPageState extends State<LoginAIPage> {
                     : Text(
                         'تخطي',
                         style: TextStyle(
-                          fontSize: 18,
-                          color: Colors.blue,
+                          fontSize: AppDesignTokens.textLg,
+                          color: Theme.of(context).colorScheme.primary,
                         ),
                       ),
               ),
@@ -174,6 +202,17 @@ class _LoginAIPageState extends State<LoginAIPage> {
       });
       return;
     }
+    if (passwordController.text.trim().length < 6) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('كلمة السر يجب ان تكون 6 احرف او اكثر'),
+        ),
+      );
+      setState(() {
+        beginReg = false;
+      });
+      return;
+    }
 
     print('Phone Number: $selectedCountryCode$phoneNumber');
     // Handle the next button action here
@@ -191,24 +230,20 @@ class _LoginAIPageState extends State<LoginAIPage> {
     String num = selectedCountryCode +
         phoneNumber; //replaceHindiToArabicNumber(phoneNumber);
 
-    String last4Digits = num.substring(num.length - 4);
     try {
-      String idR = await loginStore.signUpUser(
+      await loginStore.signInUser(
         context: context,
-        MobNum: num,
-        name: 'user_${last4Digits}',
         email: num,
-        password: num,
+        password: passwordController.text.trim(),
+        tokencap: _token,
       );
-      if (idR.isNotEmpty) {
-        setState(() {
-          beginReg = false;
-        });
-        Navigator.of(context).push(MaterialPageRoute(
-          builder: (context) => OptAIWithBlackCard(MobNum: num, id: idR),
-        ));
-      }
+      setState(() {
+        beginReg = false;
+      });
     } catch (exp) {
+      setState(() {
+        beginReg = false;
+      });
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(exp.toString()),
@@ -224,5 +259,216 @@ class _LoginAIPageState extends State<LoginAIPage> {
     // Navigator.of(context).pushNamedAndRemoveUntil('/SkipHomeScreenPage', (route) => false);
     //SkipHomeScreenPage
     //Navigator.of(context).pushNamedAndRemoveUntil('/login', (route) => false);
+  }
+
+  Future<void> _openForgotPasswordFlow() async {
+    final phoneCtrl = TextEditingController();
+    final otpCtrl = TextEditingController();
+    final newPassCtrl = TextEditingController();
+    final confirmPassCtrl = TextEditingController();
+    int step = 1;
+    bool loading = false;
+    String verificationId = '';
+    String phoneE164 = '';
+    int? resendToken;
+
+    await showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      builder: (ctx) {
+        return StatefulBuilder(
+          builder: (context, setLocalState) {
+            Future<void> sendOtp() async {
+              final raw = replaceHindiToArabicNumber(phoneCtrl.text.trim());
+              if (raw.length != 10 || raw.startsWith('0')) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text('ادخل رقم عراقي صحيح بصيغة 7XXXXXXXXX')),
+                );
+                return;
+              }
+              phoneE164 = '+964$raw';
+              setLocalState(() => loading = true);
+              await _firebaseAuth.verifyPhoneNumber(
+                phoneNumber: phoneE164,
+                timeout: const Duration(seconds: 90),
+                forceResendingToken: resendToken,
+                verificationCompleted: (PhoneAuthCredential credential) async {},
+                verificationFailed: (FirebaseAuthException e) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(content: Text(e.message ?? 'فشل ارسال الرمز')),
+                  );
+                  setLocalState(() => loading = false);
+                },
+                codeSent: (String vid, int? token) {
+                  verificationId = vid;
+                  resendToken = token;
+                  setLocalState(() {
+                    step = 2;
+                    loading = false;
+                  });
+                },
+                codeAutoRetrievalTimeout: (String vid) {
+                  verificationId = vid;
+                },
+              );
+            }
+
+            Future<void> verifyOtp() async {
+              if (verificationId.isEmpty || otpCtrl.text.trim().length < 6) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text('ادخل رمز OTP صحيح')),
+                );
+                return;
+              }
+              setLocalState(() => loading = true);
+              try {
+                final credential = PhoneAuthProvider.credential(
+                  verificationId: verificationId,
+                  smsCode: otpCtrl.text.trim(),
+                );
+                final userCred = await _firebaseAuth.signInWithCredential(credential);
+                final idToken = await userCred.user?.getIdToken(true) ?? '';
+                if (idToken.isEmpty) {
+                  throw Exception('فشل التحقق');
+                }
+                setLocalState(() {
+                  step = 3;
+                  loading = false;
+                });
+              } catch (e) {
+                setLocalState(() => loading = false);
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(content: Text('الرمز غير صحيح: $e')),
+                );
+              }
+            }
+
+            Future<void> saveNewPassword() async {
+              final p1 = newPassCtrl.text.trim();
+              final p2 = confirmPassCtrl.text.trim();
+              if (p1.length < 6) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text('كلمة السر يجب ان تكون 6 احرف او اكثر')),
+                );
+                return;
+              }
+              if (p1 != p2) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text('تأكيد كلمة السر غير مطابق')),
+                );
+                return;
+              }
+              setLocalState(() => loading = true);
+              try {
+                final token = await _firebaseAuth.currentUser?.getIdToken(true) ?? '';
+                final ok = await AuthService().resetPasswordByVerifiedPhoneToken(
+                  context: context,
+                  phoneIdToken: token,
+                  newPassword: p1,
+                );
+                if (ok) {
+                  await _firebaseAuth.signOut();
+                  if (mounted) Navigator.of(ctx).pop();
+                } else {
+                  setLocalState(() => loading = false);
+                }
+              } catch (e) {
+                setLocalState(() => loading = false);
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(content: Text(e.toString())),
+                );
+              }
+            }
+
+            return Padding(
+              padding: EdgeInsets.only(
+                left: 16,
+                right: 16,
+                top: 16,
+                bottom: MediaQuery.of(context).viewInsets.bottom + 16,
+              ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  const Text(
+                    'استرجاع كلمة المرور',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(fontWeight: FontWeight.w800, fontSize: 18),
+                  ),
+                  const SizedBox(height: 12),
+                  if (step == 1) ...[
+                    const Text('ادخل رقم الهاتف بدون صفر: 7XXXXXXXXX'),
+                    const SizedBox(height: 8),
+                    TextField(
+                      controller: phoneCtrl,
+                      keyboardType: TextInputType.phone,
+                      decoration: const InputDecoration(
+                        prefixText: '+964 ',
+                        border: OutlineInputBorder(),
+                      ),
+                    ),
+                    const SizedBox(height: 10),
+                    ElevatedButton(
+                      onPressed: loading ? null : sendOtp,
+                      child: loading
+                          ? const SizedBox(height: 20, width: 20, child: CircularProgressIndicator(strokeWidth: 2))
+                          : const Text('ارسال OTP'),
+                    ),
+                  ],
+                  if (step == 2) ...[
+                    Text('تم ارسال الرمز الى $phoneE164'),
+                    const SizedBox(height: 8),
+                    TextField(
+                      controller: otpCtrl,
+                      keyboardType: TextInputType.number,
+                      decoration: const InputDecoration(
+                        hintText: 'ادخل OTP',
+                        border: OutlineInputBorder(),
+                      ),
+                    ),
+                    const SizedBox(height: 10),
+                    ElevatedButton(
+                      onPressed: loading ? null : verifyOtp,
+                      child: loading
+                          ? const SizedBox(height: 20, width: 20, child: CircularProgressIndicator(strokeWidth: 2))
+                          : const Text('تحقق من الرمز'),
+                    ),
+                  ],
+                  if (step == 3) ...[
+                    const Text('ادخل كلمة السر الجديدة'),
+                    const SizedBox(height: 8),
+                    TextField(
+                      controller: newPassCtrl,
+                      obscureText: true,
+                      decoration: const InputDecoration(
+                        hintText: 'كلمة السر الجديدة',
+                        border: OutlineInputBorder(),
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    TextField(
+                      controller: confirmPassCtrl,
+                      obscureText: true,
+                      decoration: const InputDecoration(
+                        hintText: 'تأكيد كلمة السر',
+                        border: OutlineInputBorder(),
+                      ),
+                    ),
+                    const SizedBox(height: 10),
+                    ElevatedButton(
+                      onPressed: loading ? null : saveNewPassword,
+                      child: loading
+                          ? const SizedBox(height: 20, width: 20, child: CircularProgressIndicator(strokeWidth: 2))
+                          : const Text('حفظ'),
+                    ),
+                  ],
+                ],
+              ),
+            );
+          },
+        );
+      },
+    );
   }
 }

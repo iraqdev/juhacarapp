@@ -447,8 +447,8 @@ class ProfileImageWithName extends StatelessWidget {
                 image: cart.userApp.urlImageAvatar != null
                     ? Image.network(
                         //userApp.urlImageAvatar!['filename'].toString()
-                        // '$imageload${"thumbnail"+cart.userApp.urlImageAvatar!['filename'].toString()}',
-                        '$imageload${cart.userApp.urlImageAvatar!['filename'].toString()}',
+                        // '${firebaseUploadPublicUrl("thumbnail"+cart.userApp.urlImageAvatar!['filename'].toString())}',
+                        '${firebaseUploadPublicUrl(cart.userApp.urlImageAvatar!['filename'].toString())}',
                         loadingBuilder: (BuildContext context, Widget child,
                             ImageChunkEvent? loadingProgress) {
                           if (loadingProgress == null) {

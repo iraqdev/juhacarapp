@@ -1978,8 +1978,8 @@ class _MainAddEditATitlePropertyForAllAppModelPageState extends State<MainAddEdi
                       aTitlePropertyForAllAppModelFormData.ATitlePropertyLogo!=null ?
                       Image.network(
                         //userApp.urlImageAvatar!['filename'].toString()
-                        // '$imageload${"thumbnail"+aTitlePropertyForAllAppModelFormData.ATitlePropertyLogo!['filename'].toString()}',
-                        '$imageload${aTitlePropertyForAllAppModelFormData.ATitlePropertyLogo!['filename'].toString()}',
+                        // '${firebaseUploadPublicUrl("thumbnail"+aTitlePropertyForAllAppModelFormData.ATitlePropertyLogo!['filename'].toString())}',
+                        '${firebaseUploadPublicUrl(aTitlePropertyForAllAppModelFormData.ATitlePropertyLogo!['filename'].toString())}',
                         loadingBuilder: (BuildContext context, Widget child,
                             ImageChunkEvent? loadingProgress) {
                           if (loadingProgress == null) {
@@ -2027,7 +2027,7 @@ class _MainAddEditATitlePropertyForAllAppModelPageState extends State<MainAddEdi
                   backgroundColor: Colors.white,
                   child: CircleAvatar(
                     radius: 10.6,
-                    backgroundColor: const Color(0xFF0B090A),
+                    backgroundColor: const Color(0xFF3B82F6),
                     child:  const Icon(Icons.camera_alt,color: Colors.amber,size: 20,),
                   ),
                 ))

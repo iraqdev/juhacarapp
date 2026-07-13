@@ -93,6 +93,7 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
   double offset = 150;
 
   double sizeSilver = 360;
+  double sizeSilverFix = 360;
   bool get _isSliverAppBarExpanded {
     return _mainScrollController.hasClients &&
         _mainScrollController.offset > (sizeSilver - kToolbarHeight);
@@ -464,9 +465,23 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
     } else {
       responsiveHeight = responsiveWidth / aspectRatio;
     }
-    double sizeSilverFix = 360;
+    final size = MediaQuery.of(context).size;
+    final aspectRatioFix = size.height / size.width;
+
     if (RoleOfYou == 'store' && YourOwnerOnThisData == true) {
-      sizeSilverFix = MediaQuery.of(context).size.height * 0.30;
+      // sizeSilverFix = MediaQuery.of(context).size.height * 0.34;
+      // إذا كانت الشاشة طويلة ورفيعة (مثل نوت 10)
+      if (aspectRatioFix > 2.1) {
+        sizeSilverFix = size.height * 0.34;
+      }
+// إذا كانت الشاشة متوسطة (معظم الهواتف)
+      else if (aspectRatioFix > 1.9) {
+        sizeSilverFix = size.height * 0.32;
+      }
+// إذا كانت الشاشة عريضة (مثل آيفون 14 برو ماكس)
+      else {
+        sizeSilverFix = size.height * 0.30;
+      }
     } else {
       sizeSilverFix = MediaQuery.of(context).size.height * 0.48;
     }
@@ -1114,7 +1129,7 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
                                                                     .AddEditMode ==
                                                                 2
                                                             ? NetworkImage(
-                                                                '$imageload${gcProvider.getLocalDataCoreMainModel(pageKey)[dataIndex].ListMedia!.firstWhere((Felement) => Felement.ViewerType == 'Image').MediaPath!.filename.toString()}',
+                                                                '${firebaseUploadPublicUrl(gcProvider.getLocalDataCoreMainModel(pageKey)[dataIndex].ListMedia!.firstWhere((Felement) => Felement.ViewerType == 'Image').MediaPath!.filename.toString())}',
                                                                 headers: {
                                                                   'Content-Type':
                                                                       'application/json; charset=UTF-8',
@@ -1381,10 +1396,10 @@ class _JuhaProfilePageState extends State<JuhaProfilePage> {
                   //           .grey, // Placeholder background color before image loads
                   //       backgroundImage:
                   //       NetworkImage(
-                  //         '$imageload${widget.typeObjectComT == 'store' ?
+                  //         '${firebaseUploadPublicUrl(widget.typeObjectComT == 'store' ?
                   //         gStoreListManagementPRo.storesModelOfJuhaProfile.StroeLogoImg?.filename.toString() ?? ''
                   //             :
-                  //         gStoreListManagementPRo.userOfJuhaProfile.urlImageAvatar?['filename'].toString() ?? ''}',
+                  //         gStoreListManagementPRo.userOfJuhaProfile.urlImageAvatar?['filename'].toString() ?? '')}',
                   //         headers: {
                   //           'Content-Type': 'application/json; charset=UTF-8',
                   //           'x-auth-token': token.toString(),

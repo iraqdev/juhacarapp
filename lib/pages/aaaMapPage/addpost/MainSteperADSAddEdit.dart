@@ -13,7 +13,6 @@ import 'package:juhacar/provider/GlobalKeyStatusForm_Provider.dart';
 import 'package:juhacar/provider/MyUsersApp_Provider.dart';
 import 'package:juhacar/ramiwork/app_constants/colorsConstant.dart';
 import 'package:provider/provider.dart';
-import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
 // import 'create_market_add_info_screen.dart';
 // import 'create_market_description_screen.dart';
@@ -104,6 +103,77 @@ class _PageViewExampleState extends State<PageViewExample>
   int _currentPageIndex = 0;
   String pageKey = 'coreStage';
 
+  bool _isStepOneReady() {
+    final core = generalProvider.coreMainModel;
+    final titleOk = core.Title.toString().trim().isNotEmpty;
+    final governorateOk = core.Governorate.toString().trim().isNotEmpty;
+    final currencyOk = core.currencyType.toString().trim().isNotEmpty &&
+        core.currencyType.toString() != 'select';
+    final priceOk = (core.PriceVal ?? 0) > 0;
+    final isCars = _isCarsDepartment(core.DepartmentId.toString());
+    if (isCars) {
+      final modelOk = core.Description.toString().trim().isNotEmpty;
+      final kmVal = int.tryParse(
+            (core.NumberForContant ?? '')
+                .toString()
+                .replaceAll(RegExp(r'[^0-9]'), '')) ??
+          0;
+      final kmOk = kmVal > 0;
+      return titleOk && governorateOk && modelOk && kmOk && priceOk;
+    }
+    return titleOk && governorateOk && currencyOk && priceOk;
+  }
+
+  bool _isWorkshopDepartment(String depId) {
+    final id = depId.toLowerCase();
+    if (id.contains('workshop') ||
+        id.contains('service') ||
+        id.contains('ورش') ||
+        id.contains('ورشة') ||
+        id.contains('صيانة') ||
+        id.contains('خدمات')) {
+      return true;
+    }
+    try {
+      final dep = gSpecialLocalDataProvider.ListSettingDepartmentModel.firstWhere(
+        (d) => d.Department.toString().trim() == depId.trim(),
+      );
+      final ar = dep.DepartmentAr.toString().toLowerCase();
+      return ar.contains('ورش') ||
+          ar.contains('ورشة') ||
+          ar.contains('صيانة') ||
+          ar.contains('خدمات') ||
+          ar.contains('workshop') ||
+          ar.contains('service');
+    } catch (_) {
+      return false;
+    }
+  }
+
+  bool _isCarsDepartment(String depId) {
+    final id = depId.toLowerCase();
+    if (id.contains('sellingvehicle') || id.contains('cars') || id.contains('car')) {
+      return true;
+    }
+    try {
+      final dep = gSpecialLocalDataProvider.ListSettingDepartmentModel.firstWhere(
+        (d) => d.Department.toString().trim() == depId.trim(),
+      );
+      final ar = dep.DepartmentAr.toString().toLowerCase();
+      return ar.contains('سيار') || ar.contains('بيع');
+    } catch (_) {
+      return false;
+    }
+  }
+
+  bool _isWorkshopFlow(CoreMainModel core) {
+    final op = core.Operation.toString().trim().toLowerCase();
+    if (op == 'workshop_flow') return true;
+    final dep = core.DepartmentId.toString().trim();
+    if (dep == 'workshop_general') return true;
+    return _isWorkshopDepartment(dep);
+  }
+
   //GlobalKeyStatusForm_Provider
   // late GlobalKeyStatusForm_Provider globalKeyStatusForm_Provider;
   @override
@@ -191,19 +261,14 @@ class _PageViewExampleState extends State<PageViewExample>
                       ),
                     ),
                     _currentPageIndex < _tabController.length - 1
-                        ? SmoothPageIndicator(
-                            controller: _pageViewController,
-                            count: _tabController.length - 1,
-                            effect: const ExpandingDotsEffect(
-                              activeDotColor: Colors.indigo,
-                              dotColor: Colors.grey,
-                              paintStyle: PaintingStyle.fill,
-                              // dotHeight: 16,
-                              // dotWidth: 16,
-                              // type: WormType.thinUnderground,
+                        ? Text(
+                            'الخطوة ${_currentPageIndex + 1} من ${_tabController.length - 1}',
+                            style: const TextStyle(
+                              fontWeight: FontWeight.w700,
+                              color: Colors.indigo,
                             ),
                           )
-                        : Text('تراجع للتعديل'),
+                        : const Text('تراجع للتعديل'),
                   ],
                 ),
               )
@@ -221,8 +286,7 @@ class _PageViewExampleState extends State<PageViewExample>
                               listen: false);
 
                       if (_currentPageIndex == 0) {
-                        if (globalKeyStatusForm_Provider.FormStateValidator ==
-                            true) {
+                        if (_isStepOneReady()) {
                           CoreMainModel coreMainModelFromData =
                               generalProvider.coreMainModel;
                           CoreMainModel coreMainModelFromDataFix =
@@ -286,15 +350,26 @@ class _PageViewExampleState extends State<PageViewExample>
                           } else {
                             _updateCurrentPageIndex(_currentPageIndex + 1);
                           }
+                        } else {
+                          if (context.mounted) {
+                            final core = generalProvider.coreMainModel;
+                            final isCars = _isCarsDepartment(
+                                core.DepartmentId.toString());
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(
+                                content: Text(
+                                  isCars
+                                      ? 'اكمل: عنوان الإعلان، موديل السيارة، الكيلومترات، المحافظة، والسعر'
+                                      : 'اكمل: اسم الورشة، المحافظة، العملة، والسعر',
+                                  textDirection: TextDirection.rtl,
+                                ),
+                              ),
+                            );
+                          }
                         }
                       } else if (_currentPageIndex == 1) {
-                        generalProvider = Provider.of<GeneralProvider_provider>(
-                            context,
-                            listen: false);
-                        if (generalProvider.coreMainModel.ListMedia!.length >
-                            0) {
-                          _updateCurrentPageIndex(_currentPageIndex + 1);
-                        }
+                        // خطوة الوسائط اختيارية الآن (صور فقط)، فيمكن المتابعة بدون مرفقات.
+                        _updateCurrentPageIndex(_currentPageIndex + 1);
                       } else if (_currentPageIndex == 2) {
                         if (globalKeyStatusForm_Provider.FormStateValidator ==
                             true) {
@@ -388,6 +463,17 @@ class _PageViewExampleState extends State<PageViewExample>
                             _updateCurrentPageIndex(_currentPageIndex + 1);
                           } else {
                             _updateCurrentPageIndex(_currentPageIndex + 1);
+                          }
+                        } else {
+                          if (context.mounted) {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              const SnackBar(
+                                content: Text(
+                                  'اكمل الحقول المطلوبة قبل المتابعة',
+                                  textDirection: TextDirection.rtl,
+                                ),
+                              ),
+                            );
                           }
                         }
                       }
@@ -562,15 +648,94 @@ class _PageViewExampleState extends State<PageViewExample>
     });
     CoreMainModel coreMainModelFromData = generalProvider.coreMainModel;
     int AddEditMode = generalProvider.viewCoreMainModelAddEdit;
+    /// لا نغلق شاشة الإضافة إلا بعد نجاح الحفظ (كان finally يعمل pop حتى عند return مبكر فيتحقق المستخدم أن الإعلان نُشر وهو لم يُحفظ).
+    var shouldPopRoute = false;
     try {
       if (AddEditMode == 1) {
         print('t 1');
-        if (coreMainModelFromData.ListMedia!.length == 0) return;
-        if (coreMainModelFromData.ListAttributes!.length == 0) return;
-        if (coreMainModelFromData.ListMedia!.length == 0) return;
+        final isWorkshopFlow = coreMainModelFromData.CoreOrAsk.toString().toLowerCase() != 'ask' &&
+            _isWorkshopFlow(coreMainModelFromData);
+        final isCarsFlow = coreMainModelFromData.CoreOrAsk.toString().toLowerCase() != 'ask' &&
+            _isCarsDepartment(coreMainModelFromData.DepartmentId.toString());
+        if (isCarsFlow) {
+          final imageCount = coreMainModelFromData.ListMedia
+                  ?.where((m) => m.ViewerType.toString() == 'Image')
+                  .length ??
+              0;
+          final titleOk = coreMainModelFromData.Title.toString().trim().isNotEmpty;
+          final modelOk = coreMainModelFromData.Description.toString().trim().isNotEmpty;
+          final govOk = coreMainModelFromData.Governorate.toString().trim().isNotEmpty;
+          final priceOk = (coreMainModelFromData.PriceVal ?? 0) > 0;
+          final kmText = coreMainModelFromData.NumberForContant.toString();
+          final kmVal = int.tryParse(kmText.replaceAll(RegExp(r'[^0-9]'), '')) ?? 0;
+          final kmOk = kmVal > 0;
+          if (!titleOk || !modelOk || !govOk || !priceOk || !kmOk || imageCount < 1 || imageCount > 6) {
+            if (context.mounted) {
+              final parts = <String>[];
+              if (!titleOk) parts.add('العنوان');
+              if (!modelOk) parts.add('الموديل');
+              if (!govOk) parts.add('المحافظة');
+              if (!priceOk) parts.add('السعر');
+              if (!kmOk) parts.add('الكيلومترات');
+              if (imageCount < 1 || imageCount > 6) {
+                parts.add('الصور (من 1 إلى 6)');
+              }
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(
+                  content: Text(
+                    'لم يُحفظ الإعلان. أكمل: ${parts.join('، ')}',
+                    textDirection: TextDirection.rtl,
+                  ),
+                ),
+              );
+            }
+            return;
+          }
+          coreMainModelFromData.currencyType = 'دولار';
+          coreMainModelFromData.ShowPrice = 'public';
+        }
+        if (!isWorkshopFlow && !isCarsFlow && coreMainModelFromData.ListAttributes!.length == 0) {
+          if (context.mounted) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(
+                content: Text(
+                  'لم يُحفظ الإعلان. أكمل الحقول المطلوبة',
+                  textDirection: TextDirection.rtl,
+                ),
+              ),
+            );
+          }
+          return;
+        }
         setState(() {
           beginSave = true;
         });
+        if (coreMainModelFromData.CoreOrAsk.toString().trim().isEmpty) {
+          coreMainModelFromData.CoreOrAsk = 'core';
+        }
+        if (coreMainModelFromData.ActionBackOffice.toString().trim().isEmpty) {
+          coreMainModelFromData.ActionBackOffice = 'pending';
+        }
+        // isWorkshopFlow محسوب أعلاه ويستخدم هنا لضمان وسم الورشة قبل الحفظ.
+        if (isWorkshopFlow) {
+          coreMainModelFromData.Operation = 'workshop_flow';
+          coreMainModelFromData.ActionBackOffice = 'pending';
+          coreMainModelFromData.Status_Show = 'offline';
+        }
+        if (isCarsFlow) {
+          if (coreMainModelFromData.CategoryId.toString().trim().isEmpty) {
+            try {
+              final firstCarsCategory = gSpecialLocalDataProvider.ListSettingCategoriesModel.firstWhere(
+                (c) =>
+                    c.DepartmentId.toString().trim() ==
+                    coreMainModelFromData.DepartmentId.toString().trim(),
+              );
+              coreMainModelFromData.CategoryId = firstCarsCategory.Categories.toString();
+            } catch (_) {}
+          }
+          coreMainModelFromData.ActionBackOffice = 'pending';
+          coreMainModelFromData.Status_Show = 'online';
+        }
         final myUsersApp_Provider =
             Provider.of<MyUsersApp_Provider>(context, listen: false);
         List<Map<String, dynamic>> listImage = [];
@@ -593,9 +758,17 @@ class _PageViewExampleState extends State<PageViewExample>
                 gSpecialLocalDataProvider);
         print('FullText');
         print(coreMainModelFromData.FullText);
+        final payload = coreMainModelFromData.toJson();
+        if (isWorkshopFlow) {
+          payload['IsWorkshop'] = true;
+          payload['Operation'] = 'workshop_flow';
+          payload['ActionBackOffice'] = 'pending';
+          payload['Status_Show'] = 'offline';
+          payload['DateUpdate'] = DateTime.now().toIso8601String();
+        }
         Map<String, dynamic> objRet = await basicInfo.addAnyDocWithRetObjFun(
             CoreMainModel.staticNameCollection(),
-            coreMainModelFromData.toJson(),
+            payload,
             myUsersApp_Provider.userApp.token.toString(),
             listImage,
             context,
@@ -629,30 +802,49 @@ class _PageViewExampleState extends State<PageViewExample>
           }
           Provider.of<CountAllTypeProvider>(context, listen: false)
               .addRemoveCore(context, 1);
+          shouldPopRoute = true;
+        } else {
+          if (context.mounted) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(
+                content: Text(
+                  'تعذر حفظ الإعلان. تحقق من الاتصال وحاول مرة أخرى',
+                  textDirection: TextDirection.rtl,
+                ),
+              ),
+            );
+          }
         }
 
         print('end save');
+      } else {
+        // تعديل إعلان: السلوك السابق كان إغلاق الشاشة بعد _doRegister دون منطق حفظ هنا
+        shouldPopRoute = true;
       }
     } catch (exp) {
       print(exp.toString());
       print('error');
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              'خطأ أثناء الحفظ: ${exp.toString()}',
+              textDirection: TextDirection.rtl,
+            ),
+          ),
+        );
+      }
     } finally {
       setState(() {
         beginSave = false;
       });
-
-      // Navigator.pushNamedAndRemoveUntil(context, '/', (route) => false);
-      //Navigator.pop(context);
-      // generalProvider.setViewCoreMainModelAddEdit(0,  CoreMainModel.fromMapID('', CoreMainModel.staticToJsonID()));
-      // Simulating an asynchronous operation
-      await Future.delayed(Duration(seconds: 1));
-
-      // Check if the widget is still mounted before popping
-      if (Navigator.of(context).canPop()) {
-        Navigator.of(context).pop();
-        generalProvider.setViewCoreMainModelAddEdit(
-            0, CoreMainModel.fromMapID('', CoreMainModel.staticToJsonID()));
-      }
+    }
+    if (shouldPopRoute && context.mounted && Navigator.of(context).canPop()) {
+      await Future.delayed(const Duration(seconds: 1));
+      if (!context.mounted) return;
+      Navigator.of(context).pop();
+      generalProvider.setViewCoreMainModelAddEdit(
+          0, CoreMainModel.fromMapID('', CoreMainModel.staticToJsonID()));
     }
   }
 }

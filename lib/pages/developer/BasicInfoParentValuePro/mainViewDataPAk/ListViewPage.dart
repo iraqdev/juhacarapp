@@ -395,7 +395,7 @@ class _ListViewDataATitlePropertyForAllAppModelPageState
         //
         //       aTitlePropertyForAllAppModel.ATitlePropertyLogo!=null ?
         //       Image.network(
-        //         '$imageload${aTitlePropertyForAllAppModel.ATitlePropertyLogo!['filename'].toString()}',
+        //         '${firebaseUploadPublicUrl(aTitlePropertyForAllAppModel.ATitlePropertyLogo!['filename'].toString())}',
         //         loadingBuilder: (BuildContext context, Widget child,
         //             ImageChunkEvent? loadingProgress) {
         //           if (loadingProgress == null) {

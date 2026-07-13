@@ -982,7 +982,7 @@ class _AddEditMainSubLinkState extends State<AddEditMainSubLink> {
                 children: [
                   MainListAValuePropertyForAllAppModel.firstWhere((element) =>  element.id == subLinkModel.IdMainValue) .AValueLogo != null ?
                         Image.network(
-                          '$imageload${MainListAValuePropertyForAllAppModel.firstWhere((element) => element.id == subLinkModel.IdMainValue).AValueLogo!['filename'].toString()}',
+                          '${firebaseUploadPublicUrl(MainListAValuePropertyForAllAppModel.firstWhere((element) => element.id == subLinkModel.IdMainValue).AValueLogo!['filename'].toString())}',
                           loadingBuilder: (BuildContext context, Widget child,
                               ImageChunkEvent? loadingProgress) {
                             if (loadingProgress == null) {

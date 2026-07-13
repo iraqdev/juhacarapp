@@ -1,10 +1,10 @@
 import 'dart:async';
-import 'package:juhacar/constants/global_variables.dart';
-import 'package:http/http.dart' as http;
+import 'package:firebase_storage/firebase_storage.dart';
 import 'package:uuid/uuid.dart';
 import 'dart:io';
 var uuid = Uuid();
 class UploadFiles_Services {
+  final FirebaseStorage _storage = FirebaseStorage.instance;
 
   //delete image
   //delete list image
@@ -18,11 +18,7 @@ class UploadFiles_Services {
         List<String> lst = st1.split("/");
         String OrginalName = lst[lst.length - 1];
         OrginalName = uuid.v1() + OrginalName;
-        String? str = await uploadImage(
-            images[i].path,
-            uploadRoute,
-            token,
-            OrginalName);
+        String? str = await uploadImage(images[i].path, '', token, OrginalName);
 
 
         if (str != null)
@@ -34,25 +30,13 @@ class UploadFiles_Services {
 
   Future<String?> uploadImage(filepath, url, String token,
       String filename) async {
-    http.MultipartRequest request = http.MultipartRequest(
-        'POST', Uri.parse(url));
-
-    //request.fields['title'] = "dummyImage";
-
-    request.headers['x-auth-token'] = token;
-    request.headers['x-auth-filename'] = filename;
-
-    request.files.add(await http.MultipartFile.fromPath('picture', filepath));
-    var res = await request.send();
-    // int? cl = await res.contentLength;
-    // print(cl);
-    // res.stream.listen((value) {
-    //   print(value);
-    // });
-    var resData = await res.stream.toBytes();
-    var reslut = String.fromCharCodes(resData);
-    print(reslut);
-
-    return res.reasonPhrase;
+    try {
+      final file = File(filepath);
+      final ref = _storage.ref().child('uploads/$filename');
+      await ref.putFile(file);
+      return await ref.getDownloadURL();
+    } catch (_) {
+      return null;
+    }
   }
 }

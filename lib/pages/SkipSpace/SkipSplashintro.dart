@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:juhacar/pages/aaaMapPage/home_hub/app_startup_hub_screen.dart';
+import 'package:juhacar/ramiwork/app_theme/app_theme.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:juhacar/provider/GSpecialLocalData_Provider.dart';
 import 'package:juhacar/ramiwork/app_constants/image_links_constant.dart';
@@ -63,8 +65,9 @@ class _SkipSplashIntroState extends State<SkipSplashIntro>
         Provider.of<GSpecialLocalDataProvider>(context, listen: false);
     await gSpecialLocalDataProvider.getDataFutureForSkip('');
 
-    Navigator.of(context)
-        .pushNamedAndRemoveUntil('/SkipHomeScreenPage', (route) => false);
+    Navigator.of(context).pushNamedAndRemoveUntil(
+        '/startupHub', (route) => false,
+        arguments: StartupHubTarget.guest);
   }
 
   @override
@@ -106,7 +109,7 @@ class _SkipSplashIntroState extends State<SkipSplashIntro>
               height: screenHeight,
               clipBehavior: Clip.antiAlias,
               decoration: ShapeDecoration(
-                color: Colors.white,
+                color: AppTheme.pearlSnow,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(
                       18 * scaleFactor), // Scale border radius
@@ -130,7 +133,10 @@ class _SkipSplashIntroState extends State<SkipSplashIntro>
                           textDirection: TextDirection.rtl,
                           child: Text(
                             'مع جحا كار... ابداً لا تحتار',
-                            style: TextStyle(fontSize: 22),
+                            style: TextStyle(
+                              fontSize: 22,
+                              color: AppTheme.pearlSlate,
+                            ),
                           )),
                       SizedBox(
                         height: 30,
@@ -139,7 +145,7 @@ class _SkipSplashIntroState extends State<SkipSplashIntro>
                         height: 50,
                         width: 50,
                         child: CircularProgressIndicator(
-                          color: Colors.black,
+                          color: AppTheme.pearlElectricBlue,
                         ),
                       ),
                     ],

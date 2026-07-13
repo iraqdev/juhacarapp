@@ -284,7 +284,7 @@ class ItemSliderAds extends StatelessWidget {
               borderRadius: BorderRadius.circular(20),
             ),
             child: Image.network(
-              '$imageload${filename.toString()}',
+              '${firebaseUploadPublicUrl(filename.toString())}',
               loadingBuilder: (BuildContext context, Widget child,
                   ImageChunkEvent? loadingProgress) {
                 if (loadingProgress == null) {

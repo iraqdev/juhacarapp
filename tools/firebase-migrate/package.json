@@ -1,0 +1,10 @@
+{
+  "name": "juhacar-firebase-migrate",
+  "private": true,
+  "type": "module",
+  "description": "سحب بيانات من باك إند juhacar ورفعها إلى Firestore (واختياريًا Firebase Auth)",
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "firebase-admin": "^13.0.2"
+  }
+}

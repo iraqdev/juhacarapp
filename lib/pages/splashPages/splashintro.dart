@@ -4,6 +4,8 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:juhacar/MyConfigFCM/FCMTokenManager.dart';
 import 'package:juhacar/MyToFromServer/auth_service.dart';
 import 'package:juhacar/model/userapp.dart';
+import 'package:juhacar/pages/aaaMapPage/home_hub/app_startup_hub_screen.dart';
+import 'package:juhacar/ramiwork/app_theme/app_theme.dart';
 import 'package:juhacar/provider/GSpecialLocalData_Provider.dart';
 import 'package:juhacar/provider/MyUsersApp_Provider.dart';
 import 'package:juhacar/ramiwork/app_constants/image_links_constant.dart';
@@ -44,6 +46,7 @@ class _SplashIntroState extends State<SplashIntro>
     // await FirebaseApi().initNotification();
     print('SplashPage');
     AuthService authService = AuthService();
+    await authService.enforceLogoutOnAppUpdate();
     bool check = await authService.getUserData(context);
     loginOrNotCheck(check);
   }
@@ -104,15 +107,21 @@ class _SplashIntroState extends State<SplashIntro>
       Navigator.of(context)
           .pushNamedAndRemoveUntil('/homedeveloper', (route) => false);
     } else if (role == 'FullAdmin') {
-      Navigator.of(context).pushNamedAndRemoveUntil('/home', (route) => false);
+      Navigator.of(context).pushNamedAndRemoveUntil(
+          '/startupHub', (route) => false,
+          arguments: StartupHubTarget.authenticated);
     } else if (role == 'store') {
       print('store');
-      Navigator.of(context).pushNamedAndRemoveUntil('/home', (route) => false);
+      Navigator.of(context).pushNamedAndRemoveUntil(
+          '/startupHub', (route) => false,
+          arguments: StartupHubTarget.authenticated);
       // Navigator.of(MyApp.navigatorKey.currentContext!).pushReplacement(
       //   MaterialPageRoute(builder: (context) => MainHomeScreen()),
       // );
     } else if (role == 'user') {
-      Navigator.of(context).pushNamedAndRemoveUntil('/home', (route) => false);
+      Navigator.of(context).pushNamedAndRemoveUntil(
+          '/startupHub', (route) => false,
+          arguments: StartupHubTarget.authenticated);
     } else {
       Navigator.of(context).pushNamedAndRemoveUntil('/login', (route) => false);
     }
@@ -157,7 +166,7 @@ class _SplashIntroState extends State<SplashIntro>
               height: screenHeight,
               clipBehavior: Clip.antiAlias,
               decoration: ShapeDecoration(
-                color: Colors.white,
+                color: AppTheme.pearlSnow,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(
                       18 * scaleFactor), // Scale border radius
@@ -181,7 +190,10 @@ class _SplashIntroState extends State<SplashIntro>
                           textDirection: TextDirection.rtl,
                           child: Text(
                             'مع جحا كار... ابداً لا تحتار',
-                            style: TextStyle(fontSize: 22),
+                            style: TextStyle(
+                              fontSize: 22,
+                              color: AppTheme.pearlSlate,
+                            ),
                           )),
                       SizedBox(
                         height: 30,
@@ -190,7 +202,7 @@ class _SplashIntroState extends State<SplashIntro>
                         height: 50,
                         width: 50,
                         child: CircularProgressIndicator(
-                          color: Colors.black,
+                          color: AppTheme.pearlElectricBlue,
                         ),
                       ),
                     ],

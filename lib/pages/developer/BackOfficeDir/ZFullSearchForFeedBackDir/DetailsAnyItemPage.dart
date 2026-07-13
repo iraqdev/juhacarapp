@@ -132,8 +132,8 @@ class DetailsAnyItemPage extends StatelessWidget {
                             backgroundImage: URlAvataOwner.isNotEmpty
                                 ? Image.network(
                                     //userApp.urlImageAvatar!['filename'].toString()
-                                    // '$imageload${"thumbnail"+cart.userApp.urlImageAvatar!['filename'].toString()}',
-                                    '$imageload${URlAvataOwner.toString()}',
+                                    // '${firebaseUploadPublicUrl("thumbnail"+cart.userApp.urlImageAvatar!['filename'].toString())}',
+                                    '${firebaseUploadPublicUrl(URlAvataOwner.toString())}',
                                     loadingBuilder: (BuildContext context,
                                         Widget child,
                                         ImageChunkEvent? loadingProgress) {

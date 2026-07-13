@@ -41,7 +41,7 @@ class _ViewStagePageState extends State<ViewStagePage> {
                                 child:
                                 manageUsersAppAddEditBuffer_Provider.userApp.id!.isNotEmpty
                                     ? 
-                                    Image.network( '$imageload${manageUsersAppAddEditBuffer_Provider.userApp.urlImageAvatar.toString()}'
+                                    Image.network( '${firebaseUploadPublicUrl(manageUsersAppAddEditBuffer_Provider.userApp.urlImageAvatar.toString())}'
                                       ,
                                       fit: BoxFit.fitHeight,
 

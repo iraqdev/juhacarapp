@@ -1,12 +1,17 @@
 import 'dart:async';
 
 import 'package:carousel_slider/carousel_slider.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
+import 'package:juhacar/constants/global_variables.dart';
 import 'package:juhacar/ramiwork/app_constants/colorsConstant.dart';
-import 'package:juhacar/ramiwork/app_constants/image_links_constant.dart';
 
 class SliderWithAds extends StatefulWidget {
-  const SliderWithAds({super.key});
+  final String collectionName;
+  const SliderWithAds({
+    super.key,
+    this.collectionName = 'banners',
+  });
 
   @override
   _SliderWithAdsState createState() => _SliderWithAdsState();
@@ -18,6 +23,22 @@ class _SliderWithAdsState extends State<SliderWithAds>
   late Animation<double> _animation;
   final  CarouselSliderController _carouselController = CarouselSliderController();
   Timer? _timer; // Declare the timer as a field
+  final FirebaseFirestore _db = FirebaseFirestore.instance;
+  List<Map<String, dynamic>> _bannerDocs = [];
+
+  Future<void> _loadBanners() async {
+    final snap = await _db.collection(widget.collectionName).orderBy('Index').get();
+    if (!mounted) return;
+    setState(() {
+      _bannerDocs = snap.docs.map((e) {
+        final m = e.data();
+        return <String, dynamic>{
+          'imageUrl': (m['imageUrl'] ?? '').toString(),
+          'index': m['Index'] ?? 0,
+        };
+      }).where((e) => (e['imageUrl'] ?? '').toString().trim().isNotEmpty).toList();
+    });
+  }
   mySliderAnimation() {
     _animation = Tween<double>(begin: 0.2, end: 1).animate(_animationController);
     _timer = Timer.periodic(const Duration(seconds: 3), (timer) async {
@@ -64,6 +85,15 @@ class _SliderWithAdsState extends State<SliderWithAds>
 
 
     mySliderAnimation();
+    _loadBanners();
+  }
+
+  @override
+  void didUpdateWidget(covariant SliderWithAds oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.collectionName != widget.collectionName) {
+      _loadBanners();
+    }
   }
 
 
@@ -76,6 +106,9 @@ class _SliderWithAdsState extends State<SliderWithAds>
 
   @override
   Widget build(BuildContext context) {
+    if (_bannerDocs.isEmpty) {
+      return const SizedBox.shrink();
+    }
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       crossAxisAlignment: CrossAxisAlignment.center,
@@ -84,230 +117,26 @@ class _SliderWithAdsState extends State<SliderWithAds>
           margin: const EdgeInsets.only(top: 20),
           child: CarouselSlider(
               carouselController: _carouselController,
-              items: [
-                item_slider_ads(
-                  containerColor: Colors.black,
-                  // imageAsset:  ImageLinksConstant.enginImage,
-                  widgetSlider:
-                       Positioned(
-                                 left: 10,
-                                 top: -10,
-                                 child: Image.asset(
-                                   ImageLinksConstant.enginImage,
-                                   width: 150,
-                          )),
-                  titleText: "محركات\n ذات كفاءة عالية",
-                ),
-                item_slider_ads(
-                  containerColor: Colors.redAccent,
-                  widgetSlider:
-                  Positioned(
-                            left: 30,
-                            top: -13,
-                            child: Image.asset(
-                              ImageLinksConstant.engine3Image,
-                              width: 120,
-                      )),
-                  // imageAsset: ImageLinksConstant.engine3Image,
-                  titleText: "محركات\n ذات كفاءة عالية",
-                ),
-                item_slider_ads(
-                  containerColor: Colors.blue,
-                  widgetSlider:
-                  Positioned(
-                            left: 20,
-                            top: -10,
-                            child: Image.asset(
-                              ImageLinksConstant.engine2Image,
-                              width: 120,
-                      )),
-                  // imageAsset:  ImageLinksConstant.engine2Image,
-                  titleText: "محركات\n ذات كفاءة عالية",
-                ),
-                // Stack(
-                //   children: [
-                //     Padding(
-                //       padding: const EdgeInsets.all(5),
-                //       child: Container(
-                //           width: MediaQuery.of(context).size.width,
-                //           height: 125,
-                //           decoration: BoxDecoration(
-                //               color: Colors.black,
-                //               borderRadius: BorderRadius.circular(20)),
-                //           child: Column(
-                //             crossAxisAlignment: CrossAxisAlignment.end,
-                //             mainAxisAlignment: MainAxisAlignment.start,
-                //             children: [
-                //               Container(
-                //                 margin: const EdgeInsets.only(
-                //                     left: 36, right: 36, top: 10),
-                //                 child: const Text(
-                //                   "محركات\n ذات كفاءة عالية",
-                //                   textAlign: TextAlign.center,
-                //                   style: TextStyle(
-                //                       color: Colors.white,
-                //                       height: 1.4,
-                //                       fontWeight: FontWeight.bold,
-                //                       fontSize: 18),
-                //                 ),
-                //               ),
-                //               Container(
-                //                 alignment: Alignment.topCenter,
-                //                 margin: const EdgeInsets.only(
-                //                     left: 45, right: 45, top: 10),
-                //                 height: 30,
-                //                 width: 100,
-                //                 decoration: BoxDecoration(
-                //                     boxShadow: [
-                //                       BoxShadow(
-                //                           offset: const Offset(0, 3.9),
-                //                           blurRadius: 13.7,
-                //                           color: ColorsConstant.appGreen
-                //                               .withOpacity(0.7)),
-                //                     ],
-                //                     borderRadius: BorderRadius.circular(28),
-                //                     color:   ColorsConstant.appGreen),
-                //                 child: const Text(
-                //                   "تسوق الان",
-                //                   style: TextStyle(
-                //                       color: Colors.white, fontSize: 16),
-                //                 ),
-                //               ),
-                //             ],
-                //           )),
-                //     ),
-                //     Positioned(
-                //         left: 10,
-                //         top: -10,
-                //         child: Image.asset(
-                //           ImageLinksConstant.enginImage,
-                //           width: 150,
-                //         )),
-                //   ],
-                // ),
-                // Stack(
-                //   children: [
-                //     Padding(
-                //         padding: const EdgeInsets.all(5),
-                //         child: Container(
-                //           height: 125,
-                //           width: MediaQuery.of(context).size.width,
-                //           decoration: BoxDecoration(
-                //               color: Colors.redAccent,
-                //               borderRadius: BorderRadius.circular(20)),
-                //           child: Column(
-                //             crossAxisAlignment: CrossAxisAlignment.end,
-                //             mainAxisAlignment: MainAxisAlignment.start,
-                //             children: [
-                //               Container(
-                //                 margin: const EdgeInsets.only(
-                //                     left: 36, right: 36, top: 10),
-                //                 child: const Text(
-                //                   "محركات\n ذات كفاءة عالية",
-                //                   textAlign: TextAlign.center,
-                //                   style: TextStyle(
-                //                       color: Colors.white,
-                //                       height: 1.4,
-                //                       fontWeight: FontWeight.bold,
-                //                       fontSize: 18),
-                //                 ),
-                //               ),
-                //               Container(
-                //                 alignment: Alignment.topCenter,
-                //                 margin: const EdgeInsets.only(
-                //                     left: 45, right: 45, top: 10),
-                //                 height: 30,
-                //                 width: 100,
-                //                 decoration: BoxDecoration(
-                //                     boxShadow: [
-                //                       BoxShadow(
-                //                           offset: const Offset(0, 3.9),
-                //                           blurRadius: 13.7,
-                //                           color: ColorsConstant.appGreen
-                //                               .withOpacity(0.7)),
-                //                     ],
-                //                     borderRadius: BorderRadius.circular(28),
-                //                     color: ColorsConstant.appGreen),
-                //                 child: const Text(
-                //                   "تسوق الان",
-                //                   style: TextStyle(
-                //                       color: Colors.white, fontSize: 16),
-                //                 ),
-                //               ),
-                //             ],
-                //           ),
-                //         )),
-                //     Positioned(
-                //         left: 30,
-                //         top: -13,
-                //         child: Image.asset(
-                //           ImageLinksConstant.engine3Image,
-                //           width: 120,
-                //         )),
-                //   ],
-                // ),
-                // Stack(
-                //   children: [
-                //     Padding(
-                //         padding: const EdgeInsets.all(5),
-                //         child: Container(
-                //           height: 125,
-                //           width: MediaQuery.of(context).size.width,
-                //           decoration: BoxDecoration(
-                //               color: ColorsConstant.appBlue,
-                //               borderRadius: BorderRadius.circular(20)),
-                //           child: Column(
-                //             crossAxisAlignment: CrossAxisAlignment.end,
-                //             mainAxisAlignment: MainAxisAlignment.start,
-                //             children: [
-                //               Container(
-                //                 margin: const EdgeInsets.only(
-                //                     left: 36, right: 36, top: 10),
-                //                 child: const Text(
-                //                   "محركات\n ذات كفاءة عالية",
-                //                   textAlign: TextAlign.center,
-                //                   style: TextStyle(
-                //                       color: Colors.white,
-                //                       height: 1.4,
-                //                       fontWeight: FontWeight.bold,
-                //                       fontSize: 18),
-                //                 ),
-                //               ),
-                //               Container(
-                //                 alignment: Alignment.topCenter,
-                //                 margin: const EdgeInsets.only(
-                //                     left: 45, right: 45, top: 10),
-                //                 height: 30,
-                //                 width: 100,
-                //                 decoration: BoxDecoration(
-                //                     boxShadow: [
-                //                       BoxShadow(
-                //                           offset: const Offset(0, 3.9),
-                //                           blurRadius: 13.7,
-                //                           color: ColorsConstant.appGreen
-                //                               .withOpacity(0.7)),
-                //                     ],
-                //                     borderRadius: BorderRadius.circular(28),
-                //                     color:ColorsConstant.appGreen),
-                //                 child: const Text(
-                //                   "تسوق الان",
-                //                   style: TextStyle(
-                //                       color: Colors.white, fontSize: 16),
-                //                 ),
-                //               ),
-                //             ],
-                //           ),
-                //         )),
-                //     Positioned(
-                //         left: 20,
-                //         top: -10,
-                //         child: Image.asset(
-                //           ImageLinksConstant.engine2Image,
-                //           width: 120,
-                //         )),
-                //   ],
-                // )
-              ],
+              items: _bannerDocs.map((banner) {
+                final imagePath = (banner['imageUrl'] ?? '').toString();
+                return Padding(
+                  padding: const EdgeInsets.all(5),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(20),
+                    child: Image.network(
+                      firebaseUploadPublicUrl(imagePath),
+                      fit: BoxFit.cover,
+                      width: MediaQuery.of(context).size.width,
+                      errorBuilder: (_, __, ___) => Container(
+                        color: Colors.grey.shade300,
+                        child: const Center(
+                          child: Icon(Icons.broken_image_outlined),
+                        ),
+                      ),
+                    ),
+                  ),
+                );
+              }).toList(),
               options: CarouselOptions(
                 height: 125,
                 aspectRatio: 16 / 3,

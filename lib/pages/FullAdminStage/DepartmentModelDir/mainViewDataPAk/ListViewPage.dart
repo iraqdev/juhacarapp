@@ -362,7 +362,7 @@ if(lSettingDepartmentModeltmp!=null){
 
               settingDepartmentModel.DepartmentLogoMain!=null ?
               Image.network(
-                '$imageload${settingDepartmentModel.DepartmentLogoMain!.filename.toString()}',
+                '${firebaseUploadPublicUrl(settingDepartmentModel.DepartmentLogoMain!.filename.toString())}',
                 loadingBuilder: (BuildContext context, Widget child,
                     ImageChunkEvent? loadingProgress) {
                   if (loadingProgress == null) {

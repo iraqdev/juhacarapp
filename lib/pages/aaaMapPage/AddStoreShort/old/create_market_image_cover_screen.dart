@@ -130,8 +130,8 @@ class _CreateMarketImageCoverScreenState
           // storeModel.StroeLogoImg!=null ?
           // Image.network(
           //   //userApp.urlImageAvatar!['filename'].toString()
-          //   // '$imageload${"thumbnail"+storeModel.StroeLogoImg!['filename'].toString()}',
-          //   '$imageload${storeModel.StroeLogoImg!['filename'].toString()}',
+          //   // '${firebaseUploadPublicUrl("thumbnail"+storeModel.StroeLogoImg!['filename'].toString())}',
+          //   '${firebaseUploadPublicUrl(storeModel.StroeLogoImg!['filename'].toString())}',
           //   loadingBuilder: (BuildContext context, Widget child,
           //       ImageChunkEvent? loadingProgress) {
           //     if (loadingProgress == null) {
@@ -249,8 +249,8 @@ class _CreateMarketImageCoverScreenState
                 storeModel.StroeLogoImg!=null ?
                 Image.network(
                   //userApp.urlImageAvatar!['filename'].toString()
-                  // '$imageload${"thumbnail"+storeModel.StroeLogoImg!['filename'].toString()}',
-                  '$imageload${storeModel.StroeLogoImg!.filename.toString()}',
+                  // '${firebaseUploadPublicUrl("thumbnail"+storeModel.StroeLogoImg!['filename'].toString())}',
+                  '${firebaseUploadPublicUrl(storeModel.StroeLogoImg!.filename.toString())}',
                   loadingBuilder: (BuildContext context, Widget child,
                       ImageChunkEvent? loadingProgress) {
                     if (loadingProgress == null) {
@@ -298,7 +298,7 @@ class _CreateMarketImageCoverScreenState
                   backgroundColor: Colors.white,
                   child: CircleAvatar(
                     radius: 10.6,
-                    backgroundColor: const Color(0xFF0B090A),
+                    backgroundColor: const Color(0xFF3B82F6),
                     child:  const Icon(Icons.camera_alt,color: Colors.amber,size: 20,),
                   ),
                 ))

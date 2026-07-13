@@ -1,6 +1,6 @@
 
-import 'dart:convert';
-import 'package:juhacar/constants/global_variables.dart';
+import 'package:juhacar/constants/firebase_schema.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 
 import 'package:juhacar/model/generateMOd/searchDynModel.dart';
 import 'package:juhacar/model/generateMOd/MainTableModel.dart';
@@ -26,7 +26,6 @@ import 'package:juhacar/model/juhacarModels/StoresModel.dart';
 import 'package:juhacar/model/juhacarModels/Updatelogtable.dart';
 import 'package:juhacar/model/juhacarModels/UserFeedbackOnCore.dart';
 import 'package:juhacar/model/userapp.dart';
-import 'package:http/http.dart' as http;
 import 'package:juhacar/model/juhacarModels/TestDModel.dart';
 
 
@@ -884,8 +883,9 @@ class GenerateModServiceFutureListDynSerch extends BaseServiceFutureListDynSerch
 abstract class BaseServiceFutureList<T> {
   final String collection;
   late String collectionRef;
+  final FirebaseFirestore _firestore = FirebaseFirestore.instance;
   BaseServiceFutureList(this.collection) {
-    collectionRef = collection;
+    collectionRef = mapCollectionName(collection);
   }
 
   T build(final Map<String, dynamic> data);
@@ -897,45 +897,25 @@ abstract class BaseServiceFutureList<T> {
      String sort,
      Map<String,dynamic>? filter
      ) async {
-
- 
-     http.Response res =
-     await http.post(
-         Uri.parse(getAnydocsDynNextPrev),//getDocs
-         headers: {
-       'Content-Type': 'application/json; charset=UTF-8',
-       'x-auth-token':  token,
-                 },
-                                                                                           //{'Index':{ '\$gt': 1 }}
-       body: jsonEncode({'collection':collectionRef,'page':page,'limit':limit,'sort':sort,'filter':filter}),
-     );
-         if(res.statusCode==200){
-           // //print(resBody['resDocs']);
-           List<T> lt=[];
-           final resBody =  jsonDecode(res.body);
-           // //print(resBody['resDocs']);
-           final lju = resBody['resDocs'];
-
-           // var tmpdox;
-           try{
-             lju.forEach((doc) {
-               // //print(doc);
-               // tmpdox =doc;
-               lt.add(build(doc)) ;
-             });
-           }catch(exp){
-             //print(exp);
+     try {
+       Query<Map<String, dynamic>> query = _firestore.collection(collectionRef);
+       if (filter != null) {
+         filter.forEach((key, value) {
+           if (value != null) {
+             query = query.where(key, isEqualTo: value);
            }
-
-           return lt;
-         }else{
-           //print('else');
-           // //print(jsonDecode(res.body));
-           return null;
-         }
-         
-    
-      
+         });
+       }
+       final snap = await query.get();
+       final sliced = snap.docs.skip(page * limit).take(limit).toList();
+       return sliced.map((doc) {
+         final data = doc.data();
+         data['id'] ??= doc.id;
+         return build(data);
+       }).toList();
+     } catch (_) {
+       return null;
+     }
 
   }
 } 
@@ -943,8 +923,9 @@ abstract class BaseServiceFutureOnceByHisID<T> {
  
   final String collection;
   late String collectionRef;
+  final FirebaseFirestore _firestore = FirebaseFirestore.instance;
   BaseServiceFutureOnceByHisID(this.collection) {
-    collectionRef = collection;
+    collectionRef = mapCollectionName(collection);
   }
 
   T build(final Map<String, dynamic> data);
@@ -955,25 +936,13 @@ abstract class BaseServiceFutureOnceByHisID<T> {
     //print('BaseServiceFutureOnceByHisID');
     //print(collectionRef);
     //print(id);
-
-    http.Response res =
-    await http.post(
-      Uri.parse(getDoc),
-      headers: {
-        'Content-Type': 'application/json; charset=UTF-8',
-        'x-auth-token': token,
-      },
-      body: jsonEncode({'collection': collectionRef, 'id': id}),
-    );
-
-
-    if (res.statusCode==200) {
-
-
-      T t = build(jsonDecode(res.body)['objDoc']);
-
-      return t ;
-    } else {
+    try {
+      final doc = await _firestore.collection(collectionRef).doc(id).get();
+      if (!doc.exists) return null;
+      final data = doc.data() ?? <String, dynamic>{};
+      data['id'] ??= doc.id;
+      return build(data);
+    } catch (_) {
       return null;
     }
 
@@ -1001,64 +970,39 @@ abstract class BaseServiceFutureOnceByHisID<T> {
 abstract class BaseServiceFutureListDynSerch<T> {
   final String collection;
   late String collectionRef;
+  final FirebaseFirestore _firestore = FirebaseFirestore.instance;
   BaseServiceFutureListDynSerch(this.collection) {
-    collectionRef = collection;
+    collectionRef = mapCollectionName(collection);
   }
 
   T build(final Map<String, dynamic> data);
 
   Future<Map<String,dynamic>> find(String sort,int page ,int limite,String searchText,List<SearchDynModel>? searchExpr,String token) async {
-
-    //print('ok3');
-    http.Response res =
-    await http.post(
-      Uri.parse(getAnydocsDynInit),
-      headers: {
-        'Content-Type': 'application/json; charset=UTF-8',
-        'x-auth-token':  token,
-      },
-      //{'Index':{ '\$gt': 1 }}
-      body: jsonEncode(
-          {"collection":collectionRef,"page":page*limite,"limit":limite,"sort":sort,"searchText":searchText,"searchExpr":searchExpr}
-      ),
-    );
-    //print('ok4 ${collectionRef}');
-    //print(res.statusCode);
-    if(res.statusCode==200){
-      //print('ok5');
-      int countDocs=0;
-      final resObj = jsonDecode(res.body);
-      //print('try66 ${collectionRef}');
-      // //print(resObj["resCountDocs"]);
-      countDocs = int.parse(resObj["resCountDocs"]??"0")  ;
-
-      List<T> lt=[];
-      //print('try77 ${collectionRef}');
-      //print(resObj["resDocs"]);
-      final lju =  resObj["resDocs"];
-
-      // //print('lju length = ${lju.length}');
-      lju.forEach((doc) {
-        // if(collectionRef=='StoresModel') {
-        //   //print(doc);
-        // }
-        //print('try88');
-        //print(doc);
-        lt.add(build(doc)) ;
-        //print('try99');
-      });
-      return {"countDocs":countDocs,"lu":lt};
-      // return lt;
-    }else{
-      //print('else');
-      // //print(jsonDecode(res.body));
+    try {
+      Query<Map<String, dynamic>> query = _firestore.collection(collectionRef);
+      if (searchExpr != null) {
+        for (final expr in searchExpr) {
+          if (expr.nameF != null && expr.valueF1 != null && expr.opr1 == '=') {
+            query = query.where(expr.nameF!, isEqualTo: expr.valueF1);
+          }
+        }
+      }
+      final snap = await query.get();
+      final docs = snap.docs.where((d) {
+        if (searchText.trim().isEmpty) return true;
+        final source = d.data().toString().toLowerCase();
+        return source.contains(searchText.toLowerCase());
+      }).toList();
+      final paged = docs.skip(page * limite).take(limite).toList();
+      final lt = paged.map((doc) {
+        final data = doc.data();
+        data['id'] ??= doc.id;
+        return build(data);
+      }).toList();
+      return {"countDocs": docs.length, "lu": lt};
+    } catch (_) {
       return {"countDocs":0,"lu":[]};
-      // return null;
     }
-
-
-
-
   }
 }
 
@@ -1066,55 +1010,39 @@ abstract class BaseServiceFutureListDynSerch<T> {
 abstract class BaseServiceFutureListDynNextPrev<T> {
   final String collection;
   late String collectionRef;
+  final FirebaseFirestore _firestore = FirebaseFirestore.instance;
   BaseServiceFutureListDynNextPrev(this.collection) {
-    collectionRef = collection;
+    collectionRef = mapCollectionName(collection);
   }
 
   T build(final Map<String, dynamic> data);
 
   Future<Map<String,dynamic>> find( String sort,int offset ,int limite,String searchText,List<SearchDynModel>? searchExpr,String token,[  List<SearchDynModel>? listElementForSearch=const [],String AndORSearchDyn='And']) async {
-
-    //print('ok3');
-    http.Response res =
-    await http.post(
-      Uri.parse(getAnydocsDynNextPrev),
-      headers: {
-        'Content-Type': 'application/json; charset=UTF-8',
-        'x-auth-token':  token,
-      },
-      //{'Index':{ '\$gt': 1 }}
-      body: jsonEncode(
-          {"collection":collectionRef,"page":offset*limite,"limit":offset>0?20:limite,"sort":sort,"searchText":searchText,"searchExpr":searchExpr,'listElementForSearch':listElementForSearch,'AndORSearchDyn':AndORSearchDyn}
-      ),
-    );
-    //print('ok4');
-    if(res.statusCode==200){
-      //print('ok5');
-      int countDocs=0;
-      final resObj = jsonDecode(res.body);
-      // print(resObj);
-
-      countDocs =  resObj["resCountDocs"] ;
-
-      List<T> lt=[];
-      final lju =  resObj["resDocs"];
-      print(lju.length);
-      lju.forEach((doc) {
-
-        lt.add(build(doc)) ;
-      });
-      return {"countDocs":countDocs,"lu":lt};
-      // return lt;
-    }else{
-      // //print('else');
-      // //print(jsonDecode(res.body));
+    try {
+      Query<Map<String, dynamic>> query = _firestore.collection(collectionRef);
+      if (searchExpr != null) {
+        for (final expr in searchExpr) {
+          if (expr.nameF != null && expr.valueF1 != null && expr.opr1 == '=') {
+            query = query.where(expr.nameF!, isEqualTo: expr.valueF1);
+          }
+        }
+      }
+      final snap = await query.get();
+      final docs = snap.docs.where((d) {
+        if (searchText.trim().isEmpty) return true;
+        return d.data().toString().toLowerCase().contains(searchText.toLowerCase());
+      }).toList();
+      final start = offset * limite;
+      final sliced = docs.skip(start).take(limite).toList();
+      final lt = sliced.map((doc) {
+        final data = doc.data();
+        data['id'] ??= doc.id;
+        return build(data);
+      }).toList();
+      return {"countDocs":docs.length,"lu":lt};
+    } catch (_) {
       return {"countDocs":0,"lu":[]};
-      // return null;
     }
-
-
-
-
   }
 
 }
@@ -1124,47 +1052,31 @@ abstract class BaseServiceFutureListDynNextPrev<T> {
 abstract class BaseServiceFutureCountDynNextPrev<T> {
   final String collection;
   late String collectionRef;
+  final FirebaseFirestore _firestore = FirebaseFirestore.instance;
   BaseServiceFutureCountDynNextPrev(this.collection) {
-    collectionRef = collection;
+    collectionRef = mapCollectionName(collection);
   }
 
   T build(final Map<String, dynamic> data);
 
   Future<int> find( String sort,int offset ,int limite,String searchText,List<SearchDynModel>? searchExpr,String token,[  List<SearchDynModel>? listElementForSearch=const [],String AndORSearchDyn='And']) async {
-
-    //print('ok3');
-    http.Response res =
-    await http.post(
-      Uri.parse(getCountDyinAnyCol),
-      headers: {
-        'Content-Type': 'application/json; charset=UTF-8',
-        'x-auth-token':  token,
-      },
-      //{'Index':{ '\$gt': 1 }}
-      body: jsonEncode(
-          {"collection":collectionRef,"page":offset*limite,"limit":limite,"sort":sort,"searchText":searchText,"searchExpr":searchExpr,'listElementForSearch':listElementForSearch,'AndORSearchDyn':AndORSearchDyn}
-      ),
-    );
-    //print('ok4');
-    if(res.statusCode==200){
-      //print('ok5');
-      int countDocs=0;
-      final resObj = jsonDecode(res.body);
-      countDocs = int.parse(resObj["resCountDocs"])  ;
-
-
-      return countDocs;
-      // return lt;
-    }else{
-      // //print('else');
-      // //print(jsonDecode(res.body));
+    try {
+      Query<Map<String, dynamic>> query = _firestore.collection(collectionRef);
+      if (searchExpr != null) {
+        for (final expr in searchExpr) {
+          if (expr.nameF != null && expr.valueF1 != null && expr.opr1 == '=') {
+            query = query.where(expr.nameF!, isEqualTo: expr.valueF1);
+          }
+        }
+      }
+      final snap = await query.get();
+      if (searchText.trim().isEmpty) return snap.docs.length;
+      return snap.docs
+          .where((d) => d.data().toString().toLowerCase().contains(searchText.toLowerCase()))
+          .length;
+    } catch (_) {
       return 0;
-      // return null;
     }
-
-
-
-
   }
 }
 

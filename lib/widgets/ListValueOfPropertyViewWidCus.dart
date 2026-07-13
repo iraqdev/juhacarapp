@@ -113,7 +113,7 @@ class _ListValueOfPropertyViewWidCusState extends State<ListValueOfPropertyViewW
                         LocListAValuePropertyForAll[index].AValueLogo != null ?
 
                         Image.network(
-                          '$imageload${LocListAValuePropertyForAll[index].AValueLogo!['filename'].toString()}',
+                          '${firebaseUploadPublicUrl(LocListAValuePropertyForAll[index].AValueLogo!['filename'].toString())}',
                           loadingBuilder: (BuildContext context, Widget child,
                               ImageChunkEvent? loadingProgress) {
                             if (loadingProgress == null) {

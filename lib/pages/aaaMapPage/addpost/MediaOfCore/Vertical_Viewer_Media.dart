@@ -180,8 +180,13 @@ class _Vertical_Viewer_MediaState extends State<Vertical_Viewer_Media> {
                         widget.coreMainModel.StoreName.toString();
                   }
 
+                  final thumbnailUrl =
+                      firebaseUploadThumbnailPublicUrl(fileNameForReels);
+                  if (thumbnailUrl.isEmpty) {
+                    throw Exception('empty thumbnail filename');
+                  }
                   ImageProfile = Image.network(
-                    '$imageload${'thumbnail'}$fileNameForReels',
+                    thumbnailUrl,
                     loadingBuilder: (BuildContext context, Widget child,
                         ImageChunkEvent? loadingProgress) {
                       if (loadingProgress == null) {
@@ -204,11 +209,6 @@ class _Vertical_Viewer_MediaState extends State<Vertical_Viewer_Media> {
                     // height: 114,
                     // width: 114,
                     // loadingBuilder: (context, exception, stackTrack) => CircularProgressIndicator(),
-                    headers: {
-                      'Content-Type': 'application/json; charset=UTF-8',
-                      'x-auth-token':
-                          myUsersApp_Provider.userApp.token.toString(),
-                    },
                   ).image;
                 } catch (exp) {
                   ImageProfile = AssetImage('assets/juhacarimg/car.png');
@@ -763,7 +763,7 @@ class _Vertical_Viewer_MediaState extends State<Vertical_Viewer_Media> {
                               child: InkWell(
                                 onTap: () {
                                   Share.share(
-                                      '$imageload${widget.coreMainModel.ListMedia![index].MediaPath!.filename.toString()}');
+                                      '${firebaseUploadPublicUrl(widget.coreMainModel.ListMedia![index].MediaPath!.filename.toString())}');
                                   //.ListMedia!.firstWhere((elementM)=> elementM.ViewerType.toString()=='Reels', orElse:()=>CoreMediaTable.fromMap(CoreMediaTable.staticToJsonID())), index)
                                 },
                                 child: SizedBox(

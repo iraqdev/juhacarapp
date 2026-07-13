@@ -201,7 +201,7 @@ class _ShortVideosState
                               borderRadius: BorderRadius.circular(10),
                               image: DecorationImage(
                                 image: NetworkImage(
-                                  '$imageload${dataP.lReelsInCoreMainModel[index - 1].ListMedia!.firstWhere((Felement) => Felement.ViewerType.toString() == 'Image').MediaPath!.filename.toString()}', // Ensure 'url' or relevant property is used correctly here.
+                                  '${firebaseUploadPublicUrl(dataP.lReelsInCoreMainModel[index - 1].ListMedia!.firstWhere((Felement) => Felement.ViewerType.toString() == 'Image').MediaPath!.filename.toString())}', // Ensure 'url' or relevant property is used correctly here.
                                   headers: {
                                     'Content-Type':
                                         'application/json; charset=UTF-8',
