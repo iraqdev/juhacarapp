@@ -200,6 +200,9 @@ flutter_native_splash:
 
 
 flutter:
+  # تعطيل SPM مؤقتاً بسبب تعارض flutter_native_splash مع Swift Package Manager
+  config:
+    enable-swift-package-manager: false
 
   # The following line ensures that the Material Icons font is
   # included with your application, so that you can use the icons in

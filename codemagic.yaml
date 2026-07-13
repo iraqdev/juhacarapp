@@ -18,8 +18,8 @@ workflows:
         XCODE_SCHEME: "Runner"
         # App Store Connect API credentials
         # يجب إضافة هذه القيم في Codemagic UI: Environment variables
-        APP_STORE_CONNECT_ISSUER_ID: dca6b398-f004-41b8-98ce-ef6553d892ea
-        APP_STORE_CONNECT_KEY_IDENTIFIER: 52WN3S6B4K
+        APP_STORE_CONNECT_ISSUER_ID: a704d5d9-6f32-4301-b2dc-6a4d4b3cf78e
+        APP_STORE_CONNECT_KEY_IDENTIFIER: B884B6FMWZ
         # APP_STORE_CONNECT_PRIVATE_KEY سيتم إضافته كـ secure variable
       
       flutter: stable
@@ -35,6 +35,12 @@ workflows:
           source: true
     
     scripts:
+      - name: Disable Swift Package Manager
+        script: |
+          # flutter_native_splash يفشل مع SPM على Flutter الجديد
+          flutter config --no-enable-swift-package-manager
+          echo "Swift Package Manager disabled for this build"
+
       - name: Get Flutter packages
         script: |
           flutter pub get
