@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import 'package:juhacar/admin_dashboard/providers/admin_auth_provider.dart';
 import 'package:juhacar/admin_dashboard/providers/admin_dashboard_provider.dart';
 import 'package:juhacar/admin_dashboard/widgets/ask_juha_section.dart';
+import 'package:juhacar/admin_dashboard/widgets/car_marks_imports_section.dart';
 import 'package:juhacar/admin_dashboard/widgets/product_discounts_section.dart';
 import 'package:juhacar/admin_dashboard/widgets/product_imports_section.dart';
 import 'package:juhacar/admin_dashboard/widgets/users_section.dart';
@@ -20,6 +21,7 @@ enum AdminSection {
   brands,
   categories,
   carTypes,
+  carMarks,
   sections,
   products,
   workshops,
@@ -335,6 +337,8 @@ class _AdminShellState extends State<_AdminShell> {
         return _CategoriesSection(admin: admin);
       case AdminSection.carTypes:
         return _CarTypesSection(admin: admin);
+      case AdminSection.carMarks:
+        return CarMarksImportsSection(admin: admin);
       case AdminSection.sections:
         return _SectionsSection(admin: admin);
       case AdminSection.products:
@@ -379,6 +383,7 @@ class _Sidebar extends StatelessWidget {
       (AdminSection.brands, 'العلامات التجارية', Icons.branding_watermark_rounded),
       (AdminSection.categories, 'الفئات', Icons.category_rounded),
       (AdminSection.carTypes, 'أنواع السيارات والموديلات', Icons.directions_car_filled_rounded),
+      (AdminSection.carMarks, 'علامات السيارات', Icons.directions_car_rounded),
       (AdminSection.sections, 'الأقسام المخصصة', Icons.view_list_rounded),
       (AdminSection.products, 'المنتجات', Icons.inventory_2_rounded),
       (AdminSection.workshops, 'الورش', Icons.home_repair_service_rounded),
@@ -1120,6 +1125,7 @@ class _CategoriesSection extends StatelessWidget {
     );
   }
 }
+
 
 class _CarTypesSection extends StatefulWidget {
   final AdminDashboardProvider admin;

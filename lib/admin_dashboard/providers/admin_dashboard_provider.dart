@@ -4,6 +4,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:juhacar/admin_dashboard/models/bulk_product_import.dart';
 import 'package:juhacar/admin_dashboard/services/admin_storage_service.dart';
+import 'package:juhacar/admin_dashboard/services/car_marks_excel_import_service.dart';
 import 'package:juhacar/admin_dashboard/services/product_bulk_import_service.dart';
 import 'package:juhacar/ramiwork/spare_store_field_values.dart';
 import 'package:juhacar/constants/global_variables.dart';
@@ -26,6 +27,8 @@ class AdminDashboardProvider extends ChangeNotifier {
   List<QueryDocumentSnapshot<Map<String, dynamic>>> brands = [];
   List<QueryDocumentSnapshot<Map<String, dynamic>>> categories = [];
   List<QueryDocumentSnapshot<Map<String, dynamic>>> carTypes = [];
+  List<QueryDocumentSnapshot<Map<String, dynamic>>> carMarks = [];
+  List<QueryDocumentSnapshot<Map<String, dynamic>>> carMarkImports = [];
   List<QueryDocumentSnapshot<Map<String, dynamic>>> carModels = [];
   List<QueryDocumentSnapshot<Map<String, dynamic>>> sections = [];
   List<QueryDocumentSnapshot<Map<String, dynamic>>> products = [];
@@ -66,6 +69,8 @@ class AdminDashboardProvider extends ChangeNotifier {
         _safeLoad('الماركات', loadBrands),
         _safeLoad('الفئات', loadCategories),
         _safeLoad('أنواع السيارات', loadCarTypes),
+        _safeLoad('علامات السيارات', loadCarMarks),
+        _safeLoad('ملفات علامات السيارات', loadCarMarkImports),
         _safeLoad('موديلات السيارات', loadCarModels),
         _safeLoad('الأقسام', loadSections),
         _safeLoad('المنتجات', loadProducts),
@@ -262,6 +267,163 @@ class AdminDashboardProvider extends ChangeNotifier {
       carTypes = snap.docs;
     }
     notifyListeners();
+  }
+
+  /// علامات السيارات للورش + سؤال الزبون (منفصلة عن متجر القطع).
+  Future<void> loadCarMarks() async {
+    try {
+      final snap = await _db.collection('car_marks').orderBy('nameAr').get();
+      carMarks = snap.docs;
+    } catch (_) {
+      final snap = await _db.collection('car_marks').limit(500).get();
+      carMarks = snap.docs;
+    }
+    notifyListeners();
+  }
+
+  Future<void> loadCarMarkImports() async {
+    try {
+      final snap = await _db
+          .collection('car_mark_imports')
+          .orderBy('createdAt', descending: true)
+          .limit(200)
+          .get();
+      carMarkImports = snap.docs;
+    } catch (_) {
+      final snap = await _db.collection('car_mark_imports').limit(200).get();
+      carMarkImports = snap.docs;
+    }
+    notifyListeners();
+  }
+
+  List<QueryDocumentSnapshot<Map<String, dynamic>>> carMarksForImport(
+    String importId,
+  ) {
+    String? fileName;
+    for (final doc in carMarkImports) {
+      if (doc.id == importId) {
+        fileName = (doc.data()['fileName'] ?? '').toString();
+        break;
+      }
+    }
+    return carMarks.where((d) {
+      final m = d.data();
+      if ((m['importId'] ?? '').toString() == importId) return true;
+      if (fileName != null &&
+          fileName.isNotEmpty &&
+          (m['importFileName'] ?? '').toString() == fileName) {
+        return true;
+      }
+      return false;
+    }).toList();
+  }
+
+  Future<void> deleteCarMark(String id) async {
+    await _db.collection('car_marks').doc(id).delete();
+    await loadCarMarks();
+    await loadCarMarkImports();
+  }
+
+  /// يحذف سجل رفع Excel وجميع علاماته.
+  Future<int> deleteCarMarkImportBatch(String importId) async {
+    String? fileName;
+    final importDoc =
+        await _db.collection('car_mark_imports').doc(importId).get();
+    if (importDoc.exists) {
+      fileName = (importDoc.data()?['fileName'] ?? '').toString().trim();
+    }
+
+    final markIds = <String>{};
+    final byImportId = await _db
+        .collection('car_marks')
+        .where('importId', isEqualTo: importId)
+        .get();
+    for (final d in byImportId.docs) {
+      markIds.add(d.id);
+    }
+    if (fileName != null && fileName.isNotEmpty) {
+      final byFileName = await _db
+          .collection('car_marks')
+          .where('importFileName', isEqualTo: fileName)
+          .get();
+      for (final d in byFileName.docs) {
+        markIds.add(d.id);
+      }
+    }
+
+    final idList = markIds.toList();
+    for (var i = 0; i < idList.length; i += 500) {
+      final batch = _db.batch();
+      for (final id in idList.skip(i).take(500)) {
+        batch.delete(_db.collection('car_marks').doc(id));
+      }
+      await batch.commit();
+    }
+
+    await _db.collection('car_mark_imports').doc(importId).delete();
+    await loadCarMarks();
+    await loadCarMarkImports();
+    notifyListeners();
+    return idList.length;
+  }
+
+  /// يستورد ورقة «نوع السيارة» كملف Excel جديد (مثل شاشة المنتجات).
+  Future<({int imported, int withIcon, String? error})> importCarMarksFromExcel({
+    required Uint8List excelBytes,
+    required String excelFileName,
+    void Function(int done, int total)? onProgress,
+  }) async {
+    try {
+      final rows = CarMarksExcelImportService.parse(excelBytes);
+      if (rows.isEmpty) {
+        return (
+          imported: 0,
+          withIcon: 0,
+          error:
+              'لم يُعثر على صفوف في ورقة «نوع السيارة». تأكد أن العمود B فيه الاسم بالعربي.',
+        );
+      }
+
+      final importRef = await _db.collection('car_mark_imports').add({
+        'fileName': excelFileName.trim(),
+        'markCount': 0,
+        'createdAt': FieldValue.serverTimestamp(),
+      });
+      final importId = importRef.id;
+
+      var imported = 0;
+      var withIcon = 0;
+      for (var i = 0; i < rows.length; i++) {
+        final row = rows[i];
+        onProgress?.call(i + 1, rows.length);
+        String logoUrl = '';
+        if (row.iconBytes != null && row.iconBytes!.isNotEmpty) {
+          logoUrl = await _storageService.compressAndUploadLogoBytes(
+            row.iconBytes!,
+            folder: 'uploads/car_marks',
+            maxWidth: 512,
+          );
+          withIcon++;
+        }
+        await _db.collection('car_marks').add({
+          'nameAr': row.nameAr,
+          'nameEn': row.nameEn,
+          'name': row.nameAr,
+          'logoUrl': logoUrl,
+          'sortOrder': i,
+          'importId': importId,
+          'importFileName': excelFileName.trim(),
+          'createdAt': FieldValue.serverTimestamp(),
+        });
+        imported++;
+      }
+      await importRef.update({'markCount': imported});
+      await loadCarMarks();
+      await loadCarMarkImports();
+      return (imported: imported, withIcon: withIcon, error: null);
+    } catch (e) {
+      return (imported: 0, withIcon: 0, error: e.toString());
+    }
   }
 
   Future<void> loadCarModels() async {

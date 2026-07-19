@@ -46,10 +46,11 @@ class _DiscountProductsSliderState extends State<DiscountProductsSlider> {
     final primary = Theme.of(context).colorScheme.primary;
     if (widget.products.isEmpty) {
       return Column(
-        crossAxisAlignment: CrossAxisAlignment.end,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
             widget.title,
+            textAlign: TextAlign.right,
             style: TextStyle(
               fontFamily: 'Cairo',
               fontWeight: FontWeight.w900,
@@ -60,6 +61,7 @@ class _DiscountProductsSliderState extends State<DiscountProductsSlider> {
           const SizedBox(height: 10),
           Text(
             'لا توجد منتجات تخفيضات حالياً',
+            textAlign: TextAlign.right,
             style: TextStyle(
               fontFamily: 'Cairo',
               color: AppTheme.pearlSlate.withValues(alpha: 0.5),
@@ -71,10 +73,11 @@ class _DiscountProductsSliderState extends State<DiscountProductsSlider> {
 
     final items = widget.products.take(10).toList();
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.end,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(
           widget.title,
+          textAlign: TextAlign.right,
           style: TextStyle(
             fontFamily: 'Cairo',
             fontWeight: FontWeight.w900,

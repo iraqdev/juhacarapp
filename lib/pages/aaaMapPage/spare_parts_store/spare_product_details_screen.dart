@@ -479,15 +479,26 @@ class _ProductImageGalleryScreenState extends State<_ProductImageGalleryScreen> 
         appBar: AppBar(
           backgroundColor: Colors.black,
           foregroundColor: Colors.white,
+          elevation: 0,
+          automaticallyImplyLeading: false,
           leading: IconButton(
-            icon: const Icon(Icons.close),
+            tooltip: 'رجوع',
             onPressed: _close,
+            icon: const Icon(
+              Icons.arrow_forward,
+              color: Colors.white,
+              size: 26,
+            ),
           ),
           title: Text(
             widget.images.length > 1
                 ? 'الصورة ${_index + 1} من ${widget.images.length}'
                 : 'معاينة الصورة',
-            style: const TextStyle(fontFamily: 'Cairo', fontWeight: FontWeight.w700),
+            style: const TextStyle(
+              fontFamily: 'Cairo',
+              fontWeight: FontWeight.w700,
+              color: Colors.white,
+            ),
           ),
           centerTitle: true,
         ),

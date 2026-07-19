@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:juhacar/constants/global_variables.dart';
 import 'package:juhacar/pages/aaaMapPage/spare_parts_store/models/spare_store_models.dart';
 
-/// اختيار متعدد للفئات وأنواع السيارات من بيانات الداش الحية.
+/// اختيار الفئات (شيبس) وعلامات السيارات (قائمة منبثقة بدون وميض).
+/// - الزبون: علامة واحدة
+/// - الورشة: عدة علامات
 class WorkshopCategoryCarPickers extends StatelessWidget {
   const WorkshopCategoryCarPickers({
     super.key,
@@ -14,6 +16,8 @@ class WorkshopCategoryCarPickers extends StatelessWidget {
     required this.onCarTypeToggle,
     this.categoriesLoading = false,
     this.carTypesLoading = false,
+    this.carTypesSectionTitle = 'علامات السيارات',
+    this.allowMultipleCarTypes = true,
   });
 
   final List<SpareCategoryItem> categories;
@@ -24,6 +28,9 @@ class WorkshopCategoryCarPickers extends StatelessWidget {
   final ValueChanged<String> onCarTypeToggle;
   final bool categoriesLoading;
   final bool carTypesLoading;
+  final String carTypesSectionTitle;
+  /// true للورشة (عدة ماركات)، false للزبون (ماركة واحدة فقط).
+  final bool allowMultipleCarTypes;
 
   @override
   Widget build(BuildContext context) {
@@ -33,12 +40,16 @@ class WorkshopCategoryCarPickers extends StatelessWidget {
         _sectionTitle('الفئات', required: true),
         const SizedBox(height: 8),
         if (categoriesLoading)
-          const Center(child: Padding(
-            padding: EdgeInsets.all(12),
-            child: CircularProgressIndicator(),
-          ))
+          const Center(
+            child: Padding(
+              padding: EdgeInsets.all(12),
+              child: CircularProgressIndicator(),
+            ),
+          )
         else if (categories.isEmpty)
-          const _EmptyHint('لا توجد فئات في التطبيق حالياً. أضفها من لوحة التحكم.')
+          const _EmptyHint(
+            'لا توجد فئات في التطبيق حالياً. أضفها من لوحة التحكم.',
+          )
         else
           _chipGrid(
             items: categories
@@ -54,27 +65,24 @@ class WorkshopCategoryCarPickers extends StatelessWidget {
             onToggle: onCategoryToggle,
           ),
         const SizedBox(height: 20),
-        _sectionTitle('أنواع السيارات', required: true),
+        _sectionTitle(carTypesSectionTitle, required: true),
         const SizedBox(height: 8),
         if (carTypesLoading)
-          const Center(child: Padding(
-            padding: EdgeInsets.all(12),
-            child: CircularProgressIndicator(),
-          ))
+          const Center(
+            child: Padding(
+              padding: EdgeInsets.all(12),
+              child: CircularProgressIndicator(),
+            ),
+          )
         else if (carTypes.isEmpty)
-          const _EmptyHint('لا توجد أنواع سيارات في التطبيق حالياً. أضفها من لوحة التحكم.')
+          const _EmptyHint(
+            'لا توجد علامات سيارات حالياً. ارفعها من الداش: علامات السيارات.',
+          )
         else
-          _chipGrid(
-            items: carTypes
-                .map(
-                  (c) => _PickerChipData(
-                    id: c.id,
-                    label: c.name,
-                    imageUrl: c.logoUrl,
-                  ),
-                )
-                .toList(),
+          _CarMarksField(
+            carTypes: carTypes,
             selectedIds: selectedCarTypeIds,
+            allowMultiple: allowMultipleCarTypes,
             onToggle: onCarTypeToggle,
           ),
       ],
@@ -125,16 +133,7 @@ class WorkshopCategoryCarPickers extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               if ((item.imageUrl ?? '').isNotEmpty) ...[
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(4),
-                  child: Image.network(
-                    firebaseUploadPublicUrl(item.imageUrl!),
-                    width: 22,
-                    height: 22,
-                    fit: BoxFit.cover,
-                    errorBuilder: (_, __, ___) => const SizedBox.shrink(),
-                  ),
-                ),
+                _LogoThumb(url: item.imageUrl!),
                 const SizedBox(width: 6),
               ],
               Text(
@@ -146,6 +145,337 @@ class WorkshopCategoryCarPickers extends StatelessWidget {
           onSelected: (_) => onToggle(item.id),
         );
       }).toList(),
+    );
+  }
+}
+
+class _CarMarksField extends StatelessWidget {
+  const _CarMarksField({
+    required this.carTypes,
+    required this.selectedIds,
+    required this.allowMultiple,
+    required this.onToggle,
+  });
+
+  final List<SpareCarTypeItem> carTypes;
+  final Set<String> selectedIds;
+  final bool allowMultiple;
+  final ValueChanged<String> onToggle;
+
+  String _summary() {
+    if (selectedIds.isEmpty) return '';
+    final selected = carTypes.where((c) => selectedIds.contains(c.id)).toList();
+    if (selected.isEmpty) return '';
+    if (!allowMultiple) return selected.first.name;
+    if (selected.length <= 2) {
+      return selected.map((e) => e.name).join('، ');
+    }
+    return '${selected.first.name}، ${selected[1].name} (+${selected.length - 2})';
+  }
+
+  Future<void> _openSheet(BuildContext context) async {
+    await showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.white,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
+      ),
+      builder: (ctx) {
+        return _CarMarksPickerSheet(
+          carTypes: carTypes,
+          initialSelected: selectedIds,
+          allowMultiple: allowMultiple,
+          onToggle: onToggle,
+        );
+      },
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final summary = _summary();
+    SpareCarTypeItem? firstSelected;
+    for (final c in carTypes) {
+      if (selectedIds.contains(c.id)) {
+        firstSelected = c;
+        break;
+      }
+    }
+
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        onTap: () => _openSheet(context),
+        borderRadius: BorderRadius.circular(4),
+        child: InputDecorator(
+          isEmpty: summary.isEmpty,
+          decoration: const InputDecoration(
+            border: OutlineInputBorder(),
+            suffixIcon: Icon(Icons.arrow_drop_down),
+          ),
+          child: Row(
+            children: [
+              if (firstSelected != null) ...[
+                _LogoThumb(url: (firstSelected.logoUrl ?? '').trim()),
+                const SizedBox(width: 10),
+              ],
+              Expanded(
+                child: Text(
+                  summary.isEmpty
+                      ? (allowMultiple
+                          ? 'اضغط لاختيار العلامات'
+                          : 'اضغط لاختيار العلامة')
+                      : summary,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontFamily: 'Cairo',
+                    fontSize: 15,
+                    color: summary.isEmpty ? Colors.black45 : Colors.black87,
+                  ),
+                ),
+              ),
+              if (allowMultiple && selectedIds.isNotEmpty)
+                Padding(
+                  padding: const EdgeInsets.only(right: 4),
+                  child: Text(
+                    '${selectedIds.length}',
+                    style: const TextStyle(
+                      fontFamily: 'Cairo',
+                      fontWeight: FontWeight.w800,
+                      color: Colors.black54,
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _CarMarksPickerSheet extends StatefulWidget {
+  const _CarMarksPickerSheet({
+    required this.carTypes,
+    required this.initialSelected,
+    required this.allowMultiple,
+    required this.onToggle,
+  });
+
+  final List<SpareCarTypeItem> carTypes;
+  final Set<String> initialSelected;
+  final bool allowMultiple;
+  final ValueChanged<String> onToggle;
+
+  @override
+  State<_CarMarksPickerSheet> createState() => _CarMarksPickerSheetState();
+}
+
+class _CarMarksPickerSheetState extends State<_CarMarksPickerSheet> {
+  late Set<String> _selected;
+  String _query = '';
+
+  @override
+  void initState() {
+    super.initState();
+    _selected = Set<String>.from(widget.initialSelected);
+  }
+
+  List<SpareCarTypeItem> get _filtered {
+    final q = _query.trim().toLowerCase();
+    if (q.isEmpty) return widget.carTypes;
+    return widget.carTypes.where((c) {
+      final ar = c.name.toLowerCase();
+      return ar.contains(q);
+    }).toList();
+  }
+
+  void _onTapItem(SpareCarTypeItem item) {
+    if (widget.allowMultiple) {
+      setState(() {
+        if (_selected.contains(item.id)) {
+          _selected.remove(item.id);
+        } else {
+          _selected.add(item.id);
+        }
+      });
+      widget.onToggle(item.id);
+      return;
+    }
+
+    // اختيار واحد: حدّث الأب ثم أغلق مباشرة.
+    if (_selected.contains(item.id)) {
+      Navigator.of(context).pop();
+      return;
+    }
+    setState(() => _selected = {item.id});
+    widget.onToggle(item.id);
+    Navigator.of(context).pop();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final height = MediaQuery.sizeOf(context).height * 0.75;
+    final filtered = _filtered;
+
+    return SafeArea(
+      child: SizedBox(
+        height: height,
+        child: Column(
+          children: [
+            const SizedBox(height: 8),
+            Container(
+              width: 40,
+              height: 4,
+              decoration: BoxDecoration(
+                color: Colors.black26,
+                borderRadius: BorderRadius.circular(99),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
+              child: Row(
+                children: [
+                  if (widget.allowMultiple)
+                    TextButton(
+                      onPressed: () => Navigator.pop(context),
+                      child: const Text(
+                        'تم',
+                        style: TextStyle(
+                          fontFamily: 'Cairo',
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                    ),
+                  Expanded(
+                    child: Text(
+                      widget.allowMultiple
+                          ? 'اختر علامات السيارات'
+                          : 'اختر علامة السيارة',
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                        fontFamily: 'Cairo',
+                        fontWeight: FontWeight.w900,
+                        fontSize: 16,
+                      ),
+                    ),
+                  ),
+                  IconButton(
+                    onPressed: () => Navigator.pop(context),
+                    icon: const Icon(Icons.close),
+                  ),
+                ],
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: TextField(
+                onChanged: (v) => setState(() => _query = v),
+                textDirection: TextDirection.rtl,
+                decoration: const InputDecoration(
+                  hintText: 'بحث عن علامة...',
+                  prefixIcon: Icon(Icons.search),
+                  border: OutlineInputBorder(),
+                  isDense: true,
+                ),
+              ),
+            ),
+            if (widget.allowMultiple)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+                child: Align(
+                  alignment: Alignment.centerRight,
+                  child: Text(
+                    'المحدد: ${_selected.length}',
+                    style: const TextStyle(
+                      fontFamily: 'Cairo',
+                      color: Colors.black54,
+                    ),
+                  ),
+                ),
+              ),
+            const SizedBox(height: 8),
+            Expanded(
+              child: filtered.isEmpty
+                  ? const Center(
+                      child: Text(
+                        'لا توجد نتائج',
+                        style: TextStyle(fontFamily: 'Cairo'),
+                      ),
+                    )
+                  : ListView.builder(
+                      itemCount: filtered.length,
+                      itemExtent: 56,
+                      itemBuilder: (context, index) {
+                        final item = filtered[index];
+                        final checked = _selected.contains(item.id);
+                        return ListTile(
+                          dense: true,
+                          onTap: () => _onTapItem(item),
+                          leading: widget.allowMultiple
+                              ? Checkbox(
+                                  value: checked,
+                                  onChanged: (_) => _onTapItem(item),
+                                )
+                              : Icon(
+                                  checked
+                                      ? Icons.radio_button_checked
+                                      : Icons.radio_button_off,
+                                  color: checked
+                                      ? Theme.of(context).colorScheme.primary
+                                      : Colors.black38,
+                                ),
+                          title: Text(
+                            item.name,
+                            style: const TextStyle(fontFamily: 'Cairo'),
+                          ),
+                          trailing: _LogoThumb(
+                            url: (item.logoUrl ?? '').trim(),
+                          ),
+                        );
+                      },
+                    ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _LogoThumb extends StatelessWidget {
+  const _LogoThumb({required this.url});
+  final String url;
+
+  @override
+  Widget build(BuildContext context) {
+    final resolved = url.trim().isEmpty ? '' : firebaseUploadPublicUrl(url);
+    return Container(
+      width: 28,
+      height: 28,
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(4),
+        border: Border.all(color: Colors.black12),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: resolved.isEmpty
+          ? const Icon(Icons.directions_car, size: 16, color: Colors.black45)
+          : Image.network(
+              resolved,
+              fit: BoxFit.contain,
+              gaplessPlayback: true,
+              filterQuality: FilterQuality.low,
+              cacheWidth: 56,
+              cacheHeight: 56,
+              errorBuilder: (_, __, ___) => const Icon(
+                Icons.directions_car,
+                size: 16,
+                color: Colors.black45,
+              ),
+            ),
     );
   }
 }

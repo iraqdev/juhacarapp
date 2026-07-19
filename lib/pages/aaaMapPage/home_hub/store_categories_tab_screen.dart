@@ -159,6 +159,13 @@ class _CategoryTile extends StatelessWidget {
                 CachedNetworkImage(
                   imageUrl: item.imageUrl!,
                   fit: BoxFit.cover,
+                  alignment: Alignment.center,
+                  memCacheWidth: 520,
+                  memCacheHeight: 520,
+                  fadeInDuration: const Duration(milliseconds: 90),
+                  placeholder: (_, __) => Container(
+                    color: AppTheme.pearlSurfaceMuted,
+                  ),
                   errorWidget: (_, __, ___) => Container(
                     color: AppTheme.pearlSurfaceMuted,
                     child: Icon(icon, color: AppTheme.pearlElectricBlue, size: 36),
@@ -176,8 +183,11 @@ class _CategoryTile extends StatelessWidget {
                     end: Alignment.bottomCenter,
                     colors: [
                       Colors.transparent,
+                      Colors.transparent,
+                      Colors.white.withValues(alpha: 0.55),
                       Colors.white.withValues(alpha: 0.92),
                     ],
+                    stops: const [0.0, 0.42, 0.7, 1.0],
                   ),
                 ),
               ),

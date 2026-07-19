@@ -8,6 +8,7 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:juhacar/MyConfigFCM/NotificationApi.dart';
 import 'package:juhacar/constants/global_variables.dart';
 import 'package:juhacar/model/juhacarModels/ConvMessageModel.dart';
@@ -639,24 +640,37 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
           debugShowCheckedModeBanner: false,
           scrollBehavior: MyCustomScrollBehavior(),
           title: 'JuhaCar',
+          locale: const Locale('ar'),
+          supportedLocales: const [
+            Locale('ar'),
+            Locale('en'),
+          ],
+          localizationsDelegates: const [
+            GlobalMaterialLocalizations.delegate,
+            GlobalWidgetsLocalizations.delegate,
+            GlobalCupertinoLocalizations.delegate,
+          ],
           theme: AppTheme.pearlDrive(),
           darkTheme: AppTheme.pearlDrive(),
           themeMode: ThemeMode.light,
           navigatorKey: MyApp.navigatorKey,
           builder: (context, child) {
-            return ToastificationConfigProvider(
-              config: const ToastificationConfig(
-                alignment:
-                    Alignment.center, // This aligns the toast to the center
-                itemWidth: 440, // Width of each toast notification
-                animationDuration: Duration(milliseconds: 500),
-              ),
-              child: Stack(
-                fit: StackFit.expand,
-                children: [
-                  const PearlDriveAmbientBackground(),
-                  if (child != null) child,
-                ],
+            return Directionality(
+              textDirection: TextDirection.rtl,
+              child: ToastificationConfigProvider(
+                config: const ToastificationConfig(
+                  alignment:
+                      Alignment.center, // This aligns the toast to the center
+                  itemWidth: 440, // Width of each toast notification
+                  animationDuration: Duration(milliseconds: 500),
+                ),
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    const PearlDriveAmbientBackground(),
+                    if (child != null) child,
+                  ],
+                ),
               ),
             );
           },

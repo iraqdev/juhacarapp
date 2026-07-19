@@ -13,15 +13,38 @@ class _CompressArgs {
   const _CompressArgs(this.bytes, this.maxWidth, this.quality);
 }
 
+/// JPG/بعض أجهزة فك الترميز تجعل الشفافية سوداء — نثبت دائماً على أبيض.
+img.Image _flattenOnWhite(img.Image source) {
+  final flat = img.Image(
+    width: source.width,
+    height: source.height,
+    numChannels: 3,
+  );
+  img.fill(flat, color: img.ColorRgb8(255, 255, 255));
+  img.compositeImage(flat, source);
+  return flat;
+}
+
 Uint8List _compressIsolate(_CompressArgs args) {
   final decoded = img.decodeImage(args.bytes);
   if (decoded == null) return args.bytes;
 
-  img.Image output = decoded;
-  if (decoded.width > args.maxWidth) {
-    output = img.copyResize(decoded, width: args.maxWidth);
+  img.Image output = _flattenOnWhite(decoded);
+  if (output.width > args.maxWidth) {
+    output = img.copyResize(output, width: args.maxWidth);
   }
   return Uint8List.fromList(img.encodeJpg(output, quality: args.quality));
+}
+
+Uint8List _logoPngIsolate(_CompressArgs args) {
+  final decoded = img.decodeImage(args.bytes);
+  if (decoded == null) return args.bytes;
+
+  img.Image output = _flattenOnWhite(decoded);
+  if (output.width > args.maxWidth) {
+    output = img.copyResize(output, width: args.maxWidth);
+  }
+  return Uint8List.fromList(img.encodePng(output));
 }
 
 class AdminStorageService {
@@ -85,6 +108,28 @@ class AdminStorageService {
     await ref.putData(
       compressed,
       SettableMetadata(contentType: 'image/jpeg'),
+    );
+    return path;
+  }
+
+  /// شعارات العلامات: خلفية بيضاء + PNG (بدون سَواد الشفافية عند تحويل JPG).
+  Future<String> compressAndUploadLogoBytes(
+    Uint8List original, {
+    required String folder,
+    int maxWidth = 512,
+  }) async {
+    final prepared = kIsWeb
+        ? _logoPngIsolate(_CompressArgs(original, maxWidth, 100))
+        : await compute(
+            _logoPngIsolate,
+            _CompressArgs(original, maxWidth, 100),
+          );
+    final fileName = '${_uuid.v4()}.png';
+    final path = '$folder/$fileName';
+    final ref = _storage.ref().child(path);
+    await ref.putData(
+      prepared,
+      SettableMetadata(contentType: 'image/png'),
     );
     return path;
   }
@@ -163,7 +208,8 @@ class AdminStorageService {
         final pngBytes = pngData.buffer.asUint8List();
         final decoded = img.decodeImage(pngBytes);
         if (decoded == null) return original;
-        return Uint8List.fromList(img.encodeJpg(decoded, quality: quality));
+        final flat = _flattenOnWhite(decoded);
+        return Uint8List.fromList(img.encodeJpg(flat, quality: quality));
       } finally {
         uiImage.dispose();
       }

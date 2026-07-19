@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:juhacar/constants/global_variables.dart';
 import 'package:juhacar/model/juhacarModels/StoresModel.dart';
-import 'package:juhacar/provider/MyUsersApp_Provider.dart';
 import 'package:juhacar/ramiwork/app_constants/colorsConstant.dart';
-import 'package:provider/provider.dart';
 
 class StoreCardInfoForASKWid extends StatelessWidget {
   final StoresModel storesModel;
@@ -12,8 +10,11 @@ class StoreCardInfoForASKWid extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    MyUsersApp_Provider myUsersApp_Provider =
-        Provider.of<MyUsersApp_Provider>(context, listen: false);
+    final logoFilename =
+        storesModel.StroeLogoImg?.filename?.toString().trim() ?? '';
+    final logoUrl = logoFilename.isEmpty
+        ? ''
+        : firebaseUploadThumbnailPublicUrl(logoFilename);
     return Column(
       children: [
         // Container(
@@ -67,39 +68,12 @@ class StoreCardInfoForASKWid extends StatelessWidget {
                   ),
                   CircleAvatar(
                     backgroundColor: Colors.black,
-                    backgroundImage: Image.network(
-                      //userApp.urlImageAvatar!.filename.toString()
-                      // '${firebaseUploadPublicUrl("thumbnail"+storeModel.StroeLogoImg!.filename.toString())}',
-                      '${firebaseUploadThumbnailPublicUrl(storesModel.StroeLogoImg!.filename.toString())}',
-                      loadingBuilder: (BuildContext context, Widget child,
-                          ImageChunkEvent? loadingProgress) {
-                        if (loadingProgress == null) {
-                          return child;
-                        }
-                        return Center(
-                          child: CircularProgressIndicator(
-                            value: loadingProgress.expectedTotalBytes != null
-                                ? loadingProgress.cumulativeBytesLoaded /
-                                    loadingProgress.expectedTotalBytes!
-                                : null,
-                          ),
-                        );
-                      },
-                      // fit: BoxFit.contain,
-                      errorBuilder: (context, exception, stackTrack) => Icon(
-                        Icons.error,
-                        size: 32,
-                      ),
-                      // height: 114,
-                      // width: 114,
-                      // loadingBuilder: (context, exception, stackTrack) => CircularProgressIndicator(),
-                      headers: {
-                        'Content-Type': 'application/json; charset=UTF-8',
-                        'x-auth-token':
-                            myUsersApp_Provider.userApp.token.toString(),
-                      },
-                    ).image,
+                    backgroundImage:
+                        logoUrl.isNotEmpty ? NetworkImage(logoUrl) : null,
                     radius: 40,
+                    child: logoUrl.isEmpty
+                        ? const Icon(Icons.error, size: 32)
+                        : null,
                   ),
                   const SizedBox(
                     width: 10,

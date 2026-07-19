@@ -6,6 +6,7 @@ import 'package:file_picker/file_picker.dart';
 import 'package:juhacar/admin_dashboard/models/bulk_product_import.dart';
 import 'package:juhacar/admin_dashboard/services/bulk_image_picker.dart' as img_picker;
 import 'package:juhacar/admin_dashboard/services/excel_checkbox_field_reader.dart';
+import 'package:juhacar/admin_dashboard/services/excel_styles_sanitizer.dart';
 
 class ProductBulkImportService {
   static const _imageExtensions = {'png', 'jpg', 'jpeg', 'webp'};
@@ -170,7 +171,7 @@ class ProductBulkImportService {
   }
 
   static List<BulkProductRow> _parseXlsx(Uint8List bytes) {
-    final book = Excel.decodeBytes(bytes);
+    final book = Excel.decodeBytes(ExcelStylesSanitizer.sanitize(bytes));
     if (book.tables.isEmpty) return [];
     final sheet = book.tables.values.first;
 

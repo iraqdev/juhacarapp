@@ -61,7 +61,7 @@ class _AskJuhaSimpleQuestionScreenState extends State<AskJuhaSimpleQuestionScree
     setState(() => _loadingData = true);
     final results = await Future.wait([
       _repo.fetchCategories(),
-      _repo.fetchCarTypes(),
+      _repo.fetchCarMarks(),
     ]);
     if (!mounted) return;
     setState(() {
@@ -145,7 +145,7 @@ class _AskJuhaSimpleQuestionScreenState extends State<AskJuhaSimpleQuestionScree
       return false;
     }
     if (_selectedCarTypeIds.isEmpty) {
-      showSnackBar(context, 'اختر نوع سيارة واحد على الأقل');
+      showSnackBar(context, 'اختر علامة السيارة التي تسأل عنها');
       return false;
     }
     return true;
@@ -306,6 +306,8 @@ class _AskJuhaSimpleQuestionScreenState extends State<AskJuhaSimpleQuestionScree
               selectedCarTypeIds: _selectedCarTypeIds,
               categoriesLoading: _loadingData,
               carTypesLoading: _loadingData,
+              allowMultipleCarTypes: false,
+              carTypesSectionTitle: 'علامة السيارة',
               onCategoryToggle: (id) {
                 setState(() {
                   if (_selectedCategoryIds.contains(id)) {
@@ -317,10 +319,13 @@ class _AskJuhaSimpleQuestionScreenState extends State<AskJuhaSimpleQuestionScree
               },
               onCarTypeToggle: (id) {
                 setState(() {
+                  // الزبون يختار علامة واحدة فقط.
                   if (_selectedCarTypeIds.contains(id)) {
-                    _selectedCarTypeIds.remove(id);
+                    _selectedCarTypeIds.clear();
                   } else {
-                    _selectedCarTypeIds.add(id);
+                    _selectedCarTypeIds
+                      ..clear()
+                      ..add(id);
                   }
                 });
               },

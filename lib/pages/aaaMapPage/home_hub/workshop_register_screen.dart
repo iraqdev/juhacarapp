@@ -59,7 +59,7 @@ class _WorkshopRegisterScreenState extends State<WorkshopRegisterScreen> {
     setState(() => _loadingData = true);
     final results = await Future.wait([
       _repo.fetchCategories(),
-      _repo.fetchCarTypes(),
+      _repo.fetchCarMarks(),
     ]);
     if (!mounted) return;
     setState(() {
@@ -174,7 +174,7 @@ class _WorkshopRegisterScreenState extends State<WorkshopRegisterScreen> {
       return false;
     }
     if (_selectedCarTypeIds.isEmpty) {
-      showSnackBar(context, 'اختر نوع سيارة واحد على الأقل');
+      showSnackBar(context, 'اختر علامة سيارة واحدة على الأقل');
       return false;
     }
     return true;
@@ -334,6 +334,8 @@ class _WorkshopRegisterScreenState extends State<WorkshopRegisterScreen> {
               selectedCarTypeIds: _selectedCarTypeIds,
               categoriesLoading: _loadingData,
               carTypesLoading: _loadingData,
+              allowMultipleCarTypes: true,
+              carTypesSectionTitle: 'علامات السيارات التي تعمل بها',
               onCategoryToggle: (id) {
                 setState(() {
                   if (_selectedCategoryIds.contains(id)) {

@@ -11,6 +11,7 @@ class SpareStoreRepository {
   static const String _categoriesCollection = 'store_categories';
   static const String _subCategoriesCollection = 'store_subcategories';
   static const String _carTypesCollection = 'store_car_types';
+  static const String _carMarksCollection = 'car_marks';
   static const String _carModelsCollection = 'store_car_models';
   static const String _brandsCollection = 'store_brands';
 
@@ -40,13 +41,16 @@ class SpareStoreRepository {
     try {
       final snap = await _db.collection(_categoriesCollection).get();
       final fromDb = snap.docs
-          .map((d) => SpareCategoryItem(
-                id: d.id,
-                name: (d.data()['name'] ?? d.data()['title'] ?? '')
-                    .toString()
-                    .trim(),
-                imageUrl: _resolveImageFromMap(d.data()),
-              ))
+          .map((d) {
+            final resolved = _resolveImageFromMap(d.data());
+            return SpareCategoryItem(
+              id: d.id,
+              name: (d.data()['name'] ?? d.data()['title'] ?? '')
+                  .toString()
+                  .trim(),
+              imageUrl: resolved.isEmpty ? null : resolved,
+            );
+          })
           .where((e) => e.name.isNotEmpty)
           .toList();
 
@@ -56,25 +60,76 @@ class SpareStoreRepository {
     }
   }
 
-  /// فئات لها منتجات فعلاً في المتجر (مع صور الداش إن وُجدت).
+  /// فئات لها منتجات فعلاً في المتجر.
+  /// المصدر الأساسي: كتالوج الداش (`store_categories`) حتى تبقى صور الفئات كما رُفعت.
   Future<List<SpareCategoryItem>> fetchCategoriesWithProducts() async {
     final pool = await _loadProductFilterPool();
-    final catalog = await fetchCategories();
-    final names = _distinctCategoryNamesFromProducts(pool);
-    if (names.isEmpty) return const [];
+    if (pool.isEmpty) return const [];
 
-    final catalogByKey = {
-      for (final c in catalog) normSpareFieldKey(c.name): c,
-    };
-    final items = names.map((name) {
-      final cat = catalogByKey[normSpareFieldKey(name)];
-      return SpareCategoryItem(
-        id: cat?.id ?? name,
-        name: name,
-        imageUrl: cat?.imageUrl,
+    final catalog = await fetchCategories();
+    if (catalog.isEmpty) {
+      // لا يوجد كتالوج داش — اعرض أسماء الفئات من المنتجات بدون صور.
+      final names = _distinctCategoryNamesFromProducts(pool);
+      return _sortCategoriesLikeDalilak(
+        names
+            .map((n) => SpareCategoryItem(id: n, name: n, imageUrl: null))
+            .toList(),
       );
-    }).toList();
-    return _sortCategoriesLikeDalilak(items);
+    }
+
+    final productKeys = _distinctCategoryNamesFromProducts(pool)
+        .map(normSpareFieldKey)
+        .where((k) => k.isNotEmpty)
+        .toSet();
+
+    final matched = <SpareCategoryItem>[];
+    final matchedKeys = <String>{};
+
+    for (final cat in catalog) {
+      final key = normSpareFieldKey(cat.name);
+      if (key.isEmpty || matchedKeys.contains(key)) continue;
+
+      final hasProducts = productKeys.contains(key) ||
+          pool.any((p) => spareCategoryFieldMatches(cat.name, p.category));
+      if (!hasProducts) continue;
+
+      matchedKeys.add(key);
+      final img = (cat.imageUrl ?? '').trim();
+      matched.add(SpareCategoryItem(
+        id: cat.id,
+        name: cat.name,
+        imageUrl: img.isEmpty ? null : img,
+      ));
+    }
+
+    // فئات موجودة في المنتجات وغير موجودة في الداش (بدون صورة).
+    for (final name in _distinctCategoryNamesFromProducts(pool)) {
+      final key = normSpareFieldKey(name);
+      if (key.isEmpty || matchedKeys.contains(key)) continue;
+      if (_findCatalogCategory(catalog, name) != null) continue;
+      matchedKeys.add(key);
+      matched.add(SpareCategoryItem(id: name, name: name, imageUrl: null));
+    }
+
+    return _sortCategoriesLikeDalilak(matched);
+  }
+
+  SpareCategoryItem? _findCatalogCategory(
+    List<SpareCategoryItem> catalog,
+    String name,
+  ) {
+    final key = normSpareFieldKey(name);
+    if (key.isEmpty) return null;
+    for (final c in catalog) {
+      if (normSpareFieldKey(c.name) == key) return c;
+    }
+    for (final c in catalog) {
+      if (spareCategoryFieldMatches(c.name, name) ||
+          spareCategoryFieldMatches(name, c.name)) {
+        return c;
+      }
+    }
+    return null;
   }
 
   /// شركات سيارات لها منتجات (اختياري: ضمن فئة محددة).
@@ -259,6 +314,33 @@ class SpareStoreRepository {
           .where((e) => e.name.isNotEmpty)
           .toList();
 
+      return fromDb;
+    } catch (_) {
+      return const [];
+    }
+  }
+
+  /// علامات السيارات للورش وسؤال الزبون (مجموعة `car_marks` من الداش).
+  Future<List<SpareCarTypeItem>> fetchCarMarks() async {
+    try {
+      QuerySnapshot<Map<String, dynamic>> snap;
+      try {
+        snap = await _db.collection(_carMarksCollection).orderBy('sortOrder').get();
+      } catch (_) {
+        snap = await _db.collection(_carMarksCollection).get();
+      }
+      final fromDb = snap.docs
+          .map((d) {
+            final m = d.data();
+            final name = (m['nameAr'] ?? m['name'] ?? '').toString().trim();
+            return SpareCarTypeItem(
+              id: d.id,
+              name: name,
+              logoUrl: _resolveImageFromMap(m),
+            );
+          })
+          .where((e) => e.name.isNotEmpty)
+          .toList();
       return fromDb;
     } catch (_) {
       return const [];
@@ -715,26 +797,37 @@ class SpareStoreRepository {
   }
 
   String _resolveImageFromMap(Map<String, dynamic> m) {
-    final raw = m['logoUrl'] ??
-        m['imageUrl'] ??
-        m['bannerUrl'] ??
-        m['url'] ??
-        m['image'] ??
-        m['MediaPath'] ??
-        m['coverImage'];
-    if (raw == null) return '';
-    return _resolveImage(raw);
+    // imageUrl أولاً (فئات الداش)، ثم logoUrl (براندات/أنواع)، مع تجاهل القيم الفارغة.
+    const keys = <String>[
+      'imageUrl',
+      'logoUrl',
+      'bannerUrl',
+      'coverImage',
+      'url',
+      'image',
+      'MediaPath',
+    ];
+    for (final key in keys) {
+      final raw = m[key];
+      if (raw == null) continue;
+      if (raw is String && raw.trim().isEmpty) continue;
+      final resolved = _resolveImage(raw);
+      if (resolved.isNotEmpty) return resolved;
+    }
+    return '';
   }
 
   String _resolveImage(dynamic raw) {
     if (raw is String) {
-      if (raw.isEmpty) return '';
-      return firebaseUploadPublicUrl(raw);
+      final s = raw.trim();
+      if (s.isEmpty) return '';
+      return firebaseUploadPublicUrl(s);
     }
-    if (raw is Map<String, dynamic>) {
-      final fileName = (raw['filename'] ?? '').toString();
+    if (raw is Map) {
+      final map = Map<String, dynamic>.from(raw);
+      final fileName = (map['filename'] ?? '').toString().trim();
       if (fileName.isNotEmpty) return firebaseUploadPublicUrl(fileName);
-      final url = (raw['url'] ?? raw['imageUrl'] ?? '').toString();
+      final url = (map['url'] ?? map['imageUrl'] ?? '').toString().trim();
       if (url.isNotEmpty) return firebaseUploadPublicUrl(url);
     }
     return '';

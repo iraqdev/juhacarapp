@@ -46,7 +46,10 @@ class _AppStartupShellScreenState extends State<AppStartupShellScreen> {
           index: _currentIndex,
           children: [
             const StoreCategoriesTabScreen(),
-            const MainAskStageCreateAndListView(),
+            // يُبنى تبويب اسأل فقط عند فتحه لتفادي تحميل صور بروابط فارغة وهو مخفي
+            _currentIndex == 1
+                ? const MainAskStageCreateAndListView()
+                : const SizedBox.shrink(),
             AppStartupHubScreen(
               key: _homeKey,
               target: widget.target,

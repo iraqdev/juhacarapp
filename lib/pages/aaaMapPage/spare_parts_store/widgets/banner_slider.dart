@@ -20,41 +20,53 @@ class BannerSlider extends StatelessWidget {
     return CarouselSlider(
       items: banners
           .map(
-            (b) => Container(
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(14),
-                border: Border.all(
-                  color: AppTheme.pearlElectricBlue.withValues(alpha: 0.28),
-                ),
-                boxShadow: [
-                  BoxShadow(
-                    color: AppTheme.pearlShadowSoft(),
-                    blurRadius: 18,
-                    offset: const Offset(0, 8),
+            (b) {
+              final url = b.imageUrl.trim();
+              return Container(
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(14),
+                  border: Border.all(
+                    color: AppTheme.pearlElectricBlue.withValues(alpha: 0.28),
                   ),
-                ],
-              ),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(14),
-                child: CachedNetworkImage(
-                  imageUrl: b.imageUrl,
-                  width: double.infinity,
-                  fit: BoxFit.cover,
-                  fadeInDuration: const Duration(milliseconds: 100),
-                  placeholder: (_, __) => Container(
-                    color: AppTheme.pearlSurfaceMuted,
-                  ),
-                  errorWidget: (_, __, ___) => Container(
-                    color: AppTheme.pearlSurfaceMuted,
-                    alignment: Alignment.center,
-                    child: const Icon(
-                      Icons.image_not_supported_outlined,
-                      color: AppTheme.pearlElectricBlue,
+                  boxShadow: [
+                    BoxShadow(
+                      color: AppTheme.pearlShadowSoft(),
+                      blurRadius: 18,
+                      offset: const Offset(0, 8),
                     ),
-                  ),
+                  ],
                 ),
-              ),
-            ),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(14),
+                  child: url.isEmpty
+                      ? Container(
+                          color: AppTheme.pearlSurfaceMuted,
+                          alignment: Alignment.center,
+                          child: const Icon(
+                            Icons.image_not_supported_outlined,
+                            color: AppTheme.pearlElectricBlue,
+                          ),
+                        )
+                      : CachedNetworkImage(
+                          imageUrl: url,
+                          width: double.infinity,
+                          fit: BoxFit.cover,
+                          fadeInDuration: const Duration(milliseconds: 100),
+                          placeholder: (_, __) => Container(
+                            color: AppTheme.pearlSurfaceMuted,
+                          ),
+                          errorWidget: (_, __, ___) => Container(
+                            color: AppTheme.pearlSurfaceMuted,
+                            alignment: Alignment.center,
+                            child: const Icon(
+                              Icons.image_not_supported_outlined,
+                              color: AppTheme.pearlElectricBlue,
+                            ),
+                          ),
+                        ),
+                ),
+              );
+            },
           )
           .toList(),
       options: CarouselOptions(

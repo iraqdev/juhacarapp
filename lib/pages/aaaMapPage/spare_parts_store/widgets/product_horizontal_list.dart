@@ -48,10 +48,11 @@ class _ProductHorizontalListState extends State<ProductHorizontalList> {
     final primary = Theme.of(context).colorScheme.primary;
     if (widget.products.isEmpty) {
       return Column(
-        crossAxisAlignment: CrossAxisAlignment.end,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
             widget.title,
+            textAlign: TextAlign.right,
             style: TextStyle(
               fontFamily: 'Cairo',
               fontWeight: FontWeight.w800,
@@ -62,6 +63,7 @@ class _ProductHorizontalListState extends State<ProductHorizontalList> {
           const SizedBox(height: 10),
           Text(
             'لا توجد منتجات حالياً',
+            textAlign: TextAlign.right,
             style: TextStyle(
               fontFamily: 'Cairo',
               color: AppTheme.pearlSlate.withValues(alpha: 0.5),
@@ -72,10 +74,11 @@ class _ProductHorizontalListState extends State<ProductHorizontalList> {
     }
 
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.end,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(
           widget.title,
+          textAlign: TextAlign.right,
           style: TextStyle(
             fontFamily: 'Cairo',
             fontWeight: FontWeight.w900,

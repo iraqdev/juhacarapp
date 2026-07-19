@@ -202,6 +202,9 @@ class QuestionCard extends StatelessWidget {
         coreMainModel.Close_From_How.toString().trim() == 'answered_by_workshop';
     final String? carLogoUrl =
         _findCarLogoUrlViaProvider(coreMainModel, gSpecialLocalDataProvider);
+    final String resolvedAvatarUrl = URlAvataOwner.trim().isEmpty
+        ? ''
+        : firebaseUploadPublicUrl(URlAvataOwner.trim());
     print('carLogoUrl');
     print(carLogoUrl);
     return Directionality(
@@ -238,49 +241,11 @@ class QuestionCard extends StatelessWidget {
                             CircleAvatar(
                               backgroundColor: Colors.grey,
                               radius: 22,
-                              backgroundImage: URlAvataOwner.isNotEmpty
-                                  ? Image.network(
-                                      //userApp.urlImageAvatar!['filename'].toString()
-                                      // '${firebaseUploadPublicUrl("thumbnail"+cart.userApp.urlImageAvatar!['filename'].toString())}',
-                                      '${firebaseUploadPublicUrl(URlAvataOwner.toString())}',
-                                      loadingBuilder: (BuildContext context,
-                                          Widget child,
-                                          ImageChunkEvent? loadingProgress) {
-                                        if (loadingProgress == null) {
-                                          return child;
-                                        }
-                                        return Center(
-                                          child: CircularProgressIndicator(
-                                            value: loadingProgress
-                                                        .expectedTotalBytes !=
-                                                    null
-                                                ? loadingProgress
-                                                        .cumulativeBytesLoaded /
-                                                    loadingProgress
-                                                        .expectedTotalBytes!
-                                                : null,
-                                          ),
-                                        );
-                                      },
-                                      fit: BoxFit.fitHeight,
-                                      errorBuilder:
-                                          (context, exception, stackTrack) =>
-                                              Icon(
-                                        Icons.error,
-                                        size: 32,
-                                      ),
-                                      height: 32,
-                                      width: 32,
-                                      // loadingBuilder: (context, exception, stackTrack) => CircularProgressIndicator(),
-                                      headers: {
-                                        'Content-Type':
-                                            'application/json; charset=UTF-8',
-                                        'x-auth-token': token.toString(),
-                                      },
-                                    ).image
+                              backgroundImage: resolvedAvatarUrl.isNotEmpty
+                                  ? NetworkImage(resolvedAvatarUrl)
                                   : Image.asset("assets/icons/gallery.png")
                                       .image,
-                              child: URlAvataOwner.isEmpty
+                              child: resolvedAvatarUrl.isEmpty
                                   ? Icon(Icons.error,
                                       size:
                                           32) // Display an icon when image URL is empty
@@ -345,28 +310,21 @@ class QuestionCard extends StatelessWidget {
                                     width: 42, // Keep dimensions
                                     height: 42,
                                     color: Colors.grey[200], // Background color
-                                    child: (carLogoUrl !=
-                                            null) // Check if we found a car logo URL
+                                    child: (carLogoUrl != null &&
+                                            carLogoUrl.trim().isNotEmpty)
                                         ? Image.network(
-                                            // Display Car Brand Logo
-                                            carLogoUrl, // Use the car logo URL
+                                            carLogoUrl,
                                             width: 44,
                                             height: 44,
-                                            // Use BoxFit.contain for logos to prevent unwanted cropping
                                             fit: BoxFit.contain,
-                                            headers: {
-                                                'Content-Type':
-                                                    'application/json; charset=UTF-8',
-                                                'x-auth-token':
-                                                    token.toString(),
-                                              }, loadingBuilder:
+                                            loadingBuilder:
                                                 (BuildContext context,
                                                     Widget child,
                                                     ImageChunkEvent?
                                                         loadingProgress) {
-                                            // Same loading indicator
-                                            if (loadingProgress == null)
+                                            if (loadingProgress == null) {
                                               return child;
+                                            }
                                             return Center(
                                               child: SizedBox(
                                                 width: 20,
@@ -387,9 +345,6 @@ class QuestionCard extends StatelessWidget {
                                             );
                                           }, errorBuilder:
                                                 (context, error, stackTrace) {
-                                            // Fallback icon if car logo fails to load
-                                            print(
-                                                "Error loading car logo network image: $error");
                                             return Icon(
                                                 Icons
                                                     .directions_car_filled_outlined,
@@ -397,16 +352,12 @@ class QuestionCard extends StatelessWidget {
                                                 color: Colors.grey[600]);
                                           })
                                         : Image.asset(
-                                            // Fallback if car logo URL is null (use default asset)
-                                            "assets/icons/gallery.png", // Or another default car icon asset?
+                                            "assets/icons/gallery.png",
                                             width: 44,
                                             height: 44,
-                                            fit: BoxFit.cover, // Or contain?
+                                            fit: BoxFit.cover,
                                             errorBuilder:
                                                 (context, error, stackTrace) {
-                                            print(
-                                                "Error loading fallback asset: $error");
-                                            // Fallback if the asset itself fails
                                             return Icon(
                                                 Icons
                                                     .image_not_supported_outlined,

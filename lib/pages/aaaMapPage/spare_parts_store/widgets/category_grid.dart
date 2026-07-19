@@ -69,6 +69,9 @@ class CategoryGrid extends StatelessWidget {
                     CachedNetworkImage(
                       imageUrl: item.imageUrl!,
                       fit: BoxFit.cover,
+                      alignment: Alignment.center,
+                      memCacheWidth: 280,
+                      memCacheHeight: 280,
                       fadeInDuration: const Duration(milliseconds: 90),
                       placeholder: (_, __) => Container(
                         color: AppTheme.pearlSurfaceMuted,
@@ -98,8 +101,11 @@ class CategoryGrid extends StatelessWidget {
                         end: Alignment.bottomCenter,
                         colors: [
                           Colors.transparent,
-                          Colors.white.withValues(alpha: 0.88),
+                          Colors.transparent,
+                          Colors.white.withValues(alpha: 0.55),
+                          Colors.white.withValues(alpha: 0.92),
                         ],
+                        stops: const [0.0, 0.45, 0.72, 1.0],
                       ),
                     ),
                   ),

@@ -118,6 +118,18 @@ class StartupHubStoreSectionState extends State<StartupHubStoreSection> {
       children: [
         Row(
           children: [
+            const Expanded(
+              child: Text(
+                'متجر قطع الغيار',
+                textAlign: TextAlign.right,
+                style: TextStyle(
+                  fontFamily: 'Cairo',
+                  fontWeight: FontWeight.w900,
+                  fontSize: 17,
+                  color: AppTheme.pearlSlate,
+                ),
+              ),
+            ),
             TextButton(
               onPressed: _openStore,
               child: const Text(
@@ -127,16 +139,6 @@ class StartupHubStoreSectionState extends State<StartupHubStoreSection> {
                   fontWeight: FontWeight.w800,
                   color: AppTheme.pearlElectricBlue,
                 ),
-              ),
-            ),
-            const Spacer(),
-            const Text(
-              'متجر قطع الغيار',
-              style: TextStyle(
-                fontFamily: 'Cairo',
-                fontWeight: FontWeight.w900,
-                fontSize: 17,
-                color: AppTheme.pearlSlate,
               ),
             ),
           ],

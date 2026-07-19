@@ -122,6 +122,11 @@ class _ImageCarouselState extends State<ImageCarousel> {
     try{
       switch (coreMediaTable.ViewerType){
         case 'Image' :{
+          final mediaFilename =
+              coreMediaTable.MediaPath?.filename?.toString().trim() ?? '';
+          final mediaUrl = mediaFilename.isEmpty
+              ? ''
+              : firebaseUploadPublicUrl(mediaFilename);
           Wid =
               Container(
                 margin: const EdgeInsets.all(4),
@@ -130,8 +135,10 @@ class _ImageCarouselState extends State<ImageCarousel> {
                   child:
                   coreMediaTable.AddEditMode==1?
                   Image.file( coreMediaTable.photoF!):
-                  Image.network(
-                    '${firebaseUploadPublicUrl(coreMediaTable.MediaPath!.filename.toString())}',
+                  mediaUrl.isEmpty
+                      ? const Icon(Icons.error, size: 32)
+                      : Image.network(
+                    mediaUrl,
                     loadingBuilder: (BuildContext context, Widget child,
                         ImageChunkEvent? loadingProgress) {
                       if (loadingProgress == null) {
@@ -151,14 +158,6 @@ class _ImageCarouselState extends State<ImageCarousel> {
                       Icons.error,
                       size: 32,
                     ),
-                    // height: 114,
-                    // height:(MediaQuery.of(context).size.height *0.55)/2.2,
-                    // width: double.infinity,
-                    // loadingBuilder: (context, exception, stackTrack) => CircularProgressIndicator(),
-                    headers: {
-                      'Content-Type': 'application/json; charset=UTF-8',
-                      'x-auth-token': myUsersApp_Provider.userApp.token.toString(),
-                    },
                   ),
                 ),
               );
@@ -192,6 +191,20 @@ class _ImageCarouselState extends State<ImageCarousel> {
         }
         case 'Panorama':{
           print('view in list ${coreMediaTable.AddEditMode}');
+          final mediaFilename =
+              coreMediaTable.MediaPath?.filename?.toString().trim() ?? '';
+          final mediaUrl = mediaFilename.isEmpty
+              ? ''
+              : firebaseUploadPublicUrl(mediaFilename);
+          if (coreMediaTable.AddEditMode != 1 && mediaUrl.isEmpty) {
+            Wid = Container(
+              margin: const EdgeInsets.all(4),
+              width: MediaQuery.of(context).size.width - 40,
+              alignment: Alignment.center,
+              child: const Icon(Icons.error, size: 32),
+            );
+            break;
+          }
           Wid = Container(
             margin: const EdgeInsets.all(4),
             width: MediaQuery.of(context).size.width-40,
@@ -204,7 +217,7 @@ class _ImageCarouselState extends State<ImageCarousel> {
                   coreMediaTable.AddEditMode==1?
                   Image.file( coreMediaTable.photoF!):
                   Image.network(
-                    '${firebaseUploadPublicUrl(coreMediaTable.MediaPath!.filename.toString())}',
+                    mediaUrl,
                     loadingBuilder: (BuildContext context, Widget child,
                         ImageChunkEvent? loadingProgress) {
                       if (loadingProgress == null) {
@@ -224,14 +237,7 @@ class _ImageCarouselState extends State<ImageCarousel> {
                       Icons.error,
                       size: 32,
                     ),
-                    // height: 114,
-                    // height:(MediaQuery.of(context).size.height *0.55)/2.2,
-                    // width: double.infinity,
-                    // loadingBuilder: (context, exception, stackTrack) => CircularProgressIndicator(),
-                    headers: {
-                      'Content-Type': 'application/json; charset=UTF-8',
-                      'x-auth-token': myUsersApp_Provider.userApp.token.toString(),
-                    },),
+                    ),
                   // Image.network(coreMediaTable.MediaPath!.filename.toString()),
                 )
             ),

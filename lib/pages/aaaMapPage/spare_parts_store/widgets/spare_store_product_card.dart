@@ -66,24 +66,32 @@ class SpareStoreProductCard extends StatelessWidget {
                       borderRadius: BorderRadius.circular(10),
                       child: ColoredBox(
                         color: AppTheme.pearlSurfaceMuted,
-                        child: CachedNetworkImage(
-                          imageUrl: item.imageUrl,
-                          fit: BoxFit.contain,
-                          alignment: Alignment.center,
-                          fadeInDuration: const Duration(milliseconds: 90),
-                          placeholderFadeInDuration:
-                              const Duration(milliseconds: 60),
-                          placeholder: (_, __) => Container(
-                            color: AppTheme.pearlSurfaceMuted,
-                          ),
-                          errorWidget: (_, __, ___) => Container(
-                            color: AppTheme.pearlSurfaceMuted,
-                            child: const Icon(
-                              Icons.broken_image_outlined,
-                              color: AppTheme.pearlElectricBlue,
-                            ),
-                          ),
-                        ),
+                        child: item.imageUrl.trim().isEmpty
+                            ? const Center(
+                                child: Icon(
+                                  Icons.broken_image_outlined,
+                                  color: AppTheme.pearlElectricBlue,
+                                ),
+                              )
+                            : CachedNetworkImage(
+                                imageUrl: item.imageUrl,
+                                fit: BoxFit.contain,
+                                alignment: Alignment.center,
+                                fadeInDuration:
+                                    const Duration(milliseconds: 90),
+                                placeholderFadeInDuration:
+                                    const Duration(milliseconds: 60),
+                                placeholder: (_, __) => Container(
+                                  color: AppTheme.pearlSurfaceMuted,
+                                ),
+                                errorWidget: (_, __, ___) => Container(
+                                  color: AppTheme.pearlSurfaceMuted,
+                                  child: const Icon(
+                                    Icons.broken_image_outlined,
+                                    color: AppTheme.pearlElectricBlue,
+                                  ),
+                                ),
+                              ),
                       ),
                     ),
                   ),
