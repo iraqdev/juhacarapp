@@ -7,7 +7,10 @@ import 'package:juhacar/pages/aaaMapPage/spare_parts_store/spare_brand_products_
 import 'package:juhacar/pages/aaaMapPage/spare_parts_store/spare_parts_browse_sequence_screen.dart';
 import 'package:juhacar/pages/aaaMapPage/spare_parts_store/spare_cart_screen.dart';
 import 'package:juhacar/pages/aaaMapPage/spare_parts_store/spare_cart_state.dart';
+import 'package:juhacar/pages/aaaMapPage/spare_parts_store/spare_offer_details_screen.dart';
 import 'package:juhacar/pages/aaaMapPage/spare_parts_store/spare_product_details_screen.dart';
+import 'package:juhacar/pages/aaaMapPage/spare_parts_store/spare_slider_offers_screen.dart';
+import 'package:juhacar/pages/aaaMapPage/spare_parts_store/spare_slider_products_screen.dart';
 import 'package:juhacar/pages/aaaMapPage/spare_parts_store/spare_store_repository.dart';
 import 'package:juhacar/ramiwork/spare_store_field_values.dart';
 import 'package:juhacar/pages/aaaMapPage/spare_parts_store/widgets/banner_slider.dart';
@@ -15,6 +18,7 @@ import 'package:juhacar/pages/aaaMapPage/spare_parts_store/widgets/brand_slider.
 import 'package:juhacar/pages/aaaMapPage/spare_parts_store/widgets/category_grid.dart';
 import 'package:juhacar/pages/aaaMapPage/spare_parts_store/widgets/discount_products_slider.dart';
 import 'package:juhacar/pages/aaaMapPage/spare_parts_store/widgets/product_horizontal_list.dart';
+import 'package:juhacar/pages/aaaMapPage/spare_parts_store/widgets/store_offers_slider.dart';
 import 'package:juhacar/pages/aaaMapPage/spare_parts_store/widgets/spare_store_product_card.dart';
 import 'package:juhacar/pages/aaaMapPage/spare_parts_store/widgets/store_header.dart';
 
@@ -43,7 +47,7 @@ class _SparePartsStoreScreenState extends State<SparePartsStoreScreen> {
   List<SpareCategoryItem> _categories = [];
   List<StoreBannerItem> _banners = [];
   List<SpareBrandItem> _brands = [];
-  List<StoreProductItem> _featured = [];
+  List<StoreOfferItem> _offers = [];
   List<StoreProductItem> _arrivals = [];
   List<StoreProductItem> _random = [];
   List<StoreProductItem> _discounts = [];
@@ -91,7 +95,7 @@ class _SparePartsStoreScreenState extends State<SparePartsStoreScreen> {
     final firstLoad = _categories.isEmpty &&
         _banners.isEmpty &&
         _brands.isEmpty &&
-        _featured.isEmpty &&
+        _offers.isEmpty &&
         _arrivals.isEmpty &&
         _random.isEmpty;
     if (mounted) {
@@ -106,13 +110,7 @@ class _SparePartsStoreScreenState extends State<SparePartsStoreScreen> {
     final categoriesFuture = _repo.fetchCategoriesWithProducts();
     final bannersFuture = _repo.fetchBanners();
     final brandsFuture = _repo.fetchBrands();
-    final featuredFuture = _repo.fetchFeaturedProducts(
-      searchText: _searchText,
-      category: _appliedFilterCategory,
-      carType: null,
-      carModelName: null,
-      carYear: null,
-    );
+    final offersFuture = _repo.fetchVisibleOffers();
     final arrivalsFuture = _repo.fetchNewArrivals(
       searchText: _searchText,
       category: _appliedFilterCategory,
@@ -139,7 +137,7 @@ class _SparePartsStoreScreenState extends State<SparePartsStoreScreen> {
       categoriesFuture,
       bannersFuture,
       brandsFuture,
-      featuredFuture,
+      offersFuture,
       arrivalsFuture,
       randomFuture,
       discountsFuture,
@@ -150,7 +148,7 @@ class _SparePartsStoreScreenState extends State<SparePartsStoreScreen> {
       _categories = results[0] as List<SpareCategoryItem>;
       _banners = results[1] as List<StoreBannerItem>;
       _brands = results[2] as List<SpareBrandItem>;
-      _featured = _applyAdvancedPostFilters(results[3] as List<StoreProductItem>);
+      _offers = results[3] as List<StoreOfferItem>;
       _arrivals = _applyAdvancedPostFilters(results[4] as List<StoreProductItem>);
       _random = _applyAdvancedPostFilters(results[5] as List<StoreProductItem>);
       _discounts = _applyAdvancedPostFilters(results[6] as List<StoreProductItem>);
@@ -252,11 +250,8 @@ class _SparePartsStoreScreenState extends State<SparePartsStoreScreen> {
       urls.add(url);
     }
 
-    for (final p in _featured) {
-      addIfValid(p.imageUrl);
-      for (final u in p.imageUrls) {
-        addIfValid(u);
-      }
+    for (final o in _offers) {
+      addIfValid(o.imageUrl);
     }
     for (final p in _arrivals) {
       addIfValid(p.imageUrl);
@@ -490,7 +485,10 @@ class _SparePartsStoreScreenState extends State<SparePartsStoreScreen> {
                     _buildAdvancedFilterBox(),
                     const SizedBox(height: 12),
                   ],
-                  BannerSlider(banners: _banners),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 2),
+                    child: BannerSlider(banners: _banners),
+                  ),
                   const SizedBox(height: 14),
                   Text(
                     'العلامات التجارية',
@@ -510,14 +508,24 @@ class _SparePartsStoreScreenState extends State<SparePartsStoreScreen> {
                       title: 'تخفيضات',
                       products: _discounts,
                       onTap: _onTapProduct,
+                      onMore: () => _openSliderProducts(
+                        title: 'تخفيضات',
+                        products: _discounts,
+                        showDiscountPrices: true,
+                      ),
                     ),
                   ),
                   const SizedBox(height: 14),
-                  ProductHorizontalList(
-                    title: 'منتجات مختارة',
-                    products: _featured,
-                    onTap: _onTapProduct,
-                    showIndicators: true,
+                  StoreOffersSlider(
+                    offers: _offers,
+                    onTap: _onTapOffer,
+                    onMore: () {
+                      Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => SpareSliderOffersScreen(offers: _offers),
+                        ),
+                      );
+                    },
                   ),
                   const SizedBox(height: 14),
                   ProductHorizontalList(
@@ -525,12 +533,20 @@ class _SparePartsStoreScreenState extends State<SparePartsStoreScreen> {
                     products: _arrivals,
                     onTap: _onTapProduct,
                     showIndicators: true,
+                    onMore: () => _openSliderProducts(
+                      title: 'وصل حديثاً',
+                      products: _arrivals,
+                    ),
                   ),
                   const SizedBox(height: 14),
                   ProductHorizontalList(
                     title: 'منتجات عشوائية',
                     products: _random,
                     onTap: _onTapProduct,
+                    onMore: () => _openSliderProducts(
+                      title: 'منتجات عشوائية',
+                      products: _random,
+                    ),
                   ),
                 ],
               ),
@@ -657,6 +673,30 @@ class _SparePartsStoreScreenState extends State<SparePartsStoreScreen> {
     );
   }
 
+  void _onTapOffer(StoreOfferItem offer) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => SpareOfferDetailsScreen(offer: offer),
+      ),
+    );
+  }
+
+  void _openSliderProducts({
+    required String title,
+    required List<StoreProductItem> products,
+    bool showDiscountPrices = false,
+  }) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => SpareSliderProductsScreen(
+          title: title,
+          products: products,
+          showDiscountPrices: showDiscountPrices,
+        ),
+      ),
+    );
+  }
+
   Widget _buildAdvancedFilterBox() {
     final categoryNames = _categories.map((c) => c.name).toList();
     return Container(
@@ -664,7 +704,7 @@ class _SparePartsStoreScreenState extends State<SparePartsStoreScreen> {
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: Colors.black12),
-        color: Colors.grey.shade50,
+        color: Colors.white,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,

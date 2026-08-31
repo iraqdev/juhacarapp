@@ -199,7 +199,6 @@ class AppStartupHubScreenState extends State<AppStartupHubScreen> {
                             if (_banners.isNotEmpty) ...[
                               BannerSlider(
                                 banners: _banners,
-                                height: 168,
                               ),
                               const SizedBox(height: 16),
                             ],
@@ -424,7 +423,7 @@ class _HubGridCard extends StatelessWidget {
                   memCacheWidth: 520,
                   memCacheHeight: 430,
                   placeholder: (_, __) => ColoredBox(
-                    color: AppTheme.pearlSurfaceMuted,
+                    color: Colors.white,
                     child: const Center(
                       child: SizedBox(
                         width: 26,

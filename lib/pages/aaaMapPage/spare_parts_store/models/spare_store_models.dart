@@ -106,6 +106,33 @@ class ProductNameSuggestion {
   });
 }
 
+/// باكج عرض متكامل يُشترى دفعة واحدة من سلايد العروض.
+class StoreOfferItem {
+  final String id;
+  final String title;
+  final String description;
+  final String imageUrl;
+  final num? price;
+  final bool isVisible;
+  final int sortOrder;
+
+  const StoreOfferItem({
+    required this.id,
+    required this.title,
+    required this.description,
+    required this.imageUrl,
+    required this.price,
+    this.isVisible = true,
+    this.sortOrder = 0,
+  });
+
+  String get displayTitle {
+    final t = title.trim();
+    if (t.isNotEmpty) return t;
+    return 'عرض';
+  }
+}
+
 class StoreProductItem {
   final String id;
   final String productName;

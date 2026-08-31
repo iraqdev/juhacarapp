@@ -102,13 +102,6 @@ class StoreHeader extends StatelessWidget {
               color: Colors.white,
               borderRadius: BorderRadius.circular(14),
               border: Border.all(color: AppTheme.pearlOutline),
-              boxShadow: [
-                BoxShadow(
-                  color: AppTheme.pearlShadowSoft(),
-                  blurRadius: 12,
-                  offset: const Offset(0, 4),
-                ),
-              ],
             ),
             child: loadingSuggestions && suggestions.isEmpty
                 ? const Padding(
@@ -198,7 +191,7 @@ class _SuggestionThumb extends StatelessWidget {
         width: 40,
         height: 40,
         decoration: BoxDecoration(
-          color: AppTheme.pearlSurfaceMuted,
+          color: Colors.white,
           borderRadius: BorderRadius.circular(8),
         ),
         child: const Icon(

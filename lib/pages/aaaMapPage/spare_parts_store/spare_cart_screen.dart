@@ -95,7 +95,7 @@ class _SpareCartScreenState extends State<SpareCartScreen> {
           animation: _cart,
           builder: (_, __) {
             final subtotal = _cart.lines.fold<num>(0, (sum, l) {
-              final p = l.product.price ?? 0;
+              final p = l.unitPrice ?? 0;
               return sum + (p * l.quantity);
             });
             final totalWithShipping = subtotal + shippingFee;
@@ -128,12 +128,12 @@ class _SpareCartScreenState extends State<SpareCartScreen> {
                   return Card(
                     child: ListTile(
                       title: Text(
-                        line.product.productName,
+                        line.isOffer ? 'عرض: ${line.displayName}' : line.displayName,
                         textAlign: TextAlign.right,
                         style: const TextStyle(fontFamily: 'Cairo', fontWeight: FontWeight.w800),
                       ),
                       subtitle: Text(
-                        line.product.price != null ? '${line.product.price} IQD' : 'بدون سعر',
+                        line.unitPrice != null ? '${line.unitPrice} IQD' : 'بدون سعر',
                         textAlign: TextAlign.right,
                       ),
                       trailing: SizedBox(
@@ -142,7 +142,7 @@ class _SpareCartScreenState extends State<SpareCartScreen> {
                           mainAxisAlignment: MainAxisAlignment.end,
                           children: [
                             IconButton(
-                              onPressed: () => _cart.increaseQty(line.product.id),
+                              onPressed: () => _cart.increaseQty(line.lineId),
                               icon: const Icon(Icons.add_circle_outline),
                             ),
                             Text(
@@ -150,11 +150,11 @@ class _SpareCartScreenState extends State<SpareCartScreen> {
                               style: const TextStyle(fontWeight: FontWeight.w800),
                             ),
                             IconButton(
-                              onPressed: () => _cart.decreaseQty(line.product.id),
+                              onPressed: () => _cart.decreaseQty(line.lineId),
                               icon: const Icon(Icons.remove_circle_outline),
                             ),
                             IconButton(
-                              onPressed: () => _cart.removeProduct(line.product.id),
+                              onPressed: () => _cart.removeProduct(line.lineId),
                               icon: const Icon(Icons.delete_outline, color: Colors.red),
                             ),
                           ],
@@ -380,21 +380,36 @@ class _SpareCartScreenState extends State<SpareCartScreen> {
     final address = _cart.address!;
     final orderNo = 'ORD-${DateTime.now().millisecondsSinceEpoch}';
     final items = _cart.lines.map((line) {
+      if (line.isOffer) {
+        final o = line.offer!;
+        return {
+          'itemType': 'offer',
+          'offerId': o.id,
+          'productId': o.id,
+          'productName': o.displayTitle,
+          'description': o.description,
+          'imageUrl': o.imageUrl,
+          'price': o.price ?? 0,
+          'quantity': line.quantity,
+        };
+      }
+      final p = line.product!;
       return {
-        'productId': line.product.id,
-        'productName': line.product.productName,
-        'imageUrl': line.product.imageUrl,
-        'price': line.product.price ?? 0,
+        'itemType': 'product',
+        'productId': p.id,
+        'productName': p.productName,
+        'imageUrl': p.imageUrl,
+        'price': p.price ?? 0,
         'quantity': line.quantity,
-        'brandName': line.product.brandName,
-        'category': line.product.category,
-        'carType': line.product.carType,
-        'carModelName': line.product.carModelName,
-        'carYear': line.product.carYear,
+        'brandName': p.brandName,
+        'category': p.category,
+        'carType': p.carType,
+        'carModelName': p.carModelName,
+        'carYear': p.carYear,
       };
     }).toList();
     final total = _cart.lines.fold<num>(0, (sum, l) {
-      final p = l.product.price ?? 0;
+      final p = l.unitPrice ?? 0;
       return sum + (p * l.quantity);
     });
 

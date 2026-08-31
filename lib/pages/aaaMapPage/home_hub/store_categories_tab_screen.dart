@@ -94,7 +94,7 @@ class _StoreCategoriesTabScreenState extends State<StoreCategoriesTabScreen> {
                           crossAxisCount: 2,
                           mainAxisSpacing: 12,
                           crossAxisSpacing: 12,
-                          childAspectRatio: 1.05,
+                          childAspectRatio: 0.82,
                         ),
                         itemCount: _categories.length,
                         itemBuilder: (context, index) {
@@ -135,82 +135,68 @@ class _CategoryTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: Colors.white,
-      borderRadius: BorderRadius.circular(16),
-      clipBehavior: Clip.antiAlias,
+      color: Colors.transparent,
       child: InkWell(
         onTap: onTap,
-        child: Ink(
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: AppTheme.pearlOutline),
-            boxShadow: [
-              BoxShadow(
-                color: AppTheme.pearlShadowSoft(),
-                blurRadius: 12,
-                offset: const Offset(0, 6),
-              ),
-            ],
-          ),
-          child: Stack(
-            fit: StackFit.expand,
-            children: [
-              if (item.imageUrl != null && item.imageUrl!.isNotEmpty)
-                CachedNetworkImage(
-                  imageUrl: item.imageUrl!,
-                  fit: BoxFit.cover,
-                  alignment: Alignment.center,
-                  memCacheWidth: 520,
-                  memCacheHeight: 520,
-                  fadeInDuration: const Duration(milliseconds: 90),
-                  placeholder: (_, __) => Container(
-                    color: AppTheme.pearlSurfaceMuted,
-                  ),
-                  errorWidget: (_, __, ___) => Container(
-                    color: AppTheme.pearlSurfaceMuted,
-                    child: Icon(icon, color: AppTheme.pearlElectricBlue, size: 36),
-                  ),
-                )
-              else
-                Container(
-                  color: AppTheme.pearlSurfaceMuted,
-                  child: Icon(icon, color: AppTheme.pearlElectricBlue, size: 36),
-                ),
-              Container(
+        borderRadius: BorderRadius.circular(16),
+        child: Column(
+          children: [
+            Expanded(
+              child: Ink(
                 decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                    colors: [
-                      Colors.transparent,
-                      Colors.transparent,
-                      Colors.white.withValues(alpha: 0.55),
-                      Colors.white.withValues(alpha: 0.92),
-                    ],
-                    stops: const [0.0, 0.42, 0.7, 1.0],
-                  ),
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(16),
+                  border: Border.all(color: AppTheme.pearlOutline),
+                ),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(15),
+                  child: item.imageUrl != null && item.imageUrl!.isNotEmpty
+                      ? CachedNetworkImage(
+                          imageUrl: item.imageUrl!,
+                          fit: BoxFit.cover,
+                          alignment: Alignment.center,
+                          width: double.infinity,
+                          height: double.infinity,
+                          memCacheWidth: 520,
+                          memCacheHeight: 520,
+                          fadeInDuration: const Duration(milliseconds: 90),
+                          placeholder: (_, __) => Container(
+                            color: Colors.white,
+                          ),
+                          errorWidget: (_, __, ___) => Container(
+                            color: Colors.white,
+                            child: Icon(
+                              icon,
+                              color: AppTheme.pearlElectricBlue,
+                              size: 36,
+                            ),
+                          ),
+                        )
+                      : Container(
+                          color: Colors.white,
+                          child: Icon(
+                            icon,
+                            color: AppTheme.pearlElectricBlue,
+                            size: 36,
+                          ),
+                        ),
                 ),
               ),
-              Align(
-                alignment: Alignment.bottomCenter,
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(10, 8, 10, 12),
-                  child: Text(
-                    item.name,
-                    textAlign: TextAlign.center,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      fontFamily: 'Cairo',
-                      fontWeight: FontWeight.w900,
-                      fontSize: 14,
-                      color: AppTheme.pearlSlate,
-                    ),
-                  ),
-                ),
+            ),
+            const SizedBox(height: 6),
+            Text(
+              item.name,
+              textAlign: TextAlign.center,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(
+                fontFamily: 'Cairo',
+                fontWeight: FontWeight.w900,
+                fontSize: 14,
+                color: AppTheme.pearlSlate,
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );

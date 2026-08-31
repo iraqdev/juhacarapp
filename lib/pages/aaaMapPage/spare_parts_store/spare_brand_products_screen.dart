@@ -84,7 +84,7 @@ class _SpareBrandProductsScreenState extends State<SpareBrandProductsScreen> {
                         crossAxisCount: 2,
                         mainAxisSpacing: 12,
                         crossAxisSpacing: 12,
-                        childAspectRatio: 0.62,
+                        mainAxisExtent: SpareStoreProductCard.listItemHeight,
                       ),
                       itemCount: _products.length,
                       itemBuilder: (_, i) {

@@ -60,20 +60,39 @@ class SpareDeliveryAddress {
 }
 
 class SpareCartLine {
-  final StoreProductItem product;
+  final StoreProductItem? product;
+  final StoreOfferItem? offer;
   final int quantity;
 
   const SpareCartLine({
-    required this.product,
+    this.product,
+    this.offer,
     required this.quantity,
   });
 
+  bool get isOffer => offer != null;
+
+  String get lineId =>
+      isOffer ? 'offer:${offer!.id}' : (product?.id ?? '');
+
+  String get displayName {
+    if (isOffer) return offer!.displayTitle;
+    return product?.productName ?? '';
+  }
+
+  num? get unitPrice => isOffer ? offer!.price : product?.price;
+
+  String get imageUrl =>
+      isOffer ? (offer?.imageUrl ?? '') : (product?.imageUrl ?? '');
+
   SpareCartLine copyWith({
     StoreProductItem? product,
+    StoreOfferItem? offer,
     int? quantity,
   }) {
     return SpareCartLine(
       product: product ?? this.product,
+      offer: offer ?? this.offer,
       quantity: quantity ?? this.quantity,
     );
   }
@@ -92,7 +111,7 @@ class SpareCartState extends ChangeNotifier {
   int get totalItems => _lines.fold<int>(0, (sum, l) => sum + l.quantity);
 
   void addProduct(StoreProductItem product) {
-    final idx = _lines.indexWhere((e) => e.product.id == product.id);
+    final idx = _lines.indexWhere((e) => !e.isOffer && e.product?.id == product.id);
     if (idx >= 0) {
       _lines[idx] = _lines[idx].copyWith(quantity: _lines[idx].quantity + 1);
     } else {
@@ -101,15 +120,26 @@ class SpareCartState extends ChangeNotifier {
     notifyListeners();
   }
 
-  void increaseQty(String productId) {
-    final idx = _lines.indexWhere((e) => e.product.id == productId);
+  void addOffer(StoreOfferItem offer) {
+    final id = 'offer:${offer.id}';
+    final idx = _lines.indexWhere((e) => e.lineId == id);
+    if (idx >= 0) {
+      _lines[idx] = _lines[idx].copyWith(quantity: _lines[idx].quantity + 1);
+    } else {
+      _lines.add(SpareCartLine(offer: offer, quantity: 1));
+    }
+    notifyListeners();
+  }
+
+  void increaseQty(String lineId) {
+    final idx = _lines.indexWhere((e) => e.lineId == lineId);
     if (idx < 0) return;
     _lines[idx] = _lines[idx].copyWith(quantity: _lines[idx].quantity + 1);
     notifyListeners();
   }
 
-  void decreaseQty(String productId) {
-    final idx = _lines.indexWhere((e) => e.product.id == productId);
+  void decreaseQty(String lineId) {
+    final idx = _lines.indexWhere((e) => e.lineId == lineId);
     if (idx < 0) return;
     final next = _lines[idx].quantity - 1;
     if (next <= 0) {
@@ -120,8 +150,8 @@ class SpareCartState extends ChangeNotifier {
     notifyListeners();
   }
 
-  void removeProduct(String productId) {
-    _lines.removeWhere((e) => e.product.id == productId);
+  void removeProduct(String lineId) {
+    _lines.removeWhere((e) => e.lineId == lineId);
     notifyListeners();
   }
 

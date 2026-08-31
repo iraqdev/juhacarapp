@@ -23,6 +23,7 @@ class AdminDashboardProvider extends ChangeNotifier {
   String productSearch = '';
 
   List<QueryDocumentSnapshot<Map<String, dynamic>>> banners = [];
+  List<QueryDocumentSnapshot<Map<String, dynamic>>> storeOffers = [];
   List<QueryDocumentSnapshot<Map<String, dynamic>>> carTradeBanners = [];
   List<QueryDocumentSnapshot<Map<String, dynamic>>> brands = [];
   List<QueryDocumentSnapshot<Map<String, dynamic>>> categories = [];
@@ -65,6 +66,7 @@ class AdminDashboardProvider extends ChangeNotifier {
         _safeLoad('الإحصائيات', loadStats),
         _safeLoad('إعدادات المتجر', loadStoreSettings),
         _safeLoad('البانرات', loadBanners),
+        _safeLoad('العروض', loadStoreOffers),
         _safeLoad('بانرات بيع السيارات', loadCarTradeBanners),
         _safeLoad('الماركات', loadBrands),
         _safeLoad('الفئات', loadCategories),
@@ -223,6 +225,77 @@ class AdminDashboardProvider extends ChangeNotifier {
       banners = snap.docs;
     }
     notifyListeners();
+  }
+
+  Future<void> loadStoreOffers() async {
+    try {
+      final snap = await _db.collection('store_offers').orderBy('sortOrder').get();
+      storeOffers = snap.docs;
+    } catch (_) {
+      final snap = await _db.collection('store_offers').limit(200).get();
+      storeOffers = snap.docs;
+    }
+    notifyListeners();
+  }
+
+  Future<bool> createStoreOffer({
+    required String title,
+    required String description,
+    required num? price,
+    required int sortOrder,
+  }) async {
+    final path = await _storageService.pickCompressAndUploadImage(
+      folder: 'uploads/store_offers',
+    );
+    if (path == null || path.isEmpty) return false;
+    await _db.collection('store_offers').add({
+      'title': title.trim(),
+      'description': description.trim(),
+      'price': price,
+      'imageUrl': path,
+      'isVisible': true,
+      'sortOrder': sortOrder,
+      'createdAt': FieldValue.serverTimestamp(),
+    });
+    await loadStoreOffers();
+    return true;
+  }
+
+  Future<void> updateStoreOffer({
+    required String id,
+    required String title,
+    required String description,
+    required num? price,
+    required int sortOrder,
+    required bool isVisible,
+  }) async {
+    await _db.collection('store_offers').doc(id).update({
+      'title': title.trim(),
+      'description': description.trim(),
+      'price': price,
+      'sortOrder': sortOrder,
+      'isVisible': isVisible,
+      'updatedAt': FieldValue.serverTimestamp(),
+    });
+    await loadStoreOffers();
+  }
+
+  Future<bool> replaceStoreOfferImage(String id) async {
+    final path = await _storageService.pickCompressAndUploadImage(
+      folder: 'uploads/store_offers',
+    );
+    if (path == null || path.isEmpty) return false;
+    await _db.collection('store_offers').doc(id).update({
+      'imageUrl': path,
+      'updatedAt': FieldValue.serverTimestamp(),
+    });
+    await loadStoreOffers();
+    return true;
+  }
+
+  Future<void> deleteStoreOffer(String id) async {
+    await _db.collection('store_offers').doc(id).delete();
+    await loadStoreOffers();
   }
 
   Future<void> loadCarTradeBanners() async {

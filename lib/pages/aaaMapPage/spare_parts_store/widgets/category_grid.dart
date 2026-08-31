@@ -29,7 +29,7 @@ class CategoryGrid extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 110,
+      height: 136,
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
         itemCount: categories.length,
@@ -40,91 +40,72 @@ class CategoryGrid extends StatelessWidget {
           return InkWell(
             borderRadius: BorderRadius.circular(14),
             onTap: () => onTapCategory(item),
-            child: Container(
+            child: SizedBox(
               width: 96,
-              decoration: BoxDecoration(
-                color: selected
-                    ? AppTheme.pearlBlue50
-                    : Colors.white.withValues(alpha: 0.92),
-                borderRadius: BorderRadius.circular(14),
-                border: Border.all(
-                  color: selected
-                      ? AppTheme.pearlElectricBlue
-                      : AppTheme.pearlOutline,
-                  width: selected ? 1.4 : 1,
-                ),
-                boxShadow: [
-                  BoxShadow(
-                    color: AppTheme.pearlShadowSoft(),
-                    blurRadius: selected ? 14 : 8,
-                    offset: const Offset(0, 4),
-                  ),
-                ],
-              ),
-              clipBehavior: Clip.antiAlias,
-              child: Stack(
-                fit: StackFit.expand,
+              child: Column(
                 children: [
-                  if (item.imageUrl != null && item.imageUrl!.isNotEmpty)
-                    CachedNetworkImage(
-                      imageUrl: item.imageUrl!,
-                      fit: BoxFit.cover,
-                      alignment: Alignment.center,
-                      memCacheWidth: 280,
-                      memCacheHeight: 280,
-                      fadeInDuration: const Duration(milliseconds: 90),
-                      placeholder: (_, __) => Container(
-                        color: AppTheme.pearlSurfaceMuted,
-                      ),
-                      errorWidget: (_, __, ___) => Container(
-                        color: AppTheme.pearlSurfaceMuted,
-                        child: Icon(
-                          _iconFor(item.name),
-                          color: AppTheme.pearlElectricBlue,
-                          size: 30,
+                  Expanded(
+                    child: Container(
+                      width: 96,
+                      decoration: BoxDecoration(
+                        color: selected
+                            ? AppTheme.pearlBlue50
+                            : Colors.white,
+                        borderRadius: BorderRadius.circular(14),
+                        border: Border.all(
+                          color: selected
+                              ? AppTheme.pearlElectricBlue
+                              : AppTheme.pearlOutline,
+                          width: selected ? 1.4 : 1,
                         ),
                       ),
-                    )
-                  else
-                    Container(
-                      color: AppTheme.pearlSurfaceMuted,
-                      child: Icon(
-                        _iconFor(item.name),
-                        color: AppTheme.pearlElectricBlue,
-                        size: 30,
-                      ),
-                    ),
-                  Container(
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        begin: Alignment.topCenter,
-                        end: Alignment.bottomCenter,
-                        colors: [
-                          Colors.transparent,
-                          Colors.transparent,
-                          Colors.white.withValues(alpha: 0.55),
-                          Colors.white.withValues(alpha: 0.92),
-                        ],
-                        stops: const [0.0, 0.45, 0.72, 1.0],
-                      ),
+                      clipBehavior: Clip.antiAlias,
+                      child: item.imageUrl != null &&
+                              item.imageUrl!.isNotEmpty
+                          ? CachedNetworkImage(
+                              imageUrl: item.imageUrl!,
+                              fit: BoxFit.cover,
+                              alignment: Alignment.center,
+                              width: 96,
+                              height: double.infinity,
+                              memCacheWidth: 280,
+                              memCacheHeight: 280,
+                              fadeInDuration:
+                                  const Duration(milliseconds: 90),
+                              placeholder: (_, __) => Container(
+                                color: Colors.white,
+                              ),
+                              errorWidget: (_, __, ___) => Container(
+                                color: Colors.white,
+                                child: Icon(
+                                  _iconFor(item.name),
+                                  color: AppTheme.pearlElectricBlue,
+                                  size: 30,
+                                ),
+                              ),
+                            )
+                          : Container(
+                              color: Colors.white,
+                              child: Icon(
+                                _iconFor(item.name),
+                                color: AppTheme.pearlElectricBlue,
+                                size: 30,
+                              ),
+                            ),
                     ),
                   ),
-                  Align(
-                    alignment: Alignment.bottomCenter,
-                    child: Padding(
-                      padding: const EdgeInsets.fromLTRB(6, 6, 6, 8),
-                      child: Text(
-                        item.name,
-                        textAlign: TextAlign.center,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                          fontFamily: 'Cairo',
-                          fontWeight: FontWeight.w800,
-                          fontSize: 12,
-                          color: AppTheme.pearlSlate,
-                        ),
-                      ),
+                  const SizedBox(height: 4),
+                  Text(
+                    item.name,
+                    textAlign: TextAlign.center,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      fontFamily: 'Cairo',
+                      fontWeight: FontWeight.w800,
+                      fontSize: 10,
+                      height: 1.2,
+                      color: AppTheme.pearlSlate,
                     ),
                   ),
                 ],

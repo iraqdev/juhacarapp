@@ -128,7 +128,7 @@ class _SliderWithAdsState extends State<SliderWithAds>
                       fit: BoxFit.cover,
                       width: MediaQuery.of(context).size.width,
                       errorBuilder: (_, __, ___) => Container(
-                        color: Colors.grey.shade300,
+                        color: Colors.white,
                         child: const Center(
                           child: Icon(Icons.broken_image_outlined),
                         ),

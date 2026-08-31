@@ -309,7 +309,7 @@ class QuestionCard extends StatelessWidget {
                                   child: Container(
                                     width: 42, // Keep dimensions
                                     height: 42,
-                                    color: Colors.grey[200], // Background color
+                                    color: Colors.white,
                                     child: (carLogoUrl != null &&
                                             carLogoUrl.trim().isNotEmpty)
                                         ? Image.network(

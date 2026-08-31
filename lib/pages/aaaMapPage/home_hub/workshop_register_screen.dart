@@ -304,7 +304,7 @@ class _WorkshopRegisterScreenState extends State<WorkshopRegisterScreen> {
                 onTap: _pickWorkshopImage,
                 child: CircleAvatar(
                   radius: 48,
-                  backgroundColor: Colors.grey.shade200,
+                  backgroundColor: Colors.white,
                   backgroundImage: imagePath.isNotEmpty
                       ? NetworkImage(firebaseUploadPublicUrl(imagePath))
                       : null,

@@ -36,31 +36,26 @@ class BrandSlider extends StatelessWidget {
                 width: 46,
                 height: 46,
                 decoration: BoxDecoration(
-                  shape: BoxShape.circle,
                   color: Colors.white,
+                  borderRadius: BorderRadius.circular(10),
                   border: Border.all(
                     color: AppTheme.pearlElectricBlue.withValues(alpha: 0.35),
                   ),
-                  boxShadow: [
-                    BoxShadow(
-                      color: AppTheme.pearlShadowSoft(),
-                      blurRadius: 10,
-                      offset: const Offset(0, 4),
-                    ),
-                  ],
                 ),
-                child: CircleAvatar(
-                  radius: 22,
-                  backgroundColor: Colors.transparent,
-                  backgroundImage:
-                      (b.logoUrl ?? '').isNotEmpty ? NetworkImage(b.logoUrl!) : null,
-                  child: (b.logoUrl ?? '').isEmpty
-                      ? const Icon(
+                clipBehavior: Clip.antiAlias,
+                child: (b.logoUrl ?? '').isNotEmpty
+                    ? Image.network(
+                        b.logoUrl!,
+                        fit: BoxFit.contain,
+                        errorBuilder: (_, __, ___) => const Icon(
                           Icons.business_center_rounded,
                           color: AppTheme.pearlElectricBlue,
-                        )
-                      : null,
-                ),
+                        ),
+                      )
+                    : const Icon(
+                        Icons.business_center_rounded,
+                        color: AppTheme.pearlElectricBlue,
+                      ),
               ),
               const SizedBox(height: 4),
               SizedBox(

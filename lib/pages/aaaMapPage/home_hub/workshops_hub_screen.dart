@@ -384,7 +384,7 @@ class _WorkshopsHubScreenState extends State<WorkshopsHubScreen> {
               children: [
                 CircleAvatar(
                   radius: 20,
-                  backgroundColor: Colors.grey.shade200,
+                  backgroundColor: Colors.white,
                   backgroundImage: workshopImg.isNotEmpty
                       ? NetworkImage(firebaseUploadPublicUrl(workshopImg))
                       : null,
@@ -450,7 +450,7 @@ class _WorkshopsHubScreenState extends State<WorkshopsHubScreen> {
                   fit: BoxFit.cover,
                   errorBuilder: (_, __, ___) => Container(
                     height: 120,
-                    color: Colors.grey.shade200,
+                    color: Colors.white,
                     child: const Center(
                       child: Icon(Icons.broken_image_outlined),
                     ),
@@ -721,7 +721,7 @@ class _WorkshopsHubScreenState extends State<WorkshopsHubScreen> {
                                 child: Container(
                                   width: 72,
                                   height: 72,
-                                  color: Colors.grey.shade200,
+                                  color: Colors.white,
                                   child: w.imagePath.isEmpty
                                       ? const Icon(
                                           Icons.home_repair_service_rounded,

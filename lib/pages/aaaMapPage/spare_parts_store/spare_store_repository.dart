@@ -14,6 +14,7 @@ class SpareStoreRepository {
   static const String _carMarksCollection = 'car_marks';
   static const String _carModelsCollection = 'store_car_models';
   static const String _brandsCollection = 'store_brands';
+  static const String _offersCollection = 'store_offers';
 
   final FirebaseFirestore _db = FirebaseFirestore.instance;
 
@@ -35,6 +36,52 @@ class SpareStoreRepository {
             ))
         .where((e) => e.imageUrl.isNotEmpty)
         .toList();
+  }
+
+  Future<List<StoreOfferItem>> fetchVisibleOffers() async {
+    QuerySnapshot<Map<String, dynamic>> snap;
+    try {
+      snap = await _db
+          .collection(_offersCollection)
+          .orderBy('sortOrder')
+          .limit(80)
+          .get();
+    } catch (_) {
+      snap = await _db.collection(_offersCollection).limit(80).get();
+    }
+    final items = snap.docs.map(_mapOffer).where((e) => e.isVisible).toList();
+    items.sort((a, b) {
+      final c = a.sortOrder.compareTo(b.sortOrder);
+      if (c != 0) return c;
+      return a.displayTitle.compareTo(b.displayTitle);
+    });
+    return items;
+  }
+
+  StoreOfferItem _mapOffer(QueryDocumentSnapshot<Map<String, dynamic>> d) {
+    final m = d.data();
+    final rawPrice = m['price'];
+    num? price;
+    if (rawPrice is num) {
+      price = rawPrice;
+    } else if (rawPrice is String) {
+      price = num.tryParse(rawPrice.replaceAll(',', '').trim());
+    }
+    final sortRaw = m['sortOrder'] ?? m['Index'];
+    final sortOrder = sortRaw is int
+        ? sortRaw
+        : sortRaw is num
+            ? sortRaw.toInt()
+            : int.tryParse('$sortRaw') ?? 0;
+    return StoreOfferItem(
+      id: d.id,
+      title: (m['title'] ?? m['name'] ?? '').toString().trim(),
+      description: (m['description'] ?? '').toString().trim(),
+      imageUrl: _resolveImageFromMap(m),
+      price: price,
+      isVisible: m['isVisible'] != false,
+      sortOrder: sortOrder,
+    );
   }
 
   Future<List<SpareCategoryItem>> fetchCategories() async {

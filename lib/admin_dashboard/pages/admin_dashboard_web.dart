@@ -7,6 +7,7 @@ import 'package:juhacar/admin_dashboard/widgets/ask_juha_section.dart';
 import 'package:juhacar/admin_dashboard/widgets/car_marks_imports_section.dart';
 import 'package:juhacar/admin_dashboard/widgets/product_discounts_section.dart';
 import 'package:juhacar/admin_dashboard/widgets/product_imports_section.dart';
+import 'package:juhacar/admin_dashboard/widgets/store_offers_section.dart';
 import 'package:juhacar/admin_dashboard/widgets/users_section.dart';
 import 'package:juhacar/admin_dashboard/widgets/workshop_owner_posts_section.dart';
 import 'package:juhacar/constants/global_variables.dart';
@@ -18,6 +19,7 @@ enum AdminSection {
   banners,
   carTradeBanners,
   discountsSlider,
+  offers,
   brands,
   categories,
   carTypes,
@@ -331,6 +333,8 @@ class _AdminShellState extends State<_AdminShell> {
         return _CarTradeBannersSection(admin: admin);
       case AdminSection.discountsSlider:
         return ProductDiscountsSection(admin: admin);
+      case AdminSection.offers:
+        return StoreOffersSection(admin: admin);
       case AdminSection.brands:
         return _BrandsSection(admin: admin);
       case AdminSection.categories:
@@ -380,6 +384,7 @@ class _Sidebar extends StatelessWidget {
       (AdminSection.banners, 'البانرات', Icons.photo_library_rounded),
       (AdminSection.carTradeBanners, 'بانرات بيع وشراء السيارات', Icons.directions_car_rounded),
       (AdminSection.discountsSlider, 'التخفيضات', Icons.local_offer_rounded),
+      (AdminSection.offers, 'العروض', Icons.inventory_rounded),
       (AdminSection.brands, 'العلامات التجارية', Icons.branding_watermark_rounded),
       (AdminSection.categories, 'الفئات', Icons.category_rounded),
       (AdminSection.carTypes, 'أنواع السيارات والموديلات', Icons.directions_car_filled_rounded),
@@ -959,7 +964,7 @@ class _BrandsSection extends StatelessWidget {
               return Card(
                 child: ListTile(
                   leading: CircleAvatar(
-                    backgroundColor: Colors.grey.shade200,
+                    backgroundColor: Colors.white,
                     backgroundImage:
                         logoPreview.isNotEmpty ? NetworkImage(logoPreview) : null,
                     child: logoPreview.isEmpty
@@ -1060,7 +1065,7 @@ class _CategoriesSection extends StatelessWidget {
               return Card(
                 child: ListTile(
                   leading: CircleAvatar(
-                    backgroundColor: Colors.grey.shade200,
+                    backgroundColor: Colors.white,
                     backgroundImage:
                         imagePreview.isNotEmpty ? NetworkImage(imagePreview) : null,
                     child: imagePreview.isEmpty
@@ -2103,14 +2108,14 @@ class _WorkshopsSectionState extends State<_WorkshopsSection> {
                                     borderRadius: BorderRadius.circular(12),
                                     child: profileImage.isEmpty
                                         ? Container(
-                                            color: Colors.grey.shade200,
+                                            color: Colors.white,
                                             child: const Icon(Icons.store_mall_directory_outlined),
                                           )
                                         : Image.network(
                                             firebaseUploadPublicUrl(profileImage),
                                             fit: BoxFit.cover,
                                             errorBuilder: (_, __, ___) => Container(
-                                              color: Colors.grey.shade200,
+                                              color: Colors.white,
                                               child: const Icon(Icons.broken_image_outlined),
                                             ),
                                           ),

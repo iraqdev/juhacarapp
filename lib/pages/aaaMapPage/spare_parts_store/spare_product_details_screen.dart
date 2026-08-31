@@ -53,7 +53,7 @@ class _SpareProductDetailsScreenState extends State<SpareProductDetailsScreen> {
         : (p.imageUrl.isNotEmpty ? [p.imageUrl] : <String>[]);
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF6F8FC),
+      backgroundColor: Colors.white,
       appBar: AppBar(
         backgroundColor: Colors.white,
         elevation: 0,
@@ -72,13 +72,6 @@ class _SpareProductDetailsScreenState extends State<SpareProductDetailsScreen> {
             decoration: BoxDecoration(
               color: Colors.white,
               borderRadius: BorderRadius.circular(14),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.05),
-                  blurRadius: 14,
-                  offset: const Offset(0, 8),
-                ),
-              ],
             ),
             child: _buildPriceSection(p),
           ),
@@ -351,7 +344,7 @@ class _ImagesSectionState extends State<_ImagesSection> {
       return Container(
         height: 220,
         decoration: BoxDecoration(
-          color: Colors.grey.shade300,
+          color: Colors.white,
           borderRadius: BorderRadius.circular(14),
         ),
         child: const Center(child: Icon(Icons.image_not_supported_outlined, size: 42)),
@@ -370,7 +363,7 @@ class _ImagesSectionState extends State<_ImagesSection> {
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(14),
                 child: ColoredBox(
-                  color: Colors.grey.shade100,
+                  color: Colors.white,
                   child: Stack(
                   fit: StackFit.expand,
                   children: [
@@ -379,9 +372,9 @@ class _ImagesSectionState extends State<_ImagesSection> {
                       fit: BoxFit.contain,
                       alignment: Alignment.center,
                       fadeInDuration: const Duration(milliseconds: 90),
-                      placeholder: (_, __) => Container(color: Colors.grey.shade300),
+                      placeholder: (_, __) => Container(color: Colors.white),
                       errorWidget: (_, __, ___) => Container(
-                        color: Colors.grey.shade300,
+                        color: Colors.white,
                         child: const Center(child: Icon(Icons.broken_image_outlined)),
                       ),
                     ),
@@ -540,7 +533,7 @@ class _InfoTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Card(
-      elevation: 2,
+      elevation: 0,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       child: Padding(
         padding: const EdgeInsets.all(12),

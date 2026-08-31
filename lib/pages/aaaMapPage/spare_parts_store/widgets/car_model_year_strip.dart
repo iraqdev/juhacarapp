@@ -39,7 +39,7 @@ class CarModelYearStrip extends StatelessWidget {
               ),
             ),
             selectedColor: AppTheme.pearlElectricBlue,
-            backgroundColor: AppTheme.pearlSurfaceMuted,
+            backgroundColor: Colors.white,
             onSelected: (_) => onSelect(item),
           );
         },

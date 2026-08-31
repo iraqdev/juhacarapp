@@ -5,13 +5,15 @@ import 'package:juhacar/pages/aaaMapPage/spare_parts_store/models/spare_store_mo
 import 'package:juhacar/ramiwork/app_theme/app_theme.dart';
 
 class BannerSlider extends StatelessWidget {
+  static const double sliderHeight = 168;
+
   final List<StoreBannerItem> banners;
   final double height;
 
   const BannerSlider({
     super.key,
     required this.banners,
-    this.height = 140,
+    this.height = sliderHeight,
   });
 
   @override
@@ -26,21 +28,14 @@ class BannerSlider extends StatelessWidget {
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(14),
                   border: Border.all(
-                    color: AppTheme.pearlElectricBlue.withValues(alpha: 0.28),
+                    color: const Color(0xFFFF4343),
                   ),
-                  boxShadow: [
-                    BoxShadow(
-                      color: AppTheme.pearlShadowSoft(),
-                      blurRadius: 18,
-                      offset: const Offset(0, 8),
-                    ),
-                  ],
                 ),
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(14),
                   child: url.isEmpty
                       ? Container(
-                          color: AppTheme.pearlSurfaceMuted,
+                          color: Colors.white,
                           alignment: Alignment.center,
                           child: const Icon(
                             Icons.image_not_supported_outlined,
@@ -53,10 +48,10 @@ class BannerSlider extends StatelessWidget {
                           fit: BoxFit.cover,
                           fadeInDuration: const Duration(milliseconds: 100),
                           placeholder: (_, __) => Container(
-                            color: AppTheme.pearlSurfaceMuted,
+                            color: Colors.white,
                           ),
                           errorWidget: (_, __, ___) => Container(
-                            color: AppTheme.pearlSurfaceMuted,
+                            color: Colors.white,
                             alignment: Alignment.center,
                             child: const Icon(
                               Icons.image_not_supported_outlined,

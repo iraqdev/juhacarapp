@@ -60,7 +60,7 @@ class _CarGridCardState extends State<CarGridCard> {
   Widget _buildStorageImage(List<String> urls) {
     if (urls.isEmpty) {
       return ColoredBox(
-        color: AppTheme.pearlSurfaceMuted,
+        color: Colors.white,
         child: Icon(
           Icons.directions_car_rounded,
           size: 40,
@@ -77,7 +77,7 @@ class _CarGridCardState extends State<CarGridCard> {
       loadingBuilder: (context, child, progress) {
         if (progress == null) return child;
         return ColoredBox(
-          color: AppTheme.pearlSurfaceMuted,
+          color: Colors.white,
           child: const Center(
             child: SizedBox(
               width: 20,
@@ -96,12 +96,12 @@ class _CarGridCardState extends State<CarGridCard> {
             });
           });
           return ColoredBox(
-            color: AppTheme.pearlSurfaceMuted,
+            color: Colors.white,
             child: const SizedBox.expand(),
           );
         }
         return ColoredBox(
-          color: AppTheme.pearlSurfaceMuted,
+          color: Colors.white,
           child: Icon(
             Icons.broken_image_outlined,
             size: 34,

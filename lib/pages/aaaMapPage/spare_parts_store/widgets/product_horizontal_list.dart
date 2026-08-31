@@ -9,6 +9,7 @@ class ProductHorizontalList extends StatefulWidget {
   final List<StoreProductItem> products;
   final ValueChanged<StoreProductItem> onTap;
   final bool showIndicators;
+  final VoidCallback? onMore;
 
   const ProductHorizontalList({
     super.key,
@@ -16,6 +17,7 @@ class ProductHorizontalList extends StatefulWidget {
     required this.products,
     required this.onTap,
     this.showIndicators = false,
+    this.onMore,
   });
 
   @override
@@ -50,16 +52,7 @@ class _ProductHorizontalListState extends State<ProductHorizontalList> {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(
-            widget.title,
-            textAlign: TextAlign.right,
-            style: TextStyle(
-              fontFamily: 'Cairo',
-              fontWeight: FontWeight.w800,
-              fontSize: 16,
-              color: primary,
-            ),
-          ),
+          _titleRow(primary, showMore: false),
           const SizedBox(height: 10),
           Text(
             'لا توجد منتجات حالياً',
@@ -76,16 +69,7 @@ class _ProductHorizontalListState extends State<ProductHorizontalList> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(
-          widget.title,
-          textAlign: TextAlign.right,
-          style: TextStyle(
-            fontFamily: 'Cairo',
-            fontWeight: FontWeight.w900,
-            fontSize: 16,
-            color: primary,
-          ),
-        ),
+        _titleRow(primary, showMore: widget.onMore != null),
         const SizedBox(height: 10),
         SizedBox(
           height: SpareStoreProductCard.listItemHeight,
@@ -132,6 +116,43 @@ class _ProductHorizontalListState extends State<ProductHorizontalList> {
             activeColor: primary,
           ),
         ],
+      ],
+    );
+  }
+
+  Widget _titleRow(Color primary, {required bool showMore}) {
+    return Row(
+      children: [
+        Expanded(
+          child: Text(
+            widget.title,
+            textAlign: TextAlign.right,
+            style: TextStyle(
+              fontFamily: 'Cairo',
+              fontWeight: FontWeight.w900,
+              fontSize: 16,
+              color: primary,
+            ),
+          ),
+        ),
+        if (showMore)
+          TextButton(
+            onPressed: widget.onMore,
+            style: TextButton.styleFrom(
+              padding: const EdgeInsets.symmetric(horizontal: 8),
+              minimumSize: Size.zero,
+              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+            ),
+            child: Text(
+              'المزيد',
+              style: TextStyle(
+                fontFamily: 'Cairo',
+                fontWeight: FontWeight.w800,
+                fontSize: 13,
+                color: AppTheme.pearlElectricBlue,
+              ),
+            ),
+          ),
       ],
     );
   }
