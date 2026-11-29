@@ -610,17 +610,46 @@ class AdminDashboardProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// يجلب كل مستندات مجموعة بالصفحات (بدون حدّ ثابت يقطع النتائج).
+  Future<List<QueryDocumentSnapshot<Map<String, dynamic>>>>
+      _paginateQueryDocs(
+    Query<Map<String, dynamic>> base, {
+    int pageSize = 500,
+  }) async {
+    final all = <QueryDocumentSnapshot<Map<String, dynamic>>>[];
+    QueryDocumentSnapshot<Map<String, dynamic>>? last;
+    while (true) {
+      Query<Map<String, dynamic>> q = base.limit(pageSize);
+      if (last != null) {
+        q = q.startAfterDocument(last);
+      }
+      final snap = await q.get();
+      if (snap.docs.isEmpty) break;
+      all.addAll(snap.docs);
+      last = snap.docs.last;
+      if (snap.docs.length < pageSize) break;
+    }
+    return all;
+  }
+
   Future<void> loadProducts() async {
     try {
-      final snap = await _db
-          .collection('store_products')
-          .orderBy('createdAt', descending: true)
-          .limit(500)
-          .get();
-      products = snap.docs;
+      products = await _paginateQueryDocs(
+        _db
+            .collection('store_products')
+            .orderBy('createdAt', descending: true),
+      );
     } catch (_) {
-      final snap = await _db.collection('store_products').limit(500).get();
-      products = snap.docs;
+      try {
+        products = await _paginateQueryDocs(
+          _db
+              .collection('store_products')
+              .orderBy(FieldPath.documentId),
+        );
+      } catch (_) {
+        final snap = await _db.collection('store_products').get();
+        products = snap.docs;
+      }
     }
     notifyListeners();
   }

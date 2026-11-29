@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:juhacar/pages/aaaMapPage/spare_parts_store/models/spare_store_models.dart';
 import 'package:juhacar/pages/aaaMapPage/spare_parts_store/spare_product_details_screen.dart';
-import 'package:juhacar/pages/aaaMapPage/spare_parts_store/widgets/spare_store_product_card.dart';
+import 'package:juhacar/pages/aaaMapPage/spare_parts_store/widgets/spare_products_paged_grid.dart';
 import 'package:juhacar/ramiwork/app_theme/app_theme.dart';
 
-/// كل منتجات سلايد معيّن بعد الضغط على «المزيد».
+/// كل منتجات سلايد معيّن بعد الضغط على «المزيد» — عرض تدريجي عند التمرير.
 class SpareSliderProductsScreen extends StatelessWidget {
   final String title;
   final List<StoreProductItem> products;
@@ -48,23 +48,10 @@ class SpareSliderProductsScreen extends StatelessWidget {
                 ),
               ),
             )
-          : GridView.builder(
-              padding: const EdgeInsets.fromLTRB(14, 12, 14, 24),
-              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: 2,
-                mainAxisSpacing: 12,
-                crossAxisSpacing: 12,
-                mainAxisExtent: SpareStoreProductCard.listItemHeight,
-              ),
-              itemCount: products.length,
-              itemBuilder: (_, i) {
-                final p = products[i];
-                return SpareStoreProductCard(
-                  item: p,
-                  showDiscountPrices: showDiscountPrices,
-                  onTap: () => _onTapProduct(context, p),
-                );
-              },
+          : SpareProductsPagedGrid(
+              products: products,
+              showDiscountPrices: showDiscountPrices,
+              onTap: (p) => _onTapProduct(context, p),
             ),
     );
   }

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:juhacar/ramiwork/app_theme/app_theme.dart';
 import 'package:juhacar/pages/aaaMapPage/spare_parts_store/models/spare_store_models.dart';
 import 'package:juhacar/pages/aaaMapPage/spare_parts_store/spare_product_details_screen.dart';
+import 'package:juhacar/pages/aaaMapPage/spare_parts_store/spare_slider_products_screen.dart';
 import 'package:juhacar/pages/aaaMapPage/spare_parts_store/spare_store_repository.dart';
 import 'package:juhacar/pages/aaaMapPage/spare_parts_store/widgets/product_horizontal_list.dart';
 import 'package:juhacar/pages/aaaMapPage/spare_parts_store/widgets/spare_dashboard_pick_grid.dart';
@@ -23,6 +24,8 @@ class SparePartsBrowseSequenceScreen extends StatefulWidget {
 
 class _SparePartsBrowseSequenceScreenState
     extends State<SparePartsBrowseSequenceScreen> {
+  static const int _horizontalPreviewCount = 20;
+
   final SpareStoreRepository _repo = SpareStoreRepository();
 
   bool _loadingInit = true;
@@ -135,17 +138,65 @@ class _SparePartsBrowseSequenceScreenState
         .toList();
   }
 
+  List<StoreProductItem> _preview(List<StoreProductItem> items) {
+    if (items.length <= _horizontalPreviewCount) return items;
+    return items.take(_horizontalPreviewCount).toList();
+  }
+
+  VoidCallback? _moreAction(String title, List<StoreProductItem> items) {
+    if (items.length <= _horizontalPreviewCount) return null;
+    return () {
+      Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          builder: (_) => SpareSliderProductsScreen(
+            title: title,
+            products: items,
+          ),
+        ),
+      );
+    };
+  }
+
   Future<void> _loadYearProducts(String year) async {
     if (_selectedCarType == null || _selectedModelName == null) return;
     setState(() {
       _loadingYearProducts = true;
+      _yearFeatured = [];
+      _yearArrivals = [];
+      _yearRandom = [];
     });
+
+    void onFeatured(List<StoreProductItem> soFar) {
+      if (!mounted) return;
+      setState(() {
+        _yearFeatured = soFar;
+        _loadingYearProducts = false;
+      });
+    }
+
+    void onArrivals(List<StoreProductItem> soFar) {
+      if (!mounted) return;
+      setState(() {
+        _yearArrivals = soFar;
+        _loadingYearProducts = false;
+      });
+    }
+
+    void onRandom(List<StoreProductItem> soFar) {
+      if (!mounted) return;
+      setState(() {
+        _yearRandom = soFar;
+        _loadingYearProducts = false;
+      });
+    }
+
     final featured = _repo.fetchFeaturedProducts(
       searchText: '',
       category: widget.parentCategory.name,
       carType: _selectedCarType!,
       carModelName: _selectedModelName!,
       carYear: year,
+      onProgress: onFeatured,
     );
     final arrivals = _repo.fetchNewArrivals(
       searchText: '',
@@ -153,6 +204,7 @@ class _SparePartsBrowseSequenceScreenState
       carType: _selectedCarType!,
       carModelName: _selectedModelName!,
       carYear: year,
+      onProgress: onArrivals,
     );
     final random = _repo.fetchRandomPicks(
       searchText: '',
@@ -160,6 +212,7 @@ class _SparePartsBrowseSequenceScreenState
       carType: _selectedCarType!,
       carModelName: _selectedModelName!,
       carYear: year,
+      onProgress: onRandom,
     );
     final res = await Future.wait<List<StoreProductItem>>([
       featured,
@@ -437,7 +490,10 @@ class _SparePartsBrowseSequenceScreenState
                   color: AppTheme.pearlSlate.withValues(alpha: 0.7),
                 ),
               )
-            else if (_loadingYearProducts)
+            else if (_loadingYearProducts &&
+                _yearFeatured.isEmpty &&
+                _yearArrivals.isEmpty &&
+                _yearRandom.isEmpty)
               const Padding(
                 padding: EdgeInsets.symmetric(vertical: 24),
                 child: Center(child: CircularProgressIndicator()),
@@ -445,20 +501,23 @@ class _SparePartsBrowseSequenceScreenState
             else ...[
               ProductHorizontalList(
                 title: 'منتجات مختارة',
-                products: _yearFeatured,
+                products: _preview(_yearFeatured),
                 onTap: _onTapProduct,
+                onMore: _moreAction('منتجات مختارة', _yearFeatured),
               ),
               const SizedBox(height: 14),
               ProductHorizontalList(
                 title: 'وصل حديثاً',
-                products: _yearArrivals,
+                products: _preview(_yearArrivals),
                 onTap: _onTapProduct,
+                onMore: _moreAction('وصل حديثاً', _yearArrivals),
               ),
               const SizedBox(height: 14),
               ProductHorizontalList(
                 title: 'منتجات أخرى',
-                products: _yearRandom,
+                products: _preview(_yearRandom),
                 onTap: _onTapProduct,
+                onMore: _moreAction('منتجات أخرى', _yearRandom),
               ),
             ],
           ],

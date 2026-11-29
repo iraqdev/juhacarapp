@@ -21,6 +21,9 @@ class SpareStoreRepository {
   List<StoreProductItem>? _productNamePoolCache;
   DateTime? _productNamePoolCachedAt;
   static const Duration _productNamePoolTtl = Duration(minutes: 5);
+  static const int _productsPageSize = 500;
+  /// حد عرض عالٍ عند التصفح المفلتر حتى لا تُقطع نتائج آلاف المنتجات.
+  static const int _scopedResultsLimit = 10000;
 
   Future<List<StoreBannerItem>> fetchBanners() async {
     final snap = await _db
@@ -454,25 +457,82 @@ class SpareStoreRepository {
   static String _normBrandKey(String value) =>
       value.trim().toLowerCase().replaceAll(RegExp(r'\s+'), ' ');
 
+  bool _isBrowseScoped({
+    String? category,
+    String? subCategory,
+    String? carType,
+    String? carModelName,
+    String? carYear,
+  }) {
+    bool has(String? v) => v != null && v.trim().isNotEmpty;
+    return has(category) ||
+        has(subCategory) ||
+        has(carType) ||
+        has(carModelName) ||
+        has(carYear);
+  }
+
+  int _resultLimitForScope({
+    required bool scoped,
+    required int homeLimit,
+  }) =>
+      scoped ? _scopedResultsLimit : homeLimit;
+
+  /// يجلب كل مستندات المنتجات بالصفحات (يدعم آلاف المنتجات).
+  Future<List<QueryDocumentSnapshot<Map<String, dynamic>>>>
+      _fetchAllProductDocs({
+    void Function(List<QueryDocumentSnapshot<Map<String, dynamic>>> soFar)?
+        onPage,
+  }) async {
+    final all = <QueryDocumentSnapshot<Map<String, dynamic>>>[];
+    QueryDocumentSnapshot<Map<String, dynamic>>? last;
+    while (true) {
+      Query<Map<String, dynamic>> q = _db
+          .collection(_productsCollection)
+          .orderBy(FieldPath.documentId)
+          .limit(_productsPageSize);
+      if (last != null) {
+        q = q.startAfterDocument(last);
+      }
+      final snap = await q.get();
+      if (snap.docs.isEmpty) break;
+      all.addAll(snap.docs);
+      last = snap.docs.last;
+      onPage?.call(List<QueryDocumentSnapshot<Map<String, dynamic>>>.unmodifiable(
+        all,
+      ));
+      if (snap.docs.length < _productsPageSize) break;
+    }
+    return all;
+  }
+
   Future<List<StoreProductItem>> fetchProductsByBrand(
     String brandName, {
-    int limit = 200,
+    int limit = 10000,
+    void Function(List<StoreProductItem> soFar)? onProgress,
   }) async {
     final key = _normBrandKey(brandName);
     if (key.isEmpty) return const [];
 
-    final snap = await _db.collection(_productsCollection).limit(400).get();
-    final items = _mapProducts(snap.docs)
-        .where((p) => _normBrandKey(p.brandName) == key)
-        .toList();
-    items.sort((a, b) {
-      final ca = a.createdAt;
-      final cb = b.createdAt;
-      if (ca != null && cb != null) return cb.compareTo(ca);
-      return 0;
-    });
-    if (items.length <= limit) return items;
-    return items.take(limit).toList();
+    List<StoreProductItem> mapBrand(List<StoreProductItem> pool) {
+      final items =
+          pool.where((p) => _normBrandKey(p.brandName) == key).toList();
+      items.sort((a, b) {
+        final ca = a.createdAt;
+        final cb = b.createdAt;
+        if (ca != null && cb != null) return cb.compareTo(ca);
+        return 0;
+      });
+      if (items.length <= limit) return items;
+      return items.take(limit).toList();
+    }
+
+    final items = await _loadProductFilterPool(
+      onProgress: onProgress == null
+          ? null
+          : (pool) => onProgress(mapBrand(pool)),
+    );
+    return mapBrand(items);
   }
 
   Future<List<StoreProductItem>> fetchFeaturedProducts({
@@ -482,21 +542,34 @@ class SpareStoreRepository {
     required String? carType,
     required String? carModelName,
     required String? carYear,
+    void Function(List<StoreProductItem> soFar)? onProgress,
   }) async {
-    final snap = await _db
-        .collection(_productsCollection)
-        .where('isFeatured', isEqualTo: true)
-        .limit(120)
-        .get();
-    return _applyFiltersAndLimit(
-      _mapProducts(snap.docs),
-      searchText,
-      category,
-      subCategory,
-      carType,
-      carModelName,
-      carYear,
+    final scoped = _isBrowseScoped(
+      category: category,
+      subCategory: subCategory,
+      carType: carType,
+      carModelName: carModelName,
+      carYear: carYear,
     );
+    List<StoreProductItem> map(List<StoreProductItem> pool) {
+      final featured = pool.where((p) => p.isFeatured).toList();
+      return _applyFiltersAndLimit(
+        featured,
+        searchText,
+        category,
+        subCategory,
+        carType,
+        carModelName,
+        carYear,
+        limit: _resultLimitForScope(scoped: scoped, homeLimit: 50),
+      );
+    }
+
+    final pool = await _loadProductFilterPool(
+      onProgress:
+          onProgress == null ? null : (soFar) => onProgress(map(soFar)),
+    );
+    return map(pool);
   }
 
   Future<List<StoreProductItem>> fetchNewArrivals({
@@ -506,21 +579,42 @@ class SpareStoreRepository {
     required String? carType,
     required String? carModelName,
     required String? carYear,
+    void Function(List<StoreProductItem> soFar)? onProgress,
   }) async {
-    final snap = await _db
-        .collection(_productsCollection)
-        .orderBy('createdAt', descending: true)
-        .limit(120)
-        .get();
-    return _applyFiltersAndLimit(
-      _mapProducts(snap.docs),
-      searchText,
-      category,
-      subCategory,
-      carType,
-      carModelName,
-      carYear,
+    final scoped = _isBrowseScoped(
+      category: category,
+      subCategory: subCategory,
+      carType: carType,
+      carModelName: carModelName,
+      carYear: carYear,
     );
+    List<StoreProductItem> map(List<StoreProductItem> pool) {
+      final sorted = List<StoreProductItem>.from(pool);
+      sorted.sort((a, b) {
+        final ca = a.createdAt;
+        final cb = b.createdAt;
+        if (ca != null && cb != null) return cb.compareTo(ca);
+        if (ca != null) return -1;
+        if (cb != null) return 1;
+        return 0;
+      });
+      return _applyFiltersAndLimit(
+        sorted,
+        searchText,
+        category,
+        subCategory,
+        carType,
+        carModelName,
+        carYear,
+        limit: _resultLimitForScope(scoped: scoped, homeLimit: 50),
+      );
+    }
+
+    final pool = await _loadProductFilterPool(
+      onProgress:
+          onProgress == null ? null : (soFar) => onProgress(map(soFar)),
+    );
+    return map(pool);
   }
 
   Future<List<StoreProductItem>> fetchRandomPicks({
@@ -530,20 +624,37 @@ class SpareStoreRepository {
     required String? carType,
     required String? carModelName,
     required String? carYear,
+    void Function(List<StoreProductItem> soFar)? onProgress,
   }) async {
-    final snap = await _db.collection(_productsCollection).limit(180).get();
-    final all = _applyFiltersAndLimit(
-      _mapProducts(snap.docs),
-      searchText,
-      category,
-      subCategory,
-      carType,
-      carModelName,
-      carYear,
-      limit: 120,
+    final scoped = _isBrowseScoped(
+      category: category,
+      subCategory: subCategory,
+      carType: carType,
+      carModelName: carModelName,
+      carYear: carYear,
     );
-    all.shuffle(Random());
-    return all.take(50).toList();
+    List<StoreProductItem> map(List<StoreProductItem> pool, {required bool shuffle}) {
+      final all = _applyFiltersAndLimit(
+        pool,
+        searchText,
+        category,
+        subCategory,
+        carType,
+        carModelName,
+        carYear,
+        limit: _resultLimitForScope(scoped: scoped, homeLimit: 120),
+      );
+      if (shuffle) all.shuffle(Random());
+      if (scoped) return all;
+      return all.take(50).toList();
+    }
+
+    final pool = await _loadProductFilterPool(
+      onProgress: onProgress == null
+          ? null
+          : (soFar) => onProgress(map(soFar, shuffle: false)),
+    );
+    return map(pool, shuffle: true);
   }
 
   Future<List<StoreProductItem>> fetchDiscountSliderProducts({
@@ -553,37 +664,103 @@ class SpareStoreRepository {
     required String? carModelName,
     required String? carYear,
   }) async {
-    final snap = await _db
-        .collection(_productsCollection)
-        .where('showInDiscountSlider', isEqualTo: true)
-        .limit(120)
-        .get();
+    List<StoreProductItem> source;
+    try {
+      final snap = await _db
+          .collection(_productsCollection)
+          .where('showInDiscountSlider', isEqualTo: true)
+          .get();
+      source = _mapProducts(snap.docs);
+    } catch (_) {
+      source = (await _loadProductFilterPool())
+          .where(
+            (p) =>
+                p.oldPrice != null &&
+                p.price != null &&
+                p.oldPrice != p.price,
+          )
+          .toList();
+    }
+    final scoped = _isBrowseScoped(
+      category: category,
+      carType: carType,
+      carModelName: carModelName,
+      carYear: carYear,
+    );
     return _applyFiltersAndLimit(
-      _mapProducts(snap.docs),
+      source,
       searchText,
       category,
       null,
       carType,
       carModelName,
       carYear,
-      limit: 30,
+      limit: _resultLimitForScope(scoped: scoped, homeLimit: 30),
     );
   }
 
-  /// مجموعة المنتجات للبحث والفلتر (بيانات حقيقية من Firestore).
-  Future<List<StoreProductItem>> _loadProductFilterPool() async {
+  /// مجموعة المنتجات للبحث والفلتر (كل المنتجات من Firestore بالصفحات).
+  Future<List<StoreProductItem>> _loadProductFilterPool({
+    void Function(List<StoreProductItem> soFar)? onProgress,
+  }) async {
     final cachedAt = _productNamePoolCachedAt;
     final cache = _productNamePoolCache;
     if (cache != null &&
         cachedAt != null &&
         DateTime.now().difference(cachedAt) < _productNamePoolTtl) {
+      onProgress?.call(cache);
       return cache;
     }
-    final snap = await _db.collection(_productsCollection).limit(800).get();
-    final items = _mapProducts(snap.docs);
+    final docs = await _fetchAllProductDocs(
+      onPage: onProgress == null
+          ? null
+          : (soFar) => onProgress(_mapProducts(soFar)),
+    );
+    final items = _mapProducts(docs);
     _productNamePoolCache = items;
     _productNamePoolCachedAt = DateTime.now();
+    onProgress?.call(items);
     return items;
+  }
+
+  /// نتائج مفلترة كاملة (لشاشة المزيد / التصفح) مع بث تدريجي أثناء الجلب.
+  Future<List<StoreProductItem>> fetchScopedProducts({
+    required String searchText,
+    required String? category,
+    String? subCategory,
+    required String? carType,
+    required String? carModelName,
+    required String? carYear,
+    void Function(List<StoreProductItem> soFar)? onProgress,
+  }) async {
+    List<StoreProductItem> filterPool(List<StoreProductItem> pool) {
+      final sorted = List<StoreProductItem>.from(pool);
+      sorted.sort((a, b) {
+        final ca = a.createdAt;
+        final cb = b.createdAt;
+        if (ca != null && cb != null) return cb.compareTo(ca);
+        if (ca != null) return -1;
+        if (cb != null) return 1;
+        return 0;
+      });
+      return _applyFiltersAndLimit(
+        sorted,
+        searchText,
+        category,
+        subCategory,
+        carType,
+        carModelName,
+        carYear,
+        limit: _scopedResultsLimit,
+      );
+    }
+
+    final pool = await _loadProductFilterPool(
+      onProgress: onProgress == null
+          ? null
+          : (soFar) => onProgress(filterPool(soFar)),
+    );
+    return filterPool(pool);
   }
 
   Future<List<StoreProductItem>> _loadProductNamePool() =>
@@ -640,16 +817,15 @@ class SpareStoreRepository {
     required String searchText,
     required String? category,
   }) async {
-    final snap = await _db.collection(_productsCollection).limit(400).get();
     return _applyFiltersAndLimit(
-      _mapProducts(snap.docs),
+      await _loadProductFilterPool(),
       searchText,
       category,
       null,
       null,
       null,
       null,
-      limit: 400,
+      limit: _scopedResultsLimit,
     );
   }
 
@@ -660,15 +836,10 @@ class SpareStoreRepository {
     int limit = 20,
   }) async {
     if (category.isEmpty) return [];
-    final snap = await _db
-        .collection(_productsCollection)
-        .where('category', isEqualTo: category)
-        .limit(120)
-        .get();
-    var mapped = _mapProducts(snap.docs)
+    final mapped = (await _loadProductFilterPool())
         .where((p) => p.id != excludeProductId)
         .toList();
-    mapped = _applyFiltersAndLimit(
+    return _applyFiltersAndLimit(
       mapped,
       '',
       category,
@@ -678,7 +849,6 @@ class SpareStoreRepository {
       null,
       limit: limit,
     );
-    return mapped;
   }
 
   Future<List<StoreProductItem>> fetchRelatedBySpec({
@@ -690,13 +860,9 @@ class SpareStoreRepository {
     int limit = 20,
   }) async {
     if (category.isEmpty) return [];
-    final snap = await _db
-        .collection(_productsCollection)
-        .where('category', isEqualTo: category)
-        .limit(250)
-        .get();
-    final mapped = _mapProducts(snap.docs).where((p) {
+    final mapped = (await _loadProductFilterPool()).where((p) {
       if (p.id == excludeProductId) return false;
+      if (!spareCategoryFieldMatches(category, p.category)) return false;
       if (!_fieldMatches(carType, p.carType)) return false;
       if (!_fieldMatches(carModelName, p.carModelName)) return false;
       if (!_fieldMatchesYear(carYear, p.carYear)) return false;
