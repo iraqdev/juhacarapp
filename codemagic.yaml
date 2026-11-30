@@ -19,7 +19,7 @@ workflows:
         # App Store Connect API credentials
         # يجب إضافة هذه القيم في Codemagic UI: Environment variables
         APP_STORE_CONNECT_ISSUER_ID: a704d5d9-6f32-4301-b2dc-6a4d4b3cf78e
-        APP_STORE_CONNECT_KEY_IDENTIFIER: 8YW64DW86R
+        APP_STORE_CONNECT_KEY_IDENTIFIER: KR4BL46Y5J
         # APP_STORE_CONNECT_PRIVATE_KEY سيتم إضافته كـ secure variable
       
       flutter: stable
